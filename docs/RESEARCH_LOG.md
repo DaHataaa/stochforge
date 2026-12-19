@@ -171,3 +171,62 @@
   outperforms MTUR by factors >100 in lower bound (old .000064 sigma vs KL .836).
 - Still not a theorem: Monte Carlo LCB statistical, no closed-form bound/new inequality,
   deterministic observation only, adaptive selection requires independent validation.
+
+## 2026-12-19 - 1.0.0: analytical blind-cycle model, exact semi-Markov KL rate, Lean L1
+
+### Theory (`sttools/blind_model.py`, `docs/ANALYTICAL_BLIND_MODEL.md`)
+- Canonical model: 5 hidden states, mapping [1,0,2,3,3]: A={1}, B={0}, C={2} trap,
+  D={3,4}; forward rates k=1,a=.9,b=.1,c=d=1,e=g=2e-4, reverse rho*forward.
+- Closed-form unidirectional pi: weights [c d g(a+b+e), c d g k, c d e k, b d g k,
+  c g k(a+b)]/Den.
+- A_hidden=c d g k(3a+4b+3e)/Den, A_obs=3 c d g k(a+b+e)/Den,
+  kappa=A_obs/A_hidden=3(a+b+e)/(3a+4b+3e) in [3/4,1].
+- Exact sigma = ln(1/rho)*sum_forward J_ij (uniform edge affinity), and for a>0
+  R_obs/sigma -> kappa with O(1/ln(1/rho)) correction; numerically fit intercept
+  0.967782 vs kappa 0.967748, slope 0.03511, R^2 0.999962.
+- Degenerate a=0 endpoint: forced internal 3->4 is exposed by the reversed likelihood,
+  so R_obs/sigma -> 1 rather than kappa=3/4; kl_ratio_limit() handles both cases.
+- Slow trap e,g->0: p_A=1/W_active, W_active=(a+b)/k+1+b/c+(a+b)/d;
+  B_link ~ g + g^2 W_active/e (for e=g=eta: 4.1 eta); MTUR ~8.18 eta;
+  both linear in eta while sigma stays O(1) and R_obs/sigma -> kappa.
+  At eta=1e-3 exact link 0.00082015 vs formula 0.00082000 (rel 1.8e-4);
+  at eta=2e-5 old MTUR/sigma 2.35e-5, R_obs/sigma 0.9716.
+
+### Exact observed KL rate (`sttools/semimarkov.py`)
+- Observed process is Markov renewal on directed observed edges for partitions where
+  every neighbour of a non-singleton block is a singleton; kernels
+  psi_{ab,bc}(t)=v_{a->b} exp(Q_b t) r_{b->c}, embedded P, stationary rho,
+  time-reversed kernel psi^R_{ab,bc}(t)=(rho_{cb}/rho_{ba}) psi_{cb,ba}(t).
+- Exact rate integral; analytic for singleton blocks, deterministic quad for D.
+- Validation: identity mapping equals sigma(W) for random CTMC n=3..7 to <1e-12;
+  data processing holds on random parameter sets; MC cross-check canonical
+  (a=.8,b=.2,e=g=.05,rho=.05): exact 2.141915 vs MC 2.180866 +- 0.0517 (z=0.75).
+- Canonical default: R_obs=6.766329, ratio 0.971600 vs sigma 6.964110.
+- Hero seed=352406173: exact R_obs=4.199245 (97.572% sigma) vs old MTUR 0.00639%;
+  replaces MC LCB 83.6-94.2% by deterministic rate. Hero seed=1356991480:
+  R_obs=26.565391 (99.882% sigma) vs old MTUR 3.955%.
+
+### Lean 4 L1 certificate (`lean/BlindCertificate.lean`)
+- Installed elan 4.5.0 + Lean 4.37.1 locally under `.tools/elan/home` (gitignored).
+- `scripts/generate_lean_certificate.py` exports exact rational canonical instance
+  (k=1,a=9/10,b=1/10,c=d=1,e=g=1/5000,rho=1/10000) and generates certificate
+  using only `Init`, checked by `native_decide`: W generator axioms, exact rational
+  pi stationarity/normalisation/positivity, activities and kappa closed form,
+  Poisson solution r for observed link A-B, variance formula, bound=2 mean^2/var,
+  blindness 1000*bound < 9*netFlux (implies bound/sigma<1/1000 as ln(10000)>9).
+- Lean compile ~1.2 s; pytest test compiles when toolchain available.
+- L1 does not formalise ln/exp/integral R_obs; L2 with Mathlib is future work.
+
+### Sweeps / artifacts (`scripts/analytical_blind_model.py`, ~3.2 s)
+- `results/analytical_blind_model/{summary.json,rho_sweep.csv,eta_sweep.csv,
+  branch_sweep.csv,phase_grid.csv,phase_diagram.png}`.
+- 96-model grid: b in 8 values, eta 1e-5..3e-2, rho=1e-4; old ratio 1.16e-5..3.42e-2,
+  exact KL ratio 0.858..1.0 (slow log convergence when a<<b).
+- Branch sweep rho=1e-8: a>0 converges to kappa; b=0 gives 1.0; singular a=0,b=1
+  gives 1.000000 (kappa=0.75).
+- Tests: 195 passed (171 + 24 new, including Lean certificate compile); ruff F/E9/B clean.
+- Version bumped to 1.0.0; README updated with full results/limitations.
+- Timing: start 2026-12-19T22:00:18+03:00 (first command), local finish
+  2026-12-19T22:17:02+03:00 = 16 min 44 s (1004 s). Machine compute:
+  analytical_blind_model.py 3.2 s, Lean compile 1.2 s, full pytest 23.8 s.
+- Version 1.0.0 committed/pushed to GitHub and release v1.0.0 created after this log entry.

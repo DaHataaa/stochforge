@@ -223,6 +223,16 @@ from .cthmm import (
     cthmm_log_ratio,
     estimate_observed_kl_rate_ctmc,
 )
+from .semimarkov import (
+    SemiMarkovError,
+    observed_kl_rate_semimarkov,
+    observed_kl_rate,
+)
+from .blind_model import (
+    BLIND_MAPPING,
+    BlindCycleModel,
+    symbolic_unidirectional_formulas,
+)
 
 __all__ = [
     "CTMC",
@@ -409,6 +419,13 @@ __all__ = [
     "cthmm_path_loglik",
     "cthmm_log_ratio",
     "estimate_observed_kl_rate_ctmc",
+    # semi-Markov exact observed KL rate and canonical blind-cycle model
+    "SemiMarkovError",
+    "observed_kl_rate_semimarkov",
+    "observed_kl_rate",
+    "BLIND_MAPPING",
+    "BlindCycleModel",
+    "symbolic_unidirectional_formulas",
 ]
 
-__version__ = "0.9.0"
+__version__ = "1.0.0"
