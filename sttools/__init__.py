@@ -205,6 +205,16 @@ from .estimators import (
     integrated_current_from_compressed,
     integrated_currents_from_ensemble,
 )
+from .trajectory_inference import (
+    TrajectoryInferenceError,
+    reverse_markov_chain,
+    deterministic_emission,
+    sample_hmm_sequences,
+    observed_kl_ratios,
+    estimate_observed_kl_rate,
+    observed_link_tur_bound_dtmc,
+    best_observed_link_tur_bound_dtmc,
+)
 
 __all__ = [
     "CTMC",
@@ -375,6 +385,15 @@ __all__ = [
     "estimate_mtur_bound_from_samples",
     "integrated_current_from_compressed",
     "integrated_currents_from_ensemble",
+    # observed-trajectory irreversibility inference
+    "TrajectoryInferenceError",
+    "reverse_markov_chain",
+    "deterministic_emission",
+    "sample_hmm_sequences",
+    "observed_kl_ratios",
+    "estimate_observed_kl_rate",
+    "observed_link_tur_bound_dtmc",
+    "best_observed_link_tur_bound_dtmc",
 ]
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
