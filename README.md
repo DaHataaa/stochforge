@@ -21,7 +21,7 @@
 - **быстрые движки**: точная линейная алгебра, numba-параллельный Gillespie SSA,
   решёточный движок Фоккера–Планка, разреженные спиновые цепочки, перебор графов.
 
-Версия `0.5.0`. Всё рассчитано на обычный ПК (проверено на Ryzen 5 2600, 6/12 потоков,
+Версия `0.6.0`. Всё рассчитано на обычный ПК (проверено на Ryzen 5 2600, 6/12 потоков,
 Windows, Python 3.13). GPU не требуется. Критичные к скорости ядра вынесены в нативную
 DLL на C с инлайн-ассемблером AVX2/FMA и Win32-потоками (см. раздел «Нативный движок»).
 
@@ -60,6 +60,11 @@ D:\Prog\Science\
                        сэмплирование, батчевый forward (native C-ядро)
     benchmarks.py      эталонные генераторы: random CTMC, lumped/non-lumped hidden
                        chains, driven ring с скрытой диссипацией, random HMM
+    inference.py       модельные нижние границы sigma: наблюдаемые TUR/MTUR-токи,
+                       WTD для полностью наблюдаемых/сильно лумпуемых цепей,
+                       evaluate_bounds, BoundResult
+    estimators.py      конечные данные: TUR/MTUR plug-in оценки по ансамблю
+                       траекторий, bootstrap-интервалы, извлечение токов из путей
     native.py          ctypes-обёртка нативной DLL + автоматический fallback
     visualize.py       графики matplotlib + интерактивные Plotly HTML + дашборды
   csrc\
@@ -83,9 +88,10 @@ D:\Prog\Science\
     demo_spins.py               спиновые цепочки: моды, локальный Mpemba, N=12
     demo_classification.py      классификация сильного Mpemba по атласу графов n=4
     demo_partial_observation.py частичное наблюдение: lumping, hidden dissipation, HMM
+    demo_inference.py           модельные границы и finite-data TUR-оценка
     benchmark_hmm.py            бенчмарк native HMM forward против Python
-  tests\                        133 теста pytest (включая проверку native vs fallback
-                                 и независимую верификацию всех движков)
+  tests\                        158 тестов pytest (включая проверку native vs fallback,
+                                 независимую верификацию и hard-verification стресс-тесты)
   README.md, pyproject.toml, requirements.txt
 ```
 
@@ -379,6 +385,58 @@ phase = local_mpemba_phase(4, 1.0, [1.3, 1.8, 2.5], [1.05, 1.2], J=-1.0, h=0.2)
 
 ---
 
+## Новое в 0.6.0: модельные оценки и жёсткая проверка
+
+### `inference.py` — модельные нижние границы
+
+- `observed_current_increments(model, link)` — матрица приращений наблюдаемого
+  нетто-тока через ребро наблюдаемых состояний `(a, b)` (для детерминированного
+  канала): переход между блоками `a -> b` даёт `+1`, `b -> a` даёт `-1`.
+- `observed_link_tur_bound(W, model, link)` — TUR-граница по наблюдаемому току;
+  область действия `sigma_micro` (справедлива и для скрытой немарковской динамики).
+- `observed_mtur_bound(W, model, links)` — MTUR-граница `2 j^T C^+ j` по вектору
+  наблюдаемых токов; также `sigma_micro`.
+- `wtd_bound_for_model(W, model, link)` — WTD-граница: для полностью наблюдаемой
+  цепи (`ObservationModel.trivial`) имеет область `sigma_micro`; для детерминированной
+  сильно лумпуемой цепи считается на точном огрублённом генераторе и имеет область
+  `sigma_observed`. Для нелумпуемой/стохастической наблюдения бросает
+  `InferenceError`, так как наблюдаемый процесс не марковский и стандартная
+  одновыборочная WTD-формула напрямую неприменима.
+- `exact_observed_entropy_production(W, model)` — точная энтропия огрублённой
+  марковской цепи (только сильная лумпуемость).
+- `evaluate_bounds(W, model, link=None, links=None, include_wtd=True, ...)` —
+  собирает все применимые границы, проверяет области действия и возвращает
+  `sigma_exact`, `sigma_observed`, `best_sigma_micro_bound`,
+  `best_sigma_observed_bound`, список `BoundResult`.
+
+ демонстрационный пример `alternating_ring_example`: `sigma_exact = 2.079442`,
+`sigma_observed = 0`, наблюдаемый ток имеет нулевые среднее и дисперсию, поэтому
+`TUR_link = MTUR = 0`, WTD пропускается (нет положительных conditional same-direction
+probabilities из-за детерминированного чередования). Это честная иллюстрация того,
+что простые оценки по одному наблюдаемому ребру не видят скрытую диссипацию.
+
+### `estimators.py` — оценки по конечным данным
+
+- `estimate_tur_bound_from_samples(integrated_currents, total_time, confidence=0.95,
+  n_boot=2000, seed=0)` — plug-in TUR-граница `2 mean^2 / variance` по ансамблю
+  интегральных токов `J_i` одинаковой длительности `T` плюс percentile bootstrap CI.
+- `estimate_mtur_bound_from_samples(integrated_current_vectors, total_time, ...)` —
+  то же для вектора токов (MTUR по выборочной ковариации).
+- `integrated_current_from_compressed`, `integrated_currents_from_ensemble` —
+  извлечение интегральных токов по наблюдаемому ребру из сжатых путей.
+- Оценки возвращают `sigma_bound`, `ci_low`, `ci_high`, `mean_rate`,
+  `variance_rate` (для MTUR — число токов), `n_samples`, `total_time`, `n_boot`.
+
+### Жёсткая проверка (`tests/test_hard_verification.py`)
+
+Дополнительно к 133 предыдущим тестам добавлены стресс-тесты всего инструментария:
+инварианты 25 случайных CTMC, сверка SSA с блочной экспонентой, Гиббс Фоккера–Планка,
+детальный баланс спиновых генераторов, HMM против полного перебора и native-батча,
+согласованность `simulate_observation`/`compress_path`/`waiting_times`/токов,
+стресс-тест всех границ на 24 случайных скрытых цепях, валидность WTD/TUR на случайных
+сетях, DTMC/first-passage, покрытие bootstrap-интервалов, согласованность MTUR и
+ковариаций. Всего **158 тестов**, ruff (`F`, `E9`, `B`) чист.
+
 ## Новое в 0.5.0: модули частичного наблюдения (фундамент thermodynamic inference)
 
 Три новых модуля без оценок энтропии — только модели, точные преобразования и движки,
@@ -504,7 +562,7 @@ x_min, x_max, N)` возвращает словарь с `x, V, W, p_hot, p_cold
 `n <= 7` вершинах (2, 6, 21, 112, 853 для n = 3..7) — база для исчерпывающей
 классификации сильного Mpemba и TUR-контрпримеров.
 
-## Что проверено тестами (133)
+## Что проверено тестами (158)
 
 - стационарное распределение, детальный баланс, энтропия, активность;
 - TUR на случайных необратимых сетях и `Q -> 2` для кольца при `A -> 0`;
@@ -547,7 +605,12 @@ x_min, x_max, N)` возвращает словарь с `x, V, W, p_hot, p_cold
   и пустые последовательности, валидация, батчевый native forward против Python
   (включая 1/2/4/12 потоков), сэмплирование;
 - бенчмарки: random CTMC, lumped/non-lumped hidden chains, скрытая диссипация
-  чередующегося кольца, random HMM, `benchmark_suite`.
+  чередующегося кольца, random HMM, `benchmark_suite`;
+- inference: наблюдаемые токи и их TUR/MTUR-границы, WTD для полностью наблюдаемых
+  и сильно лумпуемых цепей, `evaluate_bounds`, области действия и ошибки;
+- estimators: TUR/MTUR plug-in оценки на гауссовых выборках и SSA-ансамблях,
+  bootstrap-интервалы и их покрытие, извлечение токов из сжатых путей;
+- hard verification: сквозные стресс-тесты всех движков и их взаимная согласованность.
 
 ### Независимая верификация в 0.4.1
 

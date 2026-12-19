@@ -188,6 +188,23 @@ from .benchmarks import (
     random_hmm,
     benchmark_suite,
 )
+from .inference import (
+    InferenceError,
+    BoundResult,
+    observed_current_increments,
+    observed_link_tur_bound,
+    observed_mtur_bound,
+    wtd_bound_for_model,
+    exact_observed_entropy_production,
+    evaluate_bounds,
+)
+from .estimators import (
+    EstimatorError,
+    estimate_tur_bound_from_samples,
+    estimate_mtur_bound_from_samples,
+    integrated_current_from_compressed,
+    integrated_currents_from_ensemble,
+)
 
 __all__ = [
     "CTMC",
@@ -343,6 +360,21 @@ __all__ = [
     "alternating_ring_example",
     "random_hmm",
     "benchmark_suite",
+    # model-based inference bounds
+    "InferenceError",
+    "BoundResult",
+    "observed_current_increments",
+    "observed_link_tur_bound",
+    "observed_mtur_bound",
+    "wtd_bound_for_model",
+    "exact_observed_entropy_production",
+    "evaluate_bounds",
+    # finite-data estimators
+    "EstimatorError",
+    "estimate_tur_bound_from_samples",
+    "estimate_mtur_bound_from_samples",
+    "integrated_current_from_compressed",
+    "integrated_currents_from_ensemble",
 ]
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
