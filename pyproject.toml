@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sttools"
+version = "0.3.0"
+description = "Basic tools for stochastic thermodynamics: TUR, Mpemba effect, Markov networks"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "networkx>=3.0",
+    "sympy>=1.12",
+    "matplotlib>=3.7",
+    "numba>=0.60",
+    "plotly>=5.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["sttools*"]
+
+[tool.setuptools.package-data]
+sttools = ["native/*.dll"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
