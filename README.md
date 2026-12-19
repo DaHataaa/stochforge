@@ -1,5 +1,7 @@
 # sttools — лаборатория стохастической термодинамики (TUR / Mpemba)
 
+**GitHub:** https://github.com/DaHataaa/sttools
+
 Инструменты для численного, символьного и имитационного исследования:
 
 - **TUR** (thermodynamic uncertainty relation): флуктуации токов, производство энтропии,
