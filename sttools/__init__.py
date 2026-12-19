@@ -215,6 +215,14 @@ from .trajectory_inference import (
     observed_link_tur_bound_dtmc,
     best_observed_link_tur_bound_dtmc,
 )
+from .cthmm import (
+    CTHMMError,
+    CTHMM,
+    time_reversed_generator,
+    cthmm_path_loglik,
+    cthmm_log_ratio,
+    estimate_observed_kl_rate_ctmc,
+)
 
 __all__ = [
     "CTMC",
@@ -394,6 +402,13 @@ __all__ = [
     "estimate_observed_kl_rate",
     "observed_link_tur_bound_dtmc",
     "best_observed_link_tur_bound_dtmc",
+    # continuous-time observed-trajectory inference
+    "CTHMMError",
+    "CTHMM",
+    "time_reversed_generator",
+    "cthmm_path_loglik",
+    "cthmm_log_ratio",
+    "estimate_observed_kl_rate_ctmc",
 ]
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
