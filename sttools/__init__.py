@@ -411,4 +411,4 @@ __all__ = [
     "estimate_observed_kl_rate_ctmc",
 ]
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
