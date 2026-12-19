@@ -1,0 +1,44 @@
+{
+  "started": "2026-12-19T23:14:25+0300",
+  "python": {
+    "modules": {},
+    "canonical": {
+      "sigma_exact": 6.96410960091646,
+      "old_mtur_ratio": 0.00023533757559705641,
+      "observed_kl_ratio_exact": 0.9716000275452624,
+      "visibility_efficiency_kappa": 0.9677481777720441
+    },
+    "heroes": {
+      "352406173": {
+        "sigma": 4.3037297100197485,
+        "observed_kl_rate": 4.19924522623826,
+        "ratio": 0.9757223406622788,
+        "old_mtur_ratio": 6.385695058109042e-05
+      },
+      "1356991480": {
+        "sigma": 26.596794237708345,
+        "observed_kl_rate": 26.56539102366624,
+        "ratio": 0.9988192857469423,
+        "old_mtur_ratio": 0.039550085684806495
+      }
+    },
+    "n_modules_imported": 27,
+    "version": "1.2.0",
+    "dll_exists": true
+  },
+  "pytest": {
+    "returncode": 0,
+    "tail": "........................................................................ [ 73%]\n.....................................................                    [100%]\n197 passed in 31.22s"
+  },
+  "lean": {
+    "lean_sources_checked": 8,
+    "lean_found": true,
+    "lean_l1": "compiled",
+    "lean_l2_l3_build": "ok",
+    "axioms_checked": 22,
+    "axioms": "[propext, Classical.choice, Quot.sound]",
+    "lean_l3_names_present": true
+  },
+  "elapsed_s": 45.07076879999977,
+  "finished": "2026-12-19T23:15:10+0300"
+}

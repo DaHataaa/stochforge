@@ -326,3 +326,32 @@
 - Honest boundary: L3 is started, not complete: full continuous-time path-space
   measure / hidden semi-Markov phase-type rate integral and rho -> 0 visibility
   limit are not yet formalised.
+
+## 2026-12-19 - full verification, theorem ledger, Lean sparse-support iteration
+
+### Verification
+- `scripts/verify_all.py` added and run: 27/27 Python modules import; version 1.2.0;
+  DLL present; pytest 197 passed (run alone; no concurrent lake build); ruff clean;
+  pip check clean; Lean L1 compiled; LeanL2.Axioms built with 22 declarations and
+  only [propext, Classical.choice, Quot.sound]; no sorry/admit in 8 Lean files;
+  canonical and both hero exact values match references; DPI holds for heroes.
+- `docs/THEOREM_STATUS.md` added: exact machine-checked theorem ledger for Lean
+  L1/L2/L3, paper-only Theorems 1/2/Lemma 3.1, numerical/empirical statuses,
+  and explicit open gaps.
+- `results/verification/summary.json` stores machine-readable audit result.
+
+### Iteration (Lean sparse support)
+- Added `BlindL2.gibbs_finset_support`, `klDiv_nonneg_support` (q >= 0 with
+  support containing support of p).
+- Added `BlindL2.sigmaDTMC_nonneg_support` (P >= 0, row-stochastic, symmetric
+  support).
+- Added `BlindL3.sigmaCTMC_nonneg_support`: continuous-time second law for
+  nonnegative off-diagonal W with symmetric support; now covers the sparse
+  canonical blind-cycle generator for rho > 0 (previously only strictly positive
+  support).
+- Updated Axioms.lean (22 declarations), README, lean_l2/README, ledger.
+- Remaining boundary: DPI/path bound `observed_path_kl_le_sigma` and
+  `observed_skeleton_kl_le_CTMC` still require strictly positive P/W; full L3
+  semi-Markov phase-type formula and rho -> 0 limit are not yet formalised.
+- Timing: start 2026-12-19T23:00:59+03:00, finish 2026-12-19T23:15:13+03:00
+  = 14 min 14 s (854 s).

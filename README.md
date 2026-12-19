@@ -95,7 +95,8 @@ R_obs = (1/m) sum_e rho_e sum_f ∫ psi_{e,f} ln(psi_{e,f}/psi^R_{e,f}) dt
 - **L3 (начат, Lean 4 + Mathlib)** — `lean_l2/LeanL2/CTMC.lean`,
   `CTMCIntegral.lean`: обращённый генератор и униформизация `P = I + W/λ`;
   `sigmaCTMC π W = λ * sigmaDTMC π (uniformP W λ)`; непрерывное второе начало
-  `0 ≤ sigmaCTMC`; интегралы экспоненциальных времён ожидания и точный
+  `0 ≤ sigmaCTMC` (включая разреженный симметричный носитель, т.е. каноническую
+  blind-cycle модель); интегралы экспоненциальных времён ожидания и точный
   exponential KL-интеграл `log(q/q') + q'/q - 1 ≥ 0`; униформизационное
   следствие `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC`. Полная
   непрерывновременная semi-Markov формула и предел `rho -> 0` ещё не

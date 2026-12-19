@@ -196,4 +196,42 @@ lemma sigmaDTMC_nonneg (π : S → ℝ) (P : S → S → ℝ)
               apply Finset.sum_congr rfl; intro j _; rw [hP_row j, mul_one]
     rw [hrev, hπ_sum]
 
+/-- One-step entropy production is nonnegative with sparse support
+(`P ≥ 0`, symmetric support `P i j ≠ 0 → P j i ≠ 0`). -/
+lemma sigmaDTMC_nonneg_support (π : S → ℝ) (P : S → S → ℝ)
+    (hπ_pos : ∀ i, 0 < π i)
+    (hπ_sum : ∑ i, π i = 1)
+    (hP0 : ∀ i j, 0 ≤ P i j)
+    (hP_row : ∀ i, ∑ j, P i j = 1)
+    (hP_supp : ∀ i j, P i j ≠ 0 → P j i ≠ 0) :
+    0 ≤ sigmaDTMC π P := by
+  classical
+  rw [← pairWeight_klDiv_eq_sigma π P hπ_pos]
+  apply klDiv_nonneg_support
+  · exact pairWeight_nonneg π P (fun i => le_of_lt (hπ_pos i)) hP0
+  · intro x
+    rcases x with ⟨i, j⟩
+    unfold pairWeight reverseP
+    have hπi := (hπ_pos i).ne'
+    have hsimp : π i * (π j * P j i / π i) = π j * P j i := by
+      field_simp [hπi]
+    rw [hsimp]
+    exact mul_nonneg (le_of_lt (hπ_pos j)) (hP0 j i)
+  · intro x hx
+    rcases x with ⟨i, j⟩
+    have hpne : P i j ≠ 0 := by
+      intro h
+      apply hx
+      unfold pairWeight
+      simp [h]
+    have hpji : P j i ≠ 0 := hP_supp i j hpne
+    unfold pairWeight reverseP
+    have hπi := (hπ_pos i).ne'
+    have hsimp : π i * (π j * P j i / π i) = π j * P j i := by
+      field_simp [hπi]
+    rw [hsimp]
+    exact mul_pos (hπ_pos j) (lt_of_le_of_ne (hP0 j i) (Ne.symm hpji))
+  · rw [pairWeight_sum π P hP_row, hπ_sum,
+      reverse_pairWeight_sum π P hπ_pos hP_row, hπ_sum]
+
 end BlindL2

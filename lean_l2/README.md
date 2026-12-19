@@ -12,8 +12,10 @@ All declarations are in namespace `BlindL2`:
 |---|---|---|
 | `LeanL2/FiniteKL.lean` | `gibbs_finset`, `klDiv_nonneg` | Gibbs inequality for finite sums: nonnegative `p`, strictly positive `q`, equal total mass ⇒ `∑ p log(p/q) ≥ 0` |
 | `LeanL2/FiniteKL.lean` | `klDiv_push_le` | deterministic data-processing inequality: `klDiv (push g p) (push g q) ≤ klDiv p q` |
+| `LeanL2/FiniteKL.lean` | `gibbs_finset_support`, `klDiv_nonneg_support` | Gibbs/KL nonnegativity for sparse nonnegative `q` with support containing support of `p` |
 | `LeanL2/HMMStep.lean` | `pairWeight_klDiv_eq_sigma` | one-step hidden pair KL equals `sigmaDTMC π P = ∑ i j, π i P i j log(P i j / P^R i j)` |
 | `LeanL2/HMMStep.lean` | `observed_pair_kl_le_sigma` | one-step observed pair KL ≤ `sigmaDTMC π P` |
+| `LeanL2/HMMStep.lean` | `sigmaDTMC_nonneg_support` | `0 ≤ sigmaDTMC π P` for `P ≥ 0` with symmetric support |
 | `LeanL2/HMMStep.lean` | `reverseP_stationary`, `reverseP_row_sum` | time-reversed transition `P^R i j = π j P j i / π i` is stochastic and has stationary `π` |
 | `LeanL2/HMMPath.lean` | `pathWeight_sum`, `pathWeight_reverse_sum` | forward/reverse path weights on `Fin (N+1) → S` sum to 1 |
 | `LeanL2/HMMPath.lean` | `pathWeight_last_marginal` | marginal of the final hidden state under the path law is `π` |
@@ -23,7 +25,7 @@ All declarations are in namespace `BlindL2`:
 | `LeanL2/BlindCycle.lean` | `bc_AHidden_eq_flux`, `bc_AObs_eq` | closed-form hidden/observed activities and `A_obs = A_hidden - pi3*c` |
 | `LeanL2/BlindCycle.lean` | `bc_kappa_formula`, `bc_kappa_bounds` | `kappa = A_obs/A_hidden = 3(a+b+e)/(3a+4b+3e)` and `3/4 ≤ kappa ≤ 1` for arbitrary positive real rates |
 | `LeanL2/CTMC.lean` (L3) | `reverseW`, `uniformP`, `uniformP_row_sum`, `uniformP_pos`, `uniformP_stationary` | time-reversed generator, uniformization skeleton `P = I + W/λ`, its stochasticity/positivity/stationarity |
-| `LeanL2/CTMC.lean` (L3) | `reverseP_uniformP`, `sigmaCTMC_uniform`, `sigmaCTMC_nonneg` | time reversal commutes with uniformization; `sigmaCTMC π W = λ * sigmaDTMC π (uniformP W λ)`; continuous-time second law `0 ≤ sigmaCTMC` |
+| `LeanL2/CTMC.lean` (L3) | `reverseP_uniformP`, `sigmaCTMC_uniform`, `sigmaCTMC_nonneg`, `sigmaCTMC_nonneg_support` | time reversal commutes with uniformization; `sigmaCTMC π W = λ * sigmaDTMC π (uniformP W λ)`; continuous-time second law `0 ≤ sigmaCTMC` for full support and for sparse symmetric support (including canonical blind-cycle for `rho>0`) |
 | `LeanL2/CTMCIntegral.lean` (L3) | `integral_exp_density`, `integral_exp_density_mul_time`, `integral_exp_kl`, `integral_exp_kl_nonneg` | Mathlib integral calculus: `∫_{t>0} q e^{-qt} dt = 1`, `∫ q e^{-qt} t dt = 1/q`, exponential KL integral `log(q/q') + q'/q - 1 ≥ 0` |
 | `LeanL2/CTMCIntegral.lean` (L3) | `observed_skeleton_kl_le_CTMC` | uniformization corollary: `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC π W` for every horizon `N` |
 

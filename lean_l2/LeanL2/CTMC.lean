@@ -213,4 +213,41 @@ theorem sigmaCTMC_nonneg (π : S → ℝ) (W : S → S → ℝ) (lam : ℝ)
   exact mul_nonneg hlam.le
     (BlindL2.sigmaDTMC_nonneg π (uniformP W lam) hπ hπsum hPpos hProw)
 
+/-- **L3 second law with sparse support**: `W ≥ 0` off-diagonal with symmetric
+support (e.g. the canonical blind-cycle generator for `rho > 0`). -/
+theorem sigmaCTMC_nonneg_support (π : S → ℝ) (W : S → S → ℝ) (lam : ℝ)
+    (hπ : ∀ i, 0 < π i)
+    (hπsum : ∑ i, π i = 1)
+    (hlam : 0 < lam)
+    (hWrow : ∀ i, ∑ j, W i j = 0)
+    (hWstat : ∀ j, ∑ i, π i * W i j = 0)
+    (hWoff0 : ∀ i j, i ≠ j → 0 ≤ W i j)
+    (hWdiag : ∀ i, -lam ≤ W i i)
+    (hWsupp : ∀ i j, i ≠ j → W i j ≠ 0 → W j i ≠ 0) :
+    0 ≤ sigmaCTMC π W := by
+  classical
+  have hP0 : ∀ i j, 0 ≤ uniformP W lam i j :=
+    uniformP_nonneg W lam hlam hWoff0 hWdiag
+  have hProw : ∀ i, ∑ j, uniformP W lam i j = 1 :=
+    fun i => uniformP_row_sum W lam hWrow hlam.ne' i
+  have hPsupp : ∀ i j, uniformP W lam i j ≠ 0 → uniformP W lam j i ≠ 0 := by
+    intro i j hij
+    by_cases hEq : i = j
+    · subst j; exact hij
+    · have hji : j ≠ i := fun h => hEq h.symm
+      have hWij : W i j ≠ 0 := by
+        intro h
+        apply hij
+        unfold uniformP
+        simp [hEq, h]
+      have hWji : W j i ≠ 0 := hWsupp i j hEq hWij
+      unfold uniformP
+      simp only [hji, if_false, zero_add]
+      exact div_ne_zero hWji hlam.ne'
+  have h0 : 0 ≤ BlindL2.sigmaDTMC π (uniformP W lam) :=
+    BlindL2.sigmaDTMC_nonneg_support π (uniformP W lam) hπ hπsum hP0 hProw hPsupp
+  have hsig := sigmaCTMC_uniform π W lam hπ hlam hWrow hWstat hWsupp
+  rw [hsig]
+  exact mul_nonneg hlam.le h0
+
 end BlindL3

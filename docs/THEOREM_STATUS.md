@@ -1,0 +1,208 @@
+# Реестр доказанного: точный статус теорем и проверок
+
+Дата: 2026-12-19. Версия кода: `1.2.0`. Коммит: `ac34139`.
+Машиночитаемый отчёт последней полной проверки:
+`results/verification/summary.json` (скрипт `scripts/verify_all.py`).
+
+Обозначения статусов:
+
+- **Lean L1/L2/L3** — теорема формально доказана в Lean 4.37.1, без
+  `sorry`/`admit`, зависит только от стандартных аксиом
+  `[propext, Classical.choice, Quot.sound]`.
+- **Paper** — есть доказательство в статье (`paper/blind_cycle.md`,
+  Приложения A/B), но оно ещё не формализовано в Lean.
+- **Numerical** — детерминированный численный расчёт/квадратура или
+  эмпирический результат, не формальный сертификат.
+- **Heuristic** — механизм/приближение, не теорема.
+
+---
+
+## 1. Полная проверка (2026-12-19)
+
+`python scripts/verify_all.py`:
+
+| проверка | результат |
+|---|---|
+| импорт Python-модулей | 27/27 |
+| версия / native DLL | `1.2.0` / `stfast.dll` есть |
+| `pytest` (последовательно, без параллельного `lake build`) | **197 passed** |
+| `ruff check --select F,E9,B` | чисто |
+| `pip check` | без конфликтов |
+| Lean L1 `lean/BlindCertificate.lean` | компилируется |
+| Lean L2/L3 `lake build LeanL2.Axioms` | успешно, ~3.7 с после кэша |
+| `sorry`/`admit` в 8 Lean-файлах | не найдено |
+| `#print axioms` | 22 декларации, только `[propext, Classical.choice, Quot.sound]` |
+| каноническая модель: `σ`, old MTUR/σ, exact `R_obs/σ`, `κ` | совпадают с эталоном до `1e-10` |
+| герои `352406173`, `1356991480`: `σ`, exact `R_obs/σ` | совпадают с эталоном до `1e-9` |
+| DPI для героев `R_obs ≤ σ` | выполнено |
+
+Важно: Lean-тесты нельзя запускать одновременно с `lake build` — конкуренция
+за elan/lock может дать таймаут; последовательный запуск проходит.
+
+---
+
+## 2. Формально доказанные теоремы в Lean (machine-checked)
+
+### 2.1. L1 — `lean/BlindCertificate.lean` (без Mathlib)
+
+Рациональный экземпляр канонической blind-cycle модели:
+`k=1, a=9/10, b=1/10, c=d=1, e=g=1/5000, rho=1/10000`.
+Все проверки — точная рациональная арифметика (`native_decide`).
+
+| группа | теоремы | что доказано |
+|---|---|---|
+| генератор | `w_offdiag_nonnegative`, `w_row_0..4` | `W` — корректный генератор (внедиагональ ≥0, строки в сумме 0) |
+| стационарность | `pi_positive`, `pi_sum`, `stationary_0..4` | точное рациональное `pi`: положительность, сумма 1, `pi W = 0` |
+| активности/κ | `hidden_activity_formula`, `observed_activity_formula`, `kappa_closed_form`, `kappa_identity`, `kappa_finite_close_to_closed_limit`, `kappa_visible_range` | точные активности, `kappa = observedActivity/hiddenActivity`, замкнутая формула, `|κ_fin − κ_closed| < 1/1000`, `3/4 ≤ κ_closed ≤ 1` |
+| ток/Пуассон | `poisson_row_0_normalisation`, `poisson_row_1..4`, `variance_formula`, `mean_flux`, `tur_bound_formula`, `variance_positive` | точное рациональное решение уравнения Пуассона для тока A–B, формула дисперсии, `bound = 2 mean² / variance` |
+| blindness | `net_flux_formula`, `blindness_ratio`, `blindness_sigma_sufficient` | `bound < netFlux/900`; `1000 bound < 9 netFlux` |
+
+Оговорка: Lean L1 доказывает рациональное неравенство
+`1000 bound < 9 netFlux`. Интерпретация `bound/σ < 1/1000` использует внешний
+математический факт `ln(10000) > 9`; сам `ln` в L1 не формализован.
+
+### 2.2. L2 — `lean_l2/LeanL2/{FiniteKL,HMMStep,HMMPath,BlindCycle}.lean`
+
+Импортирует Mathlib v4.37.1; `lake build` ~4 с после кэша.
+
+#### `FiniteKL.lean`
+
+| теорема | предположения | утверждение |
+|---|---|---|
+| `gibbs_finset` | конечное `S`, `p i ≥ 0`, `q i > 0` на `S`, `∑ p = ∑ q` | `0 ≤ ∑_{i∈S} p_i log(p_i/q_i)` |
+| `klDiv_nonneg` | конечный тип, `p ≥ 0`, `q > 0`, равные суммы | `0 ≤ klDiv p q` |
+| `fiber_kl_le` | то же для слоя `g i = j` | пофиберное неравенство |
+| `klDiv_push_le` | конечные `α,β`, `p ≥ 0`, `q > 0`, равные суммы | `klDiv (push g p) (push g q) ≤ klDiv p q` (детерминированное DPI) |
+| `gibbs_finset_support`, `klDiv_nonneg_support` | `q ≥ 0`, `p ≠ 0 → q > 0`, равные суммы | Gibbs/KL ≥0 при разреженном носителе `q` |
+
+#### `HMMStep.lean`
+
+| теорема | предположения | утверждение |
+|---|---|---|
+| `reverseP_pos`, `reverseP_row_sum`, `reverseP_stationary` | `π > 0`; для row_sum/stationary — стационарность/стochasticity `P` | `P^R i j = π_j P_{ji}/π_i` положительна, строки в сумме 1, `π` стационарна для `P^R` |
+| `pairWeight_klDiv_eq_sigma` | `π > 0` | `klDiv (pairWeight π P) (pairWeight π P^R) = sigmaDTMC π P` |
+| `observed_pair_kl_le_sigma` | `π > 0`, `∑π=1`, `P > 0`, строки `P` =1, `π` стационарна, детерминированное `g` | `KL(наблюдаемая пара) ≤ sigmaDTMC π P` |
+| `sigmaDTMC_nonneg` | `π>0`, `∑π=1`, `P>0`, строки `P`=1 | `0 ≤ sigmaDTMC π P` |
+| `sigmaDTMC_nonneg_support` | `P ≥ 0`, строки `P`=1, симметричный носитель `P_ij≠0→P_ji≠0` | `0 ≤ sigmaDTMC π P` для разреженного носителя |
+
+#### `HMMPath.lean`
+
+| теорема | предположения | утверждение |
+|---|---|---|
+| `pathWeight_sum` | строки `P` =1, `∑π=1` | `∑_{x:Fin(N+1)→S} pathWeight π P N x = 1` |
+| `pathWeight_reverse_sum` | `π>0`, строки `P`=1, `π` стационарна, `∑π=1` | то же для `reverseP π P` |
+| `pathWeight_last_marginal` | строки `P`=1, `π` стационарна | суммарный вес путей с `x_N=i` равен `π_i` |
+| `pathWeight_klDiv_eq` | `π>0`, `P>0`, строки `P`=1, `π` стационарна | скрытая path-KL `D(πP^N ‖ π(P^R)^N) = N · sigmaDTMC π P` |
+| **`observed_path_kl_le_sigma`** | то же + конечный `O`, детерминированное `g:S→O` | **`KL(observed path ‖ reversed observed path) ≤ N · sigmaDTMC π P` для любого `N`** |
+
+#### `BlindCycle.lean`
+
+Для произвольных положительных вещественных `k,a,b,c,d,e,g` определены
+`bcDen`, `bcW0..4`, `bcPi0..4`, `bcAHidden`, `bcAObs`, `bcKappa`.
+
+| теорема | утверждение |
+|---|---|
+| `bc_den_pos`, `bc_weights_pos` | положительность знаменателя и весов |
+| `bc_pi_sum` | `pi0+...+pi4 = 1` |
+| `bc_pi_balance_A/C/D3/D4/B` | пять точных уравнений баланса однонаправленного предела |
+| `bc_AHidden_eq_flux` | `A_hidden` равна сумме forward-потоков |
+| `bc_AObs_eq` | `A_obs = A_hidden − pi3·c` |
+| `bc_kappa_formula` | `κ = 3(a+b+e)/(3a+4b+3e)` |
+| `bc_kappa_bounds` | `3/4 ≤ κ ≤ 1` |
+
+Это алгебра предела `rho -> 0`; конечное `rho` и предельный переход
+`rho -> 0` в Lean L2 не входят.
+
+### 2.3. L3 (начат) — `lean_l2/LeanL2/{CTMC,CTMCIntegral}.lean`
+
+| теорема | предположения | утверждение |
+|---|---|---|
+| `uniformP_row_sum`, `uniformP_nonneg`, `uniformP_pos`, `uniformP_stationary` | генератор `W` (строки 0; внедиагональ >0 для pos), `λ>0`, `−λ < W_ii`, стационарность `π` | скелет `P = I + W/λ`: строки 1, положителен, `πP=π` |
+| `uniformP_pos` | `W_ij>0` при `i≠j`, `−λ < W_ii` | `P_ij > 0` |
+| `reverseP_uniformP` | `π>0`, `λ≠0` | `reverseP π (uniformP W λ) = uniformP (reverseW π W) λ` |
+| `sigmaCTMC_uniform` | `π>0`, `λ>0`, строки/стационарность `W`, двусторонний носитель (`W_ij≠0→W_ji≠0`) | `sigmaCTMC π W = λ · sigmaDTMC π (uniformP W λ)` |
+| `sigmaCTMC_nonneg` | то же + **строго положительная внедиагональ** `W_ij>0` и `−λ < W_ii` | `0 ≤ sigmaCTMC π W` (непрерывное второе начало для полного носителя) |
+| `sigmaCTMC_nonneg_support` | `W_ij ≥ 0` при `i≠j`, `W_ij≠0→W_ji≠0`, `−λ ≤ W_ii`, строки/стационарность `W` | `0 ≤ sigmaCTMC π W` для разреженного симметричного носителя (включая каноническую blind-cycle модель при `rho>0`) |
+| `integral_exp_density` | `q>0` | `∫_{t>0} q e^{−qt} dt = 1` |
+| `integral_exp_density_mul_time` | `q>0` | `∫_{t>0} q e^{−qt} t dt = 1/q` |
+| `integral_exp_kl` | `q,q'>0` | `∫_{t>0} q e^{−qt} log((q e^{−qt})/(q' e^{−q't})) dt = log(q/q') + q'/q − 1` |
+| `integral_exp_kl_nonneg` | `q,q'>0` | `0 ≤ log(q/q') + q'/q − 1` |
+| **`observed_skeleton_kl_le_CTMC`** | `π>0`, `∑π=1`, `λ>0`, строки/стационарность `W`, `W_ij>0` при `i≠j`, `−λ<W_ii`, детерминированное `g` | **`λ · KL(observed skeleton path ‖ reversed) ≤ N · sigmaCTMC π W`** |
+
+Граница L3: теоремы `sigmaCTMC_nonneg` и `observed_skeleton_kl_le_CTMC`
+требуют строго положительной внедиагонали; на разреженную каноническую
+модель (нулевые не-рёбра) они напрямую не распространяются без обобщения
+поддержки. Это честный технический зазор.
+
+---
+
+## 3. Теоремы уровня статьи (Paper), ещё не формализованные в Lean
+
+| утверждение | статус | где |
+|---|---|---|
+| **Теорема 1**: точная semi-Markov формула `R_obs` через марковское обновление для разбиений с условием (H) | **Paper** (полное доказательство в Приложении A) + Python-реализация `semimarkov.py`; не Lean | `paper/blind_cycle.md` §4, Прил. A |
+| Следствия 1.1–1.3 (DPI `R_obs ≤ σ`, равенство при полном наблюдении, применимость к канонической модели/героям) | **Paper** + Python-проверки; DPI-часть независимо есть в Lean L2 для дискретного времени | `paper/blind_cycle.md` §4 |
+| **Теорема 2**: в канонической модели при `a>0`, `rho→0`: `R_obs(ρ)=A_obs ln(1/ρ)+O(1)`, `σ=A_hidden ln(1/ρ)+O(1)`, `R_obs/σ→κ` | **Paper** (доказательство в Прил. B) + численные свипы; не Lean | `paper/blind_cycle.md` §5, Прил. B |
+| **Предложение 2.1**: вырожденный случай `a=0` даёт предел `1` | **Paper sketch** (подсчёт порядков `rho` в ядрах) + численное подтверждение; не Lean | `paper/blind_cycle.md` §5.2, Прил. B.4 |
+| **Лемма 3.1**: `σ(W_ρ)=ln(1/ρ)F_net(ρ)` | **Paper** (элементарное доказательство) + L1 рациональный экземпляр; общая версия не Lean | `paper/blind_cycle.md` §3.3 |
+| Замкнутые формулы `π^0`, `A_hidden`, `A_obs`, `κ` | **Paper + Lean L2** для произвольных положительных вещественных параметров (`BlindCycle.lean`) | `paper/...` §3.2; L2 |
+| Slow-trap scaling `B_link ~ g + g²W_active/e`, MTUR `~8.18η` | **Heuristic** (приближение возобновления) + точная численная проверка; не входит в доказательство Теоремы 2 | `paper/...` §6 |
+
+---
+
+## 4. Численные/эмпирические результаты (не формальные доказательства)
+
+| результат | значение | статус |
+|---|---|---|
+| каноническая модель по умолчанию (`k=1,a=.9,b=.1,c=d=1,e=g=2e-4,rho=1e-4`) | `σ=6.964109601`, old MTUR/σ=`2.3534e-4`, exact `R_obs=6.766329080`, `R_obs/σ=0.971600`, `κ=0.967748` | Numerical (semi-Markov quad; Lean L1 rational instance separately) |
+| `rho`-свип | `R_obs/σ = 0.967782 + 0.03511/ln(1/ρ)` на `1e-3..1e-6`, `R²=0.999962` | Numerical |
+| `eta`-свип | `eta=2e-5`: old MTUR/σ=`2.35e-5`, `R_obs/σ=0.9716`; slopes `0.9998`/`1.0000`, prefactors `8.18`/`4.10` | Numerical |
+| герой `seed=352406173` | `σ=4.303730`, old MTUR/σ=`0.00639%`, exact `R_obs=4.199245`, **`R_obs/σ=97.572%`** | Numerical exact semi-Markov |
+| герой `seed=1356991480` | `σ=26.596794`, old MTUR/σ=`3.955%`, exact `R_obs=26.565391`, **`R_obs/σ=99.882%`** | Numerical exact semi-Markov |
+| semi-Markov vs Монте-Карло | `(a=.8,b=.2,e=g=.05,rho=.05)`: exact `2.141915`, MC `2.180866 ± 0.0517`, `z=0.75` | Numerical cross-check |
+| кампания 0.9.0 | 786 CT-сетей, 108 hero-записей; fair-аудит DTMC: 17/24 героев | Empirical (адаптивный отбор) |
+| Lean L1 blindness | `1000 bound < 9 netFlux`, фактически `bound/σ ≈ 1.18e-4` | Lean L1 rational + external `ln(10000)>9` |
+
+---
+
+## 5. Что НЕ доказано / открытые зазоры
+
+1. **Полный L3 не завершён.** Не формализованы:
+   - мера на непрерывных путях CTMC;
+   - semi-Markov ядра фазового типа `v exp(Q t) r` для скрытых блоков;
+   - точная интегральная формула `R_obs` (Теорема 1) в непрерывном времени;
+   - предел `rho -> 0` и `R_obs/σ -> κ` (Теорема 2).
+2. **Разреженный носитель в L3.** Второе начало для разреженного
+   симметричного носителя уже доказано (`sigmaCTMC_nonneg_support`, применимо
+   к канонической blind-cycle модели при `rho>0`); `observed_skeleton_kl_le_CTMC`
+   и L2 `observed_path_kl_le_sigma` всё ещё требуют строго положительных
+   `P`/`W`. Нужно обобщение DPI/path-оценки на разреженный носитель.
+3. **Теорема 1/2 не в Lean.** Доказательства в статье не прошли машинную
+   проверку; Lean L2/L3 покрывают дискретную информационную часть и
+   непрерывновременную униформизацию/интегралы, но не всю статью.
+4. **Числа героев** — квадратура semi-Markov, не Lean L2/L3 и не
+   интервальный сертификат; ошибка квадратуры контролируется, но не доказана.
+5. **Slow-trap scaling** — эвристика возобновления, не теорема.
+6. **Все DIRICHLET-герои** не сведены к канонической модели; адаптивный отбор
+   остаётся; шумные каналы не включены; LaTeX не компилировался локально.
+7. **Lean L1:** `ln(10000)>9` и интерпретация `bound/σ<1/1000` — внешняя
+   математика, не строка Lean.
+
+---
+
+## 6. Ближайшие итерации (по приоритету)
+
+1. **L3: обобщить DPI/path-оценку на разреженный носитель** (`P ≥ 0`,
+   симметричный носитель) — тогда `observed_path_kl_le_sigma` и
+   `observed_skeleton_kl_le_CTMC` применятся к канонической blind-cycle модели
+   (второе начало для неё уже покрыто `sigmaCTMC_nonneg_support`).
+2. **L3: формализовать semi-Markov ядро для одноэлементных блоков** и, если
+   получится, 2×2 фазовый тип `exp(Q_D t)`; затем точную `R_obs` для
+   полностью наблюдаемой CTMC и для канонической мотивы.
+3. **L3: предел `rho -> 0`** — потребует асимптотики ядер и теоремы о
+   мажорируемой сходимости; это ключевой шаг к формальной Теореме 2.
+4. **Lean L1/L2:** интервальный сертификат для `R_obs` рационального
+   экземпляра (квадратура + `Real.exp/log` bounds).
+5. **Эмпирика:** классифицировать все кампанийные сети через semi-Markov,
+   проверить, какие из них удовлетворяют условию (H), и сравнить точные
+   `R_obs/σ` с `κ`.

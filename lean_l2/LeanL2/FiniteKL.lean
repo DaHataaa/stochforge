@@ -93,6 +93,37 @@ lemma gibbs_finset (S : Finset α) (p q : α → ℝ)
       rw [Finset.sum_sub_distrib, hsum, sub_self]
     _ ≤ ∑ i ∈ S, p i * Real.log (p i / q i) := Finset.sum_le_sum hterm
 
+/-- Gibbs' inequality with nonnegative `q`, provided `q i > 0` wherever
+`p i ≠ 0` (sparse supports are allowed when `q` has support inside `p`). -/
+lemma gibbs_finset_support (S : Finset α) (p q : α → ℝ)
+    (hp : ∀ i ∈ S, 0 ≤ p i)
+    (hq0 : ∀ i ∈ S, 0 ≤ q i)
+    (hqs : ∀ i ∈ S, p i ≠ 0 → 0 < q i)
+    (hsum : ∑ i ∈ S, p i = ∑ i ∈ S, q i) :
+    0 ≤ ∑ i ∈ S, p i * Real.log (p i / q i) := by
+  have hterm : ∀ i ∈ S, p i - q i ≤ p i * Real.log (p i / q i) := by
+    intro i hi
+    by_cases hp0 : p i = 0
+    · have hqi := hq0 i hi
+      simp [hp0]
+      linarith
+    · have hp_pos : 0 < p i := lt_of_le_of_ne (hp i hi) (Ne.symm hp0)
+      have hq_pos : 0 < q i := hqs i hi hp0
+      have hlog := Real.log_le_sub_one_of_pos (div_pos hq_pos hp_pos)
+      have hratio : p i / q i = (q i / p i)⁻¹ := by
+        field_simp [hp0, hq_pos.ne']
+      have hqdiv : p i * (q i / p i - 1) = q i - p i := by
+        field_simp [hp0, hq_pos.ne']
+      have hmul : p i * Real.log (q i / p i) ≤ p i * (q i / p i - 1) :=
+        mul_le_mul_of_nonneg_left hlog (le_of_lt hp_pos)
+      rw [hqdiv] at hmul
+      rw [hratio, Real.log_inv]
+      nlinarith
+  calc
+    0 = ∑ i ∈ S, (p i - q i) := by
+      rw [Finset.sum_sub_distrib, hsum, sub_self]
+    _ ≤ ∑ i ∈ S, p i * Real.log (p i / q i) := Finset.sum_le_sum hterm
+
 /-- Gibbs' inequality for finite distributions of equal total mass. -/
 lemma klDiv_nonneg (p q : α → ℝ)
     (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 < q i)
@@ -100,6 +131,16 @@ lemma klDiv_nonneg (p q : α → ℝ)
     0 ≤ klDiv p q := by
   simpa [klDiv] using
     gibbs_finset Finset.univ p q (fun i _ => hp i) (fun i _ => hq i) (by simpa using hsum)
+
+/-- Gibbs/KL nonnegativity with sparse support (`q ≥ 0`, positive on support of `p`). -/
+lemma klDiv_nonneg_support (p q : α → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hq0 : ∀ i, 0 ≤ q i)
+    (hqs : ∀ i, p i ≠ 0 → 0 < q i)
+    (hsum : ∑ i, p i = ∑ i, q i) :
+    0 ≤ klDiv p q := by
+  simpa [klDiv] using
+    gibbs_finset_support Finset.univ p q (fun i _ => hp i) (fun i _ => hq0 i)
+      (fun i _ h => hqs i h) (by simpa using hsum)
 
 /-- Fiberwise logarithmic inequality underlying deterministic data processing. -/
 lemma fiber_kl_le [DecidableEq β] (g : α → β) (p q : α → ℝ)

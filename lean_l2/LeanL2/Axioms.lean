@@ -9,6 +9,9 @@ public import LeanL2.CTMCIntegral
 set_option linter.style.header false
 
 #print axioms BlindL2.gibbs_finset
+#print axioms BlindL2.gibbs_finset_support
+#print axioms BlindL2.klDiv_nonneg_support
+#print axioms BlindL2.sigmaDTMC_nonneg_support
 #print axioms BlindL2.klDiv_push_le
 #print axioms BlindL2.pathWeight_klDiv_eq
 #print axioms BlindL2.observed_path_kl_le_sigma
@@ -21,6 +24,7 @@ set_option linter.style.header false
 #print axioms BlindL3.reverseP_uniformP
 #print axioms BlindL3.sigmaCTMC_uniform
 #print axioms BlindL3.sigmaCTMC_nonneg
+#print axioms BlindL3.sigmaCTMC_nonneg_support
 #print axioms BlindL3.integral_exp_density
 #print axioms BlindL3.integral_exp_density_mul_time
 #print axioms BlindL3.integral_exp_kl
