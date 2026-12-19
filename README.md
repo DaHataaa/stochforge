@@ -21,7 +21,7 @@
 - **быстрые движки**: точная линейная алгебра, numba-параллельный Gillespie SSA,
   решёточный движок Фоккера–Планка, разреженные спиновые цепочки, перебор графов.
 
-Версия `0.4.1`. Всё рассчитано на обычный ПК (проверено на Ryzen 5 2600, 6/12 потоков,
+Версия `0.5.0`. Всё рассчитано на обычный ПК (проверено на Ryzen 5 2600, 6/12 потоков,
 Windows, Python 3.13). GPU не требуется. Критичные к скорости ядра вынесены в нативную
 DLL на C с инлайн-ассемблером AVX2/FMA и Win32-потоками (см. раздел «Нативный движок»).
 
@@ -53,6 +53,13 @@ D:\Prog\Science\
     spins.py           спиновые цепочки Изинга: разреженный генератор Глаубера/Метрополиса,
                        разреженные спектральные моды, локальный Mpemba, фазовая карта
     classification.py  поиск сильного Mpemba на фиксированной сети и по атласу графов
+    observation.py     частичное наблюдение: ObservationModel (детерминированные и
+                       стохастические каналы), lumpability, огрублённые генераторы,
+                       сжатие наблюдаемых траекторий, waiting times, occupation
+    hidden.py          дискретный HMM: scaled forward, backward, forward-backward,
+                       сэмплирование, батчевый forward (native C-ядро)
+    benchmarks.py      эталонные генераторы: random CTMC, lumped/non-lumped hidden
+                       chains, driven ring с скрытой диссипацией, random HMM
     native.py          ctypes-обёртка нативной DLL + автоматический fallback
     visualize.py       графики matplotlib + интерактивные Plotly HTML + дашборды
   csrc\
@@ -75,7 +82,9 @@ D:\Prog\Science\
     demo_first_passage_discrete.py  first-passage статистика и дискретная TUR
     demo_spins.py               спиновые цепочки: моды, локальный Mpemba, N=12
     demo_classification.py      классификация сильного Mpemba по атласу графов n=4
-  tests\                        102 теста pytest (включая проверку native vs fallback
+    demo_partial_observation.py частичное наблюдение: lumping, hidden dissipation, HMM
+    benchmark_hmm.py            бенчмарк native HMM forward против Python
+  tests\                        133 теста pytest (включая проверку native vs fallback
                                  и независимую верификацию всех движков)
   README.md, pyproject.toml, requirements.txt
 ```
@@ -370,6 +379,50 @@ phase = local_mpemba_phase(4, 1.0, [1.3, 1.8, 2.5], [1.05, 1.2], J=-1.0, h=0.2)
 
 ---
 
+## Новое в 0.5.0: модули частичного наблюдения (фундамент thermodynamic inference)
+
+Три новых модуля без оценок энтропии — только модели, точные преобразования и движки,
+на которые дальше будут опираться границы и оценки.
+
+### `observation.py`
+
+- `ObservationModel`: канал `emission[o, i] = P(observe o | microstate i)`, форма
+  `(n_obs, n_micro)`. Детерминированные модели — `ObservationModel.from_mapping(...)`,
+  стохастические — `from_emission(...)`; `project_distribution(p) = emission @ p`,
+  `posterior_given_obs`, `project_states`, `sample_observed_micro`, композиция `then`.
+- `lumpability_error(W, model)`, `is_strongly_lumpable(W, model)` — проверка сильной
+  лумпуемости; `lumped_generator(W, model)` возвращает точный генератор на наблюдаемых
+  блоках (или бросает `ObservationError`); `coarse_grained_generator(W, model)` —
+  стационарно-взвешенный эффективный генератор (для нелумпуемых систем это лишь
+  приближение); `projected_stationary`.
+- `compress_path(times, states, model)` — проекция микропути и слияние подряд идущих
+  одинаковых наблюдений; возвращает наблюдаемые состояния, времена смены, длительности,
+  матрицу счётчиков переходов. `waiting_times`, `observed_transition_list`,
+  `empirical_occupation`, `simulate_observation`.
+
+### `hidden.py`
+
+- Дискретный HMM: `P[i,j] = P(h_{t+1}=j | h_t=i)`, `E[o,i] = P(obs=o | hidden=i)`
+  (та же ориентация, что у `ObservationModel.emission`).
+- `hmm_forward` — масштабированный forward-алгоритм (`log_likelihood = sum log scales`),
+  `hmm_backward`, `hmm_forward_backward` (сглаженные апостериорные `gamma`),
+  `hmm_sample`, `hmm_forward_batch` — батч последовательностей через native C-ядро
+  `st_hmm_forward_batch` (Win32-потоки), с автоматическим fallback на Python.
+
+### `benchmarks.py`
+
+- `random_rate_matrix`, `random_ctmc_benchmark`, `lumped_chain_from_generator`,
+  `random_hidden_ctmc(lumpable=True/False)`, `alternating_ring_example`, `random_hmm`,
+  `benchmark_suite(kind, n_samples, seed)`.
+- `alternating_ring_example`: 4-состоятельное кольцо, наблюдаемое по чётности
+  (`{0,2}`, `{1,3}`). Наблюдение сильно лумпуемо, но огрублённая двухсостоятельная
+  цепь равновесна (`sigma_observed = 0`), тогда как микрогенератор диссипирует
+  (`sigma_exact = 2.079442` при `k+ = 2, k- = 0.5`) — эталон скрытой диссипации.
+
+Бенчмарк HMM (`python examples/benchmark_hmm.py`, n_hidden=24, n_obs=6,
+400 последовательностей длины 120): native **13.6 мс** против **563 мс** у Python,
+ускорение **×41.5**, расхождение `max |dlogL| ≈ 8.5e-14`.
+
 ## Нативный движок `stfast.dll` (C + inline asm AVX2/FMA + Win32 threads)
 
 Собран компилятором `zig cc` (clang 22, target `x86_64-windows-gnu`) с флагами
@@ -394,7 +447,9 @@ python scripts\build_native.py
 - `st_finite_time_moments` — униформизация с авто-векторизацией внутреннего цикла;
 - `st_gillespie_ensemble`, `st_first_passage_ensemble` — SSA на Win32-потоках
   (`CreateThread`), counter-based RNG (xorshift64*), до 12 потоков на этом ПК;
-- `st_gillespie_path` — одиночная траектория.
+- `st_gillespie_path` — одиночная траектория;
+- `st_hmm_forward_batch` — масштабированный forward-алгоритм HMM для батча
+  последовательностей (Win32-потоки, E формы `(n_obs, n_hidden)`).
 
 Бенчмарк (`python examples\benchmark_native.py`, этот ПК):
 
@@ -449,7 +504,7 @@ x_min, x_max, N)` возвращает словарь с `x, V, W, p_hot, p_cold
 `n <= 7` вершинах (2, 6, 21, 112, 853 для n = 3..7) — база для исчерпывающей
 классификации сильного Mpemba и TUR-контрпримеров.
 
-## Что проверено тестами (102)
+## Что проверено тестами (133)
 
 - стационарное распределение, детальный баланс, энтропия, активность;
 - TUR на случайных необратимых сетях и `Q -> 2` для кольца при `A -> 0`;
@@ -484,7 +539,15 @@ x_min, x_max, N)` возвращает словарь с `x, V, W, p_hot, p_cold
   цепочке (`N=4`) и обратный порядок температур, фазовая карта;
 - классификация: воспроизведение известного примера на фиксированной сети,
   работоспособность `classify_graph_atlas`;
-- новые графики: smoke-тесты всех четырёх функций.
+- новые графики: smoke-тесты всех четырёх функций;
+- частичное наблюдение: детерминированные/стохастические каналы, проекция распределений,
+  сильная лумпуемость и точность огрублённого генератора, нелумпуемые цепи,
+  сжатие путей, waiting times, occupation, `simulate_observation`;
+- HMM: forward и forward-backward против полного перебора скрытых путей, невозможные
+  и пустые последовательности, валидация, батчевый native forward против Python
+  (включая 1/2/4/12 потоков), сэмплирование;
+- бенчмарки: random CTMC, lumped/non-lumped hidden chains, скрытая диссипация
+  чередующегося кольца, random HMM, `benchmark_suite`.
 
 ### Независимая верификация в 0.4.1
 

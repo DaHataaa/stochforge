@@ -49,6 +49,14 @@ ST_API int st_gillespie_path(int n, const double *W, int x0, double t_max, uint6
                              int64_t max_jumps, double *times_out, int64_t *states_out,
                              int64_t *out_len);
 
+/* Hidden Markov model: scaled forward algorithm for a batch of sequences.
+ * E has shape (n_obs, n_hidden), E[o*n_hidden + i] = P(o | hidden=i).
+ * seqs is padded row-major (n_seq, max_len); lengths[tr] <= max_len. */
+ST_API int st_hmm_forward_batch(int n_hidden, int n_obs, const double *P, const double *E,
+                                const double *pi, const int64_t *seqs, int64_t n_seq,
+                                int64_t max_len, const int64_t *lengths,
+                                double *loglik_out, int n_threads);
+
 #ifdef __cplusplus
 }
 #endif

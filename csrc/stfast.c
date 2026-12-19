@@ -624,6 +624,139 @@ ST_API int st_first_passage_ensemble(int n, const double *W, const int64_t *x0s,
 }
 
 /* ========================================================================== */
+/*  Hidden Markov model: scaled forward algorithm over a batch of sequences   */
+/* ========================================================================== */
+typedef struct {
+    int n;
+    int m;
+    const double *P;
+    const double *E;
+    const double *pi;
+    const int64_t *seqs;
+    int64_t max_len;
+    const int64_t *lengths;
+    double *loglik;
+    int64_t start;
+    int64_t end;
+} hmm_args;
+
+static DWORD WINAPI hmm_worker(LPVOID p) {
+    hmm_args *a = (hmm_args *)p;
+    int n = a->n;
+    int m = a->m;
+    double *alpha = (double *)malloc((size_t)n * sizeof(double));
+    double *pred = (double *)malloc((size_t)n * sizeof(double));
+    if (!alpha || !pred) {
+        for (int64_t tr = a->start; tr < a->end; ++tr) a->loglik[tr] = NAN;
+        free(alpha);
+        free(pred);
+        return 0;
+    }
+    for (int64_t tr = a->start; tr < a->end; ++tr) {
+        int64_t L = a->lengths[tr];
+        if (L < 0 || L > a->max_len) {
+            a->loglik[tr] = NAN;
+            continue;
+        }
+        double ll = 0.0;
+        int ok = 1;
+        const int64_t *seq = a->seqs + (size_t)tr * (size_t)a->max_len;
+        if (L > 0) {
+            int64_t o0 = seq[0];
+            if (o0 < 0 || o0 >= m) {
+                a->loglik[tr] = NAN;
+                ok = 0;
+            } else {
+                const double *e0 = a->E + (size_t)o0 * n;
+                double s0 = 0.0;
+                for (int j = 0; j < n; ++j) {
+                    alpha[j] = a->pi[j] * e0[j];
+                    s0 += alpha[j];
+                }
+                if (!(s0 > 0.0) || !isfinite(s0)) {
+                    a->loglik[tr] = -INFINITY;
+                    ok = 0;
+                } else {
+                    ll = log(s0);
+                    double inv0 = 1.0 / s0;
+                    for (int j = 0; j < n; ++j) alpha[j] *= inv0;
+                }
+            }
+        }
+        for (int64_t t = 1; ok && t < L; ++t) {
+            int64_t o = seq[t];
+            if (o < 0 || o >= m) {
+                a->loglik[tr] = NAN;
+                ok = 0;
+                break;
+            }
+            for (int j = 0; j < n; ++j) pred[j] = 0.0;
+            for (int i = 0; i < n; ++i) {
+                double ai = alpha[i];
+                if (ai == 0.0) continue;
+                const double *row = a->P + (size_t)i * n;
+                for (int j = 0; j < n; ++j) pred[j] += ai * row[j];
+            }
+            const double *e = a->E + (size_t)o * n;
+            double s = 0.0;
+            for (int j = 0; j < n; ++j) {
+                double v = pred[j] * e[j];
+                pred[j] = v;
+                s += v;
+            }
+            if (!(s > 0.0) || !isfinite(s)) {
+                a->loglik[tr] = -INFINITY;
+                ok = 0;
+                break;
+            }
+            ll += log(s);
+            double inv = 1.0 / s;
+            for (int j = 0; j < n; ++j) alpha[j] = pred[j] * inv;
+        }
+        if (ok) a->loglik[tr] = ll;
+    }
+    free(alpha);
+    free(pred);
+    return 0;
+}
+
+ST_API int st_hmm_forward_batch(int n_hidden, int n_obs, const double *P, const double *E,
+                                const double *pi, const int64_t *seqs, int64_t n_seq,
+                                int64_t max_len, const int64_t *lengths,
+                                double *loglik_out, int n_threads) {
+    if (n_hidden <= 0 || n_obs <= 0 || n_seq < 0 || max_len < 0) return -1;
+    if (n_seq == 0) return 0;
+    if (n_threads <= 0) n_threads = st_default_threads();
+    if (n_threads > 128) n_threads = 128;
+    if ((int64_t)n_threads > n_seq) n_threads = (int)n_seq;
+    if (n_threads <= 1) {
+        hmm_args a = {n_hidden, n_obs, P, E, pi, seqs, max_len, lengths, loglik_out, 0, n_seq};
+        hmm_worker(&a);
+        return 0;
+    }
+    HANDLE *handles = (HANDLE *)malloc((size_t)n_threads * sizeof(HANDLE));
+    hmm_args *args = (hmm_args *)malloc((size_t)n_threads * sizeof(hmm_args));
+    if (!handles || !args) { free(handles); free(args); return -2; }
+    for (int t = 0; t < n_threads; ++t) {
+        int64_t start = (n_seq * (int64_t)t) / (int64_t)n_threads;
+        int64_t end = (n_seq * (int64_t)(t + 1)) / (int64_t)n_threads;
+        args[t] = (hmm_args){n_hidden, n_obs, P, E, pi, seqs, max_len, lengths,
+                             loglik_out, start, end};
+        handles[t] = CreateThread(NULL, 0, hmm_worker, &args[t], 0, NULL);
+        if (handles[t] == NULL) hmm_worker(&args[t]);
+    }
+    for (int t = 0; t < n_threads; ++t) {
+        if (handles[t] != NULL) {
+            WaitForSingleObject(handles[t], INFINITE);
+            CloseHandle(handles[t]);
+        }
+    }
+    free(handles);
+    free(args);
+    return 0;
+}
+
+/* ========================================================================== */
 /*  Single Gillespie path (for trajectory plots / debugging)                  */
 /* ========================================================================== */
 ST_API int st_gillespie_path(int n, const double *W, int x0, double t_max, uint64_t seed,

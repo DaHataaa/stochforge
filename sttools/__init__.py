@@ -153,6 +153,41 @@ from .classification import (
     find_strong_mpemba_for_network,
     classify_graph_atlas,
 )
+from .observation import (
+    ObservationError,
+    ObservationModel,
+    block_rate_matrix,
+    lumpability_error,
+    is_strongly_lumpable,
+    lumped_generator,
+    coarse_grained_generator,
+    projected_stationary,
+    compress_path,
+    waiting_times,
+    observed_transition_list,
+    empirical_occupation,
+    simulate_observation,
+)
+from .hidden import (
+    HiddenMarkovError,
+    validate_emission,
+    validate_initial,
+    validate_observations,
+    hmm_forward,
+    hmm_backward,
+    hmm_forward_backward,
+    hmm_sample,
+    hmm_forward_batch,
+)
+from .benchmarks import (
+    random_rate_matrix,
+    lumped_chain_from_generator,
+    random_hidden_ctmc,
+    random_ctmc_benchmark,
+    alternating_ring_example,
+    random_hmm,
+    benchmark_suite,
+)
 
 __all__ = [
     "CTMC",
@@ -276,6 +311,38 @@ __all__ = [
     # classification
     "find_strong_mpemba_for_network",
     "classify_graph_atlas",
+    # partial observation
+    "ObservationError",
+    "ObservationModel",
+    "block_rate_matrix",
+    "lumpability_error",
+    "is_strongly_lumpable",
+    "lumped_generator",
+    "coarse_grained_generator",
+    "projected_stationary",
+    "compress_path",
+    "waiting_times",
+    "observed_transition_list",
+    "empirical_occupation",
+    "simulate_observation",
+    # hidden Markov models
+    "HiddenMarkovError",
+    "validate_emission",
+    "validate_initial",
+    "validate_observations",
+    "hmm_forward",
+    "hmm_backward",
+    "hmm_forward_backward",
+    "hmm_sample",
+    "hmm_forward_batch",
+    # benchmarks
+    "random_rate_matrix",
+    "lumped_chain_from_generator",
+    "random_hidden_ctmc",
+    "random_ctmc_benchmark",
+    "alternating_ring_example",
+    "random_hmm",
+    "benchmark_suite",
 ]
 
-__version__ = "0.4.2"
+__version__ = "0.5.0"

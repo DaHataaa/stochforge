@@ -54,6 +54,10 @@ def _configure(lib) -> None:
     lib.st_gillespie_path.argtypes = [
         _c_int, _P, _c_int, _c_double, _c_uint64, _c_int64, _P, _I64, _I64
     ]
+    lib.st_hmm_forward_batch.restype = _c_int
+    lib.st_hmm_forward_batch.argtypes = [
+        _c_int, _c_int, _P, _P, _P, _I64, _c_int64, _c_int64, _I64, _P, _c_int
+    ]
 
 
 def _load_dll():
@@ -248,6 +252,50 @@ def first_passage_ensemble(W, x0s, target_mask, t_max: float, seed: int, n_threa
     )
     _check(rc, "first_passage_ensemble")
     return {"tau": tau, "hit": hit.astype(bool)}
+
+
+def hmm_forward_batch(P, E, pi, sequences, n_threads: int = 0) -> np.ndarray:
+    """Native scaled forward algorithm: log-likelihoods of many sequences.
+
+    ``E`` has shape ``(n_obs, n_hidden)``; ``sequences`` is a list of 1-D
+    integer arrays with observation indices.
+    """
+    lib = get_native()
+    if lib is None:
+        raise RuntimeError("native library unavailable")
+    P = _f64(P)
+    E = _f64(E)
+    pi = _f64(pi)
+    if P.ndim != 2 or P.shape[0] != P.shape[1]:
+        raise ValueError("P must be square.")
+    n = int(P.shape[0])
+    if pi.shape != (n,):
+        raise ValueError("pi has incompatible shape.")
+    if E.ndim != 2 or E.shape[1] != n:
+        raise ValueError("E must have shape (n_obs, n_hidden).")
+    m = int(E.shape[0])
+    seqs = [np.asarray(s, dtype=np.int64).ravel() for s in sequences]
+    n_seq = len(seqs)
+    if n_seq == 0:
+        return np.zeros(0, dtype=np.float64)
+    lengths = np.array([s.size for s in seqs], dtype=np.int64)
+    max_len = int(lengths.max())
+    if max_len == 0:
+        return np.zeros(n_seq, dtype=np.float64)
+    padded = np.zeros((n_seq, max_len), dtype=np.int64)
+    for i, s in enumerate(seqs):
+        if s.size:
+            if np.any(s < 0) or np.any(s >= m):
+                raise ValueError("observation index out of range.")
+            padded[i, : s.size] = s
+    loglik = np.zeros(n_seq, dtype=np.float64)
+    rc = lib.st_hmm_forward_batch(
+        n, m, _ptr(P), _ptr(E), _ptr(pi),
+        padded.ctypes.data_as(_I64), n_seq, max_len,
+        lengths.ctypes.data_as(_I64), _ptr(loglik), int(n_threads),
+    )
+    _check(rc, "hmm_forward_batch")
+    return loglik
 
 
 def gillespie_path(W, x0: int, t_max: float, seed: int, max_jumps: int) -> dict:
