@@ -677,3 +677,197 @@ def interactive_trajectories_html(trajectories, path: Optional[str] = None, max_
         os.makedirs(d, exist_ok=True)
         fig.write_html(path, include_plotlyjs="cdn")
     return fig
+
+# ---------------------------------------------------------------------------
+# Plots for the 0.4.0 engines: MTUR covariance, first passage, local Mpemba,
+# waiting-time densities
+# ---------------------------------------------------------------------------
+def plot_current_covariance(
+    covariance,
+    mean=None,
+    sigma: Optional[float] = None,
+    ax=None,
+    figsize=(5.6, 5.2),
+    title: Optional[str] = None,
+    save: Optional[str] = None,
+):
+    """Covariance ellipses (1 and 2 sigma) of a two-current fluctuation vector.
+
+    ``covariance`` is a 2x2 covariance (or covariance-rate) matrix and ``mean``
+    is the mean-current vector.  If ``sigma`` (entropy production rate) is
+    given, the MTUR bound ``sigma >= 2 * j^T C^{-1} j`` is annotated in the title.
+    """
+    from matplotlib.patches import Ellipse
+
+    C = np.asarray(covariance, dtype=float)
+    if C.shape != (2, 2):
+        raise ValueError("plot_current_covariance needs a 2x2 covariance matrix.")
+    C = 0.5 * (C + C.T)
+    j = np.zeros(2) if mean is None else np.asarray(mean, dtype=float)
+    if j.shape != (2,):
+        raise ValueError("mean must be a length-2 vector.")
+    if ax is None:
+        fig, ax = plt.subplots(figsize=figsize)
+    else:
+        fig = ax.figure
+    vals, vecs = np.linalg.eigh(C)
+    order = np.argsort(vals)[::-1]
+    vals = np.maximum(vals[order], 0.0)
+    vecs = vecs[:, order]
+    angle = np.degrees(np.arctan2(vecs[1, 0], vecs[0, 0]))
+    for factor, alpha in ((1.0, 0.28), (2.0, 0.12)):
+        width = 2.0 * factor * np.sqrt(vals[0])
+        height = 2.0 * factor * np.sqrt(vals[1])
+        ell = Ellipse(
+            xy=tuple(j), width=width, height=height, angle=angle,
+            facecolor="#1f77b4", edgecolor="#1f77b4", alpha=alpha, lw=1.4,
+        )
+        ax.add_patch(ell)
+    ax.annotate(
+        "", xy=tuple(j), xytext=(0.0, 0.0),
+        arrowprops=dict(arrowstyle="-|>", color="#d62728", lw=2.0),
+    )
+    ax.plot([0.0], [0.0], "ko", ms=4)
+    ax.set_xlabel(r"$J_1$")
+    ax.set_ylabel(r"$J_2$")
+    ax.grid(True, alpha=0.25)
+    ax.set_aspect("equal", adjustable="datalim")
+    if title is None:
+        title = "Current covariance (1 and 2 sigma)"
+        if sigma is not None:
+            try:
+                from .mtur import mtur_precision
+
+                prec = mtur_precision(j, C)
+                if prec > 0.0:
+                    title += f"  |  MTUR Q = {sigma / prec:.3g}"
+            except Exception:  # pragma: no cover - annotation only
+                pass
+    ax.set_title(title)
+    if save:
+        _save(fig, save)
+    return fig, ax
+
+
+def plot_first_passage_curves(
+    W,
+    target,
+    x0,
+    t_max: Optional[float] = None,
+    n_points: int = 400,
+    ax=None,
+    figsize=(8.0, 4.6),
+    title: Optional[str] = None,
+    save: Optional[str] = None,
+):
+    """Plot the phase-type first-passage density and survival function."""
+    from .first_passage import first_passage_distribution, first_passage_stats
+
+    stats = first_passage_stats(W, target, x0=x0 if np.ndim(x0) == 0 else None)
+    if t_max is None:
+        if np.ndim(x0) == 0:
+            scale = stats["mean"]
+        else:
+            mv = stats["mean_vector"]
+            scale = float(np.max(mv[np.isfinite(mv)])) if np.any(np.isfinite(mv)) else 1.0
+        t_max = 5.0 * max(float(scale), 1e-9)
+    times = np.linspace(0.0, float(t_max), int(n_points))
+    dist = first_passage_distribution(W, target, x0, times)
+    if ax is None:
+        fig, ax = plt.subplots(figsize=figsize)
+    else:
+        fig = ax.figure
+    ax.plot(times, dist["survival"], color="#1f77b4", lw=2.0, label="survival S(t)")
+    ax.plot(times, dist["cdf"], color="#2ca02c", lw=1.8, ls="--", label="CDF F(t)")
+    ax.plot(times, dist["pdf"], color="#d62728", lw=1.8, label="density f(t)")
+    if np.ndim(x0) == 0 and np.isfinite(stats.get("mean", np.nan)):
+        ax.axvline(stats["mean"], color="k", ls=":", lw=1.0, label=f"mean={stats['mean']:.3g}")
+    ax.set_xlabel("time")
+    ax.set_ylabel("probability / density")
+    ax.set_title(title or "First-passage distribution")
+    ax.grid(True, alpha=0.25)
+    ax.legend(fontsize=8)
+    if save:
+        _save(fig, save)
+    return fig, ax
+
+
+def plot_local_mpemba(
+    result: dict,
+    ax=None,
+    figsize=(7.2, 4.6),
+    title: Optional[str] = None,
+    save: Optional[str] = None,
+):
+    """Plot local-observable relaxation ``D_hot(t)`` vs ``D_cold(t)`` (log-log)."""
+    times = np.asarray(result["times"], dtype=float)
+    dh = np.maximum(np.asarray(result["D_hot"], dtype=float), 1e-300)
+    dc = np.maximum(np.asarray(result["D_cold"], dtype=float), 1e-300)
+    if ax is None:
+        fig, ax = plt.subplots(figsize=figsize)
+    else:
+        fig = ax.figure
+    ax.loglog(times[times > 0], dh[times > 0], color="#d62728", lw=2.0, label="hot")
+    ax.loglog(times[times > 0], dc[times > 0], color="#1f77b4", lw=1.8, ls="--", label="cold")
+    t_cross = result.get("crossing_time")
+    if t_cross is not None:
+        ax.axvline(t_cross, color="k", ls=":", lw=1.2)
+        ax.annotate(
+            f"t*={t_cross:.3g}", xy=(t_cross, 0.5), xycoords=("data", "axes fraction"),
+            fontsize=8, rotation=90, va="center", ha="right",
+        )
+    obs = result.get("observable", "observable")
+    ax.set_xlabel("time")
+    ax.set_ylabel(f"|O(t) - O_eq|  ({obs})")
+    if title is None:
+        flags = []
+        if result.get("has_mpemba"):
+            flags.append("Mpemba")
+        if result.get("strong_mpemba"):
+            flags.append("strong")
+        suffix = " (" + ", ".join(flags) + ")" if flags else ""
+        title = f"Local Mpemba relaxation, N={result.get('N')}{suffix}"
+    ax.set_title(title)
+    ax.grid(True, which="both", alpha=0.25)
+    ax.legend(fontsize=8)
+    if save:
+        _save(fig, save)
+    return fig, ax
+
+
+def plot_wtd_curves(
+    wtd_result: dict,
+    ax=None,
+    figsize=(7.6, 4.4),
+    title: Optional[str] = None,
+    save: Optional[str] = None,
+):
+    """Plot waiting-time densities ``psi_++`` and ``psi_--`` of a WTD bound.
+
+    Pass the dictionary returned by
+    ``wtd_bound(..., return_curves=True)``.
+    """
+    if "times" not in wtd_result or "psi_pp" not in wtd_result:
+        raise ValueError("Pass a wtd_bound(..., return_curves=True) result.")
+    times = np.asarray(wtd_result["times"], dtype=float)
+    pp = np.maximum(np.asarray(wtd_result["psi_pp"], dtype=float), 1e-300)
+    mm = np.maximum(np.asarray(wtd_result["psi_mm"], dtype=float), 1e-300)
+    if ax is None:
+        fig, ax = plt.subplots(figsize=figsize)
+    else:
+        fig = ax.figure
+    ax.semilogy(times, pp, color="#d62728", lw=2.0, label=r"$\psi_{++}(t)$")
+    ax.semilogy(times, mm, color="#1f77b4", lw=1.8, ls="--", label=r"$\psi_{--}(t)$")
+    ax.set_xlabel("waiting time t")
+    ax.set_ylabel("density")
+    if title is None:
+        title = (
+            f"WTD densities (link {wtd_result.get('link')}): "
+            f"sigma_L={wtd_result.get('sigma_L', float('nan')):.3g}"
+        )
+    ax.set_title(title)
+    ax.grid(True, which="both", alpha=0.25)
+    ax.legend(fontsize=8)
+    if save:
+        _save(fig, save)
+    return fig, ax

@@ -1,4 +1,4 @@
-"""sttools: basic toolkit for stochastic thermodynamics (TUR, Mpemba effect).
+"""sttools: toolkit for stochastic thermodynamics (TUR, Mpemba effect).
 
 Conventions
 -----------
@@ -86,6 +86,72 @@ from .visualize import (
     plot_large_deviations,
     interactive_relaxation_html,
     interactive_trajectories_html,
+    plot_current_covariance,
+    plot_first_passage_curves,
+    plot_local_mpemba,
+    plot_wtd_curves,
+)
+
+# --- 0.4.0: multidimensional TUR, first-passage, discrete time, WTD, spins ---
+from .mtur import (
+    prepare_currents,
+    long_time_current_covariance,
+    finite_time_current_covariance,
+    mtur_precision,
+    mtur_ratio,
+    mtur_sigma_bound,
+    mtur_matrix,
+    check_mtur,
+    best_current_combination,
+)
+from .first_passage import (
+    first_passage_moments,
+    mean_first_passage_times,
+    first_passage_variance,
+    first_passage_stats,
+    absorption_probabilities,
+    committor,
+    first_passage_distribution,
+    mean_return_time,
+    first_passage_tur_ratio,
+    first_passage_sigma_bound,
+    check_first_passage_tur,
+)
+from .discrete import (
+    validate_transition_matrix,
+    dtmc_stationary,
+    dtmc_entropy_production,
+    dtmc_tilted_matrix,
+    dtmc_scgf,
+    dtmc_long_time_cumulants,
+    dtmc_finite_time_moments,
+    dtmc_rate_function,
+    dtmc_tur_ratio,
+    dtmc_sigma_bound,
+    dtmc_check_tur,
+)
+from .wtd import (
+    best_observed_link,
+    link_tur_bound,
+    wtd_bound,
+    entropy_bounds,
+    counterexample_2601_04039,
+    search_wtd_tur_counterexample,
+)
+from .spins import (
+    spin_states,
+    ising_energies,
+    ising_gibbs,
+    local_observable,
+    ising_generator,
+    SparseSpectralModes,
+    sparse_spectral_modes,
+    analyze_local_mpemba,
+    local_mpemba_phase,
+)
+from .classification import (
+    find_strong_mpemba_for_network,
+    classify_graph_atlas,
 )
 
 __all__ = [
@@ -152,6 +218,64 @@ __all__ = [
     "plot_large_deviations",
     "interactive_relaxation_html",
     "interactive_trajectories_html",
+    "plot_current_covariance",
+    "plot_first_passage_curves",
+    "plot_local_mpemba",
+    "plot_wtd_curves",
+    # MTUR
+    "prepare_currents",
+    "long_time_current_covariance",
+    "finite_time_current_covariance",
+    "mtur_precision",
+    "mtur_ratio",
+    "mtur_sigma_bound",
+    "mtur_matrix",
+    "check_mtur",
+    "best_current_combination",
+    # first passage
+    "first_passage_moments",
+    "mean_first_passage_times",
+    "first_passage_variance",
+    "first_passage_stats",
+    "absorption_probabilities",
+    "committor",
+    "first_passage_distribution",
+    "mean_return_time",
+    "first_passage_tur_ratio",
+    "first_passage_sigma_bound",
+    "check_first_passage_tur",
+    # discrete time
+    "validate_transition_matrix",
+    "dtmc_stationary",
+    "dtmc_entropy_production",
+    "dtmc_tilted_matrix",
+    "dtmc_scgf",
+    "dtmc_long_time_cumulants",
+    "dtmc_finite_time_moments",
+    "dtmc_rate_function",
+    "dtmc_tur_ratio",
+    "dtmc_sigma_bound",
+    "dtmc_check_tur",
+    # waiting-time bound
+    "best_observed_link",
+    "link_tur_bound",
+    "wtd_bound",
+    "entropy_bounds",
+    "counterexample_2601_04039",
+    "search_wtd_tur_counterexample",
+    # spin chains
+    "spin_states",
+    "ising_energies",
+    "ising_gibbs",
+    "local_observable",
+    "ising_generator",
+    "SparseSpectralModes",
+    "sparse_spectral_modes",
+    "analyze_local_mpemba",
+    "local_mpemba_phase",
+    # classification
+    "find_strong_mpemba_for_network",
+    "classify_graph_atlas",
 ]
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

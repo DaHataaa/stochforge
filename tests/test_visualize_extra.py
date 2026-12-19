@@ -1,0 +1,58 @@
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from sttools import (
+    analyze_local_mpemba,
+    current_increments,
+    entropy_production_rate,
+    long_time_current_covariance,
+    plot_current_covariance,
+    plot_first_passage_curves,
+    plot_local_mpemba,
+    plot_wtd_curves,
+    wtd_bound,
+)
+from sttools.wtd import counterexample_2601_04039
+
+
+def test_mtur_covariance_plot_smoke(tmp_path):
+    rng = np.random.default_rng(1)
+    n = 4
+    W = rng.random((n, n)) + 0.05
+    np.fill_diagonal(W, 0.0)
+    np.fill_diagonal(W, -W.sum(axis=1))
+    lt = long_time_current_covariance(
+        W, [current_increments(n, 0, 1), current_increments(n, 1, 2)]
+    )
+    fig, ax = plot_current_covariance(
+        lt["covariance_rate"], lt["mean_rate"], sigma=entropy_production_rate(W),
+        save=str(tmp_path / "cov.png"),
+    )
+    plt.close(fig)
+    assert (tmp_path / "cov.png").exists()
+
+
+def test_first_passage_plot_smoke(tmp_path):
+    W = np.array([[-2.0, 1.0, 1.0], [0.5, -1.5, 1.0], [0.3, 0.2, -0.5]])
+    fig, ax = plot_first_passage_curves(W, [2], 0, save=str(tmp_path / "fpt.png"))
+    plt.close(fig)
+    assert (tmp_path / "fpt.png").exists()
+
+
+def test_local_mpemba_and_wtd_plots_smoke(tmp_path):
+    r = analyze_local_mpemba(
+        4, 1.0, 3.505, 1.425, J=-1.0, h=0.2, observable="magnetization",
+        k_modes=12, tol=1e-9, t_max=200.0, n_grid=200,
+    )
+    fig, ax = plot_local_mpemba(r, save=str(tmp_path / "local.png"))
+    plt.close(fig)
+    ex = counterexample_2601_04039()
+    w = wtd_bound(ex["W"], ex["link"], n_grid=2000, return_curves=True)
+    fig, ax = plot_wtd_curves(w, save=str(tmp_path / "wtd.png"))
+    plt.close(fig)
+    assert (tmp_path / "local.png").exists()
+    assert (tmp_path / "wtd.png").exists()

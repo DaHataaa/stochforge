@@ -4,15 +4,24 @@
 
 Инструменты для численного, символьного и имитационного исследования:
 
-- **TUR** (thermodynamic uncertainty relation): флуктуации токов, производство энтропии,
-  большие уклонения, проверка границ;
+- **TUR / MTUR** (thermodynamic uncertainty relation): флуктуации токов, производство
+  энтропии, большие уклонения, проверка границ; многомерное TUR с матрицей ковариаций
+  нескольких токов и оптимальной линейной комбинацией;
 - **Mpemba effect**: аномальная релаксация, спектральные моды, сильный/слабый Mpemba,
-  фазовые карты, релаксация в потенциалах (Фоккер–Планк);
+  фазовые карты, релаксация в потенциалах (Фоккер–Планк), локальный Mpemba в спиновых
+  цепочках (разреженный генератор Глаубера, N до 12–14);
+- **first-passage и поглощение**: точные моменты времени первого достижения,
+  вероятности поглощения, коммиттор, phase-type распределение, first-passage TUR;
+- **дискретное время**: DTMC — стационарное распределение, энтропия, наклонённая
+  матрица, SCGF, конечные/асимптотические моменты, rate function, дискретная TUR;
+- **граница WTD** (waiting-time distribution) и TUR-граница по одному наблюдаемому
+  ребру, поиск контрпримеров к гипотезе упорядочения (arXiv:2601.04039);
+- **классификация** сильного Mpemba по атласу связных графов (n <= 7);
 - **визуализация**: статические панели (PNG) и интерактивные HTML-графики (Plotly);
 - **быстрые движки**: точная линейная алгебра, numba-параллельный Gillespie SSA,
-  решёточный движок Фоккера–Планка, перебор графов.
+  решёточный движок Фоккера–Планка, разреженные спиновые цепочки, перебор графов.
 
-Версия `0.3.0`. Всё рассчитано на обычный ПК (проверено на Ryzen 5 2600, 6/12 потоков,
+Версия `0.4.0`. Всё рассчитано на обычный ПК (проверено на Ryzen 5 2600, 6/12 потоков,
 Windows, Python 3.13). GPU не требуется. Критичные к скорости ядра вынесены в нативную
 DLL на C с инлайн-ассемблером AVX2/FMA и Win32-потоками (см. раздел «Нативный движок»).
 
@@ -33,6 +42,17 @@ D:\Prog\Science\
     simulation.py      Gillespie SSA: одиночные траектории, параллельный ансамбль,
                        первые времена достижения (numba)
     fokker.py          1D Фоккер–Планк на решётке: генератор, Гиббс, Mpemba в потенциале
+    mtur.py            многомерное TUR: ковариация токов (конечное/асимптотическое время),
+                       PSD-критерий, оптимальная комбинация токов, границы на sigma
+    first_passage.py   точные моменты первого достижения, поглощение, коммиттор,
+                       phase-type плотность, first-passage TUR
+    discrete.py        DTMC: стационарное распределение, энтропия, наклонённая матрица,
+                       SCGF, моменты (бинарное возведение), rate function, TUR
+    wtd.py             WTD-граница по наблюдаемому ребру, TUR-граница по ребру,
+                       сравнение границ, контрпример 2601.04039 и случайный поиск
+    spins.py           спиновые цепочки Изинга: разреженный генератор Глаубера/Метрополиса,
+                       разреженные спектральные моды, локальный Mpemba, фазовая карта
+    classification.py  поиск сильного Mpemba на фиксированной сети и по атласу графов
     native.py          ctypes-обёртка нативной DLL + автоматический fallback
     visualize.py       графики matplotlib + интерактивные Plotly HTML + дашборды
   csrc\
@@ -50,7 +70,12 @@ D:\Prog\Science\
     demo_fokker.py              Mpemba в асимметричной двойной яме (Фоккер–Планк)
     benchmark_native.py         бенчмарк native DLL против Python/numba
     mpemba_scan.py              статистика Mpemba по случайным обратимым сетям
-  tests\                        41 тест pytest (включая проверку native vs fallback)
+    demo_mtur.py                MTUR: ковариация токов, PSD-проверка, лучшая комбинация
+    demo_wtd_counterexample.py  WTD vs TUR: контрпример 2601.04039 и поиск новых
+    demo_first_passage_discrete.py  first-passage статистика и дискретная TUR
+    demo_spins.py               спиновые цепочки: моды, локальный Mpemba, N=12
+    demo_classification.py      классификация сильного Mpemba по атласу графов n=4
+  tests\                        74 теста pytest (включая проверку native vs fallback)
   README.md, pyproject.toml, requirements.txt
 ```
 
@@ -100,6 +125,10 @@ Numba компилирует горячие циклы в нативный ко�
 - `tur_dashboard.png` — сеть с токами, `Q(A)` с границей 2, SCGF и rate function.
 - `fokker_dashboard.png` — потенциал, релаксация KL, снимки плотности.
 - `fokker_interactive.html` — интерактивная релаксация в потенциале.
+- `mtur_covariance.png` — эллипсы ковариации двух токов и MTUR-оценка.
+- `wtd_counterexample.png` — плотности времени ожидания `psi_++`, `psi_--`.
+- `first_passage_curves.png` — плотность, CDF и выживание времени первого достижения.
+- `local_mpemba_spins.png` — локальная релаксация намагниченности в спиновой цепочке.
 
 ### API визуализации
 
@@ -109,6 +138,8 @@ from sttools import (
     plot_spectrum, plot_mode_coefficients, plot_network, plot_trajectories,
     plot_density_snapshots, plot_mpemba_phase, plot_large_deviations,
     interactive_relaxation_html, interactive_trajectories_html,
+    plot_current_covariance, plot_first_passage_curves, plot_local_mpemba,
+    plot_wtd_curves,
 )
 
 fig, axes = dashboard_mpemba(ex, save="figures/strong.png")
@@ -201,6 +232,143 @@ Mpemba с почти вырожденными медленными модами 
 экспериментально недостижимое; `find_strong_mpemba_example(min_gap_ratio=5.0)`
 отбирает примеры с хорошо разделёнными модами и умеренным `t*`.
 
+## Новое в 0.4.0: расширенные движки и инструменты
+
+### Многомерное TUR (`sttools/mtur.py`)
+
+Для вектора токов `J = (J_1, ..., J_k)` со средними `j` и ковариационной матрицей `C`
+MTUR эквивалентно матричному неравенству `C - (2/sigma) * j j^T >= 0` или, при
+обратимой `C`, `sigma * j^T C^{-1} j >= 2`. Наиболее точная нижняя граница по всем
+линейным комбинациям: `sigma >= 2 * j^T C^{-1} j` (аналитическое решение SDP-задачи
+по ковариационным матрицам).
+
+```python
+import numpy as np
+from sttools import (
+    current_increments, entropy_production_rate,
+    long_time_current_covariance, finite_time_current_covariance,
+    check_mtur, best_current_combination, mtur_sigma_bound,
+)
+
+currents = [current_increments(n, 0, 1), current_increments(n, 1, 2)]
+lt = long_time_current_covariance(W, currents)       # mean_rate, covariance_rate
+ft = finite_time_current_covariance(W, currents, t=10.0, p0=p0)
+sigma = entropy_production_rate(W)
+res = check_mtur(sigma, lt["mean_rate"], lt["covariance_rate"])
+print(res["ratio"], res["satisfied"], res["sigma_bound"], res["matrix_psd"])
+best = best_current_combination(lt["mean_rate"], lt["covariance_rate"])
+```
+
+- `long_time_current_covariance` — теория возмущений 2-го порядка для нескольких
+  считающих полей (точная асимптотика `Cov(J_a, J_b)/t`).
+- `finite_time_current_covariance` — точные конечные моменты через многопараметрическую
+  униформизацию (`O(K n^2 k^2)`).
+- `check_mtur` возвращает `ratio = sigma / (j^T C^+ j)`, `sigma_bound`, минимальное
+  собственное значение `M = C - (2/sigma) j j^T`, `matrix_psd`, `satisfied` и
+  `per_current_ratio` для каждого отдельного тока.
+- `best_current_combination` — веса `w* ∝ C^+ j`, оптимум точности и граница `sigma`.
+
+### First-passage, поглощение и дискретное время (`first_passage.py`, `discrete.py`)
+
+```python
+from sttools import (
+    first_passage_stats, mean_first_passage_times, first_passage_variance,
+    absorption_probabilities, committor, first_passage_distribution,
+    check_first_passage_tur, mean_return_time,
+    dtmc_stationary, dtmc_entropy_production, dtmc_long_time_cumulants,
+    dtmc_finite_time_moments, dtmc_scgf, dtmc_rate_function, dtmc_check_tur,
+)
+```
+
+Точные first-passage величины считаются по переходному подгенератору `Q = W[U, U]`:
+
+- `first_passage_moments(W, target, order)` — сырые моменты `E[tau^k]` для всех стартов
+  (`Q m_k = -k m_{k-1}`), `first_passage_stats` — среднее, дисперсия, CV;
+- `absorption_probabilities(W, target)` — вероятности поглощения в каждое целевое
+  состояние (`Q h = -R`), `committor(W, A, B)` — вероятность попасть в A раньше B;
+- `first_passage_distribution(W, target, x0, times)` — phase-type pdf/CDF/выживание;
+- `check_first_passage_tur(sigma, mean, var)` — граница Гингрича–Хоровица для времени
+  достижения большого порога тока: `sigma * Var(T) / <T> >= 2`;
+- `mean_return_time(W, i)` — среднее время возврата `1/(pi_i q_i)`.
+
+Дискретные цепи (`P[i, j] = Prob(i -> j)`):
+
+- `dtmc_stationary`, `dtmc_entropy_production` (энтропия на шаг);
+- `dtmc_tilted_matrix`, `dtmc_scgf` (лог доминантного собственного значения `P(chi)`),
+  `dtmc_long_time_cumulants`, `dtmc_finite_time_moments` (точные моменты за `n` шагов
+  бинарным возведением полиномиальных матриц, `O(n^3 log n_steps)`),
+  `dtmc_rate_function`;
+- `dtmc_check_tur`: корректная дискретная TUR получается вложением в CTMC с
+  генератором `W = P - I`: `sigma * (Var_rate + j^2) / j^2 >= 2`
+  (наивное `sigma * Var_rate / j^2` может быть чуть меньше 2 — оно возвращается как
+  `naive_ratio` для диагностики). Для случайного блуждания по кольцу с `p=0.6, q=0.4`
+  новая граница даёт `2.027 >= 2`, а наивная — `1.946 < 2`.
+
+### WTD-граница и контрпримеры (`wtd.py`)
+
+```python
+from sttools import entropy_bounds, wtd_bound, link_tur_bound
+from sttools.wtd import counterexample_2601_04039, search_wtd_tur_counterexample
+
+ex = counterexample_2601_04039()
+eb = entropy_bounds(ex["W"], ex["link"])
+# sigma_exact=40.9908, sigma_TUR=12.3527, sigma_WTD=12.2041 (sigma_l=11.9478, sigma_t=0.2563)
+found = search_wtd_tur_counterexample(seed=3, max_trials=1500)
+```
+
+`wtd_bound(W, link)` реализует формулу ван дер Меера–Эртеля–Зайферта / Харунари и др.:
+плотности времени ожидания `psi_++`, `psi_--` через собственное разложение генератора
+выживания `S` (удалены наблюдаемые переходы, диагональ сохранена), KL-интегралы
+трапециями на сетке до `tail_factor / alpha`. Воспроизводит значения из
+arXiv:2601.04039 с точностью до 1e-6: для явного четырёхсостоятельного контрпримера
+`sigma_WTD = 12.2040771 < sigma_TUR = 12.3527084 < sigma_exact = 40.9908376`.
+`entropy_bounds` возвращает все три величины и флаг `wtd_tighter_than_tur`.
+`search_wtd_tur_counterexample` сэмплирует логнормальные матрицы скоростей и находит
+новые контрпримеры (seed=3, trial 1045: `sigma_WTD=0.66581 < sigma_TUR=0.67543`).
+
+### Спиновые цепочки и локальный Mpemba (`spins.py`)
+
+Разреженный генератор Глаубера/Метрополиса для цепочки Изинга `2**N` состояний
+(`O(N 2^N)` ненулевых элементов), детальный баланс с распределением Гиббса,
+симметризация `S = D^{1/2} W D^{-1/2}` и ведущие собственные пары через `eigsh`
+(для `2**N <= 1024` — полный dense-спектр). Для `N = 12` (4096 состояний) построение
+и 6 медленных мод занимают ~0.06 с.
+
+```python
+from sttools import analyze_local_mpemba, ising_generator, sparse_spectral_modes
+
+r = analyze_local_mpemba(4, T_bath=1.0, T_hot=3.505, T_cold=1.425,
+                         J=-1.0, h=0.2, observable="magnetization",
+                         k_modes=12, tol=1e-9)
+print(r["has_mpemba"], r["crossing_time"], r["strong_mpemba"])
+phase = local_mpemba_phase(4, 1.0, [1.3, 1.8, 2.5], [1.05, 1.2], J=-1.0, h=0.2)
+```
+
+Найден и проверен локальный Mpemba в антиферромагнитной цепочке (`J = -1, h = 0.2`,
+`T_bath = 1`): при `N = 4`, `T_hot = 3.505`, `T_cold = 1.425` пересечение
+`|<m>(t) - <m>_eq|` происходит при `t* ≈ 0.0818` (подтверждено прямым
+`expm_multiply`), аналогичные пересечения есть для `N = 6` (`t* ≈ 0.0221`), а для
+`N = 8, 10` — слабый Mpemba при `T_hot = 1.6 / 2.0`, `T_cold = 1.4`, `h = 0.1`
+(`t* ≈ 5.20 / 6.73`). Временные кривые для `2**N <= 1024` строятся по полному
+спектру, для больших `N` — по `k_modes` медленным модам.
+
+### Классификация сильного Mpemba (`classification.py`)
+
+- `find_strong_mpemba_for_network(edges, energies, kind, ...)` — поиск корня
+  коэффициента медленной моды по `beta_hot` (`brentq`) для фиксированной сети;
+- `classify_graph_atlas(n, n_energy_samples, seed, ...)` — скан всех связных графов
+  из `connected_graph_atlas(n)` со случайными энергиями; возвращает число попаданий
+  по графам и найденные примеры. Для `n = 4` с seed=0 (8 выборок энергий на граф)
+  находится пример на графе #1 (`metropolis`, `t* ≈ 4.0`).
+
+### Новые графики
+
+`plot_current_covariance` (эллипсы 1σ/2σ ковариации токов + MTUR Q),
+`plot_first_passage_curves` (pdf/CDF/выживание), `plot_local_mpemba` (log-log
+релаксация локальной наблюдаемой), `plot_wtd_curves` (`psi_++`, `psi_--`).
+
+---
+
 ## Нативный движок `stfast.dll` (C + inline asm AVX2/FMA + Win32 threads)
 
 Собран компилятором `zig cc` (clang 22, target `x86_64-windows-gnu`) с флагами
@@ -280,7 +448,7 @@ x_min, x_max, N)` возвращает словарь с `x, V, W, p_hot, p_cold
 `n <= 7` вершинах (2, 6, 21, 112, 853 для n = 3..7) — база для исчерпывающей
 классификации сильного Mpemba и TUR-контрпримеров.
 
-## Что проверено тестами (41)
+## Что проверено тестами (74)
 
 - стационарное распределение, детальный баланс, энтропия, активность;
 - TUR на случайных необратимых сетях и `Q -> 2` для кольца при `A -> 0`;
@@ -296,7 +464,26 @@ x_min, x_max, N)` возвращает словарь с `x, V, W, p_hot, p_cold
 - графовый атлас;
 - native DLL: загрузка, AVX2/FMA-ядра `axpy`/`dot` на разных длинах, совпадение точных
   ядер с Python-реализацией, совпадение ансамблевой статистики native и numba,
-  работа с 1/2/4/12 потоками и одиночные траектории.
+  работа с 1/2/4/12 потоками и одиночные траектории;
+- MTUR: ковариация нескольких токов (конечное и асимптотическое время) против
+  попарных комбинаций и `finite_time_current_moments`, PSD-критерий и границы,
+  оптимальная комбинация токов, насыщение TUR кольцевого мотора вблизи равновесия;
+- first-passage: экспоненциальные моменты двух состояний, сверка со статистикой SSA,
+  вероятности поглощения, коммиттор, нормировка phase-type pdf, время возврата Каца,
+  функционалы first-passage TUR;
+- DTMC: валидация и стационарное распределение (включая периодическую цепь), энтропия,
+  моменты против прямого перебора и асимптотики, SCGF против производных,
+  rate function, дискретная TUR (включая случай `naive_ratio < 2 < ratio`);
+- WTD: точное воспроизведение контрпримера arXiv:2601.04039 (все компоненты
+  `sigma_L, sigma_l, sigma_t, traffic, P(+), P(+|+)`), симметрия по ориентации ребра,
+  нулевые границы для обратной цепи, поиск нового контрпримера;
+- спиновые цепочки: энергии и наблюдаемые, детальный баланс генераторов
+  Глаубера/Метрополиса (открытая и периодическая цепочка), разреженные моды против
+  dense-спектра и прямого `expm_multiply`, локальный Mpemba в антиферромагнитной
+  цепочке (`N=4`) и обратный порядок температур, фазовая карта;
+- классификация: воспроизведение известного примера на фиксированной сети,
+  работоспособность `classify_graph_atlas`;
+- новые графики: smoke-тесты всех четырёх функций.
 
 ## Наблюдения из `mpemba_scan.py`
 
@@ -307,11 +494,22 @@ Mpemba случаен почти никогда: нужен точный нул�
 
 ## Дорожная карта
 
-1. WTD-граница и комбинирование оценок энтропии по неполным данным, поиск
-   контрпримеров к гипотезам об упорядочении (arXiv:2601.04039).
-2. Многомерное TUR (MTUR), SDP-оптимизация по ковариационным матрицам.
-3. First-passage TUR и дискретное время.
-4. Исчерпывающая классификация сильного Mpemba по графам n <= 7 и случайным энергиям.
-5. Многочастичные спиновые цепочки (точная диагонализация n <= 14) — классический
-   локальный Mpemba.
-6. Интервальные/символьные сертификаты найденных контрпримеров.
+Сделано в 0.4.0:
+
+1. WTD-граница, TUR-граница по наблюдаемому ребру, сравнение и поиск контрпримеров
+   к гипотезе упорядочения (arXiv:2601.04039).
+2. Многомерное TUR (MTUR): ковариационные матрицы токов, PSD-критерий, аналитическая
+   оптимизация по линейным комбинациям (двойственная SDP-граница).
+3. First-passage статистика и first-passage TUR; дискретные цепи Маркова (DTMC)
+   с корректной дискретной TUR.
+4. Поиск сильного Mpemba на фиксированной сети и сканирование атласа графов n <= 7.
+5. Разреженные спиновые цепочки Изинга (N до 12–14) и локальный Mpemba.
+
+Дальше:
+
+6. Интервальные/символьные сертификаты найденных контрпримеров (строгие оценки
+   коэффициентов мод и времён пересечения).
+7. Спиновые цепочки с беспорядком (случайные `J_i`, `h_i`), сильный локальный Mpemba
+   и поиск корней по температуре/полю.
+8. Комбинирование TUR/WTD/KUR/MTUR-оценок энтропии по неполным данным и границы
+   для частично наблюдаемых сетей.
