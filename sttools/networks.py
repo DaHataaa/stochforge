@@ -67,25 +67,31 @@ def rates_from_energies(
         raise ValueError(f"Unknown rate kind {kind!r}.")
     for i, j in edges:
         i, j = int(i), int(j)
+        if i == j:
+            continue
         dE = E[j] - E[i]
         if kind == "metropolis":
-            wij = base_rate * min(1.0, float(np.exp(-beta * dE)))
-            wji = base_rate * min(1.0, float(np.exp(beta * dE)))
-        elif kind == "glauber":
+            # Numerically stable Metropolis: avoid exp() overflow for large
+            # negative beta*dE (where the acceptance probability is exactly 1).
+            if dE <= 0.0:
+                wij = base_rate
+                wji = base_rate * float(np.exp(beta * dE))
+            else:
+                wij = base_rate * float(np.exp(-beta * dE))
+                wji = base_rate
+        else:
+            # Glauber (heat-bath) rate: wij = base_rate / (1 + exp(beta*dE)).
+            # For a single edge this is also the heat-bath probability
+            # p_j / (p_i + p_j) and it is computed with a stable logistic form
+            # (no underflow/0-division for extreme energy differences).
             x = beta * dE
-            # numerically stable logistic
-            if x >= 0:
-                e = np.exp(-x)
+            if x >= 0.0:
+                e = float(np.exp(-x))
                 wij = base_rate * e / (1.0 + e)
             else:
-                wij = base_rate / (1.0 + np.exp(x))
+                e = float(np.exp(x))
+                wij = base_rate / (1.0 + e)
             wji = base_rate - wij
-        else:  # heat bath
-            # probability to pick j among the two edge neighbours of i
-            a = np.exp(-beta * (E[i] - E.min()))
-            b = np.exp(-beta * (E[j] - E.min()))
-            wij = base_rate * b / (a + b)
-            wji = base_rate * a / (a + b)
         W[i, j] += wij
         W[j, i] += wji
     np.fill_diagonal(W, -W.sum(axis=1))
@@ -104,11 +110,25 @@ def reversible_generator(
 
 
 def gibbs_distribution(energies: Sequence[float], beta: float) -> np.ndarray:
-    """Equilibrium distribution ``pi_i ∝ exp(-beta E_i)``."""
+    """Equilibrium distribution ``pi_i ∝ exp(-beta E_i)``.
+
+    The exponent is shifted by the most favourable energy so that ``exp`` never
+    overflows (also for a negative ``beta``).
+    """
     E = np.asarray(energies, dtype=float)
-    x = -beta * (E - E.min())
-    w = np.exp(x)
-    return w / w.sum()
+    if E.size == 0:
+        raise ValueError("energies must be non-empty.")
+    if not np.isfinite(beta):
+        raise ValueError("beta must be finite.")
+    if beta >= 0.0:
+        x = -beta * (E - E.min())
+    else:
+        x = -beta * (E - E.max())
+    w = np.exp(np.clip(x, -745.0, 0.0))
+    s = w.sum()
+    if s <= 0.0 or not np.isfinite(s):
+        raise ValueError("Could not normalise the Gibbs distribution.")
+    return w / s
 
 
 def equilibrium_distribution(energies: Sequence[float], T: float) -> np.ndarray:

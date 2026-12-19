@@ -209,7 +209,10 @@ def first_passage_distribution(W, target, x0, times) -> dict:
         p = np.asarray(x0, dtype=float)
         if p.shape != (n,):
             raise ValueError("x0 vector must have length n.")
-        pU = p[U] / p.sum()
+        total = float(p.sum())
+        if not (np.isfinite(total) and total > 0.0) or np.any(p < 0.0):
+            raise ValueError("x0 vector must be a non-negative distribution with positive sum.")
+        pU = p[U] / total
     surv = np.empty(times.size, dtype=float)
     cdf = np.empty(times.size, dtype=float)
     pdf = np.empty(times.size, dtype=float)

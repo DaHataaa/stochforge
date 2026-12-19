@@ -14,12 +14,20 @@ class MarkovChainError(ValueError):
 
 
 def validate_generator(W, atol: float = 1e-9) -> np.ndarray:
-    """Return ``W`` as a float array after checking generator axioms."""
-    W = np.asarray(W, dtype=float)
+    """Return a sanitised float copy of ``W`` after checking generator axioms.
+
+    Tiny negative off-diagonal roundoff (within ``atol``) is clipped to zero
+    and the diagonal is recomputed so that every row sums to zero *exactly*
+    (to floating-point rounding).  Larger violations raise
+    :class:`MarkovChainError`.
+    """
+    W = np.array(W, dtype=float, copy=True)
     if W.ndim != 2 or W.shape[0] != W.shape[1]:
         raise MarkovChainError("Generator must be a square matrix.")
     if W.shape[0] == 0:
         raise MarkovChainError("Generator must be non-empty.")
+    if not np.all(np.isfinite(W)):
+        raise MarkovChainError("Generator entries must be finite.")
     off = W.copy()
     np.fill_diagonal(off, 0.0)
     if np.any(off < -atol):
@@ -27,7 +35,12 @@ def validate_generator(W, atol: float = 1e-9) -> np.ndarray:
     row_sums = W.sum(axis=1)
     if not np.allclose(row_sums, 0.0, atol=1e-7 * max(1.0, np.max(np.abs(W)))):
         raise MarkovChainError("Rows of a generator must sum to zero.")
-    return W
+    # Sanitise tiny numerical noise and enforce exact conservation.
+    np.fill_diagonal(off, 0.0)
+    if np.any(off < 0.0):
+        off[off < 0.0] = 0.0
+    np.fill_diagonal(off, -off.sum(axis=1))
+    return off
 
 
 def stationary_distribution(W, tol: float = 1e-9) -> np.ndarray:
@@ -47,7 +60,10 @@ def stationary_distribution(W, tol: float = 1e-9) -> np.ndarray:
                 if pi.shape == (n,) and np.all(np.isfinite(pi)) and np.all(pi >= 0.0):
                     s = pi.sum()
                     if s > 0.0:
-                        return pi / s
+                        pi = pi / s
+                        res = pi @ W
+                        if np.max(np.abs(res)) <= 1e-7 * max(1.0, np.max(np.abs(W))) + tol:
+                            return pi
             except Exception:
                 pass
     except Exception:
@@ -114,7 +130,9 @@ class CTMC:
 
     def mean_jump_rate(self) -> float:
         """Mean number of jumps per unit time in stationarity (dynamical activity)."""
-        return float(np.sum(self.pi[:, None] * self.W))
+        off = self.W.copy()
+        np.fill_diagonal(off, 0.0)
+        return float(np.sum(self.pi[:, None] * off))
 
     def net_edge_currents(self, pi: Optional[np.ndarray] = None) -> np.ndarray:
         """Net currents ``J_ij = pi_i W_ij - pi_j W_ji`` (antisymmetric matrix)."""

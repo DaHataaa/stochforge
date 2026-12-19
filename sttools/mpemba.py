@@ -266,8 +266,12 @@ def crossing_time(
     for i in range(len(t_grid) - 1):
         if D_hot[i] < floor and D_cold[i] < floor:
             break
+        if D_hot[i + 1] < floor and D_cold[i + 1] < floor:
+            break
         if f[i] > 0.0 and f[i + 1] <= 0.0:
             a, b = float(t_grid[i]), float(t_grid[i + 1])
+            if f[i + 1] == 0.0:
+                return b
 
             def g(t):
                 return float(
@@ -275,11 +279,6 @@ def crossing_time(
                     - distances_from_modes(modes, p_cold, float(t), metric)
                 )
 
-            if f[i + 1] == 0.0:
-                # Could be underflow rather than a true zero; check the sign just before b.
-                mid = b - 1e-6 * max(1.0, b)
-                if g(mid) <= 0.0:
-                    return b
             try:
                 return float(brentq(g, a, b, xtol=1e-14 * max(1.0, b), rtol=1e-12, maxiter=200))
             except ValueError:

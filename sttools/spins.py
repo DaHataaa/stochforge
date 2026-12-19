@@ -35,7 +35,7 @@ from typing import Callable, Optional, Union
 import numpy as np
 import scipy.sparse as sp
 from scipy.optimize import brentq
-from scipy.sparse.linalg import eigsh
+from scipy.sparse.linalg import eigsh, expm_multiply
 
 from .markov import validate_generator
 from .networks import gibbs_distribution
@@ -155,10 +155,12 @@ def ising_generator(
     states, spins_i = spin_states(N)
     M = states.size
     s = spins_i.astype(np.float64)
-    if periodic:
+    if periodic and N > 1:
         left = np.roll(s, 1, axis=1)
         right = np.roll(s, -1, axis=1)
     else:
+        # Open boundaries; for N = 1 periodic the self-coupling is a constant
+        # energy offset and must not enter the local field.
         left = np.zeros_like(s)
         right = np.zeros_like(s)
         if N > 1:
@@ -271,8 +273,15 @@ def sparse_spectral_modes(
     if pi is None:
         pi = _stationary_for_generator(Wc)
     pi = np.asarray(pi, dtype=float)
-    pi = pi / pi.sum()
-    sq = np.sqrt(np.clip(pi, 0.0, None))
+    if pi.shape != (M,):
+        raise ValueError("pi has incompatible shape.")
+    total = float(pi.sum())
+    if not (np.isfinite(total) and total > 0.0) or np.any(pi <= 0.0):
+        raise ValueError(
+            "Stationary distribution must be strictly positive for sparse spectral modes."
+        )
+    pi = pi / total
+    sq = np.sqrt(pi)
     invsq = np.where(sq > 0.0, 1.0 / np.where(sq > 0.0, sq, 1.0), 0.0)
     S = sp.diags(sq) @ Wc @ sp.diags(invsq)
     S = 0.5 * (S + S.T)
@@ -292,10 +301,11 @@ def sparse_spectral_modes(
         vals = vals[order]
         vecs = vecs[:, order]
     vals = np.asarray(vals, dtype=float)
-    if vals.size and vals[0] > 0.0 and vals[0] < 1e-8 * max(1.0, float(np.max(np.abs(vals)))):
+    scale_vals = max(1.0, float(np.max(np.abs(vals)))) if vals.size else 1.0
+    if vals.size and abs(vals[0]) < 1e-8 * scale_vals:
         vals[0] = 0.0
     # Fix the sign of the stationary eigenvector to sqrt(pi).
-    if vals.size and abs(vals[0]) < 1e-8:
+    if vals.size and vals[0] == 0.0:
         if float(vecs[:, 0] @ sq) < 0.0:
             vecs[:, 0] *= -1.0
     return SparseSpectralModes(vals, np.asarray(vecs, dtype=float), pi, reversible=True)
@@ -314,10 +324,11 @@ def analyze_local_mpemba(
     periodic: bool = False,
     observable: Union[str, np.ndarray, Callable[[np.ndarray], np.ndarray]] = "magnetization",
     rate: str = "glauber",
-    k_modes: int = 12,
+    k_modes: int = 24,
     tol: float = 1e-8,
     t_max: Optional[float] = None,
     n_grid: int = 400,
+    exact_refine: bool = True,
 ) -> dict:
     """Analyse Mpemba relaxation of a local observable in the Ising chain.
 
@@ -325,6 +336,11 @@ def analyze_local_mpemba(
     farther from the ``T_bath`` equilibrium in the chosen observable) and at
     ``T_cold``.  Returns a dictionary with the generator, spectra, mode
     amplitudes, relaxation curves, crossing time and Mpemba flags.
+
+    For ``2**N <= 1024`` the complete spectrum is used and the relaxation
+    curves are exact.  For larger chains the curves use ``k_modes`` slowest
+    modes; when ``exact_refine`` is true the crossing bracket is verified and
+    refined with direct sparse matrix-exponential evolution.
     """
     energies = ising_energies(N, J=J, h=h, periodic=periodic)
     W = ising_generator(N, T_bath, J=J, h=h, periodic=periodic, rate=rate)
@@ -332,6 +348,8 @@ def analyze_local_mpemba(
     p_hot = ising_gibbs(N, T_hot, J=J, h=h, periodic=periodic, energies=energies)
     p_cold = ising_gibbs(N, T_cold, J=J, h=h, periodic=periodic, energies=energies)
 
+    if T_bath <= 0 or T_hot <= 0 or T_cold <= 0:
+        raise ValueError("All temperatures must be positive.")
     if isinstance(observable, str):
         obs = local_observable(N, observable, J=J, h=h, periodic=periodic)
         obs_name = observable
@@ -341,11 +359,13 @@ def analyze_local_mpemba(
         obs_name = getattr(observable, "__name__", "custom")
     else:
         obs = np.asarray(observable, dtype=float)
-        if obs.shape != (1 << N,):
-            raise ValueError("observable array must have shape (2**N,).")
         obs_name = "custom"
+    if obs.shape != (1 << N,):
+        raise ValueError("observable array must have shape (2**N,).")
 
-    modes = sparse_spectral_modes(W, pi=pi, k=k_modes)
+    M_states = 1 << N
+    k_eff = int(min(max(int(k_modes), 2), max(1, M_states - 1))) if M_states > 2 else 2
+    modes = sparse_spectral_modes(W, pi=pi, k=k_eff)
     ev = modes.eigenvalues
     u = modes.eigenvectors
     o_k = modes.observable_overlaps(obs)
@@ -374,16 +394,9 @@ def analyze_local_mpemba(
     d_cold_0 = float(abs(float(obs @ p_cold) - o_eq))
     initial_ordered = bool(d_hot_0 > d_cold_0 + tol)
 
-    # Modes that actually contribute to the observable.
-    active = [k for k in range(len(ev)) if o_k_eff[k] != 0.0]
-    leading_obs_mode = None
-    for k in active:
-        if k == 0 and abs(ev[0]) < 1e-8:
-            continue
-        leading_obs_mode = k
-        break
-    if leading_obs_mode is None:
-        leading_obs_mode = 1 if len(ev) > 1 else None
+    # Non-stationary modes that actually contribute to the observable.
+    active = [k for k in range(1, len(ev)) if o_k_eff[k] != 0.0]
+    leading_obs_mode = active[0] if active else (1 if len(ev) > 1 else None)
 
     strong_relaxation = False
     slow_overlap_hot = slow_overlap_cold = 0.0
@@ -415,19 +428,66 @@ def analyze_local_mpemba(
 
     f = dh - dc
     crossing = None
+    crossing_bracket = None
     floor = 1e-280
     for i in range(len(t_grid) - 1):
         if not (np.isfinite(dh[i]) and np.isfinite(dc[i])):
             break
         if dh[i] < floor and dc[i] < floor:
             break
-        if f[i] > 0.0 and f[i + 1] < 0.0:
-            a, b = float(t_grid[i]), float(t_grid[i + 1])
-            try:
-                crossing = float(brentq(g, a, b, xtol=1e-14 * max(1.0, b), rtol=1e-12, maxiter=200))
-            except ValueError:
-                crossing = 0.5 * (a + b)
+        if dh[i + 1] < floor and dc[i + 1] < floor:
             break
+        if f[i] > 0.0 and f[i + 1] <= 0.0:
+            a, b = float(t_grid[i]), float(t_grid[i + 1])
+            crossing_bracket = (a, b)
+            if f[i + 1] == 0.0:
+                crossing = b
+            else:
+                try:
+                    crossing = float(
+                        brentq(g, a, b, xtol=1e-14 * max(1.0, b), rtol=1e-12, maxiter=200)
+                    )
+                except ValueError:
+                    crossing = 0.5 * (a + b)
+            break
+
+    if crossing_bracket is not None and exact_refine and M_states > 1024 and initial_ordered:
+        # Verify and refine the bracket with direct sparse matrix-exponential
+        # evolution (the truncated mode sum can shift the crossing slightly).
+        WT = W.T.tocsr()
+
+        def _exact_g(t: float) -> float:
+            ph = expm_multiply(WT * float(t), p_hot)
+            pc = expm_multiply(WT * float(t), p_cold)
+            return abs(float(ph @ obs) - o_eq) - abs(float(pc @ obs) - o_eq)
+
+        a, b = crossing_bracket
+        ga, gb = _exact_g(a), _exact_g(b)
+        if not (ga > 0.0 and gb <= 0.0):
+            factors = (0.25, 0.5, 0.75, 1.0)
+            cand = [a * fct for fct in factors] + [0.5 * (a + b), b] + [b * fct for fct in (1.25, 1.5, 2.0, 3.0)]
+            cand = sorted({float(t) for t in cand if t > 0.0 and np.isfinite(t)})
+            vals = [_exact_g(t) for t in cand]
+            found = None
+            for j in range(len(cand) - 1):
+                if vals[j] > 0.0 and vals[j + 1] <= 0.0 and vals[j + 1] > floor:
+                    found = (cand[j], cand[j + 1], vals[j], vals[j + 1])
+                    break
+            if found is not None:
+                a, b, ga, gb = found
+        if ga > 0.0 and gb <= 0.0 and b > a:
+            if gb == 0.0:
+                crossing = b
+            else:
+                try:
+                    crossing = float(
+                        brentq(_exact_g, a, b, xtol=1e-10 * max(1.0, b), rtol=1e-10, maxiter=100)
+                    )
+                except ValueError:
+                    crossing = 0.5 * (a + b)
+
+    if not initial_ordered:
+        crossing = None
     has_mpemba = bool(initial_ordered and crossing is not None)
     strong_mpemba = bool(has_mpemba and strong_relaxation)
 

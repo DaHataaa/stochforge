@@ -49,13 +49,20 @@ def _choose_next(W, s, a0, u):
     r = u * a0
     cum = 0.0
     n = W.shape[0]
-    jnext = s
+    jnext = -1
+    last = -1
     for j in range(n):
         if j != s:
-            cum += W[s, j]
-            if r <= cum:
-                jnext = j
-                break
+            w = W[s, j]
+            if w > 0.0:
+                last = j
+                cum += w
+                if r <= cum:
+                    jnext = j
+                    break
+    if jnext < 0:
+        # Roundoff fallback: choose the last state with positive rate.
+        jnext = last if last >= 0 else s
     return jnext
 
 
@@ -114,6 +121,8 @@ def gillespie_trajectory(
         max_rate = float(np.max(-np.diag(W)))
         max_jumps = int(3.0 * max_rate * t_max + 1000)
         max_jumps = min(max_jumps, 5_000_000)
+    if int(max_jumps) < 0:
+        raise ValueError("max_jumps must be non-negative.")
     try:
         from . import native as native_mod
 
@@ -221,11 +230,19 @@ def gillespie_ensemble(
         raise ValueError("d has incompatible shape.")
     if t_max <= 0:
         raise ValueError("t_max must be positive.")
+    if int(n_traj) <= 0:
+        raise ValueError("n_traj must be positive.")
+    n_traj = int(n_traj)
     rng = np.random.default_rng(seed)
     if np.ndim(x0) == 0:
-        x0s = np.full(n_traj, int(x0), dtype=np.int64)
+        i0 = int(x0)
+        if not (0 <= i0 < n):
+            raise ValueError("x0 must be a valid state index.")
+        x0s = np.full(n_traj, i0, dtype=np.int64)
     else:
         p0 = np.asarray(x0, dtype=float)
+        if p0.shape != (n,) or not np.all(np.isfinite(p0)) or np.any(p0 < 0.0) or p0.sum() <= 0.0:
+            raise ValueError("x0 vector must be a non-negative distribution of length n.")
         p0 = p0 / p0.sum()
         x0s = rng.choice(n, size=n_traj, p=p0).astype(np.int64)
 
@@ -300,14 +317,28 @@ def first_passage_ensemble(
     """First-passage times into a target set of states (native threads or numba)."""
     W = validate_generator(W)
     n = W.shape[0]
-    target = np.atleast_1d(np.asarray(target, dtype=int))
+    target = np.atleast_1d(np.asarray(target, dtype=int)).ravel()
+    if target.size == 0:
+        raise ValueError("target set must not be empty.")
+    if np.any((target < 0) | (target >= n)):
+        raise ValueError("target state index out of range.")
     mask = np.zeros(n, dtype=np.bool_)
     mask[target] = True
+    if t_max < 0:
+        raise ValueError("t_max must be non-negative.")
+    if int(n_traj) <= 0:
+        raise ValueError("n_traj must be positive.")
+    n_traj = int(n_traj)
     rng = np.random.default_rng(seed)
     if np.ndim(x0) == 0:
-        x0s = np.full(n_traj, int(x0), dtype=np.int64)
+        i0 = int(x0)
+        if not (0 <= i0 < n):
+            raise ValueError("x0 must be a valid state index.")
+        x0s = np.full(n_traj, i0, dtype=np.int64)
     else:
         p0 = np.asarray(x0, dtype=float)
+        if p0.shape != (n,) or not np.all(np.isfinite(p0)) or np.any(p0 < 0.0) or p0.sum() <= 0.0:
+            raise ValueError("x0 vector must be a non-negative distribution of length n.")
         p0 = p0 / p0.sum()
         x0s = rng.choice(n, size=n_traj, p=p0).astype(np.int64)
 

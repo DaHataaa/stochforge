@@ -25,6 +25,9 @@ def current_increments(n: int, i: int, j: int) -> np.ndarray:
     """
     if i == j:
         raise ValueError("Edge endpoints must be distinct.")
+    if not (0 <= int(i) < n and 0 <= int(j) < n):
+        raise ValueError("Edge endpoints must be valid state indices.")
+    i, j = int(i), int(j)
     d = np.zeros((n, n), dtype=float)
     d[i, j] = 1.0
     d[j, i] = -1.0

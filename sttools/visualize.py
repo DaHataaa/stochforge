@@ -43,9 +43,18 @@ def _unpack_example(ex_or_W, p_hot=None, p_cold=None):
     return np.asarray(ex_or_W, float), np.asarray(p_hot, float), np.asarray(p_cold, float), None
 
 
+def _relaxation_gap(modes: SpectralModes) -> float:
+    """Spectral gap of a generator (safe for single-state chains)."""
+    if len(modes.eigenvalues) <= 1:
+        return 1.0
+    gap = -float(np.max(modes.eigenvalues[1:].real))
+    if not np.isfinite(gap) or gap <= 0.0:
+        return 1e-12
+    return max(gap, 1e-12)
+
+
 def _time_grid(modes: SpectralModes, t_max: Optional[float] = None, n_points: int = 500):
-    gap = -float(np.max(modes.eigenvalues[1:].real)) if len(modes.eigenvalues) > 1 else 1.0
-    gap = max(gap, 1e-12)
+    gap = _relaxation_gap(modes)
     if t_max is None:
         t_max = 50.0 / gap
     t = np.geomspace(max(t_max * 1e-5, 1e-15), t_max, n_points)
@@ -133,7 +142,7 @@ def plot_probabilities(
     pi = modes.pi
     if states is None:
         states = list(range(len(pi)))
-    gap = -float(np.max(modes.eigenvalues[1:].real))
+    gap = _relaxation_gap(modes)
     tt = np.linspace(0.0, t_max if t_max is not None else 15.0 / max(gap, 1e-12), n_points)
     P_hot = evolve_from_modes(modes, p_hot, tt)
     P_cold = evolve_from_modes(modes, p_cold, tt)
@@ -378,7 +387,7 @@ def plot_density_snapshots(
     p_hot = ex["p_hot"]
     p_cold = ex["p_cold"]
     modes = spectral_modes(W)
-    gap = -float(np.max(modes.eigenvalues[1:].real))
+    gap = _relaxation_gap(modes)
     if times is None:
         t_scale = 0.5 / max(gap, 1e-12)
         times = np.concatenate(([0.0], np.geomspace(t_scale * 0.02, t_scale * 2.0, n_snapshots - 1)))
@@ -515,7 +524,7 @@ def dashboard_fokker(ex, save: Optional[str] = None, title: Optional[str] = None
     x = ex["x"]
     V = ex["V"]
     modes = spectral_modes(W)
-    gap = -float(np.max(modes.eigenvalues[1:].real))
+    gap = _relaxation_gap(modes)
     res = ex.get("result")
     tc = res.crossing_time if (res is not None and res.crossing_time is not None) else 0.3 / max(gap, 1e-12)
     fig, axes = plt.subplots(1, 3, figsize=(16.0, 4.5))
@@ -557,11 +566,11 @@ def plot_large_deviations(
     if ax is None:
         fig, (ax0, ax1) = plt.subplots(1, 2, figsize=figsize)
     else:
-        fig = ax.figure
-        axes = fig.axes
-        if len(axes) < 2:
+        axes = np.atleast_1d(ax).ravel()
+        if axes.size < 2:
             raise ValueError("Pass an axes array of length 2.")
         ax0, ax1 = axes[0], axes[1]
+        fig = ax0.figure
     chis = np.linspace(-chi_max, chi_max, n_chi)
     lam = np.array([scgf(W, d, float(c)) for c in chis])
     ax0.plot(chis, lam, color="#1f77b4", lw=2.0)
@@ -598,7 +607,7 @@ def interactive_relaxation_html(ex, path: Optional[str] = None, n_points: int = 
     W, p_hot, p_cold, res = _unpack_example(ex)
     modes = spectral_modes(W)
     pi = modes.pi
-    gap = -float(np.max(modes.eigenvalues[1:].real))
+    gap = _relaxation_gap(modes)
     t_max = 50.0 / max(gap, 1e-12)
     t = np.geomspace(max(t_max * 1e-5, 1e-15), t_max, n_points)
     fig = make_subplots(

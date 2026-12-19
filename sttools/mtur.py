@@ -40,6 +40,13 @@ def prepare_currents(W_shape, currents) -> list[np.ndarray]:
     single ``(n, n)`` matrix, or a sequence of oriented edges ``(i, j)``.
     """
     n = int(W_shape)
+    # A single oriented edge (i, j) is accepted as shorthand for one current.
+    if (
+        isinstance(currents, (tuple, list))
+        and len(currents) == 2
+        and all(np.ndim(c) == 0 for c in currents)
+    ):
+        currents = [tuple(currents)]
     # Single increment matrix.
     arr = None
     if isinstance(currents, np.ndarray):
@@ -263,10 +270,20 @@ def mtur_precision(mean, covariance) -> float:
 
 
 def mtur_ratio(sigma: float, mean, covariance) -> float:
-    """Dimensionless MTUR product ``Q = sigma / (j^T C^{-1} j)`` (must be >= 2)."""
+    """Dimensionless MTUR product ``Q = sigma / (j^T C^{-1} j)`` (must be >= 2).
+
+    If the monitored currents have zero mean (``j^T C^-1 j = 0``) the bound is
+    trivially satisfied and ``inf`` is returned for positive ``sigma``.  For
+    equilibrium states with ``sigma = 0`` and zero mean current the ratio is
+    undefined (``nan``).
+    """
+    if sigma < 0.0:
+        raise ValueError("Entropy production rate must be non-negative.")
     prec = mtur_precision(mean, covariance)
     if prec <= 0.0:
-        return float("inf") if sigma > 0.0 else 0.0
+        return float("inf") if sigma > 0.0 else float("nan")
+    if sigma == 0.0:
+        return 0.0
     return float(sigma / prec)
 
 
@@ -291,39 +308,57 @@ def mtur_matrix(mean, covariance, sigma: float) -> np.ndarray:
 def check_mtur(sigma: float, mean, covariance, tol: float = 1e-8) -> dict:
     """Check the multidimensional TUR for a vector of currents.
 
-    Returns a dictionary with the scalar MTUR ratio, the tightest epsilon
-    bound, the minimal eigenvalue of ``C - (2/sigma) j j^T`` (rescaled) and a
-    boolean ``satisfied``.
+    The inequality ``C - (2/sigma) j j^T >= 0`` is proven for time-antisymmetric
+    currents (increment matrices with ``d[i, j] = -d[j, i]``, as produced by
+    :func:`current_increments`).  Counting observables with symmetric or
+    non-negative increments obey kinetic uncertainty relations instead.
+
+    Returns a dictionary with the scalar MTUR ratio, the tightest sigma bound
+    ``2 * j^T C^+ j``, the minimal eigenvalue of ``C - (2/sigma) j j^T`` and a
+    boolean ``satisfied``.  An equilibrium state (``sigma = 0``) with zero mean
+    currents (zero precision) is treated as trivially satisfied.
     """
+    if sigma < 0.0:
+        raise ValueError("Entropy production rate must be non-negative.")
     j = np.atleast_1d(np.asarray(mean, dtype=float))
     C = np.atleast_2d(np.asarray(covariance, dtype=float))
+    if C.shape != (j.size, j.size):
+        raise ValueError("Covariance matrix shape does not match the mean vector.")
     C = 0.5 * (C + C.T)
     prec = mtur_precision(j, C)
-    ratio = float(sigma / prec) if prec > 0.0 else float("inf")
-    M = mtur_matrix(j, C, sigma) if sigma > 0 else np.full_like(C, np.nan)
-    if sigma > 0:
+    scale_c = max(1.0, float(np.max(np.abs(C))))
+    if sigma > 0.0:
+        ratio = float("inf") if prec <= 0.0 else float(sigma / prec)
+        M = mtur_matrix(j, C, sigma)
         eigvals = np.linalg.eigvalsh(M)
         min_eig = float(eigvals[0])
-        scale = max(1.0, float(np.max(np.abs(C))), float(np.max(np.abs(M))))
+        scale = max(1.0, scale_c, float(np.max(np.abs(M))))
+        matrix_psd = bool(min_eig >= -tol * scale)
+        satisfied = bool(matrix_psd and (ratio >= 2.0 - tol * max(1.0, ratio)))
     else:
-        min_eig = float("-inf")
-        scale = 1.0
+        # sigma == 0: the PSD inequality cannot be divided by sigma.  It holds
+        # if and only if j = 0 and C is positive semidefinite (which is the
+        # case in equilibrium for antisymmetric currents).
+        eig_C = np.linalg.eigvalsh(C)
+        min_eig = float(eig_C[0])
+        matrix_psd = bool(min_eig >= -tol * scale_c)
+        if float(np.max(np.abs(j))) <= tol * max(1.0, float(np.sqrt(np.max(np.abs(C))))) and matrix_psd:
+            ratio = float("inf")
+            satisfied = True
+        else:
+            ratio = 0.0
+            satisfied = False
     per_current = []
     for a in range(j.size):
         if C[a, a] > 0.0 and j[a] != 0.0:
             per_current.append(float(sigma * C[a, a] / j[a] ** 2))
         else:
             per_current.append(float("inf") if j[a] != 0.0 else 0.0)
-    satisfied = bool(
-        (sigma > 0.0)
-        and (ratio >= 2.0 - tol * max(1.0, ratio))
-        and (min_eig >= -tol * scale)
-    )
     return {
         "ratio": ratio,
         "sigma_bound": mtur_sigma_bound(j, C),
         "min_eigenvalue": min_eig,
-        "matrix_psd": bool(min_eig >= -tol * scale),
+        "matrix_psd": matrix_psd,
         "satisfied": satisfied,
         "per_current_ratio": per_current,
         "precision": prec,

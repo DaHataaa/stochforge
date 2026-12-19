@@ -106,6 +106,12 @@ def wtd_bound(
     """
     W = validate_generator(W)
     n = W.shape[0]
+    if not np.isfinite(tail_factor) or tail_factor <= 0.0:
+        raise ValueError("tail_factor must be finite and positive.")
+    if int(n_grid) < 2:
+        raise ValueError("n_grid must be at least 2.")
+    if t_min < 0.0 or not np.isfinite(t_min):
+        raise ValueError("t_min must be finite and non-negative.")
     a, b = _prepare_link(W, link)
     if W[a, b] <= 0.0 or W[b, a] <= 0.0:
         raise ValueError("The observed link must be bidirectional with positive rates.")
@@ -131,20 +137,41 @@ def wtd_bound(
 
     # Eigen-decomposition of the survival generator.
     lam, V = np.linalg.eig(S)
-    try:
-        V_inv = np.linalg.inv(V)
-    except np.linalg.LinAlgError:  # pragma: no cover - defective S
-        V_inv = np.linalg.pinv(V)
     alpha = float(-np.max(lam.real))
     if not (alpha > 0.0):
         raise ValueError("Survival generator has no decaying modes.")
     t_max = float(tail_factor / alpha)
+    if t_max <= t_min:
+        raise ValueError("t_min must be smaller than t_max = tail_factor / alpha.")
     times = np.linspace(float(t_min), t_max, int(n_grid))
-    # exp(t S)_{i,j} = sum_m V[i,m] exp(lam_m t) V_inv[m,j]
-    # Cache the eigenterms for the two matrix entries needed.
-    phase = np.exp(np.outer(times, lam))  # (M, n) complex
-    entry_ab = (phase * (V[a, :] * V_inv[:, b])[None, :]).real.sum(axis=1)
-    entry_ba = (phase * (V[b, :] * V_inv[:, a])[None, :]).real.sum(axis=1)
+    # exp(t S)_{i,j} = sum_m V[i,m] exp(lam_m t) V_inv[m,j].
+    # Fall back to direct matrix exponentials if the eigendecomposition is
+    # numerically unreliable (e.g. a nearly defective S).
+    use_eig = True
+    try:
+        V_inv = np.linalg.inv(V)
+        if not np.all(np.isfinite(V_inv)):
+            use_eig = False
+        else:
+            norm_S = max(1.0, float(np.linalg.norm(S, ord=np.inf)))
+            residual = float(np.max(np.abs(S @ V - V * lam[None, :])))
+            if residual > 1e-8 * norm_S or np.linalg.cond(V) > 1e12:
+                use_eig = False
+    except np.linalg.LinAlgError:
+        use_eig = False
+    if use_eig:
+        phase = np.exp(np.outer(times, lam))  # (M, n) complex
+        entry_ab = (phase * (V[a, :] * V_inv[:, b])[None, :]).real.sum(axis=1)
+        entry_ba = (phase * (V[b, :] * V_inv[:, a])[None, :]).real.sum(axis=1)
+    else:  # pragma: no cover - rare defective survival generator
+        from scipy.linalg import expm
+
+        entry_ab = np.empty(times.size, dtype=float)
+        entry_ba = np.empty(times.size, dtype=float)
+        for k, t in enumerate(times):
+            E = expm(S * float(t))
+            entry_ab[k] = float(E[a, b])
+            entry_ba[k] = float(E[b, a])
     psi_pp = -entry_ab / S_inv[a, b]
     psi_mm = -entry_ba / S_inv[b, a]
     psi_pp = np.clip(psi_pp, 0.0, None)

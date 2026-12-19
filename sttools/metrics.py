@@ -13,10 +13,15 @@ def _clean(p) -> np.ndarray:
 
 
 def relative_entropy(p, pi) -> float:
-    """Kullback-Leibler divergence ``D(p || pi)`` (0 * ln 0 = 0)."""
+    """Kullback-Leibler divergence ``D(p || pi)`` (0 * ln 0 = 0).
+
+    Returns ``inf`` if ``p`` puts mass where ``pi`` is zero.
+    """
     p = _clean(p)
     pi = _clean(pi)
     mask = p > 0.0
+    if np.any(pi[mask] <= 0.0):
+        return float("inf")
     val = np.sum(p[mask] * np.log(p[mask] / pi[mask]))
     return float(max(val, 0.0))
 
@@ -35,10 +40,18 @@ def l2_distance(p, pi) -> float:
 
 
 def chi2_distance(p, pi) -> float:
-    """Pearson chi-square divergence ``sum_i (p_i - pi_i)^2 / pi_i``."""
+    """Pearson chi-square divergence ``sum_i (p_i - pi_i)^2 / pi_i``.
+
+    Zero-weight states with ``p_i = pi_i = 0`` contribute zero; if ``p_i > 0``
+    on a zero-weight state the divergence is ``inf``.
+    """
     p = _clean(p)
     pi = _clean(pi)
-    return float(np.sum((p - pi) ** 2 / pi))
+    diff = p - pi
+    if np.any((pi <= 0.0) & (diff != 0.0)):
+        return float("inf")
+    mask = pi > 0.0
+    return float(np.sum(diff[mask] ** 2 / pi[mask]))
 
 
 def hellinger_distance(p, pi) -> float:
@@ -105,6 +118,14 @@ def relative_entropy_delta(delta, pi) -> float:
     """
     delta = np.asarray(delta, dtype=float)
     pi = np.asarray(pi, dtype=float)
+    if np.any((pi <= 0.0) & (delta != 0.0)):
+        return float("inf")
+    if np.any(pi <= 0.0):
+        mask = pi > 0.0
+        delta = delta[mask]
+        pi = pi[mask]
+        if delta.size == 0:
+            return 0.0
     x = delta / pi
     if np.any(x <= -1.0):
         return float("inf")
@@ -133,19 +154,23 @@ def l2_delta(delta, pi=None) -> float:
 def chi2_delta(delta, pi) -> float:
     d = np.asarray(delta, dtype=float)
     pi = np.asarray(pi, dtype=float)
-    return float(np.sum(d * d / pi))
+    if np.any((pi <= 0.0) & (d != 0.0)):
+        return float("inf")
+    mask = pi > 0.0
+    return float(np.sum(d[mask] * d[mask] / pi[mask]))
 
 
 def hellinger_delta(delta, pi) -> float:
     """Accurate Hellinger distance from ``delta``: H^2 = 1/2 sum (sqrt(p)-sqrt(pi))^2."""
     d = np.asarray(delta, dtype=float)
     pi = np.asarray(pi, dtype=float)
-    x = d / pi
-    if np.any(x <= -1.0):
+    pos = pi > 0.0
+    if np.any((~pos & (d < 0.0)) | (pos & (d <= -pi))):
         return 1.0
+    x = d[pos] / pi[pos]
     # sqrt(1+x) - 1 = expm1(0.5 * log1p(x))
     diff = np.expm1(0.5 * np.log1p(x))
-    h2 = 0.5 * np.sum(pi * diff * diff)
+    h2 = 0.5 * np.sum(pi[pos] * diff * diff) + 0.5 * np.sum(d[~pos])
     return float(np.sqrt(max(h2, 0.0)))
 
 
@@ -193,10 +218,11 @@ def _kl_phi(x):
 def relative_entropy_delta_batch(delta, pi) -> np.ndarray:
     delta = np.asarray(delta, dtype=float)
     pi = np.asarray(pi, dtype=float)
-    x = delta / pi
-    bad = np.any(x <= -1.0, axis=-1)
+    pi_safe = np.where(pi > 0.0, pi, 1.0)
+    x = delta / pi_safe
+    bad = np.any((x <= -1.0) | ((pi <= 0.0) & (delta != 0.0)), axis=-1)
     xc = np.clip(x, -1.0 + 1e-15, None)
-    val = np.sum(pi * _kl_phi(xc), axis=-1)
+    val = np.sum(np.where(pi > 0.0, pi, 0.0) * _kl_phi(xc), axis=-1)
     val = np.maximum(val, 0.0)
     if np.any(bad):
         val = np.where(bad, np.inf, val)
@@ -215,17 +241,27 @@ def l2_delta_batch(delta, pi=None) -> np.ndarray:
 def chi2_delta_batch(delta, pi) -> np.ndarray:
     d = np.asarray(delta, dtype=float)
     pi = np.asarray(pi, dtype=float)
-    return np.sum(d * d / pi, axis=-1)
+    bad_state = pi <= 0.0
+    bad = np.any(d[..., bad_state] != 0.0, axis=-1) if np.any(bad_state) else np.zeros(d.shape[:-1], dtype=bool)
+    denom = np.where(bad_state, 1.0, pi)
+    val = np.sum(d * d / denom, axis=-1)
+    if np.any(bad):
+        val = np.where(bad, np.inf, val)
+    return val
 
 
 def hellinger_delta_batch(delta, pi) -> np.ndarray:
     d = np.asarray(delta, dtype=float)
     pi = np.asarray(pi, dtype=float)
-    x = d / pi
-    bad = np.any(x <= -1.0, axis=-1)
-    xc = np.clip(x, -1.0 + 1e-15, None)
+    pos = pi > 0.0
+    bad = np.any((~pos & (d < 0.0)) | (pos & (d <= -pi)), axis=-1)
+    pi_safe = np.where(pos, pi, 1.0)
+    xc = np.clip(d / pi_safe, -1.0 + 1e-15, None)
     diff = np.expm1(0.5 * np.log1p(xc))
-    val = np.sqrt(np.maximum(0.5 * np.sum(pi * diff * diff, axis=-1), 0.0))
+    h2 = 0.5 * np.sum(np.where(pos, pi, 0.0) * diff * diff, axis=-1)
+    if np.any(~pos):
+        h2 = h2 + 0.5 * np.sum(np.where(~pos, d, 0.0), axis=-1)
+    val = np.sqrt(np.maximum(h2, 0.0))
     if np.any(bad):
         val = np.where(bad, 1.0, val)
     return val

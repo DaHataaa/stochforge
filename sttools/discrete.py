@@ -39,18 +39,28 @@ from .markov import MarkovChainError
 
 
 def validate_transition_matrix(P, atol: float = 1e-9) -> np.ndarray:
-    """Return ``P`` as a float array after checking stochasticity axioms."""
-    P = np.asarray(P, dtype=float)
+    """Return a sanitised float copy of ``P`` after checking stochasticity.
+
+    Tiny negative entries within ``atol`` are clipped to zero and rows are
+    renormalised to sum to one exactly (to floating-point rounding).
+    """
+    P = np.array(P, dtype=float, copy=True)
     if P.ndim != 2 or P.shape[0] != P.shape[1]:
         raise MarkovChainError("Transition matrix must be square.")
     if P.shape[0] == 0:
         raise MarkovChainError("Transition matrix must be non-empty.")
+    if not np.all(np.isfinite(P)):
+        raise MarkovChainError("Transition probabilities must be finite.")
     if np.any(P < -atol):
         raise MarkovChainError("Transition probabilities must be non-negative.")
     row_sums = P.sum(axis=1)
     if not np.allclose(row_sums, 1.0, atol=1e-7 * max(1.0, np.max(np.abs(P)))):
         raise MarkovChainError("Rows of a transition matrix must sum to one.")
-    return P
+    P[P < 0.0] = 0.0
+    rs = P.sum(axis=1, keepdims=True)
+    if np.any(rs <= 0.0):  # pragma: no cover - defensive
+        raise MarkovChainError("Transition matrix has an empty row.")
+    return P / rs
 
 
 def dtmc_stationary(P, tol: float = 1e-9) -> np.ndarray:
@@ -273,8 +283,9 @@ def dtmc_check_tur(
     """Convenience checker for the discrete-time TUR.
 
     ``ratio`` refers to the valid embedded-CTMC bound
-    ``sigma (Var_rate + j^2) / j^2 >= 2``; ``naive_ratio`` is the per-step
-    product ``sigma Var_rate / j^2`` which may dip slightly below 2.
+    ``sigma (Var_rate + j^2) / j^2 >= 2`` for transition currents (increment
+    matrices with zero diagonal, ``d[i, i] = 0``); ``naive_ratio`` is the
+    per-step product ``sigma Var_rate / j^2`` which may dip slightly below 2.
     """
     q = dtmc_tur_ratio(sigma, mean_rate, variance_rate)
     return {

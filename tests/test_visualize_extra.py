@@ -56,3 +56,31 @@ def test_local_mpemba_and_wtd_plots_smoke(tmp_path):
     plt.close(fig)
     assert (tmp_path / "local.png").exists()
     assert (tmp_path / "wtd.png").exists()
+
+
+def test_visualization_single_state_and_large_deviations_axes():
+    from sttools import (
+        plot_large_deviations,
+        plot_network,
+        plot_probabilities,
+        plot_relaxation,
+        plot_spectrum,
+    )
+
+    W = np.zeros((1, 1))
+    p = np.array([1.0])
+    for fn, args in [
+        (plot_probabilities, (W, p, p)),
+        (plot_relaxation, (W, p, p)),
+        (plot_spectrum, (W,)),
+        (plot_network, (W,)),
+    ]:
+        fig, ax = fn(*args)
+        plt.close(fig)
+    # plot_large_deviations accepts an explicit axes array of length two.
+    W3 = np.array([[-2.0, 1.0, 1.0], [0.5, -1.5, 1.0], [0.3, 0.2, -0.5]])
+    d = current_increments(3, 0, 1)
+    fig, axes = plt.subplots(1, 2)
+    out_fig, out_axes = plot_large_deviations(W3, d, chi_max=3.0, n_chi=31, ax=np.array(axes))
+    assert out_fig is fig and len(out_axes) == 2
+    plt.close(fig)
