@@ -355,3 +355,26 @@
   semi-Markov phase-type formula and rho -> 0 limit are not yet formalised.
 - Timing: start 2026-12-19T23:00:59+03:00, finish 2026-12-19T23:15:13+03:00
   = 14 min 14 s (854 s).
+
+## 2026-12-19 - 1.3.0: L3 semi-Markov exact rate for fully observed CTMC
+
+- Added `lean_l2/LeanL2/SemiMarkovFull.lean` (namespace BlindL3):
+  exitRate, ctmcActivity, edgeStationary, expKernel (exponential waiting-time
+  kernel), semiMarkovRateFull; lemmas exitRate_pos, ctmcActivity_pos,
+  edgeStationary_* , W_self_eq_neg_exitRate, kernel_ratio_const,
+  integral_expKernel, semiMarkov_integral_eq, sigmaCTMC_eq_sum_erase; main theorem
+  `semiMarkovRateFull_eq_sigma`:
+  the fully observed CTMC semi-Markov relative-entropy rate computed from
+  exponential kernels and Lebesgue integrals equals sigmaCTMC pi W.
+  Assumptions: Nontrivial finite S, pi>0, generator row sums 0, pi stationary,
+  strictly positive off-diagonal W.
+- This is the fully observed continuous-time case of Theorem 1 formalised in
+  Lean L3 with Real.exp / Real.log / set integrals.
+- Updated LeanL2.lean, Axioms.lean (26 declarations, all standard axioms),
+  README, lean_l2/README, docs/THEOREM_STATUS.md, tests/test_lean_l2.py,
+  scripts/verify_all.py.
+- Full verification: 197 tests, ruff clean, pip check clean, L1 compiled,
+  L2/L3 build ok, 26 axiom lines standard, no sorry/admit; canonical/hero values OK.
+- Version 1.3.0.
+- Remaining L3 gaps: non-singleton hidden block phase-type kernels
+  v exp(Q_D t) r and rho -> 0 visibility limit; DPI/path bound on sparse support.

@@ -174,7 +174,7 @@ def check_lean() -> dict:
     report["lean_l3_names_present"] = all(
         name in (out + err)
         for name in ["sigmaCTMC_uniform", "sigmaCTMC_nonneg", "integral_exp_kl",
-                     "observed_skeleton_kl_le_CTMC"]
+                     "observed_skeleton_kl_le_CTMC", "semiMarkovRateFull_eq_sigma"]
     )
     return report
 

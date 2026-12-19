@@ -3,6 +3,7 @@ module
 public import LeanL2.HMMPath
 public import LeanL2.BlindCycle
 public import LeanL2.CTMCIntegral
+public import LeanL2.SemiMarkovFull
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -30,3 +31,7 @@ set_option linter.style.header false
 #print axioms BlindL3.integral_exp_kl
 #print axioms BlindL3.integral_exp_kl_nonneg
 #print axioms BlindL3.observed_skeleton_kl_le_CTMC
+#print axioms BlindL3.integral_expKernel
+#print axioms BlindL3.kernel_ratio_const
+#print axioms BlindL3.sigmaCTMC_eq_sum_erase
+#print axioms BlindL3.semiMarkovRateFull_eq_sigma

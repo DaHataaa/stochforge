@@ -18,6 +18,7 @@ def test_lean_l2_sources_present_and_no_sorry():
     assert (PROJECT / "LeanL2" / "BlindCycle.lean").exists()
     assert (PROJECT / "LeanL2" / "CTMC.lean").exists()
     assert (PROJECT / "LeanL2" / "CTMCIntegral.lean").exists()
+    assert (PROJECT / "LeanL2" / "SemiMarkovFull.lean").exists()
     for path in [
         PROJECT / "LeanL2" / "FiniteKL.lean",
         PROJECT / "LeanL2" / "HMMStep.lean",
@@ -25,6 +26,7 @@ def test_lean_l2_sources_present_and_no_sorry():
         PROJECT / "LeanL2" / "BlindCycle.lean",
         PROJECT / "LeanL2" / "CTMC.lean",
         PROJECT / "LeanL2" / "CTMCIntegral.lean",
+        PROJECT / "LeanL2" / "SemiMarkovFull.lean",
     ]:
         text = path.read_text(encoding="utf-8")
         assert "sorry" not in text and "admit" not in text

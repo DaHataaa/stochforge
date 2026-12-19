@@ -28,6 +28,7 @@ All declarations are in namespace `BlindL2`:
 | `LeanL2/CTMC.lean` (L3) | `reverseP_uniformP`, `sigmaCTMC_uniform`, `sigmaCTMC_nonneg`, `sigmaCTMC_nonneg_support` | time reversal commutes with uniformization; `sigmaCTMC π W = λ * sigmaDTMC π (uniformP W λ)`; continuous-time second law `0 ≤ sigmaCTMC` for full support and for sparse symmetric support (including canonical blind-cycle for `rho>0`) |
 | `LeanL2/CTMCIntegral.lean` (L3) | `integral_exp_density`, `integral_exp_density_mul_time`, `integral_exp_kl`, `integral_exp_kl_nonneg` | Mathlib integral calculus: `∫_{t>0} q e^{-qt} dt = 1`, `∫ q e^{-qt} t dt = 1/q`, exponential KL integral `log(q/q') + q'/q - 1 ≥ 0` |
 | `LeanL2/CTMCIntegral.lean` (L3) | `observed_skeleton_kl_le_CTMC` | uniformization corollary: `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC π W` for every horizon `N` |
+| `LeanL2/SemiMarkovFull.lean` (L3) | `expKernel`, `edgeStationary`, `semiMarkovRateFull`, `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | exact semi-Markov rate for a **fully observed** CTMC via exponential kernels and Mathlib integrals: `R_semiMarkov = sigmaCTMC π W` |
 
 Assumptions for the hidden-Markov theorem: finite state spaces `S`, `O`;
 `π i > 0`, `∑ i, π i = 1`; `P i j > 0`, `∀ i, ∑ j, P i j = 1`;
@@ -57,15 +58,20 @@ inequality, the finite-horizon hidden Markov observed-path KL bound
 real-parameter algebra of the canonical blind-cycle unidirectional model
 (`pi`, balances, `A_hidden`, `A_obs`, `kappa in [3/4,1]`).
 
-L3 (started in `CTMC.lean` / `CTMCIntegral.lean`) adds continuous-time
-thermodynamics: time-reversed generator, uniformization `P = I + W/λ`,
-`sigmaCTMC = λ * sigmaDTMC`, the continuous-time second law
-`0 ≤ sigmaCTMC`, exact exponential waiting-time integrals and the
-exponential KL integral `log(q/q') + q'/q - 1`, plus the uniformization
-corollary `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC`.
+L3 (`CTMC.lean`, `CTMCIntegral.lean`, `SemiMarkovFull.lean`) adds
+continuous-time thermodynamics: time-reversed generator, uniformization
+`P = I + W/λ`, `sigmaCTMC = λ * sigmaDTMC`, continuous-time second law
+`0 ≤ sigmaCTMC` (full and sparse symmetric support), exact exponential
+waiting-time integrals, exponential KL integral
+`log(q/q') + q'/q - 1`, uniformization corollary
+`λ * KL_obs(skeleton path) ≤ N * sigmaCTMC`, and the exact semi-Markov rate
+for a fully observed CTMC:
+`semiMarkovRateFull_eq_sigma : semiMarkovRateFull π W = sigmaCTMC π W`,
+proved via `expKernel W b c t = W b c exp(-q_b t)`, edge stationary weights
+and Lebesgue integrals.
 
-Not yet formalised: a full continuous-time path-space measure with
-semi-Markov phase-type kernels, the exact semi-Markov KL rate integral for
-hidden blocks, and the `rho -> 0` visibility limit (`Theorem 2` of the
-article); L1 (`../lean/BlindCertificate.lean`) covers the rational algebra
-and TUR inequalities of the canonical blind-cycle instance.
+Not yet formalised: a full continuous-time path-space measure with hidden
+phase-type kernels (`v exp(Q_D t) r`), the exact semi-Markov KL rate integral
+for non-singleton hidden blocks, and the `rho -> 0` visibility limit
+(`Theorem 2` of the article); L1 (`../lean/BlindCertificate.lean`) covers the
+rational algebra and TUR inequalities of the canonical blind-cycle instance.
