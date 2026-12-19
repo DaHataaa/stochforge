@@ -92,6 +92,14 @@ R_obs = (1/m) sum_e rho_e sum_f ∫ psi_{e,f} ln(psi_{e,f}/psi^R_{e,f}) dt
     `3/4 <= kappa <= 1`.
   - `no sorry/admit`; `LeanL2.Axioms` показывает только стандартные аксиомы
     `[propext, Classical.choice, Quot.sound]`.
+- **L3 (начат, Lean 4 + Mathlib)** — `lean_l2/LeanL2/CTMC.lean`,
+  `CTMCIntegral.lean`: обращённый генератор и униформизация `P = I + W/λ`;
+  `sigmaCTMC π W = λ * sigmaDTMC π (uniformP W λ)`; непрерывное второе начало
+  `0 ≤ sigmaCTMC`; интегралы экспоненциальных времён ожидания и точный
+  exponential KL-интеграл `log(q/q') + q'/q - 1 ≥ 0`; униформизационное
+  следствие `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC`. Полная
+  непрерывновременная semi-Markov формула и предел `rho -> 0` ещё не
+  формализованы.
 
 ### 4. Эмпирическая кампания и fair baseline
 
@@ -113,9 +121,11 @@ R_obs = (1/m) sum_e rho_e sum_f ∫ psi_{e,f} ln(psi_{e,f}/psi^R_{e,f}) dt
 - **Slow-trap scaling** (`B_link ~ g + g^2 W_active/e`) выведен в приближении
   возобновления и подтверждён точными вычислениями, но не входит в Lean- или
   статью-доказательство Теоремы 2.
-- **Lean L2 пока дискретный и конечногогоризонтный.** Непрерывновременная
-  semi-Markov формула и предел `rho -> 0` в Lean не формализованы; Lean L1
-  покрывает только рациональный экземпляр и TUR-часть.
+- **Lean L3 только начат.** Униформизация, `sigmaCTMC = λ sigmaDTMC`, второе
+  начало, экспоненциальные интегралы и skeleton-следствие формализованы;
+  полная непрерывновременная semi-Markov формула, фазовые ядра и предел
+  `rho -> 0` ещё не формализованы; Lean L1 покрывает только рациональный
+  экземпляр и TUR-часть.
 - **Числа героев** — детерминированная квадратура semi-Markov, а не Lean L2
   сертификат; ошибка квадратуры контролируется, но формально не доказана.
 - **Адаптивный отбор героев** остаётся selection bias; для фиксированной сети
@@ -143,7 +153,8 @@ R_obs = (1/m) sum_e rho_e sum_f ∫ psi_{e,f} ln(psi_{e,f}/psi^R_{e,f}) dt
 - **Визуализация:** matplotlib-панели и интерактивные Plotly HTML.
 - **Исследовательские кампании:** адаптивные CT/DTMC-кампании, fair MTUR-аудит,
   фазовые диаграммы, высокоточные проверки.
-- **Формальная верификация:** Lean L1 (`lean/`) и Lean L2 + Mathlib (`lean_l2/`).
+- **Формальная верификация:** Lean L1 (`lean/`), Lean L2 + Mathlib и
+  начатый L3 (`lean_l2/`).
 
 ### Ключевые модули
 
@@ -218,12 +229,13 @@ toolchain недоступен.
 | `docs/RESEARCH_LOG.md` | журнал исследований, решения, тайминги, ограничения |
 | `paper/` | материалы статьи: `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md`, `README.md` |
 | `lean/` | Lean L1 сертификат (без Mathlib) |
-| `lean_l2/` | Lean L2 + Mathlib формализация и `README.md` |
+| `lean_l2/` | Lean L2 + Mathlib и L3-начало (CTMC/uniformization/integrals), `README.md` |
 
 ---
 
 ## Статус
 
-Версия `1.1.0`; материалы статьи — `paper/` (draft v0.1); Lean L1 и L2
-проверены локально. Тесты: `197 passed` (Lean-часть — при установленном
-toolchain). История решений и тайминги — в `docs/RESEARCH_LOG.md`.
+Версия `1.2.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и
+начатый L3 проверены локально. Тесты: `197 passed` (Lean-часть — при
+установленном toolchain; не запускать Lean-тесты параллельно с `lake build`).
+История решений и тайминги — в `docs/RESEARCH_LOG.md`.

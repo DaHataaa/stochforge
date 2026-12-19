@@ -22,6 +22,10 @@ All declarations are in namespace `BlindL2`:
 | `LeanL2/BlindCycle.lean` | `bc_den_pos`, `bc_pi_sum`, `bc_pi_balance_*` | unidirectional blind-cycle stationary weights: positivity, normalisation, exact flow balances for arbitrary positive real rates |
 | `LeanL2/BlindCycle.lean` | `bc_AHidden_eq_flux`, `bc_AObs_eq` | closed-form hidden/observed activities and `A_obs = A_hidden - pi3*c` |
 | `LeanL2/BlindCycle.lean` | `bc_kappa_formula`, `bc_kappa_bounds` | `kappa = A_obs/A_hidden = 3(a+b+e)/(3a+4b+3e)` and `3/4 ≤ kappa ≤ 1` for arbitrary positive real rates |
+| `LeanL2/CTMC.lean` (L3) | `reverseW`, `uniformP`, `uniformP_row_sum`, `uniformP_pos`, `uniformP_stationary` | time-reversed generator, uniformization skeleton `P = I + W/λ`, its stochasticity/positivity/stationarity |
+| `LeanL2/CTMC.lean` (L3) | `reverseP_uniformP`, `sigmaCTMC_uniform`, `sigmaCTMC_nonneg` | time reversal commutes with uniformization; `sigmaCTMC π W = λ * sigmaDTMC π (uniformP W λ)`; continuous-time second law `0 ≤ sigmaCTMC` |
+| `LeanL2/CTMCIntegral.lean` (L3) | `integral_exp_density`, `integral_exp_density_mul_time`, `integral_exp_kl`, `integral_exp_kl_nonneg` | Mathlib integral calculus: `∫_{t>0} q e^{-qt} dt = 1`, `∫ q e^{-qt} t dt = 1/q`, exponential KL integral `log(q/q') + q'/q - 1 ≥ 0` |
+| `LeanL2/CTMCIntegral.lean` (L3) | `observed_skeleton_kl_le_CTMC` | uniformization corollary: `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC π W` for every horizon `N` |
 
 Assumptions for the hidden-Markov theorem: finite state spaces `S`, `O`;
 `π i > 0`, `∑ i, π i = 1`; `P i j > 0`, `∀ i, ∑ j, P i j = 1`;
@@ -49,8 +53,17 @@ L2 formalises: finite Gibbs inequality, deterministic data-processing
 inequality, the finite-horizon hidden Markov observed-path KL bound
 `KL_obs(path) <= N * sigmaDTMC` for arbitrary horizon `N`, and the general
 real-parameter algebra of the canonical blind-cycle unidirectional model
-(`pi`, balances, `A_hidden`, `A_obs`, `kappa in [3/4,1]`). The continuous-time
-semi-Markov formula and the `rho -> 0` visibility limit (`Theorem 2` of the
-article) are not yet formalised; L1 (`../lean/BlindCertificate.lean`) covers
-the rational algebra and TUR inequalities of the canonical blind-cycle
-instance.
+(`pi`, balances, `A_hidden`, `A_obs`, `kappa in [3/4,1]`).
+
+L3 (started in `CTMC.lean` / `CTMCIntegral.lean`) adds continuous-time
+thermodynamics: time-reversed generator, uniformization `P = I + W/λ`,
+`sigmaCTMC = λ * sigmaDTMC`, the continuous-time second law
+`0 ≤ sigmaCTMC`, exact exponential waiting-time integrals and the
+exponential KL integral `log(q/q') + q'/q - 1`, plus the uniformization
+corollary `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC`.
+
+Not yet formalised: a full continuous-time path-space measure with
+semi-Markov phase-type kernels, the exact semi-Markov KL rate integral for
+hidden blocks, and the `rho -> 0` visibility limit (`Theorem 2` of the
+article); L1 (`../lean/BlindCertificate.lean`) covers the rational algebra
+and TUR inequalities of the canonical blind-cycle instance.

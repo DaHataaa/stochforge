@@ -2,8 +2,9 @@ module
 
 public import LeanL2.HMMPath
 public import LeanL2.BlindCycle
+public import LeanL2.CTMCIntegral
 
-/-! Axiom audit for the main L2 declarations. -/
+/-! Axiom audit for the main L2/L3 declarations. -/
 
 set_option linter.style.header false
 
@@ -17,3 +18,11 @@ set_option linter.style.header false
 #print axioms BlindL2.bc_AObs_eq
 #print axioms BlindL2.bc_kappa_formula
 #print axioms BlindL2.bc_kappa_bounds
+#print axioms BlindL3.reverseP_uniformP
+#print axioms BlindL3.sigmaCTMC_uniform
+#print axioms BlindL3.sigmaCTMC_nonneg
+#print axioms BlindL3.integral_exp_density
+#print axioms BlindL3.integral_exp_density_mul_time
+#print axioms BlindL3.integral_exp_kl
+#print axioms BlindL3.integral_exp_kl_nonneg
+#print axioms BlindL3.observed_skeleton_kl_le_CTMC

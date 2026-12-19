@@ -16,11 +16,15 @@ def test_lean_l2_sources_present_and_no_sorry():
     assert (PROJECT / "LeanL2" / "HMMStep.lean").exists()
     assert (PROJECT / "LeanL2" / "HMMPath.lean").exists()
     assert (PROJECT / "LeanL2" / "BlindCycle.lean").exists()
+    assert (PROJECT / "LeanL2" / "CTMC.lean").exists()
+    assert (PROJECT / "LeanL2" / "CTMCIntegral.lean").exists()
     for path in [
         PROJECT / "LeanL2" / "FiniteKL.lean",
         PROJECT / "LeanL2" / "HMMStep.lean",
         PROJECT / "LeanL2" / "HMMPath.lean",
         PROJECT / "LeanL2" / "BlindCycle.lean",
+        PROJECT / "LeanL2" / "CTMC.lean",
+        PROJECT / "LeanL2" / "CTMCIntegral.lean",
     ]:
         text = path.read_text(encoding="utf-8")
         assert "sorry" not in text and "admit" not in text

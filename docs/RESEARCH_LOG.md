@@ -292,3 +292,37 @@
 - Timing: start 2026-12-19T22:17:35+03:00, local finish 2026-12-19T22:46:22+03:00
   = 28 min 47 s (1727 s); machine: Mathlib cache download/decompress + first
   build ~2 min, Lean build 3.7 s, pytest 31.4 s, audit/fuzz ~1 min.
+
+## 2026-12-19 - 1.2.0: L3 start (continuous-time CTMC, uniformization, exponential KL integral)
+
+### Recheck before L3
+- Repo clean at 48d2ee8; pytest 197 passed; ruff clean.
+- Lean L2 replayed and axioms only [propext, Classical.choice, Quot.sound].
+
+### Added L3 modules (`lean_l2/LeanL2/`, namespace BlindL3)
+- `CTMC.lean`:
+  - reverseW (time-reversed generator), sigmaCTMC (entropy production rate),
+    uniformP (skeleton P = I + W/lambda);
+  - reverseW_self, reverseW_offdiag, uniformP_row_sum, uniformP_nonneg,
+    uniformP_pos, uniformP_stationary;
+  - reverseP_uniformP: time reversal commutes with uniformization;
+  - sigmaCTMC_uniform: sigmaCTMC pi W = lambda * sigmaDTMC pi (uniformP W lambda);
+  - sigmaCTMC_nonneg: continuous-time second law 0 <= sigmaCTMC (via Gibbs/DPI).
+- `CTMCIntegral.lean`:
+  - integral_exp_density: integral_{t>0} q exp(-q t) dt = 1;
+  - integrableOn_time_mul_exp, integral_time_mul_exp, integral_exp_density_mul_time:
+    integral q exp(-q t) t dt = 1/q (using Gamma integral);
+  - integral_exp_kl: integral q exp(-q t) log((q e^{-qt})/(q' e^{-q't})) dt
+    = log(q/q') + q'/q - 1;
+  - integral_exp_kl_nonneg: >= 0;
+  - observed_skeleton_kl_le_CTMC: lambda * KL_obs(skeleton path) <= N * sigmaCTMC.
+- Updated LeanL2.lean, LeanL2/Axioms.lean (all new theorems standard axioms only),
+  README.md main/lean_l2 README, tests/test_lean_l2.py source checks.
+- Build LeanL2.Axioms ~3.7 s after cache; 197 tests passed (run pytest alone;
+  running pytest Lean tests in parallel with lake build can contend on elan/lock
+  and time out - not a code bug).
+- Version bumped to 1.2.0; timing: start 2026-12-19T22:48:02+03:00, finish
+  2026-12-19T23:00:51+03:00 = 12 min 49 s (769 s).
+- Honest boundary: L3 is started, not complete: full continuous-time path-space
+  measure / hidden semi-Markov phase-type rate integral and rho -> 0 visibility
+  limit are not yet formalised.
