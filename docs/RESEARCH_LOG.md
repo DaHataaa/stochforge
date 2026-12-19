@@ -230,3 +230,23 @@
   2026-12-19T22:17:02+03:00 = 16 min 44 s (1004 s). Machine compute:
   analytical_blind_model.py 3.2 s, Lean compile 1.2 s, full pytest 23.8 s.
 - Version 1.0.0 committed/pushed to GitHub and release v1.0.0 created after this log entry.
+
+## 2026-12-19 - paper materials v0.1 (started 22:17:35 +03:00)
+
+- Added `paper/`: `blind_cycle.md` (full Russian article draft with proofs),
+  `blind_cycle.tex` (LaTeX version, not compiled locally: no TeX toolchain),
+  `one_pager.md`, `README.md`, `figures/phase_diagram.png`.
+- Content: Theorem 1 (exact semi-Markov observed KL rate, proof in Appendix A),
+  Theorem 2 (`R_obs/sigma -> kappa = 3(a+b+e)/(3a+4b+3e)` as rho->0 for a>0,
+  proof + persistent-edge kernel table in Appendix B), Proposition 2.1
+  (degenerate a=0 limit 1), Lemma 3.1 (sigma = ln(1/rho) F_net), slow-trap
+  mechanism section clearly marked as renewal asymptotics (not part of Theorem 2),
+  exact hero values 97.572% and 99.882% sigma, Lean L1 certificate summary,
+  limitations and next steps (campaign classification, noisy channels, Lean L2,
+  preregistered validation).
+- Honest boundary: exact semi-Markov integral for heroes is deterministic
+  numerical quadrature, not Lean L2; Lean L1 covers rational algebra/TUR only;
+  LaTeX source not compiled in this environment.
+- Local finish 22:23:14 +03:00; elapsed 5 min 39 s (339 s). No push/release yet
+  at time of writing (paper materials commit staged locally; push only for big
+  milestones per user request).
