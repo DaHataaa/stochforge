@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sttools"
-version = "0.4.1"
+version = "0.4.2"
 description = "Tools for stochastic thermodynamics: TUR/MTUR, Mpemba effect, Markov networks, spin chains, WTD bounds"
 requires-python = ">=3.10"
 dependencies = [

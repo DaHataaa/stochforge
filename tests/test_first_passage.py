@@ -46,6 +46,8 @@ def test_two_state_exponential_first_passage_moments():
     assert st["cv"] == pytest.approx(1.0, rel=1e-12)
     moms = first_passage_moments(W, [1], order=3)
     assert moms.shape == (4, 2)
+    # row 0 is the zeroth raw moment: 1 on transient states, 0 on target states
+    assert np.allclose(moms[0], [1.0, 0.0])
     assert moms[3, 0] == pytest.approx(6.0 / a**3, rel=1e-10)
 
 

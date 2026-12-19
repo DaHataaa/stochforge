@@ -134,7 +134,6 @@ def test_best_current_combination_is_optimal():
     lt = long_time_current_covariance(W, currents)
     mean, cov = lt["mean_rate"], lt["covariance_rate"]
     best = best_current_combination(mean, cov)
-    w = best["weights"]
     assert best["precision"] == pytest.approx(mtur_precision(mean, cov), rel=1e-9)
     assert best["precision"] == pytest.approx(best["mean"] ** 2 / best["variance"], rel=1e-8)
     assert best["sigma_bound"] == pytest.approx(mtur_sigma_bound(mean, cov), rel=1e-9)

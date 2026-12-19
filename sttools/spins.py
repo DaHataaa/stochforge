@@ -37,7 +37,6 @@ import scipy.sparse as sp
 from scipy.optimize import brentq
 from scipy.sparse.linalg import eigsh, expm_multiply
 
-from .markov import validate_generator
 from .networks import gibbs_distribution
 
 
@@ -367,7 +366,6 @@ def analyze_local_mpemba(
     k_eff = int(min(max(int(k_modes), 2), max(1, M_states - 1))) if M_states > 2 else 2
     modes = sparse_spectral_modes(W, pi=pi, k=k_eff)
     ev = modes.eigenvalues
-    u = modes.eigenvectors
     o_k = modes.observable_overlaps(obs)
     # Overlaps that vanish by symmetry are numerically ~1e-15; zero them so
     # that their slow exponential tails cannot masquerade as a late crossing.

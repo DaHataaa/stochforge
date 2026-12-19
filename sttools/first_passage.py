@@ -18,7 +18,7 @@ large current threshold: ``Var(T) / <T>^2 >= 2 / (<T> sigma)``, i.e.
 
 from __future__ import annotations
 
-from typing import Optional, Union
+from typing import Optional
 
 import numpy as np
 from scipy.linalg import expm
@@ -70,6 +70,7 @@ def first_passage_moments(W, target, order: int = 2) -> np.ndarray:
     moments = np.zeros((order + 1, n), dtype=float)
     if U.size == 0:
         return moments
+    moments[0, U] = 1.0  # tau^0 = 1 on transient states, 0 on target states
     prev = np.ones(U.size, dtype=float)
     for k in range(1, order + 1):
         cur = _solve_transient(Q, -k * prev)

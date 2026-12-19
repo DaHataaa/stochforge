@@ -122,7 +122,6 @@ def test_local_mpemba_antiferromagnetic_chain():
     obs = r["observable_values"]
     eq = r["observable_equilibrium"]
     before = t * 0.9
-    after = t * 1.1
     d_before = abs(float(expm_multiply(W.T * before, p_hot) @ obs) - eq)
     r_cold = analyze_local_mpemba(
         4, 1.0, 3.505, 1.425, J=-1.0, h=0.2, periodic=False,

@@ -1,6 +1,5 @@
 """Independent verification tests for the core 0.3.x engines."""
 
-import os
 import warnings
 
 import mpmath as mp
@@ -297,7 +296,7 @@ def test_rate_function_against_direct_supremum():
     I = rate_function(W, d, js, chi_max=10.0)
     chis = np.linspace(-10.0, 10.0, 4001)
     lams = np.array([scgf(W, d, float(c)) for c in chis])
-    for j, val in zip(js, I):
+    for j, val in zip(js, I, strict=True):
         best = float(np.max(chis * j - lams))
         assert val == pytest.approx(max(best, 0.0), abs=2e-3)
     assert I[2] == pytest.approx(0.0, abs=1e-5)
@@ -360,7 +359,7 @@ def test_stationary_native_matches_python_on_varied_scales(monkeypatch):
     if not native_mod.available():
         pytest.skip("native library unavailable")
     rng = np.random.default_rng(23)
-    for trial in range(15):
+    for _ in range(15):
         n = int(rng.integers(2, 9))
         scale = 10.0 ** rng.uniform(-5, 5)
         W = (rng.random((n, n)) + 0.05) * scale

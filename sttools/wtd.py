@@ -105,7 +105,6 @@ def wtd_bound(
     densities are included as well.
     """
     W = validate_generator(W)
-    n = W.shape[0]
     if not np.isfinite(tail_factor) or tail_factor <= 0.0:
         raise ValueError("tail_factor must be finite and positive.")
     if int(n_grid) < 2:
