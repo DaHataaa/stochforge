@@ -378,3 +378,27 @@
 - Version 1.3.0.
 - Remaining L3 gaps: non-singleton hidden block phase-type kernels
   v exp(Q_D t) r and rho -> 0 visibility limit; DPI/path bound on sparse support.
+
+## 2026-12-20 - 1.4.0: sparse symmetric support closure for DPI/path bound/skeleton bound
+
+- Added L2 sparse-support results in `FiniteKL.lean` / `HMMPath.lean`:
+  - `klDiv_push_le_support`;
+  - `reverseP_nonneg`, `reverseP_pos_of_ne`,
+    `pathWeight_reverse_pos_of_ne_zero`;
+  - `pathWeight_klDiv_eq_support`;
+  - `observed_path_kl_le_sigma_support`:
+    finite-horizon observed-path KL <= N * sigmaDTMC for P >= 0, row-stochastic,
+    symmetric support (P_ij != 0 -> P_ji != 0).
+- Added L3 sparse-support skeleton corollary:
+  - `observed_skeleton_kl_le_CTMC_support`: lambda * KL_obs(skeleton path) <=
+    N * sigmaCTMC for W_ij >= 0, symmetric support, -lambda <= W_ii.
+  Together with `sigmaCTMC_nonneg_support` this covers the sparse canonical
+  blind-cycle model (rho > 0) for second law, DPI, path bound and skeleton bound.
+- Axioms audit: 30 declarations, only [propext, Classical.choice, Quot.sound];
+  no sorry/admit in 9 Lean files.
+- Full verification: 27 Python modules, 197 tests passed, ruff/pip clean,
+  Lean L1 compiled, Lean L2/L3 build ok, canonical/hero exact values OK.
+- Updated Axioms.lean, README, lean_l2/README, docs/THEOREM_STATUS.md,
+  tests/test_lean_l2.py, scripts/verify_all.py. Version 1.4.0.
+- Remaining L3 gaps (honest): hidden non-singleton phase-type kernels
+  v exp(Q_D t) r and exact hidden R_obs; rho -> 0 visibility limit.

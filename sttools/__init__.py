@@ -428,4 +428,4 @@ __all__ = [
     "symbolic_unidirectional_formulas",
 ]
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"

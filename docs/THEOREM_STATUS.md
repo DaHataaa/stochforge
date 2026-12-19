@@ -1,7 +1,8 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-Дата: 2026-12-19. Версия кода: `1.3.0`. Состояние: L3 semi-Markov
-full-observation iteration (коммит после `e6818a3`).
+Дата: 2026-12-20. Версия кода: `1.4.0`. Состояние: L3 semi-Markov
+full-observation iteration + полное закрытие разреженного носителя для DPI,
+path bound, второго начала и skeleton bound.
 Машиночитаемый отчёт последней полной проверки:
 `results/verification/summary.json` (скрипт `scripts/verify_all.py`).
 
@@ -32,7 +33,7 @@ full-observation iteration (коммит после `e6818a3`).
 | Lean L1 `lean/BlindCertificate.lean` | компилируется |
 | Lean L2/L3 `lake build LeanL2.Axioms` | успешно, ~3.7 с после кэша |
 | `sorry`/`admit` в 8 Lean-файлах | не найдено |
-| `#print axioms` | 26 деклараций, только `[propext, Classical.choice, Quot.sound]` |
+| `#print axioms` | 30 деклараций, только `[propext, Classical.choice, Quot.sound]` |
 | каноническая модель: `σ`, old MTUR/σ, exact `R_obs/σ`, `κ` | совпадают с эталоном до `1e-10` |
 | герои `352406173`, `1356991480`: `σ`, exact `R_obs/σ` | совпадают с эталоном до `1e-9` |
 | DPI для героев `R_obs ≤ σ` | выполнено |
@@ -73,7 +74,7 @@ full-observation iteration (коммит после `e6818a3`).
 | `gibbs_finset` | конечное `S`, `p i ≥ 0`, `q i > 0` на `S`, `∑ p = ∑ q` | `0 ≤ ∑_{i∈S} p_i log(p_i/q_i)` |
 | `klDiv_nonneg` | конечный тип, `p ≥ 0`, `q > 0`, равные суммы | `0 ≤ klDiv p q` |
 | `fiber_kl_le` | то же для слоя `g i = j` | пофиберное неравенство |
-| `klDiv_push_le` | конечные `α,β`, `p ≥ 0`, `q > 0`, равные суммы | `klDiv (push g p) (push g q) ≤ klDiv p q` (детерминированное DPI) |
+| `klDiv_push_le`, `klDiv_push_le_support` | конечные `α,β`, `p ≥ 0`, `q ≥ 0` (для support: `p≠0→q>0`), равные суммы | детерминированное DPI, включая разреженный носитель |
 | `gibbs_finset_support`, `klDiv_nonneg_support` | `q ≥ 0`, `p ≠ 0 → q > 0`, равные суммы | Gibbs/KL ≥0 при разреженном носителе `q` |
 
 #### `HMMStep.lean`
@@ -95,6 +96,7 @@ full-observation iteration (коммит после `e6818a3`).
 | `pathWeight_last_marginal` | строки `P`=1, `π` стационарна | суммарный вес путей с `x_N=i` равен `π_i` |
 | `pathWeight_klDiv_eq` | `π>0`, `P>0`, строки `P`=1, `π` стационарна | скрытая path-KL `D(πP^N ‖ π(P^R)^N) = N · sigmaDTMC π P` |
 | **`observed_path_kl_le_sigma`** | то же + конечный `O`, детерминированное `g:S→O` | **`KL(observed path ‖ reversed observed path) ≤ N · sigmaDTMC π P` для любого `N`** |
+| `pathWeight_klDiv_eq_support`, `observed_path_kl_le_sigma_support` | `P ≥ 0`, строки/стационарность, симметричный носитель `P_ij≠0→P_ji≠0` | те же равенство/оценка для разреженного носителя |
 
 #### `BlindCycle.lean`
 
@@ -129,15 +131,17 @@ full-observation iteration (коммит после `e6818a3`).
 | `integral_exp_kl` | `q,q'>0` | `∫_{t>0} q e^{−qt} log((q e^{−qt})/(q' e^{−q't})) dt = log(q/q') + q'/q − 1` |
 | `integral_exp_kl_nonneg` | `q,q'>0` | `0 ≤ log(q/q') + q'/q − 1` |
 | **`observed_skeleton_kl_le_CTMC`** | `π>0`, `∑π=1`, `λ>0`, строки/стационарность `W`, `W_ij>0` при `i≠j`, `−λ<W_ii`, детерминированное `g` | **`λ · KL(observed skeleton path ‖ reversed) ≤ N · sigmaCTMC π W`** |
+| **`observed_skeleton_kl_le_CTMC_support`** | `W_ij ≥ 0`, `W_ij≠0→W_ji≠0`, `−λ ≤ W_ii`, строки/стационарность | то же для разреженного симметричного носителя (включая каноническую blind-cycle модель) |
 | **`SemiMarkovFull.lean`** (L3) | `[Nontrivial S]`, `π>0`, строки/стационарность `W`, `W_ij>0` при `i≠j` | определён полный semi-Markov rate `semiMarkovRateFull π W` через `expKernel W b c t = W_bc exp(-q_b t)`, `edgeStationary`, `∫_{t>0} ψ log(ψ/ψ^R) dt` |
 | `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | то же | **`R_semiMarkov(fully observed CTMC) = sigmaCTMC π W`** — полностью наблюдаемый непрерывновременной случай Теоремы 1, с реальными `Real.exp/log` и интегралами Лебега |
 
-Граница L3: `sigmaCTMC_nonneg_support` покрывает разреженный симметричный
-носитель (включая каноническую blind-cycle модель), но `sigmaCTMC_nonneg`
-(строгий вариант), `observed_path_kl_le_sigma`-обобщение и
-`observed_skeleton_kl_le_CTMC`/`semiMarkovRateFull_eq_sigma` сформулированы
-для строго положительной внедиагонали. Полная скрытая semi-Markov формула с
-фазовым типом `v exp(Q_D t) r` и предел `rho -> 0` ещё не формализованы.
+Граница L3: разреженный симметричный носитель теперь покрыт в L2 DPI/path
+bound (`observed_path_kl_le_sigma_support`), в L3 second law
+(`sigmaCTMC_nonneg_support`) и в skeleton bound
+(`observed_skeleton_kl_le_CTMC_support`) — то есть каноническая blind-cycle
+модель покрыта этими тремя результатами. Полная скрытая semi-Markov формула с
+фазовым типом `v exp(Q_D t) r` и предел `rho -> 0` ещё не формализованы;
+`semiMarkovRateFull_eq_sigma` относится к полностью наблюдаемой CTMC.
 
 ---
 
@@ -180,11 +184,13 @@ full-observation iteration (коммит после `e6818a3`).
    - точная интегральная формула `R_obs` для скрытой CTMC (общий случай
      Теоремы 1);
    - предел `rho -> 0` и `R_obs/σ -> κ` (Теорема 2).
-2. **Разреженный носитель в L3.** Второе начало для разреженного
-   симметричного носителя уже доказано (`sigmaCTMC_nonneg_support`, применимо
-   к канонической blind-cycle модели при `rho>0`); `observed_skeleton_kl_le_CTMC`
-   и L2 `observed_path_kl_le_sigma` всё ещё требуют строго положительных
-   `P`/`W`. Нужно обобщение DPI/path-оценки на разреженный носитель.
+2. **Разреженный носитель закрыт для основных оценок.** Доказаны
+   `klDiv_push_le_support`, `pathWeight_klDiv_eq_support`,
+   `observed_path_kl_le_sigma_support`, `sigmaDTMC_nonneg_support`,
+   `sigmaCTMC_nonneg_support`, `observed_skeleton_kl_le_CTMC_support`.
+   Остаётся строго положительный вариант `semiMarkovRateFull_eq_sigma`
+   (полностью наблюдаемая CTMC; для разреженного полного наблюдения тривиально
+   достаточно рассматривать носитель, но формально не обобщено).
 3. **Теорема 1/2 не в Lean.** Доказательства в статье не прошли машинную
    проверку; Lean L2/L3 покрывают дискретную информационную часть и
    непрерывновременную униформизацию/интегралы, но не всю статью.
@@ -200,10 +206,10 @@ full-observation iteration (коммит после `e6818a3`).
 
 ## 6. Ближайшие итерации (по приоритету)
 
-1. **L3: обобщить DPI/path-оценку на разреженный носитель** (`P ≥ 0`,
-   симметричный носитель) — тогда `observed_path_kl_le_sigma` и
-   `observed_skeleton_kl_le_CTMC` применятся к канонической blind-cycle модели
-   (второе начало для неё уже покрыто `sigmaCTMC_nonneg_support`).
+1. **L3: скрытые блоки фазового типа.** Формализовать 2×2 ядро
+   `v exp(Q_D t) r` для блока `D={3,4}` (экспоненциальная смесь через
+   собственные значения/задачу Коши) и вывести точную `R_obs` для
+   канонической blind-cycle модели; затем предел `rho -> 0`.
 2. **L3: расширить semi-Markov на скрытые блоки.** Одноэлементный случай уже
    formalised (`semiMarkovRateFull_eq_sigma`); далее — 2×2 фазовый тип
    `exp(Q_D t)` и точная `R_obs` для канонической мотивы; затем предел

@@ -207,6 +207,62 @@ theorem observed_skeleton_kl_le_CTMC {O : Type*} [Fintype O] [DecidableEq O]
     _ = (N : ℝ) * (lam * BlindL2.sigmaDTMC π (uniformP W lam)) := by ring
     _ = (N : ℝ) * sigmaCTMC π W := by rw [← hsig]
 
+/-- **L3 uniformization corollary for sparse symmetric support**:
+`λ * KL_obs(skeleton path) ≤ N * sigmaCTMC π W` for nonnegative off-diagonal
+`W` with symmetric support (e.g. canonical blind-cycle model for `rho>0`). -/
+theorem observed_skeleton_kl_le_CTMC_support {O : Type*} [Fintype O] [DecidableEq O]
+    (π : S → ℝ) (W : S → S → ℝ) (lam : ℝ) (g : S → O)
+    (hπ : ∀ i, 0 < π i)
+    (hπsum : ∑ i, π i = 1)
+    (hlam : 0 < lam)
+    (hWrow : ∀ i, ∑ j, W i j = 0)
+    (hWstat : ∀ j, ∑ i, π i * W i j = 0)
+    (hWoff0 : ∀ i j, i ≠ j → 0 ≤ W i j)
+    (hWdiag : ∀ i, -lam ≤ W i i)
+    (hWsupp : ∀ i j, i ≠ j → W i j ≠ 0 → W j i ≠ 0)
+    (N : ℕ) :
+    lam * BlindL2.klDiv
+            (BlindL2.push (BlindL2.pathObs g N) (BlindL2.pathWeight π (uniformP W lam) N))
+            (BlindL2.push (BlindL2.pathObs g N)
+              (BlindL2.pathWeight π
+                (BlindL2.reverseP π (uniformP W lam)) N))
+      ≤ (N : ℝ) * sigmaCTMC π W := by
+  classical
+  have hP0 : ∀ i j, 0 ≤ uniformP W lam i j :=
+    uniformP_nonneg W lam hlam hWoff0 hWdiag
+  have hProw : ∀ i, ∑ j, uniformP W lam i j = 1 :=
+    fun i => uniformP_row_sum W lam hWrow hlam.ne' i
+  have hPstat : ∀ j, ∑ i, π i * uniformP W lam i j = π j :=
+    fun j => uniformP_stationary π W lam hWrow hlam.ne' hWstat j
+  have hPsupp : ∀ i j, uniformP W lam i j ≠ 0 → uniformP W lam j i ≠ 0 := by
+    intro i j hij
+    by_cases hEq : i = j
+    · subst j; exact hij
+    · have hji : j ≠ i := fun h => hEq h.symm
+      have hWij : W i j ≠ 0 := by
+        intro h
+        apply hij
+        unfold uniformP
+        simp [hEq, h]
+      have hWji : W j i ≠ 0 := hWsupp i j hEq hWij
+      unfold uniformP
+      simp only [hji, if_false, zero_add]
+      exact div_ne_zero hWji hlam.ne'
+  have hL2 := BlindL2.observed_path_kl_le_sigma_support π (uniformP W lam) g
+    hπ hπsum hP0 hPsupp hProw hPstat N
+  have hsig : sigmaCTMC π W = lam * BlindL2.sigmaDTMC π (uniformP W lam) :=
+    sigmaCTMC_uniform π W lam hπ hlam hWrow hWstat hWsupp
+  calc
+    lam * BlindL2.klDiv
+            (BlindL2.push (BlindL2.pathObs g N) (BlindL2.pathWeight π (uniformP W lam) N))
+            (BlindL2.push (BlindL2.pathObs g N)
+              (BlindL2.pathWeight π
+                (BlindL2.reverseP π (uniformP W lam)) N))
+        ≤ lam * ((N : ℝ) * BlindL2.sigmaDTMC π (uniformP W lam)) :=
+          mul_le_mul_of_nonneg_left hL2 hlam.le
+    _ = (N : ℝ) * (lam * BlindL2.sigmaDTMC π (uniformP W lam)) := by ring
+    _ = (N : ℝ) * sigmaCTMC π W := by rw [← hsig]
+
 /-- Exponentials waiting-time KL is nonnegative (a special case of Gibbs). -/
 lemma integral_exp_kl_nonneg (q q' : ℝ) (hq : 0 < q) (hq' : 0 < q') :
     0 ≤ Real.log (q / q') + q' / q - 1 := by

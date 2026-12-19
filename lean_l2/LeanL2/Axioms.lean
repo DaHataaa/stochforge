@@ -14,8 +14,11 @@ set_option linter.style.header false
 #print axioms BlindL2.klDiv_nonneg_support
 #print axioms BlindL2.sigmaDTMC_nonneg_support
 #print axioms BlindL2.klDiv_push_le
+#print axioms BlindL2.klDiv_push_le_support
 #print axioms BlindL2.pathWeight_klDiv_eq
+#print axioms BlindL2.pathWeight_klDiv_eq_support
 #print axioms BlindL2.observed_path_kl_le_sigma
+#print axioms BlindL2.observed_path_kl_le_sigma_support
 #print axioms BlindL2.observed_pair_kl_le_sigma
 #print axioms BlindL2.reverseP_stationary
 #print axioms BlindL2.bc_pi_sum
@@ -31,6 +34,7 @@ set_option linter.style.header false
 #print axioms BlindL3.integral_exp_kl
 #print axioms BlindL3.integral_exp_kl_nonneg
 #print axioms BlindL3.observed_skeleton_kl_le_CTMC
+#print axioms BlindL3.observed_skeleton_kl_le_CTMC_support
 #print axioms BlindL3.integral_expKernel
 #print axioms BlindL3.kernel_ratio_const
 #print axioms BlindL3.sigmaCTMC_eq_sum_erase

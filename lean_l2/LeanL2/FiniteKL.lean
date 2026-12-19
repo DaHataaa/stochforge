@@ -266,4 +266,141 @@ theorem klDiv_push_le [DecidableEq β] (g : α → β) (p q : α → ℝ)
     simp [klDiv]
   simpa [klDiv, hfiber] using hle
 
+/-- Fiberwise logarithmic inequality with sparse support (`q ≥ 0`, positive on
+the support of `p`). -/
+lemma fiber_kl_le_support [DecidableEq β] (g : α → β) (p q : α → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hq0 : ∀ i, 0 ≤ q i)
+    (hqs : ∀ i, p i ≠ 0 → 0 < q i) (j : β) :
+    push g p j * Real.log (push g p j / push g q j) ≤
+      ∑ i ∈ (Finset.univ.filter (fun i => g i = j)), p i * Real.log (p i / q i) := by
+  classical
+  set S : Finset α := Finset.univ.filter (fun i => g i = j)
+  have hP : push g p j = ∑ i ∈ S, p i := push_apply g p j
+  have hQ : push g q j = ∑ i ∈ S, q i := push_apply g q j
+  rcases S.eq_empty_or_nonempty with hS | hS
+  · have hP0 : push g p j = 0 := by simpa [hS] using hP
+    have hQ0 : push g q j = 0 := by simpa [hS] using hQ
+    simp [hP0, hQ0, hS]
+  · by_cases hP0 : push g p j = 0
+    · have hPsum0 : ∑ i ∈ S, p i = 0 := by rw [← hP]; exact hP0
+      have hpzero : ∀ i ∈ S, p i = 0 :=
+        (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hp i)).mp hPsum0
+      have hRHS0 : ∑ i ∈ S, p i * Real.log (p i / q i) = 0 := by
+        apply Finset.sum_eq_zero
+        intro i hi
+        simp [hpzero i hi]
+      simp [hP0, hRHS0]
+    · have hPpos : 0 < push g p j :=
+        lt_of_le_of_ne (push_nonneg g p hp j) (Ne.symm hP0)
+      have hPne : push g p j ≠ 0 := hPpos.ne'
+      -- Qj > 0 because p is nonzero at some point of the fiber
+      have hQpos : 0 < push g q j := by
+        have hex : ∃ i ∈ S, 0 < p i := by
+          by_contra h
+          push_neg at h
+          have hsum0 : ∑ i ∈ S, p i = 0 :=
+            Finset.sum_eq_zero (fun i hi => le_antisymm (h i hi) (hp i))
+          apply hP0
+          rw [hP, hsum0]
+        obtain ⟨i, hi, hpi⟩ := hex
+        rw [hQ]
+        exact Finset.sum_pos' (fun k _ => hq0 k) ⟨i, hi, hqs i hpi.ne'⟩
+      have hQne : push g q j ≠ 0 := hQpos.ne'
+      have hcond_nonneg : ∀ i ∈ S, 0 ≤ p i / push g p j :=
+        fun i _ => div_nonneg (hp i) hPpos.le
+      have hcond_q_nonneg : ∀ i ∈ S, 0 ≤ q i / push g q j :=
+        fun i _ => div_nonneg (hq0 i) hQpos.le
+      have hcond_q_pos : ∀ i ∈ S, p i / push g p j ≠ 0 → 0 < q i / push g q j := by
+        intro i hi hne
+        have hpne : p i ≠ 0 := by
+          intro h0; apply hne; simp [h0]
+        exact div_pos (hqs i hpne) hQpos
+      have hcond_sump : ∑ i ∈ S, p i / push g p j = 1 := by
+        rw [← Finset.sum_div, ← hP, div_self hPne]
+      have hcond_sumq : ∑ i ∈ S, q i / push g q j = 1 := by
+        rw [← Finset.sum_div, ← hQ, div_self hQne]
+      have hgibbs := gibbs_finset_support S (fun i => p i / push g p j)
+        (fun i => q i / push g q j) hcond_nonneg hcond_q_nonneg hcond_q_pos
+        (by rw [hcond_sump, hcond_sumq])
+      -- same gap identity as in fiber_kl_le (only positive p_i contribute)
+      have hgap_eq :
+          (∑ i ∈ S, p i * Real.log (p i / q i)) -
+              push g p j * Real.log (push g p j / push g q j) =
+            push g p j * ∑ i ∈ S,
+              (p i / push g p j) * Real.log
+                ((p i / push g p j) / (q i / push g q j)) := by
+        have hsplit : ∀ i ∈ S,
+            p i * Real.log (p i / q i) =
+              push g p j *
+                ((p i / push g p j) * Real.log
+                  ((p i / push g p j) / (q i / push g q j))) +
+              p i * Real.log (push g p j / push g q j) := by
+          intro i hi
+          by_cases hpi0 : p i = 0
+          · simp [hpi0]
+          · have hpi_pos : 0 < p i := lt_of_le_of_ne (hp i) (Ne.symm hpi0)
+            have hqi_pos : 0 < q i := hqs i hpi0
+            have hratio_pos : 0 < (p i / push g p j) / (q i / push g q j) :=
+              div_pos (div_pos hpi_pos hPpos) (div_pos hqi_pos hQpos)
+            have hPQ_pos : 0 < push g p j / push g q j := div_pos hPpos hQpos
+            have hmul_eq :
+                ((p i / push g p j) / (q i / push g q j)) *
+                    (push g p j / push g q j) = p i / q i := by
+              field_simp [hPne, hQne, hpi0, hqi_pos.ne']
+            have hlog := Real.log_mul hratio_pos.ne' hPQ_pos.ne'
+            rw [hmul_eq] at hlog
+            rw [hlog]
+            field_simp [hPne, hpi0]
+        have hsum_split : ∑ i ∈ S, p i * Real.log (p i / q i) =
+            ∑ i ∈ S,
+              (push g p j *
+                  ((p i / push g p j) * Real.log
+                    ((p i / push g p j) / (q i / push g q j))) +
+                p i * Real.log (push g p j / push g q j)) :=
+          Finset.sum_congr rfl hsplit
+        calc
+          (∑ i ∈ S, p i * Real.log (p i / q i)) -
+              push g p j * Real.log (push g p j / push g q j)
+              = (∑ i ∈ S,
+                  (push g p j *
+                      ((p i / push g p j) * Real.log
+                        ((p i / push g p j) / (q i / push g q j))) +
+                    p i * Real.log (push g p j / push g q j))) -
+                  push g p j * Real.log (push g p j / push g q j) := by
+                rw [hsum_split]
+          _ = ((∑ i ∈ S, push g p j *
+                  ((p i / push g p j) * Real.log
+                    ((p i / push g p j) / (q i / push g q j)))) +
+                (∑ i ∈ S, p i) * Real.log (push g p j / push g q j)) -
+                push g p j * Real.log (push g p j / push g q j) := by
+                rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
+          _ = push g p j * (∑ i ∈ S,
+                  (p i / push g p j) * Real.log
+                    ((p i / push g p j) / (q i / push g q j))) := by
+                rw [show (∑ i ∈ S, p i) = push g p j from hP.symm]
+                conv_rhs => rw [Finset.mul_sum]
+                ring
+      have hnonneg_scaled : 0 ≤ push g p j * ∑ i ∈ S,
+          (p i / push g p j) * Real.log
+            ((p i / push g p j) / (q i / push g q j)) :=
+        mul_nonneg (le_of_lt hPpos) hgibbs
+      linarith [hgap_eq, hnonneg_scaled]
+
+/-- Deterministic DPI with sparse supports (`q ≥ 0`, positive on support of `p`). -/
+theorem klDiv_push_le_support [DecidableEq β] (g : α → β) (p q : α → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hq0 : ∀ i, 0 ≤ q i)
+    (hqs : ∀ i, p i ≠ 0 → 0 < q i)
+    (hsum : ∑ i, p i = ∑ i, q i) :
+    klDiv (push g p) (push g q) ≤ klDiv p q := by
+  classical
+  have hle : ∑ j : β, push g p j * Real.log (push g p j / push g q j) ≤
+      ∑ j : β, ∑ i ∈ (Finset.univ.filter (fun i => g i = j)),
+        p i * Real.log (p i / q i) :=
+    Finset.sum_le_sum (fun j _ => fiber_kl_le_support g p q hp hq0 hqs j)
+  have hfiber : (∑ j : β, ∑ i ∈ (Finset.univ.filter (fun i => g i = j)),
+        p i * Real.log (p i / q i)) = klDiv p q := by
+    rw [Finset.sum_fiberwise]
+    simp [klDiv]
+  simpa [klDiv, hfiber] using hle
+
 end BlindL2
