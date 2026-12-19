@@ -1,0 +1,56 @@
+# Lean 4 / Mathlib formalisation L2
+
+Project pinned to Lean `v4.37.1` and Mathlib `v4.37.1` (see `lean-toolchain`,
+`lake-manifest.json`). `.lake/` is gitignored; Mathlib oleans are fetched with
+`lake exe cache get`.
+
+## What is formally proved
+
+All declarations are in namespace `BlindL2`:
+
+| file | declaration | statement |
+|---|---|---|
+| `LeanL2/FiniteKL.lean` | `gibbs_finset`, `klDiv_nonneg` | Gibbs inequality for finite sums: nonnegative `p`, strictly positive `q`, equal total mass ⇒ `∑ p log(p/q) ≥ 0` |
+| `LeanL2/FiniteKL.lean` | `klDiv_push_le` | deterministic data-processing inequality: `klDiv (push g p) (push g q) ≤ klDiv p q` |
+| `LeanL2/HMMStep.lean` | `pairWeight_klDiv_eq_sigma` | one-step hidden pair KL equals `sigmaDTMC π P = ∑ i j, π i P i j log(P i j / P^R i j)` |
+| `LeanL2/HMMStep.lean` | `observed_pair_kl_le_sigma` | one-step observed pair KL ≤ `sigmaDTMC π P` |
+| `LeanL2/HMMStep.lean` | `reverseP_stationary`, `reverseP_row_sum` | time-reversed transition `P^R i j = π j P j i / π i` is stochastic and has stationary `π` |
+| `LeanL2/HMMPath.lean` | `pathWeight_sum`, `pathWeight_reverse_sum` | forward/reverse path weights on `Fin (N+1) → S` sum to 1 |
+| `LeanL2/HMMPath.lean` | `pathWeight_last_marginal` | marginal of the final hidden state under the path law is `π` |
+| `LeanL2/HMMPath.lean` | `pathWeight_klDiv_eq` | hidden path KL = `N * sigmaDTMC π P` |
+| `LeanL2/HMMPath.lean` | **`observed_path_kl_le_sigma`** | **finite-horizon L2 theorem:** for any horizon `N`, `KL(observed path ‖ reversed observed path) ≤ N * sigmaDTMC π P` |
+| `LeanL2/BlindCycle.lean` | `bc_den_pos`, `bc_pi_sum`, `bc_pi_balance_*` | unidirectional blind-cycle stationary weights: positivity, normalisation, exact flow balances for arbitrary positive real rates |
+| `LeanL2/BlindCycle.lean` | `bc_AHidden_eq_flux`, `bc_AObs_eq` | closed-form hidden/observed activities and `A_obs = A_hidden - pi3*c` |
+| `LeanL2/BlindCycle.lean` | `bc_kappa_formula`, `bc_kappa_bounds` | `kappa = A_obs/A_hidden = 3(a+b+e)/(3a+4b+3e)` and `3/4 ≤ kappa ≤ 1` for arbitrary positive real rates |
+
+Assumptions for the hidden-Markov theorem: finite state spaces `S`, `O`;
+`π i > 0`, `∑ i, π i = 1`; `P i j > 0`, `∀ i, ∑ j, P i j = 1`;
+stationarity `∀ i, ∑ j, π j * P j i = π i`. The observation is deterministic
+`g : S → O` and is applied coordinatewise to paths.
+
+No `sorry`/`admit`; `LeanL2/Axioms.lean` prints only the standard axioms
+`[propext, Classical.choice, Quot.sound]` for all main theorems.
+
+## Reproduce
+
+```powershell
+cd D:\Prog\Science\lean_l2
+$env:ELAN_HOME = 'D:\Prog\Science\.tools\elan\home'
+& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' exe cache get
+& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build
+& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build LeanL2.Axioms
+```
+
+`lake build` takes about 4 seconds once the Mathlib cache is present.
+
+## Scope / honest boundary
+
+L2 formalises: finite Gibbs inequality, deterministic data-processing
+inequality, the finite-horizon hidden Markov observed-path KL bound
+`KL_obs(path) <= N * sigmaDTMC` for arbitrary horizon `N`, and the general
+real-parameter algebra of the canonical blind-cycle unidirectional model
+(`pi`, balances, `A_hidden`, `A_obs`, `kappa in [3/4,1]`). The continuous-time
+semi-Markov formula and the `rho -> 0` visibility limit (`Theorem 2` of the
+article) are not yet formalised; L1 (`../lean/BlindCertificate.lean`) covers
+the rational algebra and TUR inequalities of the canonical blind-cycle
+instance.

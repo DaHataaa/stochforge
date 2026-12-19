@@ -250,3 +250,45 @@
 - Local finish 22:23:14 +03:00; elapsed 5 min 39 s (339 s). No push/release yet
   at time of writing (paper materials commit staged locally; push only for big
   milestones per user request).
+
+## 2026-12-19 - 1.1.0: audit, README rewrite, Lean L2 (Mathlib) formalisation
+
+### Audit before changes
+- All 27 Python modules import; dependencies present: numpy 2.5.5, scipy 1.18.1,
+  sympy 1.14.0, mpmath 1.3.0, networkx 3.7, numba 0.68.1, matplotlib 3.11.2,
+  plotly 7.2.0, pytest 9.2.0, ziglang; stfast.dll present; pip check clean.
+- 195 existing tests passed; ruff F/E9/B clean.
+- Fuzzed semi-Markov rate against CTHMM Monte-Carlo on 8 random complete 5-state
+  chains with partition [0,0,1,2,3]: all DPI valid, exact vs MC z in [-1.6,1.3].
+- No functional bugs found in modules; only known quadrature roundoff warnings
+  for extreme rho (rho <= 1e-16) in semi-Markov quad, not affecting tests/results.
+- README fully rewritten per user request: discoveries/proofs first, weaknesses
+  second, then concise capabilities and quick start (removed 90KB historical log).
+
+### Lean L2 (lean_l2/, Lean 4.37.1 + Mathlib v4.37.1)
+- Installed Mathlib cache (9211 files) and created lake project `lean_l2`.
+- Files:
+  - `LeanL2/FiniteKL.lean`: finite klDiv, gibbs_finset, klDiv_nonneg,
+    klDiv_push_le (deterministic DPI), push_sum/positivity.
+  - `LeanL2/HMMStep.lean`: reverseP, pairWeight, sigmaDTMC, reverseP_stationary,
+    reverseP_row_sum, pairWeight_klDiv_eq_sigma, observed_pair_kl_le_sigma,
+    sigmaDTMC_nonneg.
+  - `LeanL2/HMMPath.lean`: pathEquiv/pathWeight on Fin(N+1)->S, pathWeight_sum,
+    pathWeight_reverse_sum, pathWeight_last_marginal, pathWeight_klDiv_eq,
+    observed_path_kl_le_sigma: for every horizon N,
+    klDiv(observed path || reversed observed path) <= N * sigmaDTMC.
+  - `LeanL2/BlindCycle.lean`: general real-parameter canonical blind-cycle
+    algebra: bc_den_pos, bc_weights_pos, bc_pi_sum, bc_pi_balance_A/C/D3/D4/B,
+    bc_AHidden_eq_flux, bc_AObs_eq, bc_kappa_formula, bc_kappa_bounds
+    ((3/4) <= bcKappa <= 1).
+  - `LeanL2/Axioms.lean`: #print axioms shows only [propext, Classical.choice,
+    Quot.sound] for all main theorems; no sorry/admit anywhere.
+- `lake build` ~4 s after cache; `lake build LeanL2.Axioms` passes.
+- Added `tests/test_lean_l2.py` (builds LeanL2.Axioms if toolchain exists) and
+  `lean_l2/README.md`; no root .lake committed (nested .gitignore).
+- Updated paper/blind_cycle.md, paper/blind_cycle.tex, paper/README.md,
+  paper/one_pager.md and docs/ANALYTICAL_BLIND_MODEL.md to reflect L1+L2.
+- Version bumped to 1.1.0; tests 197 passed (195 + 2 Lean L2 tests); ruff clean.
+- Timing: start 2026-12-19T22:17:35+03:00, local finish 2026-12-19T22:46:22+03:00
+  = 28 min 47 s (1727 s); machine: Mathlib cache download/decompress + first
+  build ~2 min, Lean build 3.7 s, pytest 31.4 s, audit/fuzz ~1 min.

@@ -42,8 +42,10 @@ $R_{\mathrm{obs}}/\sigma\to\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]$ при
 $\rho\to0$ ($a>0$), объясняем токовую слепоту медленной ловушкой и применяем
 формулу к двум «героям» адаптивной кампании: $R_{\mathrm{obs}}/\sigma=97.57\%$
 и $99.88\%$ при старых MTUR-границах $0.0064\%$ и $3.96\%$. Рациональная
-часть и blindness-неравенство сертифицированы в Lean~4 (уровень L1, без
-Mathlib). Это не новое неравенство, а точная формула и минимальная модель,
+часть и blindness-неравенство сертифицированы в Lean~4 (уровни L1 без Mathlib
+и L2 с Mathlib: Gibbs/DPI, конечногогоризонтная оценка $KL_{\mathrm{obs}}\le
+N\sigma_{\mathrm{DTMC}}$, общая алгебра $\kappa$). Это не новое неравенство, а
+точная формула и минимальная модель,
 объясняющая феномен «токи слепы --- траектория видит».
 \end{abstract}
 
@@ -116,7 +118,9 @@ $R_{\mathrm{obs}}/\sigma\to\kappa$ при $\rho\to0$, $a>0$; при $a=0$ пре
 $e=g=\eta$ это $\sim4.1\eta$, а MTUR по всем рёбрам $\sim8.18\eta$.
 \item \textbf{Точные значения героев:} $R_{\mathrm{obs}}/\sigma=97.572\%$ и
 $99.882\%$ (детерминированное вычисление, не Монте-Карло).
-\item \textbf{Lean~4 сертификат L1} для рационального экземпляра модели.
+\item \textbf{Lean~4 L1 и L2:} L1 --- рациональный сертификат экземпляра
+модели; L2 (Mathlib) --- Gibbs/DPI, конечногогоризонтная оценка
+$KL_{\mathrm{obs}}\le N\sigma_{\mathrm{DTMC}}$ и общая алгебра $\kappa$.
 \end{itemize}
 
 \subsection{Связь с литературой и честная рамка}
@@ -612,8 +616,34 @@ $\mathrm{bound}/\sigma<1/1000$ (фактически $1.18\cdot10^{-4}$).
 \end{itemize}
 Компиляция занимает $\approx1.2$~с; тест
 \texttt{tests/test\_lean\_certificate.py} компилирует сертификат, если Lean
-доступен. L1 не формализует $\ln$, $\exp$ и интеграл $R_{\mathrm{obs}}$: это
-задача уровня L2 (Mathlib + интервальные оценки).
+доступен.
+
+\subsection{Lean~4 L2 (Mathlib)}
+Проект \texttt{lean\_l2/} (Lean~4.37.1 + Mathlib v4.37.1, \texttt{lake build}
+$\approx4$~с после кэша) формально доказывает без \texttt{sorry}/\texttt{admit}:
+\begin{itemize}
+\item \texttt{BlindL2.gibbs\_finset}, \texttt{klDiv\_nonneg} --- неравенство
+Гиббса для конечных распределений;
+\item \texttt{klDiv\_push\_le} --- детерминированное data processing inequality;
+\item \texttt{reverseP\_row\_sum}, \texttt{reverseP\_stationary} ---
+обратимость $P^R_{ij}=\pi_jP_{ji}/\pi_i$ и стационарность $\pi$;
+\item \texttt{pairWeight\_klDiv\_eq\_sigma},
+\texttt{observed\_pair\_kl\_le\_sigma} --- одношаговая версия;
+\texttt{pathWeight\_sum}, \texttt{pathWeight\_last\_marginal},
+\texttt{pathWeight\_klDiv\_eq} --- нормировка путей, маргиналь последнего
+состояния и равенство скрытой path-KL $N\sigma_{\mathrm{DTMC}}$;
+\item \textbf{\texttt{observed\_path\_kl\_le\_sigma}} --- для любого горизонта
+$N$: $KL(\text{observed path}\,\|\,\text{reversed observed path})\le
+N\sigma_{\mathrm{DTMC}}$;
+\item \texttt{bc\_den\_pos}, \texttt{bc\_pi\_sum}, \texttt{bc\_pi\_balance\_*},
+\texttt{bc\_AHidden\_eq\_flux}, \texttt{bc\_AObs\_eq},
+\texttt{bc\_kappa\_formula}, \texttt{bc\_kappa\_bounds} --- общая
+вещественнозначная алгебра канонической модели и $3/4\le\kappa\le1$.
+\end{itemize}
+\texttt{LeanL2.Axioms} подтверждает стандартные аксиомы
+$[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$. L2 пока
+дискретный и конечногогоризонтный; непрерывное время, semi-Markov ядра и
+предел $\rho\to0$ --- следующий уровень (L3).
 
 \section{Обсуждение, ограничения и следующие шаги}
 
@@ -630,6 +660,9 @@ $\sigma=\ln(1/\rho)F_{\mathrm{net}}(\rho)$ и замкнутые формулы
 $\pi^0,A_{\mathrm{hidden}},A_{\mathrm{obs}},\kappa$.
 \item Lean L1 --- машинно-проверенный рациональный сертификат алгебраической и
 TUR-части для конкретного экземпляра.
+\item Lean L2 --- формальные Gibbs/DPI, конечногогоризонтная оценка
+$KL_{\mathrm{obs}}\le N\sigma_{\mathrm{DTMC}}$ и общая вещественнозначная
+алгебра $\kappa$.
 \end{itemize}
 
 \subsection{Что является механизмом/эвристикой}
@@ -652,8 +685,9 @@ TUR-части для конкретного экземпляра.
 на произвольные разбиения и сети --- отдельная задача.
 \item При $a\ll b$ поправка $O(1/\ln(1/\rho))$ велика; для практических
 $\rho\sim10^{-4}$ это видно в свипе по $b$.
-\item Lean L1 не покрывает анализ ($\ln,\exp$, интегралы и численные значения
-$R_{\mathrm{obs}}$).
+\item Lean L2 пока дискретный и конечногогоризонтный: $\ln$, $\exp$, интеграл
+$R_{\mathrm{obs}}$ в непрерывном времени и предел $\rho\to0$ требуют L3
+(Mathlib + интервальные оценки/анализ).
 \end{enumerate}
 
 \subsection{Следующие шаги}
@@ -664,9 +698,9 @@ $R_{\mathrm{obs}}/\sigma$ героев объясняется $\kappa$ кано�
 \item \textbf{Шумные каналы.} Расширить \texttt{CTHMM} на эмиссионные
 матрицы; вывести аналог Теоремы~\ref{thm:semimarkov} для скрытой марковской
 модели с шумом.
-\item \textbf{Lean L2.} Формализовать в Mathlib конечную KL-дивергенцию, DPI
-для детерминированного огрубления, фазовые ядра и интервальные оценки
-$R_{\mathrm{obs}}$ для рационального экземпляра.
+\item \textbf{Lean L3.} Формализовать непрерывновременную semi-Markov формулу,
+фазовые ядра, предел $\rho\to0$ и интервальные оценки $R_{\mathrm{obs}}$ для
+рационального экземпляра.
 \item \textbf{WTD/semi-Markov границы.} Сравнить точную $R_{\mathrm{obs}}$ с
 waiting-time distribution границами.
 \item \textbf{Предрегистрированная валидация.} Зафиксировать параметрическое
