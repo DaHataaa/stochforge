@@ -185,3 +185,8 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   R_obs = R_edge + R_time, 0 <= R_edge <= R_obs <= sigma_hidden; Python API
   `observed_rate_decomposition`, scan timing fields, `ProjectATiming.lean` Lean
   layer (edgeChainKL_nonneg, edgeChainRate_nonneg, zero-rate detailed-balance case).
+- A11 (v1.28.0): complete shielding for every block count k>=2; reversible lift with
+  sigma_hidden=0 and non-reversible lifts with sigma_hidden->infinity at the same observed
+  reversible law; Python test k=2..6. Lean `ProjectATransparent.lean` proves the general
+  transparent-block exponential kernel `phaseKernelGen_transparent` and row-sum identities
+  for matrix exponentials (`sum_row_exp_eq_exp_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum_neg`).

@@ -42,8 +42,10 @@ and arbitrarily large hidden entropy production (Theorem A9). We also
 decompose the observed rate exactly into an embedded jump-chain (topological)
 part and a waiting-time (timing) part, \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\),
 giving the hierarchy \(0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden}\)
-(Theorem A10). An audited Lean build and a reproducible numerical scan
-accompany the paper.
+(Theorem A10); complete shielding with zero observed rate despite positive or
+even unbounded hidden dissipation is possible for every number of observed
+blocks \(k\ge2\) (Theorem A11). An audited Lean build and a reproducible
+numerical scan accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
 process, semi-Markov process, coarse-graining, phase-type distribution,
@@ -106,6 +108,9 @@ example with a nontrivial \(\rho\to0\) asymptotic theorem.
   with \(R_{\rm obs}=0\) and \(\sigma_{\rm hidden}>0\) (complete hiding),
   and a numerical scan showing that \(\kappa\) can also be very small
   with three or more blocks.
+- **Universal complete shielding (Theorem A11).** For every \(k\ge2\) there
+  are \(k\)-block hidden CTMCs with the same reversible observed law
+  (\(R_{\rm obs}=0\)) and hidden dissipation ranging from \(0\) to \(+\infty\).
 - **Observed dissipation hierarchy (Theorem A10).** Exact decomposition
   \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\) into embedded jump-chain and
   conditional waiting-time contributions, with
@@ -116,7 +121,7 @@ example with a nontrivial \(\rho\to0\) asymptotic theorem.
   \((\sigma_{\rm hidden}-R_{\rm obs})/\log(1/\rho)\to \pi_3^0 c\).
 - **Reproducible artefact.** Python package `sttools` (exact reduction,
   dissipation report, exact rate decomposition, numerical tests, deterministic
-  visibility scan) and Lean library with 135 audited declarations and zero
+  visibility scan) and Lean library with 139 audited declarations and zero
   `sorry`/`admit`.
 
 ---
@@ -492,8 +497,9 @@ from the first two and the constraint). Then:
    v\,e^{tQ_D}r_{D,A}=r_Ae^{-st},\qquad
    v\,e^{tQ_D}r_{D,B}=r_Be^{-st}
    \]
-   for every entry distribution \(v\); the observed block process is a
-   three-state CTMC on \(\{A,B,D\}\) with rates
+   for every entry distribution \(v\) (the general finite-dimensional version
+   is Lean-verified as `phaseKernelGen_transparent`); the observed block
+   process is a three-state CTMC on \(\{A,B,D\}\) with rates
    \(p,k,q,l,r_A,r_B\);
 4. that three-state block CTMC is reversible by the detailed-balance
    condition, so its path law is time-reversal invariant and
@@ -687,6 +693,66 @@ edge chain is nearly reversible. The Python API exposes this split through
 decomposition and its density-level nonnegativity are proved in the paper and
 checked numerically.
 
+### Theorem A11 (Complete shielding for every number of observed blocks)
+
+For every integer \(k\ge2\) there exists a family of hidden CTMCs with exactly
+\(k\) observed blocks such that:
+
+1. all members of the family satisfy Hypothesis R and induce the *same*
+   observed semi-Markov law, whose embedded block process is reversible and
+   has \(R_{\rm obs}=0\);
+2. the family contains a reversible lift with \(\sigma_{\rm hidden}=0\);
+3. the family contains lifts with \(\sigma_{\rm hidden}\) arbitrarily large
+   (in particular \(\kappa=0\) with \(\sigma_{\rm hidden}>0\)).
+
+Thus no fixed number of observed blocks forces positive visible dissipation,
+and the sharpness/unboundedness phenomenon of Theorems A7–A9 is universal in
+the block count.
+
+**Proof.** For \(k=2\) take blocks \(A=\{0\}\), \(B=\{1,2\}\) with generator
+rates
+\[
+0\to1:\tfrac13,\quad 0\to2:\tfrac23,\quad
+1\to0:1,\quad 2\to0:1,\quad
+1\to2:\alpha,\quad 2\to1:\beta,
+\]
+and \(\beta=1\). Exits from \(B\) to \(A\) have rate \(1\) from both hidden
+states, so by the transparent-block argument (Theorem A7) the waiting time in
+\(B\) is exponential with rate \(1\) independent of entry and of
+\((\alpha,\beta)\); the waiting time in \(A\) is exponential with rate \(1\).
+Hence the observed law is a two-block alternating renewal process and
+\(R_{\rm obs}=0\). For the symmetric split \(k_1=k_2=\tfrac12\) and
+\(\alpha=\beta=1\), detailed balance holds and \(\sigma_{\rm hidden}=0\).
+For the asymmetric split \((1/3,2/3)\), the internal current is nonzero and
+\(\sigma_{\rm hidden}\to\infty\) as \(\alpha\to\infty\) (the flux
+\(J_{01}=\pi_0/3\) stays bounded away from zero while
+\(J_{10}=\pi_1=O(1/\alpha)\to0\)). This proves the \(k=2\) case.
+
+For \(k=3\), use the family of Theorem A9. For \(k\ge4\), start from the
+three-block construction of Theorem A9 and attach \(k-3\) additional
+singleton blocks \(E_m=\{\ast_m\}\) to block \(A=\{0\}\) with rates
+\[
+0\to \ast_m:1,\qquad \ast_m\to0:1 .
+\]
+These new pairs satisfy detailed balance with respect to the existing
+block weight \(w_A=1\) and \(w_{E_m}=1\), so the hidden stationary
+distribution on the original four hidden states is unchanged, the internal
+current in \(D=\{2,3\}\) is unchanged, and the hidden entropy production
+gains only zero (reversible) pair contributions from the new edges. The
+observed block process is the previous reversible three-block process with
+extra reversible singleton branches, hence is a reversible CTMC on
+\(k\) blocks with \(R_{\rm obs}=0\). Taking the reversible choice on
+\((A,B,D)\) gives \(\sigma_{\rm hidden}=0\), while the choice with
+\(\alpha\to\infty\) gives \(\sigma_{\rm hidden}\to\infty\). ∎
+
+The construction is checked for \(k=2,\dots,6\) in
+`test_complete_shielding_all_block_counts_two_to_six`. The general
+transparent-block algebraic step—that a finite-dimensional sub-generator with
+constant row sum \(-s\) and state-independent exit vector \(r_0\mathbf 1\)
+produces the single-exponential kernel \(r_0e^{-st}\) for every entry
+distribution \(v\) with \(\sum_i v_i=1\)—is formalised in Lean as
+`phaseKernelGen_transparent` (`LeanL2/ProjectATransparent.lean`).
+
 ---
 
 ## 4. Canonical blind-cycle model
@@ -875,6 +941,10 @@ no `sorry`/`admit` in the source.
   Theorem A10 (`revTransition_row_sum`, `edgeChainKL_nonneg`,
   `edgeChainRate_nonneg`, `edgeChainKL_eq_zero_of_detailed_balance`,
   `edgeChainRate_eq_zero_of_detailed_balance`).
+- `ProjectATransparent.lean` — transparent-block exponential kernel behind
+  Theorems A7, A9 and A11 (`sum_row_pow_of_row_sum`,
+  `sum_row_exp_eq_exp_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum_neg`,
+  `phaseKernelGen_transparent`).
 
 ### 6.3 Reproducibility
 
@@ -885,8 +955,8 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 208 passing Python tests,
-successful Lean L1/L2/L3 build, 135 audited declarations with standard axioms
+At the time of writing `verify_all.py` reports 209 passing Python tests,
+successful Lean L1/L2/L3 build, 139 audited declarations with standard axioms
 only, and no `sorry`/`admit`.
 
 ---

@@ -348,3 +348,8 @@ Theorem A9: для одного и того же трёхблочного наб
 ## Project A A10 (v1.27.0): иерархия наблюдаемой диссипации и timing-вклад
 
 Theorem A10: точное разложение `R_obs = R_edge + R_time`, где `R_edge` — скорость относительной энтропии вложенной цепи по направленным рёбрам, `R_time >= 0` — условный KL времён ожидания; `0 <= R_edge <= R_obs <= sigma_hidden`. Для полностью наблюдаемой цепи `R_time = 0`. При обратимой вложенной цепи `R_edge = 0`, но `R_obs` может быть положительным за счёт timing. Python: `observed_rate_decomposition`, поля `edge_kl_rate`, `timing_kl_rate`, `timing_fraction`; Lean `ProjectATiming.lean` (`revTransition_row_sum`, `edgeChainKL_nonneg`, `edgeChainRate_nonneg`, `edgeChainKL_eq_zero_of_detailed_balance`, `edgeChainRate_eq_zero_of_detailed_balance`).
+
+
+## Project A A11 (v1.28.0): полное сокрытие при любом числе блоков + Lean transparent block
+
+Theorem A11: для любого `k >= 2` существует семейство скрытых CTMC с k наблюдаемыми блоками, одним и тем же обратимым наблюдаемым semi-Markov законом (`R_obs=0`), обратимым lift с `sigma_hidden=0` и lift с `sigma_hidden -> infinity`. Python-тест `test_complete_shielding_all_block_counts_two_to_six`. Lean `ProjectATransparent.lean`: `sum_row_pow_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum_neg`, `phaseKernelGen_transparent` (transparent-block kernel = single exponential для любого конечного размера блока).

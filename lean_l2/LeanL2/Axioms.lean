@@ -17,6 +17,7 @@ public import LeanL2.ProjectASkeleton
 public import LeanL2.ProjectAResolvent
 public import LeanL2.ProjectAReversible
 public import LeanL2.ProjectATiming
+public import LeanL2.ProjectATransparent
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -168,3 +169,8 @@ set_option linter.style.header false
 #print axioms BlindL3.edgeChainRate_nonneg
 #print axioms BlindL3.edgeChainKL_eq_zero_of_detailed_balance
 #print axioms BlindL3.edgeChainRate_eq_zero_of_detailed_balance
+
+#print axioms BlindL3.sum_row_pow_of_row_sum
+#print axioms BlindL3.sum_row_exp_eq_exp_of_row_sum
+#print axioms BlindL3.sum_row_exp_eq_exp_of_row_sum_neg
+#print axioms BlindL3.phaseKernelGen_transparent

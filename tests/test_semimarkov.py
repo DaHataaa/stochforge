@@ -361,6 +361,82 @@ def test_observed_rate_hierarchy_and_timing_decomposition():
     assert max_timing > 0.5
 
 
+def test_complete_shielding_all_block_counts_two_to_six():
+    def build_two(alpha, beta=1.0, reversible=False):
+        off = np.zeros((3, 3), dtype=float)
+        if reversible:
+            off[0, 1], off[0, 2] = 0.5, 0.5
+            alpha = beta
+        else:
+            off[0, 1], off[0, 2] = 1 / 3, 2 / 3
+        off[1, 0] = off[2, 0] = 1.0
+        off[1, 2], off[2, 1] = alpha, beta
+        W = off - np.diag(off.sum(axis=1))
+        return W, np.array([0, 1, 1])
+
+    def build_k(k, alpha, beta=1.0, reversible=False):
+        n = 4 + max(0, k - 3)
+        off = np.zeros((n, n), dtype=float)
+        off[0, 1] = off[1, 0] = 1.0
+        off[0, 2], off[0, 3] = 1 / 3, 2 / 3
+        if reversible:
+            off[1, 2], off[1, 3] = 1 / 3, 2 / 3
+        else:
+            off[1, 2], off[1, 3] = 3 / 4, 1 / 4
+        off[2, 0] = off[2, 1] = off[3, 0] = off[3, 1] = 1.0
+        off[2, 3], off[3, 2] = alpha, beta
+        mapping = [0, 1, 2, 2]
+        for m in range(max(0, k - 3)):
+            s = 4 + m
+            off[0, s] = 1.0
+            off[s, 0] = 1.0
+            mapping.append(3 + m)
+        return off - np.diag(off.sum(axis=1)), np.array(mapping)
+
+    for k in range(2, 7):
+        if k == 2:
+            W, mapping = build_two(1.0)
+        else:
+            W, mapping = build_k(k, 1.0)
+        red = semimarkov_reduction(W, mapping)
+        rep = observed_dissipation_report(W, mapping)
+        assert red["n_obs"] == k
+        assert rep["sigma_hidden"] > 1e-8
+        assert rep["rate"] == pytest.approx(0.0, abs=1e-8)
+        assert rep["residual"] == pytest.approx(rep["sigma_hidden"], rel=1e-8)
+        assert rep["data_processing_ok"] and rep["residual_nonnegative"]
+    # Reversible lifts have zero hidden dissipation at the same observed law.
+    for k in range(2, 7):
+        if k == 2:
+            W0, mapping = build_two(1.0)
+            Wrev, _ = build_two(1.0, reversible=True)
+        else:
+            W0, mapping = build_k(k, 2.0)
+            Wrev, _ = build_k(k, 2.0, reversible=True)
+        rep0 = observed_dissipation_report(W0, mapping)
+        rep_rev = observed_dissipation_report(Wrev, mapping)
+        red0 = semimarkov_reduction(W0, mapping)
+        red_rev = semimarkov_reduction(Wrev, mapping)
+        assert rep0["sigma_hidden"] > 0.0
+        assert rep_rev["sigma_hidden"] == pytest.approx(0.0, abs=1e-12)
+        assert np.allclose(red0["P"], red_rev["P"], atol=1e-10)
+        assert np.allclose(red0["flux_weights"], red_rev["flux_weights"], atol=1e-10)
+    # Hidden dissipation grows without bound as alpha -> infinity at fixed
+    # observed law (checked for k=2 and k=4).
+    for builder in (lambda a: build_two(a), lambda a: build_k(4, a)):
+        sigmas = []
+        Ps = []
+        for alpha in (1.0, 10.0, 100.0):
+            W, mapping = builder(alpha)
+            rep = observed_dissipation_report(W, mapping)
+            red = semimarkov_reduction(W, mapping)
+            assert rep["rate"] == pytest.approx(0.0, abs=1e-8)
+            sigmas.append(rep["sigma_hidden"])
+            Ps.append(red["P"])
+        assert sigmas[0] < sigmas[1] < sigmas[2]
+        assert np.allclose(Ps[0], Ps[-1], atol=1e-10)
+
+
 def test_dissipation_report_canonical_and_equality_cases():
     model = BlindCycleModel()
     report = observed_dissipation_report(model.generator(), model.mapping)
