@@ -44,8 +44,9 @@ part and a waiting-time (timing) part, \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\)
 giving the hierarchy \(0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden}\)
 (Theorem A10); complete shielding with zero observed rate despite positive or
 even unbounded hidden dissipation is possible for every number of observed
-blocks \(k\ge2\) (Theorem A11). An audited Lean build and a reproducible
-numerical scan accompany the paper.
+blocks \(k\ge2\) (Theorem A11); and the endpoints \(\kappa=0\) and \(\kappa=1\)
+admit exact reversibility characterizations (Theorem A12). An audited Lean
+build and reproducible numerical scans accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
 process, semi-Markov process, coarse-graining, phase-type distribution,
@@ -84,7 +85,14 @@ A distinctive feature is that the core algebraic, positive-kernel and
 finite-horizon residual statements are formalised in Lean 4 + Mathlib and
 audited to depend only on the standard axioms `[propext, Classical.choice,
 Quot.sound]`. The canonical blind-cycle model serves as an exactly solvable
-example with a nontrivial \(\rho\to0\) asymptotic theorem.
+example with a nontrivial \(\rho\to0\) asymptotic theorem. Beyond the basic
+inequality, we establish a sharp picture of complete shielding: for every
+number \(k\ge2\) of observed blocks there are hidden CTMCs whose observed
+semi-Markov law is reversible (\(R_{\rm obs}=0\)) while the hidden entropy
+production ranges from \(0\) to \(+\infty\); and the observed rate itself
+splits exactly into an embedded jump-chain part and a nonnegative
+waiting-time (timing) part, giving the hierarchy \(0\le R_{\rm edge}\le
+R_{\rm obs}\le\sigma_{\rm hidden}\).
 
 ### 1.1 Contributions
 
@@ -108,6 +116,10 @@ example with a nontrivial \(\rho\to0\) asymptotic theorem.
   with \(R_{\rm obs}=0\) and \(\sigma_{\rm hidden}>0\) (complete hiding),
   and a numerical scan showing that \(\kappa\) can also be very small
   with three or more blocks.
+- **Endpoint characterizations (Theorem A12).** Exact equivalences for
+  \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
+  (conditional hidden reversibility), with both endpoints attainable for
+  every \(k\ge2\).
 - **Universal complete shielding (Theorem A11).** For every \(k\ge2\) there
   are \(k\)-block hidden CTMCs with the same reversible observed law
   (\(R_{\rm obs}=0\)) and hidden dissipation ranging from \(0\) to \(+\infty\).
@@ -746,12 +758,62 @@ extra reversible singleton branches, hence is a reversible CTMC on
 \(\alpha\to\infty\) gives \(\sigma_{\rm hidden}\to\infty\). ∎
 
 The construction is checked for \(k=2,\dots,6\) in
-`test_complete_shielding_all_block_counts_two_to_six`. The general
+`test_complete_shielding_all_block_counts_two_to_six`, and the deterministic
+scan `examples/project_a_hidden_dissipation_scan.py` records 20 models for
+\(k=2,\dots,5\) with identical observed reduction (maximum observed-law
+difference \(1.1\times10^{-16}\)), reversible lifts with
+\(\sigma_{\rm hidden}\le8.2\times10^{-32}\), and non-reversible lifts with
+\(\sigma_{\rm hidden}\in[0.0385,2.6823]\) while \(R_{\rm obs}\le
+2.8\times10^{-32}\). The general
 transparent-block algebraic step—that a finite-dimensional sub-generator with
 constant row sum \(-s\) and state-independent exit vector \(r_0\mathbf 1\)
 produces the single-exponential kernel \(r_0e^{-st}\) for every entry
 distribution \(v\) with \(\sum_i v_i=1\)—is formalised in Lean as
 `phaseKernelGen_transparent` (`LeanL2/ProjectATransparent.lean`).
+
+### Theorem A12 (Exact endpoint characterizations of visibility)
+
+Under the assumptions of Theorem A2, suppose the observed kernels are
+absolutely continuous and the forward/reverse supports are compatible.
+
+1. \(R_{\rm obs}=0\) iff \(\phi^R_{e,f}(t)=\phi_{e,f}(t)\) for Lebesgue-a.e.
+   \(t>0\) and every compatible pair \(e,f\). Equivalently, the observed block
+   process is time-reversal invariant.
+2. \(R_{\rm obs}=\sigma_{\rm hidden}\) iff \(\sigma_{\rm cond}=0\) iff the
+   conditional hidden path law given the observed block path is
+   time-reversal invariant (in the long-time rate sense of Theorem A4).
+3. Whenever \(\sigma_{\rm hidden}>0\),
+   \[
+   \kappa=0\iff R_{\rm obs}=0\iff\text{observed reversibility},
+   \qquad
+   \kappa=1\iff \sigma_{\rm cond}=0.
+   \]
+4. Both endpoints are attainable for every \(k\ge2\): injective observation
+   gives \(\kappa=1\), while Theorem A11 gives \(\kappa=0\) together with
+   \(\sigma_{\rm hidden}>0\) for every \(k\ge2\).
+
+**Proof.** By Theorem A3,
+\[
+R_{\rm obs}
+ = \frac{1}{m}\sum_{e\in E}\rho_e\sum_{f\in E}
+   \int_0^\infty \phi_{e,f}(t)\log
+     \frac{\phi_{e,f}(t)}{\phi^R_{e,f}(t)}\,dt .
+\]
+Each summand is a nonnegative weighted KL divergence between the forward and
+reversed joint densities of the next edge and waiting time given \(e\); hence
+\(R_{\rm obs}=0\) iff every summand vanishes, which for absolutely continuous
+densities with compatible supports is equivalent to
+\(\phi^R_{e,f}=\phi_{e,f}\) a.e. (standard Gibbs equality case). Item 2 is
+the equality case of the residual decomposition
+\(\sigma_{\rm hidden}=R_{\rm obs}+\sigma_{\rm cond}\) with
+\(\sigma_{\rm cond}\ge0\) established in Theorem A4; item 3 restates items 1–2
+in terms of \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\). Item 4 combines
+Theorem A8 (injective observation) with Theorem A11 (complete shielding).
+The Lean formalisation covers the forward zero-rate direction
+(`ProjectAReversible.lean`), the injective equality case
+(`ProjectADissipation.lean`) and the reversible jump-chain layer
+(`ProjectATiming.lean`); the almost-everywhere converse is proved here at the
+measure-theoretic level. ∎
 
 ---
 
@@ -880,6 +942,17 @@ already three observed blocks permit very small visibility
 \(\kappa\approx10^{-3}\), far below the canonical blind-cycle interval
 \([3/4,1]\). This suggests that the canonical model is a *bounded-visibility*
 regime rather than a universal upper bound for coarse-grained inference.
+The dedicated hidden-dissipation scan
+(`examples/project_a_hidden_dissipation_scan.py`,
+`results/project_a/hidden_dissipation_scan.json`) complements this picture:
+for \(k=2,\dots,5\), 20 models share the same observed reduction up to
+\(10^{-16}\), include reversible lifts with \(\sigma_{\rm hidden}\approx0\),
+and include non-reversible lifts with \(\sigma_{\rm hidden}\) up to
+\(2.68\) while \(R_{\rm obs}=0\), confirming Theorem A11 and the absence of a
+finite upper bound. The canonical default decomposition gives
+\(R_{\rm edge}=6.7651771778\), \(R_{\rm time}=0.0011519023\), whereas the
+36-model scan attains \(R_{\rm time}/R_{\rm obs}=0.405\) and additional
+random models exceed \(0.5\).
 
 ---
 
@@ -975,21 +1048,32 @@ The framework separates three logically distinct layers:
 2. **Finite-dimensional phase-type/resolvent algebra** (Theorem A2). This
    layer is formalised in Lean in resolvent form; connecting the resolvent to
    the time integral \(\int_0^\infty e^{tQ_b}\,dt\) for general block sizes
-   is the remaining analytic formalisation step.
-3. **Thermodynamic long-time limit** (Theorem A4). The finite-horizon chain
-   rule and residual are exact and Lean-verified, as is the uniformized
-   skeleton identity; passing to the continuous-time rate limit is a standard
-   uniformization/renewal-reward argument and is written out in the paper.
+   is the remaining analytic formalisation step. The transparent-block
+   exponential kernel used in the shielding constructions is formalised in
+   `ProjectATransparent.lean` for arbitrary finite dimension.
+3. **Thermodynamic long-time limit and observed-rate decomposition**
+   (Theorems A4 and A10). The finite-horizon chain rule and residual are exact
+   and Lean-verified, as is the uniformized skeleton identity; passing to the
+   continuous-time rate limit is a standard uniformization/renewal-reward
+   argument written out in the paper. The embedded jump-chain part
+   \(R_{\rm edge}\) of the observed rate is also Lean-verified as a finite
+   Markov-chain entropy production, while the density-level timing term
+   \(R_{\rm time}\) is proved in the paper and checked numerically.
 
-Several directions follow naturally. First, the large spread of \(\kappa\)
-in the three-block scan motivates a full classification of visibility for
-finite observed graphs, in particular conditions for arbitrarily small
-\(\kappa\) despite hidden irreversibility. Second, one can seek sharp
-coarse-grained thermodynamic uncertainty relations or inference bounds using
-\(R_{\rm obs}\) and observed waiting-time statistics. Third, the inverse
-problem—minimum hidden entropy production compatible with a given observed
-semi-Markov law—is a constrained matrix/phase-type optimisation problem that
-could inherit the flux/resolvent formalism developed here.
+The new shielding and endpoint results suggest several directions. First, on
+the class of observed laws admitting a reversible lift (equivalently, by
+Theorem A12, \(R_{\rm obs}=0\)), the hidden-entropy-production range over all
+lifts is \([0,\infty]\) already for every \(k\ge2\); it is an open inverse
+problem to determine the sharp infimum and supremum of \(\sigma_{\rm hidden}\)
+for an observed law with \(R_{\rm obs}>0\), and to relate the width of this
+interval to the observed timing asymmetry \(R_{\rm time}\). Second, the exact
+split \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\) invites a classification of
+purely timing-driven observed irreversibility and sharp thermodynamic
+uncertainty relations using observed waiting-time statistics. Third, while
+complete shielding is universal in block count, the canonical blind-cycle
+model shows that individual families can still have strongly bounded
+visibility (\(\kappa\in[3/4,1]\)); characterising which structural conditions
+enforce such positive lower bounds on \(\kappa\) is a natural next step.
 
 ---
 

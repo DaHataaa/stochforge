@@ -190,3 +190,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   reversible law; Python test k=2..6. Lean `ProjectATransparent.lean` proves the general
   transparent-block exponential kernel `phaseKernelGen_transparent` and row-sum identities
   for matrix exponentials (`sum_row_exp_eq_exp_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum_neg`).
+- A12 (v1.29.0): exact endpoint characterizations: R_obs=0 iff phi^R=phi a.e.;
+  R_obs=sigma_hidden iff conditional hidden reversibility; kappa=0/1 equivalences;
+  both endpoints attainable for every k>=2. Added deterministic hidden-dissipation
+  scan (`examples/project_a_hidden_dissipation_scan.py`, 20 models, k=2..5).

@@ -353,3 +353,8 @@ Theorem A10: точное разложение `R_obs = R_edge + R_time`, где
 ## Project A A11 (v1.28.0): полное сокрытие при любом числе блоков + Lean transparent block
 
 Theorem A11: для любого `k >= 2` существует семейство скрытых CTMC с k наблюдаемыми блоками, одним и тем же обратимым наблюдаемым semi-Markov законом (`R_obs=0`), обратимым lift с `sigma_hidden=0` и lift с `sigma_hidden -> infinity`. Python-тест `test_complete_shielding_all_block_counts_two_to_six`. Lean `ProjectATransparent.lean`: `sum_row_pow_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum_neg`, `phaseKernelGen_transparent` (transparent-block kernel = single exponential для любого конечного размера блока).
+
+
+## Project A A12 (v1.29.0): точные характеризации концов видимости
+
+Theorem A12: `R_obs=0` <=> `phi^R = phi` почти всюду (наблюдаемая обратимость); `R_obs = sigma_hidden` <=> `sigma_cond=0` (условная скрытая обратимость); `kappa=0` <=> `R_obs=0`, `kappa=1` <=> `sigma_cond=0`; оба конца достижимы при любом `k>=2`. Добавлен артефакт `results/project_a/hidden_dissipation_scan.json` (20 моделей, k=2..5; одинаковое наблюдаемое ядро, `sigma_hidden` от ~0 до 2.68, `R_obs=0`).
