@@ -154,3 +154,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   conditional residual decomposition (`fiberKL`, `klDiv_eq_push_add_sum_fiberKL`,
   `observed_path_kl_residual_decomp`, `observed_path_residual_nonneg`,
   `observed_path_kl_eq_hidden_minus_residual`).
+- A5 scan (v1.19.0): deterministic `examples/project_a_visibility_scan.py` and
+  `results/project_a/visibility_scan.json`; 36 models, 20 two-block with R_obs=0,
+  multi-block kappa range 0.00105..0.96894, all data-processing/residual checks pass.

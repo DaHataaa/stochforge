@@ -193,3 +193,21 @@ positivity and phase-type kernel nonnegativity layer
 `observed_path_kl_eq_hidden_minus_residual`, nonnegativity of the residual) is
 formalised in `LeanL2/ProjectADissipation.lean`; the continuous-time rate limit
 is proved above and will be linked to the skeleton/uniformization layer next.
+
+
+## 5. Visibility scan (deterministic numerical artefact)
+
+The script `examples/project_a_visibility_scan.py` scans 36 random rank-one
+renewal-lumpable models across block-size profiles `[1,2]`, `[2,1]`, `[2,2]`,
+`[1,3]`, `[3,1]`, `[1,2,1]`, `[2,1,1]`, `[1,1,2]`, `[2,2,2]` (4 trials each)
+and writes `results/project_a/visibility_scan.json`.
+
+Summary:
+
+* 20 two-block records: `max |R_obs| = 0.0` (Proposition A6);
+* all records satisfy data processing (`R_obs <= sigma_hidden`) and
+  nonnegative residual;
+* multi-block (`>= 3` blocks) visibility ranges from `kappa approx 0.00105`
+to `kappa approx 0.96894`, showing that visibility can be arbitrarily small
+already with three blocks, while the canonical blind-cycle family is confined
+to `kappa in [3/4,1]`.
