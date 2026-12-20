@@ -323,3 +323,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A M4e (v1.22.0): нормализация и стационарность общих semi-Markov ядер
 
 `ProjectAResolvent.lean`: фундаментальная матрица `obsFundamental`, вложенное ядро `obsEmbeddedP`, flux-веса `obsEdgeWeight`. Доказаны `sum_obsEmbeddedP_eq_one` (нормировка строк), `obsEdgeWeight_stationary` (стационарность flux-весов), `sum_obsEdgeWeight_eq_one`, а также суммы потоков/выходов. Аксиомы стандартные.
+
+
+## Project A Paper draft v1.0 (v1.23.0)
+
+`paper/project_a.md` доведён до полноценного черновика: abstract, introduction/contributions, setup и Hypothesis R, Theorems A1-A6 с доказательствами (включая резольвентную нормализацию/стационарность и two-block shielding), canonical blind-cycle section, численный visibility scan, Lean formalisation status, limitations/outlook, appendices и references.

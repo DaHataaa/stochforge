@@ -166,3 +166,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - M4e (v1.22.0): `ProjectAResolvent.lean` proves general resolvent-form normalisation
   and stationarity: `sum_obsEmbeddedP_eq_one`, `obsEdgeWeight_stationary`,
   `sum_obsEdgeWeight_eq_one`, plus flux/exit sum identities.
+- Paper draft v1.0 (v1.23.0): `paper/project_a.md` expanded to a full draft
+  (abstract, intro/contributions, full setup, Theorems A1-A6 with proofs,
+  canonical blind-cycle section, visibility scan, Lean verification status,
+  discussion/limitations, appendices and references).

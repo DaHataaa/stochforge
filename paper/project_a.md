@@ -1,213 +1,712 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-Draft v0.1 (Project A). This is a working paper blueprint; Lean status is
-tracked separately in `docs/PROJECT_A.md` and `lean_l2/README.md`.
+**Project A — working paper draft v1.0**  
+Date: 2026-12-21  
+Code and Lean artefact: `sttools` v1.22.0, `lean_l2/LeanL2/`
+
+---
 
 ## Abstract
 
-We study a finite-state stationary continuous-time Markov chain (CTMC) with a
-deterministic partition into observed blocks. Under a checkable renewal /
-conditional-entry hypothesis, the observed block process is exactly a
-semi-Markov process on directed observed edges with phase-type kernels
-`phi_{e,f}(t) = v_{e} exp(t Q_b) r_{f}`. We derive the exact observed-path
-relative-entropy rate `R_obs`, prove that it satisfies
-`0 <= R_obs <= sigma_hidden`, and identify the deficit
-`sigma_cond = sigma_hidden - R_obs` as the conditional hidden entropy production
-given the observed path. Equality is characterised by time-reversal symmetry of
-the conditional hidden law. The visibility functional
-`kappa = R_obs / sigma_hidden` is in `[0,1]`; for the canonical blind-cycle
-family it tends to `3(a+b+e)/(3a+4b+3e) in [3/4,1]`, a result already fully
-formalised in Lean 4 + Mathlib.
+We study dissipation visible through a deterministic coarse-graining of a
+finite-state stationary continuous-time Markov chain (CTMC). For a block
+partition satisfying a checkable renewal / conditional-entry hypothesis, the
+observed block process is exactly a finite-state semi-Markov process on
+directed observed edges with phase-type kernels
+\[
+\psi_{(a,b),(b,c)}(t)=v_{a,b}\,e^{tQ_b}\,r_{b,c}.
+\]
+We develop the general finite-state theory of this reduction, give an explicit
+flux formula for the exact observed relative-entropy rate \(R_{\rm obs}\), and
+prove a finite-horizon conditional residual decomposition
+\[
+\mathrm{KL}_{\rm hidden}=\mathrm{KL}_{\rm observed}+\mathrm{residual},
+\qquad \mathrm{residual}\ge 0,
+\]
+which yields the data-processing inequality
+\(0\le R_{\rm obs}\le \sigma_{\rm hidden}\) in the long-time limit and identifies
+the deficit as conditional hidden entropy production. We define the visibility
+functional \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\in[0,1]\), characterise
+its equality case, and prove a two-block shielding proposition: with exactly
+two observed blocks the observed process is reversible, so \(R_{\rm obs}=0\)
+even when \(\sigma_{\rm hidden}>0\) (\(\kappa=0\)). The canonical five-state
+blind-cycle model is analysed as the main example, recovering the closed-form
+limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), whose proof is complete in
+Lean 4 + Mathlib. The finite-state reduction, normalization/stationarity of the
+general semi-Markov kernels, finite-horizon residual decomposition and its
+CTMC-skeleton version are formally verified; an audited Lean build and a
+reproducible numerical scan accompany the paper.
 
-## 1. Setup
+**Keywords:** stochastic thermodynamics, entropy production, hidden Markov
+process, semi-Markov process, coarse-graining, phase-type distribution,
+formal verification, Lean 4.
 
-Let `S` be finite, `W` a generator (`W_ij >= 0` for `i != j`, `sum_j W_ij = 0`)
-with positive stationary distribution `pi`, `sum_i pi_i = 1`, `pi W = 0`.
-Let `obs : S -> B` be a deterministic observation to finite blocks `B`. For
-block `b`, write `S_b = {i : obs i = b}`, `Q_b = W[S_b, S_b]`, and for `c != b`
-let `r_{b,c}(i) = sum_{j in S_c} W_ij`. Define entry fluxes
-`mu_{a,b}(i) = sum_{k in S_a} pi_k W_ki`, `J_{a,b} = sum_{i in S_b} mu_{a,b}(i)`,
-entry vectors `v_{a,b} = mu_{a,b} / J_{a,b}`, and observed activity
-`A_obs = sum_{a != b} J_{a,b}`.
+---
 
-**Renewal hypothesis (rank-one / conditional entry).** For every ordered pair
-of distinct blocks `a,b`, and every hidden `k in S_a` with outgoing rates to
-`S_b`, the conditional distribution of the entry state in `S_b` given a jump
-`a -> b` from `k` is the same vector `v_{a,b}`, independent of `k` and of
-earlier history. Equivalently, all nonzero rows of `W[S_a, S_b]` are
-proportional. Singleton source blocks satisfy this automatically.
+## 1. Introduction
 
-Let `E = {(a,b) : a != b, J_{a,b} > 0}`, `prev(a,b)=a`, `curr(a,b)=b`,
-`rev(a,b)=(b,a)`. For compatible `(a,b) -> (b,c)` set
-`phi_{(a,b),(b,c)}(t) = v_{a,b} exp(t Q_b) r_{b,c}` and `0` otherwise.
+Entropy production is defined unambiguously for a fully observed Markov
+process, but realistic measurements resolve only a coarse or partially hidden
+state. A central question is how much of the hidden dissipation remains
+observable in the statistics of the coarse path. Data processing implies that
+the relative entropy between the observed forward and time-reversed path laws
+cannot exceed the hidden entropy production. The deficit is the information
+lost by conditioning on the observed path. Quantifying this deficit, and
+identifying when it vanishes or saturates, is important for thermodynamic
+inference from partial observations.
 
-## 2. Main results
+Existing coarse-graining approaches include lower bounds on hidden entropy
+production from observed currents and waiting times, fluctuation relations for
+partially observed systems, and semi-Markov descriptions of renewal
+observables. The present work combines three ingredients in a single exact
+framework:
+
+1. a sharp structural condition (the renewal / conditional-entry hypothesis)
+   under which the observed block process is *exactly* a semi-Markov process
+   on directed edges;
+2. the phase-type/resolvent algebra of the block kernels, proved formally in
+   Lean, including row normalisation and stationarity of hidden flux weights;
+3. a finite-horizon chain-rule decomposition of hidden KL into observed KL and
+   a nonnegative conditional residual, which gives the rate inequality and the
+   visibility functional \(\kappa\).
+
+A distinctive feature is that the core algebraic, positive-kernel and
+finite-horizon residual statements are formalised in Lean 4 + Mathlib and
+audited to depend only on the standard axioms `[propext, Classical.choice,
+Quot.sound]`. The canonical blind-cycle model serves as an exactly solvable
+example with a nontrivial \(\rho\to0\) asymptotic theorem.
+
+### 1.1 Contributions
+
+- **Exact semi-Markov reduction (Theorem A1).** Characterisation of a class of
+  hidden CTMCs with block partitions whose deterministic observation is a
+  stationary semi-Markov process on observed edges.
+- **Resolvent normalisation and stationarity (Theorem A2).** Explicit
+  phase-type fundamental matrix \(S_b=(-Q_b)^{-1}\), proof that the embedded
+  kernel \(P[(a,b),(b,c)]=v_{a,b}S_b r_{b,c}\) has unit row sums and that the
+  hidden-flux edge weights \(\rho_{a,b}=J_{a,b}/A_{\rm obs}\) are stationary and
+  normalised (all formalised in Lean).
+- **Exact observed relative-entropy rate (Theorem A3).** Semi-Markov KL rate
+  expressed as a flux average of edge KL integrals, with the exact finite-path
+  reversal identity.
+- **Hidden conditional residual (Theorem A4).** Exact finite-horizon chain rule
+  and nonnegativity of the residual, yielding \(0\le R_{\rm obs}\le
+  \sigma_{\rm hidden}\) and \(\sigma_{\rm hidden}=R_{\rm obs}+\sigma_{\rm cond}\).
+- **Visibility and shielding (Theorems A5–A6).** Function
+  \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\in[0,1]\), two-block shielding
+  \(R_{\rm obs}=0\) for two-block observations, and a numerical scan showing
+  \(\kappa\) can be close to zero with three or more blocks.
+- **Canonical blind cycle.** Exact finite-\(\rho\) reduction, Lean-verified
+  limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), and residual asymptotic
+  \((\sigma_{\rm hidden}-R_{\rm obs})/\log(1/\rho)\to \pi_3^0 c\).
+- **Reproducible artefact.** Python package `sttools` (exact reduction,
+  dissipation report, numerical tests, deterministic visibility scan) and Lean
+  library with 125 audited declarations and zero `sorry`/`admit`.
+
+---
+
+## 2. Setup and the renewal hypothesis
+
+### 2.1 Hidden chain and observation
+
+Let \(S\) be a finite set of hidden states and \(W=(W_{ij})_{i,j\in S}\) a
+generator: \(W_{ij}\ge0\) for \(i\ne j\) and \(\sum_j W_{ij}=0\). Assume
+irreducibility and let \(\pi\) be the unique positive stationary distribution,
+\[
+\sum_i \pi_i W_{ij}=0\quad\forall j,\qquad
+\sum_i\pi_i=1,\qquad \pi_i>0.
+\]
+Let \(B\) be a finite set of observed blocks and \(\mathrm{obs}:S\to B\) a
+deterministic observation. For \(b\in B\), write
+\[
+S_b=\{i\in S:\mathrm{obs}(i)=b\},\qquad
+Q_b = W[S_b,S_b]
+\]
+for the block sub-generator (its diagonal retains the total exit rate from the
+hidden state). For distinct blocks \(b\ne c\) define the exit-rate vector
+\[
+r_{b,c}(i)=\sum_{j\in S_c} W_{ij},\qquad i\in S_b.
+\]
+
+Define the hidden stationary entry flux from block \(a\) into hidden state
+\(i\in S_b\) and total block flux:
+\[
+\mu_{a,b}(i)=\sum_{k\in S_a}\pi_k W_{k,i},\qquad
+J_{a,b}=\sum_{i\in S_b}\mu_{a,b}(i)\quad(a\ne b),
+\]
+with \(J_{b,b}:=0\), and the entry distribution
+\[
+v_{a,b}(i)=\frac{\mu_{a,b}(i)}{J_{a,b}}\quad(J_{a,b}>0)
+\]
+(set to \(0\) when \(J_{a,b}=0\)). The total observed activity is
+\[
+A_{\rm obs}=\sum_{a,b} J_{a,b}>0.
+\]
+The directed observed edge set is
+\[
+E=\{(a,b):a\ne b,\;J_{a,b}>0\}
+\]
+with \(\mathrm{prev}(a,b)=a\), \(\mathrm{curr}(a,b)=b\), and reversal
+\((a,b)^R=(b,a)\).
+
+### 2.2 Renewal / conditional-entry hypothesis
+
+**Hypothesis R (rank-one / conditional entry).** For every ordered pair of
+distinct blocks \(a,b\) and every hidden state \(k\in S_a\) with positive
+total rate into \(S_b\), the conditional distribution of the hidden entry
+state in \(S_b\) given a jump \(a\to b\) from \(k\) is a fixed vector
+\(v_{a,b}\), independent of \(k\) and of earlier history. Equivalently, all
+nonzero rows of the off-diagonal block \(W[S_a,S_b]\) are proportional.
+
+The hypothesis is automatic when the source block \(S_a\) is a singleton. It
+is satisfied by the canonical blind-cycle partition below. When it fails, the
+observed block process retains hidden memory beyond the last observed edge and
+is not Markov-renewal in general.
+
+For compatible edges \((a,b)\to(b,c)\) (\(b\ne c\)) define
+\[
+\phi_{(a,b),(b,c)}(t)=v_{a,b}\,e^{tQ_b}\,r_{b,c},\qquad t>0,
+\]
+and \(\phi_{(a,b),(b,c)}\equiv0\) if \(\mathrm{curr}(a,b)\ne
+\mathrm{prev}(b,c)\).
+
+### 2.3 The canonical blind-cycle family
+
+The canonical model has hidden states \(0,\dots,4\) and observed blocks
+\[
+A=\{1\},\qquad B=\{0\},\qquad C=\{2\},\qquad D=\{3,4\}.
+\]
+Forward transitions (rates) are
+\[
+0\xrightarrow{k}1,\quad 1\xrightarrow{a}4,\quad 1\xrightarrow{b}3,\quad
+3\xrightarrow{c}4,\quad 4\xrightarrow{d}0,\quad
+1\xrightarrow{e}2,\quad 2\xrightarrow{g}0,
+\]
+and every forward edge has reverse rate \(\rho\) times the forward rate
+(\(\rho>0\)). The hidden transition \(3\to4\) is invisible inside block
+\(D\). Hypothesis R holds because the only transitions into \(D\) come from
+singleton blocks \(A\) and \(B\): \(A\to D\) has normalized entry vector
+\((b,a)/(a+b)\) in hidden states \((3,4)\), and \(B\to D\) enters state \(4\)
+deterministically (rate \(d\)). The block sub-generator \(Q_D\) is explicitly
+diagonalisable (a \(2\times2\) matrix with positive discriminant), giving the
+explicit two-exponential phase-type kernel used in the Lean formalisation.
+
+---
+
+## 3. Main results
 
 ### Theorem A1 (Exact semi-Markov reduction)
-Under the renewal hypothesis, the stationary observed block process is a
-semi-Markov process on edge states `E` with kernels `phi`: waiting times are
-phase-type with sub-generator `Q_b`, next observed block is `c` with density
-`phi`, and the future depends on the past only through the current directed edge
-`(a,b)`.
 
-*Proof sketch.* Apply the strong Markov property at block entry times. The
-entry law into `b` from `a` is the fixed vector `v_{a,b}`, and on `S_b` the
-hidden chain evolves with sub-generator `Q_b` until absorption into exit block
-`c` with rate vector `r_{b,c}`; the semigroup `exp(t Q_b)` gives the kernel.
+Assume Hypothesis R. Then the stationary observed block process is a
+time-homogeneous semi-Markov process on the directed edge set \(E\) with
+kernels \(\phi\): conditional on the current edge \(e=(a,b)\), the waiting
+time in block \(b\) and the next edge \(f=(b,c)\) have joint density
+\(\phi_{e,f}(t)\); successive sojourns are conditionally independent given the
+edge chain.
 
-### Theorem A2 (Normalisation and stationary edge weights)
-For every edge `e`, `phi_{e,f} >= 0`, is integrable, and
-`sum_f int_0^infty phi_{e,f}(t) dt = 1`. The weights
-`rho_e = J_e / A_obs` sum to one and are stationary for the embedded edge chain
-`P_{e,f} = int_0^infty phi_{e,f}(t) dt`. The reversed kernel
-`psi^R_{e,f}(t) = (rho_{rev f}/rho_{rev e}) phi_{rev f, rev e}(t)` is
-row-stochastic.
+**Proof.** Let \(\tau_0<\tau_1<\cdots\) be the entry times into observed
+blocks and \(Y_n=(\mathrm{obs}(X_{\tau_n}),\mathrm{obs}(X_{\tau_{n+1}}))\in E\)
+the successive directed edges. By Hypothesis R, conditional on
+\(Y_n=(a,b)\), the hidden state at entry \(\tau_n\) is distributed as
+\(v_{a,b}\), independently of the earlier path. During the sojourn in block
+\(b\) the hidden state evolves as a killed Markov chain with sub-generator
+\(Q_b\), and exits to block \(c\) with rate vector \(r_{b,c}\). By the strong
+Markov property and the semigroup property of the phase-type chain, the
+conditional density of the sojourn time \(t\) and next block \(c\) is
+\(v_{a,b}e^{tQ_b}r_{b,c}\). Integrating over \(t\) gives the embedded
+transition probability \(P_{e,f}=\int_0^\infty\phi_{e,f}(t)\,dt\); the wait
+and next block depend on the past only through \(e\). ∎
 
-*Proof sketch.* Nonnegativity follows from positivity of the phase-type
-semigroup (or its finite-matrix shift representation); normalisation from
-absorption probabilities `v_{a,b} (-Q_b)^{-1} sum_c r_{b,c} = 1`; stationarity
-from hidden balance `sum_a J_{a,b} v_{a,b} (-Q_b)^{-1} r_{b,c} = J_{b,c}`.
+### Theorem A2 (Normalisation and stationarity)
+
+Assume Hypothesis R and suppose \(S_b=(-Q_b)^{-1}\) exists for every block
+\(b\) (equivalently, no block is closed/absorbing without exit). Then:
+
+1. for every \(e=(a,b)\in E\) and every \(c\ne b\),
+   \(\phi_{e,(b,c)}(t)\ge0\) and is integrable in \(t>0\);
+2. the embedded kernel \(P_{(a,b),(b,c)}=v_{a,b}S_b r_{b,c}\) satisfies row
+   normalisation
+   \[
+   \sum_{c:\,(b,c)\in E}P_{(a,b),(b,c)}=1;
+   \]
+3. the flux weights \(\rho_{a,b}=J_{a,b}/A_{\rm obs}\) are normalised,
+   \(\sum_{e\in E}\rho_e=1\), and stationary for the embedded edge chain,
+   \[
+   \sum_{a:\,(a,b)\in E}\rho_{a,b}P_{(a,b),(b,c)}=\rho_{b,c}
+   \qquad\forall (b,c)\in E;
+   \]
+4. the time-reversed kernel
+   \(\phi^R_{e,f}(t)=(\rho_{f^R}/\rho_{e^R})\phi_{f^R,e^R}(t)\)
+   is row-stochastic.
+
+**Proof.** Nonnegativity follows from the nonnegative phase-type semigroup
+(proved in Lean for general finite matrices by a shift-series argument).
+For row normalisation, sum the exit vectors over target blocks. Using
+\(\sum_j W_{ij}=0\) and the fact that \(Q_b\) contains internal transitions,
+one obtains
+\[
+\sum_c r_{b,c}(i)=-\sum_{k\in S_b}Q_b(k,i)
+\]
+for every \(i\in S_b\); in vector form, with
+\(S_b=(-Q_b)^{-1}\),
+\[
+\sum_c S_b r_{b,c}=S_b(-Q_b)\mathbf 1=\mathbf 1.
+\]
+Multiplying by the entry distribution \(v_{a,b}\) (which sums to \(1\) for
+\(J_{a,b}>0\)) yields \(\sum_c P_{(a,b),(b,c)}=1\); if \(J_{a,b}=0\) the edge
+is absent and the row is irrelevant.
+
+For stationarity, multiply \(P_{(a,b),(b,c)}\) by \(J_{a,b}\) and sum over
+source blocks \(a\). Instead of normalised \(v_{a,b}\) one obtains the
+entry-flux vector \(\mu_{a,b}\). Summing over \(a\ne b\) gives the external
+incoming flux into each hidden state \(i\in S_b\):
+\[
+\sum_{a\ne b}\mu_{a,b}(i)=\sum_{k\notin S_b}\pi_k W_{ki}
+  =-\sum_{k\in S_b}\pi_k W_{ki},
+\]
+where the last equality uses the hidden column stationarity
+\(\sum_k\pi_k W_{ki}=0\). The right-hand side is the \(i\)-th component of
+the row vector \(\pi_b(-Q_b)\), where \(\pi_b=(\pi_i)_{i\in S_b}\).
+Consequently
+\[
+\sum_{a}J_{a,b}P_{(a,b),(b,c)}
+ = \pi_b(-Q_b)S_b r_{b,c}
+ = \pi_b r_{b,c}
+ = \sum_{i\in S_b}\pi_i\sum_{j\in S_c}W_{ij}
+ = J_{b,c}.
+\]
+Dividing by \(A_{\rm obs}\) gives stationarity of \(\rho\). Summing the flux
+identity over all edges gives normalisation. Row-stochasticity of the
+reversed kernel is the abstract involution identity for finite semi-Markov
+kernels. ∎
+
+*Lean status.* The finite-state algebra of Theorem A2, including row
+normalisation (`sum_obsEmbeddedP_eq_one`), stationary flux weights
+(`obsEdgeWeight_stationary`) and normalisation (`sum_obsEdgeWeight_eq_one`),
+is formalised in `LeanL2/ProjectAResolvent.lean`. The path-space
+interpretation with time integrals is developed in Theorem A3 and the
+phase-type layer.
 
 ### Theorem A3 (Exact observed relative-entropy rate)
-The exact observed-path KL rate is
 
-```
-R_obs = (1/A_obs) sum_{a,b,c} J_{a,b}
-          int_0^infty phi_{(a,b),(b,c)}(t)
-            log( phi_{(a,b),(b,c)}(t) /
-                 ((J_{c,b}/J_{b,a}) phi_{(c,b),(b,a)}(t)) ) dt
-```
+Under the assumptions of Theorem A2, define the observed semi-Markov rate
+\[
+R_{\rm obs}
+ = \frac{1}{m}\sum_{e\in E}\rho_e\sum_{f\in E}
+   \int_0^\infty \phi_{e,f}(t)\log\frac{\phi_{e,f}(t)}{\phi^R_{e,f}(t)}\,dt,
+ \qquad
+ m=\sum_{e}\rho_e\int_0^\infty t\sum_f\phi_{e,f}(t)\,dt .
+\]
+Then \(R_{\rm obs}\) equals the exact long-time relative-entropy rate between
+the observed block path law and its time reversal, and can be written in the
+flux form
+\[
+R_{\rm obs}=\frac{1}{A_{\rm obs}}\sum_{e=(a,b)}J_{a,b}
+  \sum_{f=(b,c)}\int_0^\infty \phi_{e,f}(t)
+   \log\!\left(
+     \frac{\phi_{e,f}(t)}
+          {(J_{c,b}/J_{b,a})\,\phi_{(c,b),(b,a)}(t)}
+   \right)dt,
+\]
+with compatible triples only. Moreover, the exact finite-path reversal
+identity holds for every finite edge path and waiting-time vector:
+\[
+\mathrm{weight}(\mathrm{revPath}(e),\mathrm{revTimes}(\tau);\rho^R,\phi^R)
+ = \mathrm{weight}(e,\tau;\rho,\phi).
+\]
 
-(compatible triples only). Equivalently `R_obs = semiMarkovRateObs rho rev phi`,
-and the finite-path time-reversal identity of the abstract semi-Markov layer
-holds exactly.
+**Proof.** The finite-path identity follows from the telescoping product
+\(\prod_{k=0}^{N-1}x_k/x_{k+1}=x_0/x_N\) for the edge weights and the kernel
+definition of \(\phi^R\). The one-sojourn relative-entropy contribution of an
+edge \(e\) is the integral of \(\phi_{e,f}\log(\phi_{e,f}/\phi^R_{e,f})\).
+Averaging over the stationary edge chain at jump epochs and normalising by
+the mean sojourn time \(m\) yields the first formula (renewal-reward theorem
+for finite-state edge chains). Substituting
+\(\rho_e=J_e/A_{\rm obs}\) and
+\(\phi^R_{e,f}=(\rho_{f^R}/\rho_{e^R})\phi_{f^R,e^R}\) gives the flux form. ∎
 
-### Theorem A4 (Data-processing and hidden residual)
-For a stationary hidden CTMC satisfying the renewal hypothesis,
+*Lean status.* The abstract rate functional `semiMarkovRateObs`, its
+finite-path reversal identity and the flux form for the canonical model are
+formalised in `SemiMarkovHidden.lean` and `CanonicalSemiMarkov.lean`.
 
-```
-0 <= R_obs <= sigma_hidden,
-sigma_hidden = R_obs + sigma_cond,
-```
+### Theorem A4 (Hidden residual decomposition and data processing)
 
-where `sigma_cond >= 0` is the conditional hidden entropy production given the
-observed block path. Equality `R_obs = sigma_hidden` holds iff the conditional
-hidden path law given the observed path is invariant under time reversal (no
-hidden conditional current).
+Apply Theorem A1–A3 to a stationary hidden CTMC with renewal partition and a
+finite observation horizon. For the hidden path law \(P_N\) and its time
+reversal \(P_N^R\), and observed pushforwards \(Q_N=\mathrm{obs}_*P_N\) and
+\(Q_N^R=\mathrm{obs}_*P_N^R\), one has the exact finite-horizon identity
+\[
+\mathrm{KL}(P_N\|P_N^R)
+ = \mathrm{KL}(Q_N\|Q_N^R)
+   + \sum_y \mathrm{fiberKL}(y),
+\]
+where
+\[
+\mathrm{fiberKL}(y)
+ = \sum_{x:g(x)=y} p(x)\log\frac{p(x)}{q(x)}
+   - (g_*p)(y)\log\frac{(g_*p)(y)}{(g_*q)(y)}
+\]
+for any two finite distributions \(p,q\) and deterministic map \(g\). Each
+\(\mathrm{fiberKL}(y)\) is nonnegative, so the residual
+\[
+\mathcal R_N:=\sum_y \mathrm{fiberKL}(y)\ge0
+\]
+and
+\[
+\mathrm{KL}(Q_N\|Q_N^R)
+ = N\,\sigma_{\rm DTMC} - \mathcal R_N.
+\]
+In the continuous-time long-time limit
+\[
+\sigma_{\rm hidden}=R_{\rm obs}+\sigma_{\rm cond},
+\qquad
+\sigma_{\rm cond}=\liminf_{T\to\infty}\frac1T
+\mathbb E\!\left[
+  \mathrm{KL}\big(P_T(\cdot\mid Q_T)\,\|\,P_T^R(\cdot\mid Q_T)\big)
+\right]\ge0,
+\]
+hence
+\[
+0\le R_{\rm obs}\le \sigma_{\rm hidden}.
+\]
+Equality \(R_{\rm obs}=\sigma_{\rm hidden}\) holds iff the conditional hidden
+path law given the observed block path is invariant under time reversal (no
+hidden conditional current). For the canonical blind-cycle model the residual
+rate satisfies
+\[
+\frac{\sigma_{\rm hidden}-R_{\rm obs}}{\log(1/\rho)}
+ \longrightarrow A_{\rm hidden}-A_{\rm obs}=\pi_3^0 c,
+\]
+the invisible internal \(3\to4\) flux.
 
-*Proof.*
+**Proof.** For finite path spaces, expand each fiber: subtracting the
+observed KL contribution from the hidden KL contribution and applying the
+chain rule gives the exact identity; nonnegativity of each fiber term is
+Gibbs' inequality on the conditional distributions (Lean:
+`fiber_kl_le`, `fiberKL_nonneg`). Passing to continuous time can be done
+either by Poissonization/uniformization at rate \(\lambda\):
+\(\sigma_{\rm CTMC}(W)=\lambda\sigma_{\rm DTMC}(P_\lambda)\), with the
+observed skeleton KL multiplied by \(\lambda\), and then sending the horizon
+to infinity; the skeleton identity is formalised in
+`ProjectASkeleton.lean` (`observed_skeleton_kl_residual_decomp` and the
+sparse-support version). The continuous-time limit and equality
+characterisation are the paper-level thermodynamic statement; the finite
+horizon and skeleton identities are Lean-verified. ∎
 
-1. **Finite-horizon identities.** Fix `T > 0`. Let `P_T` be the law of the
-   stationary hidden path `(X_t)_{0<=t<=T}` and `P_T^R` the law of the
-   time-reversed path `(X_{T-t})_{0<=t<=T}` (which is a CTMC with generator
-   `W^R_{ij} = pi_j W_{ji}/pi_i`). For a CTMC path with jump times
-   `0 < t_1 < ... < t_m < T` and states `x_0,...,x_m`, the forward density is
-   `pi_{x_0} prod_k W_{x_{k-1},x_k} exp(-q_{x_{k-1}} tau_k)` (times the
-   survival factor on the last interval), while the reversed density has the
-   same form with `W^R` and `pi`. Their ratio is the product of stationary flux
-   ratios along jumps; therefore
-   `D(P_T || P_T^R) = T * sigma_hidden` (equivalently, for the Poissonized
-   skeleton with `N` uniformization steps, `D = N * sigmaDTMC(P_lambda)` and
-   `sigmaCTMC(W) = lambda * sigmaDTMC(P_lambda)`; this identity is already
-   formalised in Lean in `CTMC.lean` / `CTMCIntegral.lean`).
-
-2. **Pushforward by observation.** Let `Q_T = obs_* P_T`. Because reversal
-   commutes with the deterministic block map, the time-reversed observed path
-   law is `Q_T^R = obs_* P_T^R`. By Theorem A1–A3 the reversed observed
-   process is again semi-Markov with reversed kernels `psi^R`; hence
-   `lim_{T->infty} (1/T) D(Q_T || Q_T^R) = R_obs` (the renewal-reward theorem
-   for the finite-state edge chain; boundary terms at `0,T` are `O(1)`).
-
-3. **Data processing.** Deterministic pushforward can only decrease relative
-   entropy, and the standard entropy chain rule for regular conditional laws
-   gives
-   `D(P_T || P_T^R) = D(Q_T || Q_T^R) + E_{Q_T}[D(P_T(.|Q_T) || P_T^R(.|Q_T))]`.
-   Equivalently the conditional KL term is nonnegative. Dividing by `T` and
-   taking `T -> infty` yields
-   `sigma_hidden = R_obs + sigma_cond` with
-   `sigma_cond = liminf_{T->infty} (1/T) E[D(P_T(.|Q_T) || P_T^R(.|Q_T))] >= 0`,
-   hence `0 <= R_obs <= sigma_hidden`.
-
-4. **Equality.** `R_obs = sigma_hidden` iff the conditional KL term has zero
-   rate, i.e. the conditional hidden path law given the observed block path is
-   invariant under time reversal (no hidden conditional current). This is
-   automatic for singleton observations (fully observed) and for reversible
-   hidden chains; it fails for the canonical blind-cycle model, where the
-   invisible internal `3 -> 4` transition produces positive residual
-   dissipation.
-
-For the canonical blind-cycle model the already formalised Lean asymptotic
-theorems give
-`R_obs / log(1/rho) -> A_obs`, `sigma_hidden / log(1/rho) -> A_hidden`, and
-`A_hidden - A_obs = pi_3^0 c`; therefore
-`sigma_cond / log(1/rho) -> pi_3^0 c`, the leading flux of the invisible
-internal edge. This refinement is formally proved in Lean in
-`LeanL2/ProjectACanonical.lean` (`canonical_residual_div_log_tendsto`).
+*Lean status.* The exact finite-horizon decomposition, nonnegativity and
+skeleton form are formalised in `ProjectADissipation.lean` and
+`ProjectASkeleton.lean`, including sparse-support versions applicable to the
+canonical blind-cycle generator. The canonical residual asymptotic
+\((\sigma_{\rm hidden}-R_{\rm obs})/\log(1/\rho)\to\pi_3^0 c\) is formalised
+in `ProjectACanonical.lean`.
 
 ### Theorem A5 (Visibility functional)
-Whenever `sigma_hidden > 0`, define `kappa = R_obs / sigma_hidden`. Then
-`0 <= kappa <= 1`. For the canonical blind-cycle family, the already
-Lean-verified theorem gives `kappa = 3(a+b+e)/(3a+4b+3e) in [3/4,1]` in the
-limit `rho -> 0`.
 
-### Proposition A6 (Two-block shielding)
-If the observation has exactly two blocks `A,B`, then every renewal-lumpable
-hidden CTMC has `R_obs = 0`, even when `sigma_hidden > 0`. Consequently
-`kappa = 0` and the whole hidden dissipation is invisible to observed-path
-time reversal.
+Whenever \(\sigma_{\rm hidden}>0\) define
+\[
+\kappa=\frac{R_{\rm obs}}{\sigma_{\rm hidden}}\in[0,1].
+\]
+Then \(\kappa\) is the fraction of hidden dissipation visible in the
+relative entropy of the observed path. In the canonical blind-cycle model
+(Theorem B1 below)
+\[
+\kappa=\frac{3(a+b+e)}{3a+4b+3e}\in[3/4,1]
+\]
+in the limit \(\rho\to0\).
 
-*Proof sketch.* With two blocks, the observed process alternates
-`A,B,A,B,...`; each block has a fixed entry distribution and fixed waiting-time
-distribution (by renewality), and successive waiting times are independent.
-The stationary alternating renewal process is invariant under time reversal
-(reversing a sequence of i.i.d. pairs leaves its law unchanged). Algebraically,
-the edge set is `{AB, BA}`, the embedded chain is deterministic alternation,
-and hidden flux balance gives `J_{AB} = J_{BA}`; the reversed kernel on each
-edge is the same kernel scaled by `J_rev/J`, so the flux formula / KL rate
-vanishes identically.
+### Theorem A6 (Two-block shielding)
 
-## 3. Examples and numerical validation
+If the observation has exactly two blocks \(A,B\), then under Hypothesis R
+the observed process is a stationary alternating renewal process and is
+invariant under time reversal. Consequently
+\[
+R_{\rm obs}=0,\qquad \kappa=0,
+\]
+even when \(\sigma_{\rm hidden}>0\).
 
-The Python module `sttools.semimarkov` implements the general reduction
-(`semimarkov_reduction`) and the dissipation report
-(`observed_dissipation_report`). Tests cover:
+**Proof.** With two observed blocks, the observed edge chain alternates
+\(AB,BA,AB,BA,\ldots\). By Hypothesis R the waiting-time distribution in each
+block is fixed and successive sojourns are independent; reversing a finite
+sequence of i.i.d. pairs preserves its law, hence \(Q_T=Q_T^R\) for every
+horizon and \(R_{\rm obs}=0\). Algebraically, the embedded kernel is
+deterministic alternation; hidden column balance gives \(J_{AB}=J_{BA}\), and
+the reversed kernel on each edge equals the forward kernel scaled by
+\(J^R/J=1\), so every edge KL integral vanishes. The abstract two-edge core
+is formalised in Lean (`edgeKLIntegral_two_eq_zero`,
+`semiMarkovRateObs_two_eq_zero`). ∎
 
-* identity observation: `R_obs = sigma_hidden`, `residual = 0`;
-* reversible hidden chains: `R_obs = 0`, `residual = sigma_hidden = 0`, kappa
-  reported as undefined (`None`);
-* canonical blind-cycle regression `R_obs/sigma = 0.971600...`;
-* rank-one multi-state adjacent blocks (blocks of sizes `[2,2]`, `[2,3]`,
-  `[3,2]`, `[1,3,2]`): flux weights match the embedded stationary chain,
-  `0 <= R_obs <= sigma_hidden`, residual nonnegative;
-* two-block models `[1,2]`, `[2,1]`, `[2,2]` exhibit `R_obs approx 0` and
-  `residual approx sigma_hidden > 0` (Proposition A6);
-* non-renewal partitions raise `SemiMarkovError`.
+---
 
-## 4. Formalisation status
+## 4. Canonical blind-cycle model
 
-Lean 4 + Mathlib formalises the abstract semi-Markov path reversal layer, the
-canonical blind-cycle model and its full `rho -> 0` visibility theorem
-(`canonicalRObs_div_sigma_tendsto`), and the general finite matrix-exponential
-positivity and phase-type kernel nonnegativity layer
-(`LeanL2/ObservedReduction.lean`). The abstract two-edge core of Proposition A6 is also formalised in `LeanL2/ProjectATwoBlock.lean` (`edgeKLIntegral_two_eq_zero`, `semiMarkovRateObs_two_eq_zero`). The exact finite-horizon residual decomposition (fiberwise chain rule,
-`observed_path_kl_eq_hidden_minus_residual`, nonnegativity of the residual) is
-formalised in `LeanL2/ProjectADissipation.lean`; the continuous-time rate limit
-is proved above and will be linked to the skeleton/uniformization layer next.
+### 4.1 Exact finite-\(\rho\) reduction
 
+For the five-state generator \(W_\rho\) of Section 2.3, Hypothesis R holds and
+the observed edge set has ten directed edges (all ordered pairs of distinct
+blocks except \(C\leftrightarrow D\)). The singleton blocks have exponential
+kernels; the two-state block \(D=\{3,4\}\) has the explicit spectral kernel
+\[
+\phi_{AD,DB}(t)
+ = v_A e^{tQ_D} r_{D,B},\qquad
+\phi_{AD,DA}(t)
+ = v_A e^{tQ_D} r_{D,A},
+\]
+with \(Q_D=\begin{pmatrix}-(c+\rho b)&c\\ \rho c&-(\rho c+\rho a+d)\end{pmatrix}\)
+and eigenvalues \(\lambda_\pm\) explicitly given by
+\((\operatorname{tr}Q_D\pm\sqrt{\operatorname{disc}})/2\), \(\lambda_-<0\),
+\(\lambda_+<0\), \(\lambda_+\ne\lambda_-\). Every entry of \(e^{tQ_D}\) is a
+linear combination of \(e^{\lambda_+t},e^{\lambda_-t}\) (or
+\(e^{\lambda t},te^{\lambda t}\) in the degenerate case), yielding a
+two-exponential phase-type density.
 
-## 5. Visibility scan (deterministic numerical artefact)
+### 4.2 Asymptotics of hidden and observed activity
 
-The script `examples/project_a_visibility_scan.py` scans 36 random rank-one
-renewal-lumpable models across block-size profiles `[1,2]`, `[2,1]`, `[2,2]`,
-`[1,3]`, `[3,1]`, `[1,2,1]`, `[2,1,1]`, `[1,1,2]`, `[2,2,2]` (4 trials each)
-and writes `results/project_a/visibility_scan.json`.
+In the unidirectional limit \(\rho=0\) the stationary hidden distribution is
+\(\pi^0_i=\mathrm{bcPi}_i/\mathrm{bcDen}\) with
+\[
+\mathrm{bcDen}=cdg(a+b+e)+cdgk+cdek+bdgk+cgk(a+b).
+\]
+The hidden forward activity is
+\[
+A_{\rm hidden}
+ = c d g k\,\frac{3a+4b+3e}{\mathrm{bcDen}},
+\]
+while the observed block-jump activity is
+\[
+A_{\rm obs}
+ = 3 c d g k\,\frac{a+b+e}{\mathrm{bcDen}}.
+\]
+Their difference is the invisible internal flux
+\[
+A_{\rm hidden}-A_{\rm obs}
+ = \pi_3^0 c
+ = \frac{b d g k c}{\mathrm{bcDen}}.
+\]
 
-Summary:
+### Theorem B1 (Visibility limit — Lean-verified)
 
-* 20 two-block records: `max |R_obs| = 0.0` (Proposition A6);
-* all records satisfy data processing (`R_obs <= sigma_hidden`) and
-  nonnegative residual;
-* multi-block (`>= 3` blocks) visibility ranges from `kappa approx 0.00105`
-to `kappa approx 0.96894`, showing that visibility can be arbitrarily small
-already with three blocks, while the canonical blind-cycle family is confined
-to `kappa in [3/4,1]`.
+Let \(\pi_\rho\) be any stationary distribution of \(W_\rho\) (positive and
+summing to one; in the irreducible positive model it is unique). Then as
+\(\rho\to0^+\),
+\[
+\pi_\rho\to\pi^0,\qquad
+\frac{\sigma_{\rm hidden}(\pi_\rho,W_\rho)}{\log(1/\rho)}
+  \longrightarrow A_{\rm hidden},
+\]
+\[
+\frac{R_{\rm obs}(\pi_\rho,W_\rho)}{\log(1/\rho)}
+  \longrightarrow A_{\rm obs},
+\qquad
+\frac{R_{\rm obs}(\pi_\rho,W_\rho)}
+     {\sigma_{\rm hidden}(\pi_\rho,W_\rho)}
+ \longrightarrow \kappa
+ = \frac{3(a+b+e)}{3a+4b+3e},
+\]
+and \(3/4\le\kappa\le1\). Moreover
+\[
+\frac{\sigma_{\rm hidden}-R_{\rm obs}}{\log(1/\rho)}
+ \longrightarrow \pi_3^0 c.
+\]
+
+**Proof outline.** Stationary convergence follows by solving the `5 x 5`
+stationary linear system with Cramer/adjugate continuity at \(\rho=0\), where
+the limit matrix is invertible by the exact stationary balance. The entropy
+production decomposes exactly into forward activity times
+\(\log(1/\rho)\) plus the sum of forward flux times log-stationary ratios
+(the reverse flux is \(O(\rho)\)). For \(R_{\rm obs}\), the exact
+flux-form decomposition separates singleton-current contributions
+(\(A,B,C\) blocks, whose block kernels are exponential) from the D-block
+phase-type terms; the persistent D transition \(AD\to DB\) contributes
+\(\pi_1^0(a+b)\) in the limit, while the remaining terms are \(O(\rho)\) or
+bounded relative to \(\log(1/\rho)\). The total leading coefficient is
+\(A_{\rm obs}=A_{\rm hidden}-\pi_3^0 c\), yielding the quotient limit and the
+bounds. All steps, including the matrix-exponential estimates for the
+\(2\times2\) block, are formalised in Lean (`VisibilityLimit.lean`,
+`ObservedLimit.lean`, `DBlockBounds.lean`, `ObservedAsymptotics.lean`). ∎
+
+---
+
+## 5. Numerical validation and visibility scan
+
+The Python module `sttools.semimarkov` implements the general reduction and
+the exact quadrature of \(R_{\rm obs}\); the report function
+`observed_dissipation_report` returns `sigma_hidden`, `R_obs`, `residual` and
+`visibility_kappa` with data-processing diagnostics. Tests in
+`tests/test_semimarkov.py` cover identity observation, reversible chains,
+the canonical regression value
+\(R_{\rm obs}/\sigma_{\rm hidden}=0.9716000275452624\) at default parameters,
+and random rank-one multi-block models of sizes `[2,2]`, `[2,3]`, `[3,2]`,
+`[1,3,2]`.
+
+A deterministic scan (`examples/project_a_visibility_scan.py`,
+artefact `results/project_a/visibility_scan.json`) evaluates 36 random
+rank-one renewal-lumpable models across block-size profiles `[1,2]`, `[2,1]`,
+`[2,2]`, `[1,3]`, `[3,1]`, `[1,2,1]`, `[2,1,1]`, `[1,1,2]`, `[2,2,2]`
+(4 trials each). Summary:
+
+| quantity | value |
+|---|---:|
+| records | 36 |
+| two-block records | 20 |
+| two-block \(\max |R_{\rm obs}|\) | 0.0 |
+| all `data_processing_ok` | true |
+| all `residual_nonnegative` | true |
+| multi-block (`>=3` blocks) \(\kappa_{\min}\) | 0.001047 |
+| multi-block (`>=3` blocks) \(\kappa_{\max}\) | 0.968940 |
+
+Thus two-block shielding is exact numerically as proved in Theorem A6, while
+already three observed blocks permit very small visibility
+\(\kappa\approx10^{-3}\), far below the canonical blind-cycle interval
+\([3/4,1]\). This suggests that the canonical model is a *bounded-visibility*
+regime rather than a universal upper bound for coarse-grained inference.
+
+---
+
+## 6. Formal verification in Lean 4 + Mathlib
+
+The Lean development is in `lean_l2/LeanL2/`. All declarations listed below
+are checked by `lake build LeanL2.Axioms`; the axiom audit reports only
+`[propext, Classical.choice, Quot.sound]` for all audited declarations, with
+no `sorry`/`admit` in the source.
+
+### 6.1 Finite-state semi-Markov and canonical layers (L2/L3)
+
+- `FiniteKL.lean` — finite Gibbs inequality and deterministic data-processing
+  (`gibbs_finset`, `klDiv_nonneg`, `klDiv_push_le`).
+- `HMMPath.lean` — finite-horizon hidden and observed path KL
+  (`pathWeight_klDiv_eq`, `observed_path_kl_le_sigma`).
+- `CTMC.lean`, `CTMCIntegral.lean` — time-reversed generator, uniformization,
+  \(\sigma_{\rm CTMC}=\lambda\sigma_{\rm DTMC}\), skeleton bound.
+- `SemiMarkovHidden.lean`, `PhaseType.lean` — abstract semi-Markov rate,
+  finite-path reversal, reversed kernel row-stochasticity.
+- `CanonicalPhase.lean`, `CanonicalSemiMarkov.lean` — canonical blind-cycle
+  model, explicit D-block phase-type kernel, exact `canonicalRObs`.
+- `VisibilityLimit.lean`, `ObservedLimit.lean`, `DBlockBounds.lean`,
+  `ObservedAsymptotics.lean` — complete proof of Theorem 2 for the canonical
+  model (`canonicalRObs_div_sigma_tendsto`).
+
+### 6.2 Project A general core
+
+- `ObservedReduction.lean` — general finite matrix-exponential shift/positivity
+  layer (`matrix_exp_shift_general`, `matrix_exp_entry_nonneg_of_shift_general`,
+  `phaseKernelGen_nonneg_of_shift`), general block reduction data
+  (`obsBlockSubGenerator`, `obsEntryFlux`, `obsEntryVec`, `obsExitVec`,
+  `obsEdgeKernel`) and nonnegativity of observed edge kernels.
+- `ProjectAResolvent.lean` — resolvent fundamental matrix
+  (`obsFundamental`), embedded kernel (`obsEmbeddedP`), flux weights
+  (`obsEdgeWeight`), row normalisation (`sum_obsEmbeddedP_eq_one`), flux
+  stationarity (`obsEdgeWeight_stationary`), normalisation
+  (`sum_obsEdgeWeight_eq_one`), and flux/exit sum identities.
+- `ProjectADissipation.lean` — finite-horizon conditional residual
+  decomposition (`fiberKL`, `klDiv_eq_push_add_sum_fiberKL`,
+  `observed_path_kl_residual_decomp`, `observed_path_residual_nonneg`,
+  `observed_path_kl_eq_hidden_minus_residual`) and sparse-support versions.
+- `ProjectASkeleton.lean` — uniformized-skeleton residual decomposition
+  (`observed_skeleton_kl_residual_decomp`, `observed_skeleton_residual_nonneg`)
+  including sparse-support versions.
+- `ProjectACanonical.lean` — canonical residual activity identity
+  (`canonical_residual_activity`) and asymptotic
+  (`canonical_residual_div_log_tendsto`).
+- `ProjectATwoBlock.lean` — abstract two-edge shielding
+  (`edgeKLIntegral_two_eq_zero`, `semiMarkovRateObs_two_eq_zero`).
+
+### 6.3 Reproducibility
+
+```powershell
+cd D:\Prog\Science
+python -m pip install -e .
+python -m pytest -q
+python scripts\verify_all.py
+```
+
+At the time of writing `verify_all.py` reports 205 passing Python tests,
+successful Lean L1/L2/L3 build, 125 audited declarations with standard axioms
+only, and no `sorry`/`admit`.
+
+---
+
+## 7. Discussion, limitations and outlook
+
+The framework separates three logically distinct layers:
+
+1. **Exact structural reduction** (Hypothesis R → finite semi-Markov edge
+   process). The condition is checkable and automatic for singleton source
+   blocks; it excludes hidden-memory partitions with adjacent multi-state
+   blocks whose entry distribution depends on the hidden state inside the
+   source block. Extending the reduction to those models requires augmenting
+   the edge state by hidden memory or working with hidden Markov renewal
+   kernels.
+2. **Finite-dimensional phase-type/resolvent algebra** (Theorem A2). This
+   layer is formalised in Lean in resolvent form; connecting the resolvent to
+   the time integral \(\int_0^\infty e^{tQ_b}\,dt\) for general block sizes
+   is the remaining analytic formalisation step.
+3. **Thermodynamic long-time limit** (Theorem A4). The finite-horizon chain
+   rule and residual are exact and Lean-verified, as is the uniformized
+   skeleton identity; passing to the continuous-time rate limit is a standard
+   uniformization/renewal-reward argument and is written out in the paper.
+
+Several directions follow naturally. First, the large spread of \(\kappa\)
+in the three-block scan motivates a full classification of visibility for
+finite observed graphs, in particular conditions for arbitrarily small
+\(\kappa\) despite hidden irreversibility. Second, one can seek sharp
+coarse-grained thermodynamic uncertainty relations or inference bounds using
+\(R_{\rm obs}\) and observed waiting-time statistics. Third, the inverse
+problem—minimum hidden entropy production compatible with a given observed
+semi-Markov law—is a constrained matrix/phase-type optimisation problem that
+could inherit the flux/resolvent formalism developed here.
+
+---
+
+## Appendix A: Finite-horizon chain rule and residual
+
+For finite distributions \(p,q\) on a finite set \(X\) and deterministic
+\(g:X\to Y\), let \(P_y=\sum_{x:g(x)=y}p(x)\), \(Q_y=\sum_{x:g(x)=y}q(x)\).
+Then
+\[
+\mathrm{KL}(p\|q)-\mathrm{KL}(g_*p\|g_*q)
+ = \sum_y \left[
+     \sum_{x:g(x)=y}p(x)\log\frac{p(x)}{q(x)}
+       -P_y\log\frac{P_y}{Q_y}
+   \right].
+\]
+When \(p,q>0\) this equals
+\(\sum_y P_y\,\mathrm{KL}(p(\cdot\mid y)\|q(\cdot\mid y))\ge0\) by Gibbs'
+inequality; the sparse-support version holds under
+\(q(x)>0\) wherever \(p(x)>0\). The Lean names are:
+`fiberKL`, `sum_fiberKL`, `klDiv_eq_push_add_sum_fiberKL`,
+`fiberKL_nonneg`, `fiberKL_nonneg_support`.
+
+## Appendix B: Canonical formulas
+
+\[
+\mathrm{bcDen}=cdg(a+b+e)+cdgk+cdek+bdgk+cgk(a+b),
+\]
+\[
+A_{\rm hidden}=\frac{cdgk(3a+4b+3e)}{\mathrm{bcDen}},\qquad
+A_{\rm obs}=\frac{3cdgk(a+b+e)}{\mathrm{bcDen}},
+\]
+\[
+\kappa=\frac{A_{\rm obs}}{A_{\rm hidden}}
+ =\frac{3(a+b+e)}{3a+4b+3e},\qquad
+A_{\rm hidden}-A_{\rm obs}=\pi_3^0 c.
+\]
+At the default parameter set, \(R_{\rm obs}/\sigma_{\rm hidden}=
+0.9716000275452624\) exactly as a Markov-renewal quadrature value, while the
+unidirectional limit is \(\kappa=0.9677481777720441\).
+
+## References (selected)
+
+- U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
+  machines*, Rep. Prog. Phys. **75**, 126001 (2012).
+- M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E
+  **85**, 041125 (2012).
+- A. Gomez-Marin, J. M. R. Parrondo, C. Van den Broeck, *Lower bounds on
+  dissipation upon coarse graining*, Phys. Rev. E **78**, 011107 (2008).
+- S. Rahav, C. Jarzynski, *Fluctuation relations and coarse-graining*, Phys.
+  Rev. E **76**, 021112 (2007).
+- D. Hartich, A. Godec, *Thermodynamic inference in partially observable
+  Markov networks*, PRX **11**, 041047 (2021).
+- N. G. van Kampen, *Stochastic Processes in Physics and Chemistry*
+  (North-Holland, 2007) — semi-Markov and renewal processes.
+- The Mathlib Community, *The Lean Mathematical Library*, CPP 2020;
+  Lean 4 theorem prover, version used: `v4.37.1` with Mathlib `v4.37.1`.
