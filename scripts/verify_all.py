@@ -176,7 +176,8 @@ def check_lean() -> dict:
         for name in ["sigmaCTMC_uniform", "sigmaCTMC_nonneg", "integral_exp_kl",
                      "observed_skeleton_kl_le_CTMC", "observed_skeleton_kl_le_CTMC_support",
                      "observed_path_kl_le_sigma_support", "semiMarkovRateFull_eq_sigma",
-                     "integral_phaseKernel2", "revKernel_involutive", "canonicalQD_row_balance"]
+                     "integral_phaseKernel2", "revKernel_involutive", "revKernel_row_stochastic",
+                     "canonicalQD_row_balance"]
     )
     return report
 

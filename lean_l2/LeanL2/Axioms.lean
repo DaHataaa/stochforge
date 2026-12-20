@@ -43,5 +43,7 @@ set_option linter.style.header false
 #print axioms BlindL3.integral_phaseKernel2
 #print axioms BlindL3.phaseKernel2_integral_normalized
 #print axioms BlindL3.revKernel_involutive
+#print axioms BlindL3.integral_revKernel
+#print axioms BlindL3.revKernel_row_stochastic
 #print axioms BlindL3.canonicalEntryA_sum
 #print axioms BlindL3.canonicalQD_row_balance

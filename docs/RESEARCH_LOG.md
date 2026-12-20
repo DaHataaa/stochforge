@@ -424,3 +424,23 @@
   docs/THEOREM_STATUS.md, scripts/verify_all.py. Version 1.5.0.
 - Remaining L3: connect canonicalQD to explicit v exp(Q_D t) r (eigen/ODE),
   exact hidden semi-Markov KL rate integral, and rho -> 0 limit.
+
+## 2026-12-20 - 1.6.0: semi-Markov reversal row-stochasticity (L3)
+
+- Added to `lean_l2/LeanL2/PhaseType.lean`:
+  - `revEquiv`: involution as an equivalence;
+  - `integral_revKernel`: integral of reversed kernel =
+    `(rho (rev f)/rho (rev e)) * integral of psi (rev f) (rev e)`;
+  - `revKernel_row_stochastic`: if `rho > 0` is stationary for the embedded
+    chain `P e f = ?_{t>0} psi e f t`, then
+    `? f ?_{t>0} revKernel rho rev psi e f t = 1`.
+  This formalises normalization of the time-reversed semi-Markov kernel for
+  arbitrary integrable/positive kernels, as used in Theorem 1 of the article.
+- Axioms audit: 37 declarations, only [propext, Classical.choice, Quot.sound];
+  no sorry/admit in 10 Lean files.
+- Full verification: 27 Python modules, 197 tests, ruff/pip clean, L1 compiled,
+  L2/L3 build ok; canonical/hero values OK.
+- Updated Axioms.lean, README, lean_l2/README, docs/THEOREM_STATUS.md,
+  scripts/verify_all.py. Version 1.6.0.
+- Remaining L3: connect canonicalQD to explicit v exp(Q_D t) r via eigen/ODE;
+  exact hidden semi-Markov KL rate integral; rho -> 0 limit.

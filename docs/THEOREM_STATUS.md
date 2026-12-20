@@ -1,8 +1,9 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-Дата: 2026-12-20. Версия кода: `1.5.0`. Состояние: L3 semi-Markov
+Дата: 2026-12-20. Версия кода: `1.6.0`. Состояние: L3 semi-Markov
 full-observation + разреженный носитель + фазовый слой `PhaseType`
-(двухкомпонентное ядро, обращение ядер, алгебра скрытого блока `D`).
+(двухкомпонентное ядро, обращение и ряд-стохастичность ядер, алгебра скрытого
+блока `D`).
 Машиночитаемый отчёт последней полной проверки:
 `results/verification/summary.json` (скрипт `scripts/verify_all.py`).
 
@@ -33,7 +34,7 @@ full-observation + разреженный носитель + фазовый сл
 | Lean L1 `lean/BlindCertificate.lean` | компилируется |
 | Lean L2/L3 `lake build LeanL2.Axioms` | успешно, ~3.7 с после кэша |
 | `sorry`/`admit` в 8 Lean-файлах | не найдено |
-| `#print axioms` | 35 деклараций, только `[propext, Classical.choice, Quot.sound]` |
+| `#print axioms` | 37 деклараций, только `[propext, Classical.choice, Quot.sound]` |
 | каноническая модель: `σ`, old MTUR/σ, exact `R_obs/σ`, `κ` | совпадают с эталоном до `1e-10` |
 | герои `352406173`, `1356991480`: `σ`, exact `R_obs/σ` | совпадают с эталоном до `1e-9` |
 | DPI для героев `R_obs ≤ σ` | выполнено |
@@ -135,7 +136,7 @@ full-observation + разреженный носитель + фазовый сл
 | **`SemiMarkovFull.lean`** (L3) | `[Nontrivial S]`, `π>0`, строки/стационарность `W`, `W_ij>0` при `i≠j` | определён полный semi-Markov rate `semiMarkovRateFull π W` через `expKernel W b c t = W_bc exp(-q_b t)`, `edgeStationary`, `∫_{t>0} ψ log(ψ/ψ^R) dt` |
 | `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | то же | **`R_semiMarkov(fully observed CTMC) = sigmaCTMC π W`** — полностью наблюдаемый непрерывновременной случай Теоремы 1, с реальными `Real.exp/log` и интегралами Лебега |
 | **`PhaseType.lean`** (L3) | `lam1,lam2<0`, `w1,w2≥0`, условие нормировки | `phaseKernel2 = w1 exp(λ1 t)+w2 exp(λ2 t)`: неотрицательность, интегрируемость, `∫ = w1/(-λ1)+w2/(-λ2)`, `phaseKernel2_integral_normalized` |
-| **`PhaseType.lean`** (L3) | `ρ>0`, инволюция `rev` | `revKernel` — semi-Markov обращённое ядро; `revKernel_involutive`: двойное обращение с обращёнными весами `ρ(rev e)` возвращает исходное ядро |
+| **`PhaseType.lean`** (L3) | `ρ>0`, инволюция `rev` | `revKernel` — semi-Markov обращённое ядро; `revKernel_involutive`: двойное обращение с обращёнными весами `ρ(rev e)` возвращает исходное ядро; `integral_revKernel`, `revKernel_row_stochastic`: если `ρ` стационарно для вложенной цепи `P=∫ψ`, то обращённое ядро ряд-стохастично |
 | **`PhaseType.lean`** (L3) | положительные параметры канонической модели | `canonicalQD` — 2×2 субгенератор блока `D={3,4}`, `canonicalEntryA`, `canonicalExitA/B`; доказаны неотрицательность внедиагонали, `canonicalEntryA_sum`, `canonicalQD_row_balance` (выходы `D` — ровно `A` и `B`) |
 
 Граница L3: разреженный симметричный носитель покрыт в L2 DPI/path bound

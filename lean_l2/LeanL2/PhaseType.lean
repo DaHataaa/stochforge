@@ -110,6 +110,53 @@ lemma revKernel_involutive {E : Type*} (ρ : E → ℝ) (rev : E → E)
   simp only [hrev]
   field_simp [hρ (rev f), hρ (rev e), hρ f, hρ e]
 
+/-- The involution `rev` as an equivalence (when `rev (rev e) = e`). -/
+def revEquiv {E : Type*} (rev : E → E) (hrev : ∀ e, rev (rev e) = e) : E ≃ E where
+  toFun := rev
+  invFun := rev
+  left_inv := hrev
+  right_inv := hrev
+
+lemma integral_revKernel {E : Type*} (ρ : E → ℝ) (rev : E → E)
+    (ψ : E → E → ℝ → ℝ) (e f : E) :
+    ∫ t in Set.Ioi (0 : ℝ), revKernel ρ rev ψ e f t
+      = (ρ (rev f) / ρ (rev e)) * ∫ t in Set.Ioi (0 : ℝ), ψ (rev f) (rev e) t := by
+  unfold revKernel
+  exact MeasureTheory.integral_const_mul _ _
+
+/-- If `ρ` is stationary for the embedded chain `P[e,f] = ∫ ψ_{e,f}`,
+then the time-reversed semi-Markov kernel `revKernel` is row-stochastic. -/
+lemma revKernel_row_stochastic {E : Type*} [Fintype E]
+    (ρ : E → ℝ) (rev : E → E) (hrev : ∀ e, rev (rev e) = e)
+    (hρ : ∀ e, 0 < ρ e) (ψ : E → E → ℝ → ℝ)
+    (hstat : ∀ f, ∑ e : E, ρ e * (∫ t in Set.Ioi (0 : ℝ), ψ e f t) = ρ f)
+    (e : E) :
+    ∑ f : E, ∫ t in Set.Ioi (0 : ℝ), revKernel ρ rev ψ e f t = 1 := by
+  have hterm : ∀ f : E,
+      ∫ t in Set.Ioi (0 : ℝ), revKernel ρ rev ψ e f t
+        = (ρ (rev f) / ρ (rev e)) * (∫ t in Set.Ioi (0 : ℝ), ψ (rev f) (rev e) t) :=
+    fun f => integral_revKernel ρ rev ψ e f
+  simp_rw [hterm]
+  -- reindex the sum by the involution `rev`
+  have hreindex :
+      (∑ f : E, (ρ (rev f) / ρ (rev e)) * (∫ t in Set.Ioi (0 : ℝ),
+          ψ (rev f) (rev e) t))
+      = (∑ f : E, ρ (rev f) * (∫ t in Set.Ioi (0 : ℝ), ψ (rev f) (rev e) t))
+          / ρ (rev e) := by
+    rw [Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro f _
+    ring
+  rw [hreindex]
+  have hsum_rev : (∑ f : E, ρ (rev f) * (∫ t in Set.Ioi (0 : ℝ), ψ (rev f) (rev e) t))
+      = ∑ g : E, ρ g * (∫ t in Set.Ioi (0 : ℝ), ψ g (rev e) t) := by
+    exact Fintype.sum_equiv (revEquiv rev hrev)
+      (fun f : E => ρ (rev f) * (∫ t in Set.Ioi (0 : ℝ), ψ (rev f) (rev e) t))
+      (fun g : E => ρ g * (∫ t in Set.Ioi (0 : ℝ), ψ g (rev e) t))
+      (by intro f; rfl)
+  rw [hsum_rev, hstat (rev e)]
+  exact div_self (hρ (rev e)).ne'
+
 /-! ### Canonical hidden block `D = {3,4}` -/
 
 /-- The 2×2 sub-generator of block `D={3,4}` in the blind-cycle model.
