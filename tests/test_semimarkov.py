@@ -9,6 +9,7 @@ from sttools import (
     observed_kl_rate_semimarkov,
     random_rate_matrix,
     reversible_generator,
+    semimarkov_reduction,
 )
 from sttools.cthmm import estimate_observed_kl_rate_ctmc
 from sttools.markov import MarkovChainError
@@ -112,3 +113,72 @@ def test_zero_rate_limit_edges_supported():
     sigma = model.entropy_production()
     assert np.isfinite(detail["rate"])
     assert detail["rate"] == pytest.approx(sigma, rel=1e-9)
+
+
+def test_semimarkov_reduction_exposes_fluxes_and_matches_embedded_chain():
+    model = BlindCycleModel()
+    W = model.generator()
+    red = semimarkov_reduction(W, model.mapping)
+    detail = model.observed_kl_detail()
+    assert red["n_obs"] == 4
+    assert red["n_edges"] == 10
+    assert np.isclose(red["observed_activity"], model.observed_activity_unidirectional(), rtol=2e-4)
+    assert np.allclose(red["flux_weights"], red["edge_stationary"], atol=1e-8)
+    assert np.allclose(red["flux_weights"], detail["edge_stationary"], atol=1e-8)
+    assert np.isclose(sum(red["flux"].values()), red["observed_activity"])
+    for (a, b), v in red["entry"].items():
+        assert np.isclose(np.sum(v), 1.0)
+        assert np.all(v >= 0.0)
+        assert (a, b) in red["exit"] or b not in red["Q"]
+    for b, Q in red["Q"].items():
+        assert np.allclose(np.sum(Q, axis=1) + sum(
+            red["exit"][(b, c)] for c in range(red["n_obs"]) if (b, c) in red["exit"]
+        ), 0.0, atol=1e-12)
+
+
+def test_rank_one_multistate_block_adjacent_pair_reduction():
+    off = np.array(
+        [
+            [0.0, 0.5, 0.4, 0.8],
+            [0.3, 0.0, 0.2, 0.4],
+            [0.6, 0.3, 0.0, 0.7],
+            [0.3, 0.15, 0.2, 0.0],
+        ]
+    )
+    W = off - np.diag(off.sum(axis=1))
+    mapping = np.array([0, 0, 1, 1])
+    red = semimarkov_reduction(W, mapping)
+    assert red["n_obs"] == 2
+    assert red["n_edges"] == 2
+    assert red["entry"][(0, 1)] == pytest.approx(
+        np.array([0.4, 0.8]) / 1.2, rel=1e-12
+    )
+    assert red["entry"][(1, 0)] == pytest.approx(
+        np.array([0.6, 0.3]) / 0.9, rel=1e-12
+    )
+    detail = observed_kl_rate_semimarkov(W, mapping)
+    sigma = entropy_production_rate(W)
+    assert detail["sigma_hidden"] == pytest.approx(sigma, rel=1e-12)
+    assert detail["residual"] == pytest.approx(sigma - detail["rate"], rel=1e-12)
+    assert -1e-10 <= detail["rate"] <= sigma + 1e-9
+    assert detail["residual"] >= -1e-9
+
+
+def test_identity_and_reversible_residual_zero():
+    rng = np.random.default_rng(20261220)
+    W = random_rate_matrix(5, rng=rng, sigma_log=0.9)
+    detail = observed_kl_rate_semimarkov(W, np.arange(5))
+    assert detail["rate"] == pytest.approx(detail["sigma_hidden"], rel=1e-9, abs=1e-12)
+    assert abs(detail["residual"]) <= 1e-9
+    Wr = reversible_generator([(0, 1), (1, 2), (2, 0)], [0.0, 1.0, 0.5], 1.0, kind="glauber")
+    red = semimarkov_reduction(Wr, np.arange(3))
+    assert red["n_edges"] == 6
+    detail_r = observed_kl_rate_semimarkov(Wr, np.arange(3))
+    assert detail_r["rate"] == pytest.approx(0.0, abs=1e-12)
+    assert detail_r["residual"] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_non_renewal_partition_rejected_by_reduction():
+    W = random_rate_matrix(4, rng=np.random.default_rng(3), sigma_log=0.8)
+    with pytest.raises(SemiMarkovError):
+        semimarkov_reduction(W, np.array([0, 0, 1, 1]))

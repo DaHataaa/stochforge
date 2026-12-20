@@ -9,6 +9,95 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ---
 
+---
+
+## Что доказано сейчас
+
+Версия **1.11.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
+
+- **L3 / теорема 2 (канонический blind-cycle):**
+  - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
+  - `sigmaCTMC_canonical_asymptotic`: `sigmaCTMC / log(1/rho) -> bcAHidden`;
+  - `canonicalRObs_div_log_tendsto`: `R_obs / log(1/rho) -> bcAObs`;
+  - **`canonicalRObs_div_sigma_tendsto`**:
+    `R_obs / sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)`, причём
+    `3/4 <= bcKappa <= 1`.
+- **Semi-Markov слой:** точная формула скорости relative entropy для
+  наблюдаемого semi-Markov процесса, конечнопутевая формула обращения времени,
+  стохастичность обратных ядер (`SemiMarkovHidden.lean`, `PhaseType.lean`).
+- **Каноническая модель:** явное фазово-типовое ядро блока `D={3,4}` через
+  матричную экспоненту, flux-форма `canonicalRObs`, асимптотический предел
+  видимости (`CanonicalPhase.lean`, `CanonicalSemiMarkov.lean`,
+  `VisibilityLimit.lean`, `ObservedLimit.lean`, `DBlockBounds.lean`,
+  `ObservedAsymptotics.lean`).
+- **Общий L2/L3 фундамент:** finite KL/Gibbs, data-processing для путей,
+  `KL(observed path) <= N * sigmaDTMC`, скелетная CTMC-оценка,
+  `0 <= sigmaCTMC`.
+- **Python:** точная semi-Markov редукция и расчёт `R_obs` без Монте-Карло
+  (`sttools.semimarkov`), включая общий класс block-conditional /
+  rank-one renewal разбиений; `semimarkov_reduction` возвращает блоки, ядра,
+  входные/выходные векторы, потоки и стационарные веса рёбер.
+- **Проверка:** `python scripts/verify_all.py` — Python-модули и тесты,
+  Lean L1/L2/L3 сборка, аудит `LeanL2.Axioms` (только
+  `[propext, Classical.choice, Quot.sound]`), отсутствие `sorry`/`admit`.
+
+## Что может быть дальше (Project A)
+
+Сейчас начат **Project A** — обобщение с одной 5-состояниевой модели на общую
+теорию наблюдаемой диссипации для скрытых CTMC с блочным наблюдением:
+
+- точная semi-Markov редукция для класса block-conditional / rank-one
+  renewal-lumpable CTMC;
+- общая flux/phase-type формула для `R_obs`;
+- неравенство `0 <= R_obs <= sigma_hidden` и разложение
+  `sigma_hidden = R_obs + sigma_cond` (скрытая условная диссипация);
+- характеризация случаев равенства и функционал видимости
+  `kappa = R_obs / sigma_hidden`; канонический blind-cycle — следствие;
+- Lean-ядро общей редукции и, по возможности, finite/skeleton версия
+  data-processing; полный план: [`docs/PROJECT_A.md`](docs/PROJECT_A.md).
+
+Ближайшие практические направления после A: sharp observed/coarse-grained
+TUR и inference-неравенства, задача о минимальной скрытой диссипации по
+наблюдаемому semi-Markov закону, фазовые переходы видимости для сетей.
+
+## Быстрый старт
+
+```powershell
+cd D:\Prog\Science
+python -m pip install -e .
+python -m pytest -q
+python scripts\verify_all.py
+```
+
+Пример общего semi-Markov reduction:
+
+```python
+import numpy as np
+from sttools import (
+    BlindCycleModel,
+    observed_kl_rate_semimarkov,
+    semimarkov_reduction,
+)
+
+model = BlindCycleModel()
+W = model.generator()
+red = semimarkov_reduction(W, model.mapping)
+print(red["n_obs"], red["n_edges"], red["observed_activity"])
+
+detail = observed_kl_rate_semimarkov(W, model.mapping)
+print(detail["rate"], detail["sigma_hidden"], detail["residual"])
+```
+
+Lean (L2/L3):
+
+```powershell
+cd D:\Prog\Science\lean_l2
+$env:ELAN_HOME = 'D:\Prog\Science\.tools\elan\home'
+& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build LeanL2.Axioms
+```
+
+---
+
 ## Что открыто и доказано
 
 ### 1. Токовая слепота при траекторной видимости
@@ -255,7 +344,7 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.10.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
+Версия `1.11.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
 проверены локально (L3: униформизация, второе начало, экспоненциальные
 интегралы, точная semi-Markov формула для полностью наблюдаемой CTMC,
 разреженный симметричный носитель, фазовый слой `PhaseType`, явный фазовый
@@ -267,4 +356,4 @@ Lean-тесты параллельно с `lake build`). История реше
 `docs/RESEARCH_LOG.md`.
 
 
-**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.10.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
+**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.11.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.

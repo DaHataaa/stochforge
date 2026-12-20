@@ -225,6 +225,7 @@ from .cthmm import (
 )
 from .semimarkov import (
     SemiMarkovError,
+    semimarkov_reduction,
     observed_kl_rate_semimarkov,
     observed_kl_rate,
 )
@@ -421,6 +422,7 @@ __all__ = [
     "estimate_observed_kl_rate_ctmc",
     # semi-Markov exact observed KL rate and canonical blind-cycle model
     "SemiMarkovError",
+    "semimarkov_reduction",
     "observed_kl_rate_semimarkov",
     "observed_kl_rate",
     "BLIND_MAPPING",
@@ -428,4 +430,4 @@ __all__ = [
     "symbolic_unidirectional_formulas",
 ]
 
-__version__ = "1.10.0"
+__version__ = "1.11.0"

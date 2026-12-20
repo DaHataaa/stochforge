@@ -46,8 +46,9 @@ import numpy as np
 from scipy.integrate import quad
 from scipy.linalg import expm
 
-from .markov import validate_generator
+from .markov import stationary_distribution, validate_generator
 from .observation import ObservationError, ObservationModel
+from .thermodynamics import entropy_production_rate
 
 
 class SemiMarkovError(ValueError):
@@ -173,6 +174,7 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
     blocks, adjacency = _phase_type_blocks(W, mapping)
     n_obs = len(blocks)
     if n_obs < 2:
+        sigma_hidden = entropy_production_rate(W)
         return {
             "rate": 0.0,
             "observed_jump_rate": 0.0,
@@ -181,6 +183,8 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
             "edge_stationary": np.zeros(0),
             "n_edges": 0,
             "n_obs": n_obs,
+            "sigma_hidden": sigma_hidden,
+            "residual": sigma_hidden,
         }
     edges = [(a, b) for a in range(n_obs) for b in range(n_obs) if a != b and adjacency[a, b]]
     eidx = {e: i for i, e in enumerate(edges)}
@@ -316,6 +320,8 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
             break
 
     rate = max(0.0, float(total / mean_wait)) if np.isfinite(total) else float("inf")
+    sigma_hidden = entropy_production_rate(W)
+    residual = sigma_hidden - rate
     return {
         "rate": rate,
         "observed_jump_rate": float(1.0 / mean_wait),
@@ -323,6 +329,163 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
         "edge_states": edges,
         "edge_stationary": rho,
         "mean_wait_by_edge": mean_wait_edge,
+        "n_edges": ne,
+        "n_obs": n_obs,
+        "sigma_hidden": sigma_hidden,
+        "residual": residual,
+    }
+
+
+def semimarkov_reduction(W, mapping) -> dict:
+    """Expose the finite-state Markov-renewal reduction of a block-observed CTMC.
+
+    For a generator ``W`` and deterministic observation ``mapping`` satisfying
+    the rank-one/conditional-entry renewal hypothesis, returns the blocks,
+    directed edges, entry vectors ``v_{a,b}``, exit-rate vectors ``r_{b,c}``,
+    sub-generators ``Q_b``, absorbed resolvents, embedded transition matrix,
+    hidden stationary fluxes and edge weights. Also checks that flux weights
+    ``J_e / A_obs`` coincide with the stationary distribution of the embedded
+    edge chain.
+    """
+    W = validate_generator(W)
+    try:
+        model = ObservationModel.from_mapping(mapping, n_micro=W.shape[0])
+    except ObservationError as exc:
+        raise SemiMarkovError(str(exc)) from exc
+    mapping = model.mapping
+    blocks, adjacency = _phase_type_blocks(W, mapping)
+    n_obs = len(blocks)
+    if n_obs < 2:
+        return {
+            "blocks": blocks,
+            "adjacency": adjacency,
+            "edges": [],
+            "edge_index": {},
+            "entry": {},
+            "exit": {},
+            "Q": {},
+            "invQ": {},
+            "P": np.zeros((0, 0), dtype=float),
+            "edge_stationary": np.zeros(0, dtype=float),
+            "mean_wait_by_edge": np.zeros(0, dtype=float),
+            "mean_wait": 0.0,
+            "flux": {},
+            "flux_weights": np.zeros(0, dtype=float),
+            "observed_activity": 0.0,
+            "stationary_hidden": stationary_distribution(W),
+            "n_edges": 0,
+            "n_obs": n_obs,
+        }
+    edges = [(a, b) for a in range(n_obs) for b in range(n_obs)
+             if a != b and adjacency[a, b]]
+    eidx = {e: i for i, e in enumerate(edges)}
+    ne = len(edges)
+    if ne == 0:
+        raise SemiMarkovError("observed transition graph has no edges.")
+    for o in range(n_obs):
+        if not any(a == o for a, _ in edges) or not any(b == o for _, b in edges):
+            raise SemiMarkovError(
+                "every observed state must be connected to another observed state."
+            )
+    pi = stationary_distribution(W)
+    entries: dict[tuple[int, int], np.ndarray] = {}
+    exits: dict[tuple[int, int], np.ndarray] = {}
+    Qs: dict[int, np.ndarray] = {}
+    invQs: dict[int, np.ndarray] = {}
+    for b in range(n_obs):
+        idx = blocks[b]
+        Q = W[np.ix_(idx, idx)]
+        try:
+            invQ = np.linalg.inv(-Q)
+        except np.linalg.LinAlgError as exc:
+            raise SemiMarkovError(
+                "a non-singleton block has no exit (sub-generator is singular)."
+            ) from exc
+        if not np.all(np.isfinite(invQ)):
+            raise SemiMarkovError("sub-generator inverse is not finite.")
+        Qs[b] = Q
+        invQs[b] = invQ
+        for a in range(n_obs):
+            if a != b and adjacency[a, b]:
+                entries[(a, b)] = _entry_distribution(W, blocks, a, b)
+    for b in range(n_obs):
+        idx = blocks[b]
+        for c in range(n_obs):
+            if c != b and adjacency[b, c]:
+                exits[(b, c)] = np.array(
+                    [float(np.sum(W[h, blocks[c]])) for h in idx], dtype=float
+                )
+    P = np.zeros((ne, ne), dtype=float)
+    mean_wait_edge = np.zeros(ne, dtype=float)
+    ones_cache = {b: np.ones(blocks[b].size, dtype=float) for b in range(n_obs)}
+    for ei, (a, b) in enumerate(edges):
+        v = entries[(a, b)]
+        invQ = invQs[b]
+        mean_wait_edge[ei] = float(v @ invQ @ ones_cache[b])
+        for c in range(n_obs):
+            f = (b, c)
+            if f in eidx:
+                val = float(v @ invQ @ exits[(b, c)])
+                P[ei, eidx[f]] = max(val, 0.0)
+    row_sums = P.sum(axis=1)
+    if np.any(row_sums <= 0.0) or not np.all(np.isfinite(row_sums)):
+        raise SemiMarkovError("embedded observed chain has an invalid transition row.")
+    if not np.allclose(row_sums, 1.0, atol=1e-8):
+        raise SemiMarkovError("embedded observed chain rows do not sum to one.")
+    P /= row_sums[:, None]
+    A = (P.T - np.eye(ne)).astype(float)
+    A[-1, :] = 1.0
+    rhs = np.zeros(ne, dtype=float)
+    rhs[-1] = 1.0
+    try:
+        rho = np.linalg.solve(A, rhs)
+    except np.linalg.LinAlgError as exc:
+        raise SemiMarkovError(
+            "could not solve stationary embedded distribution."
+        ) from exc
+    if np.any(rho < -1e-8) or not np.all(np.isfinite(rho)):
+        raise SemiMarkovError("observed embedded chain is not ergodic (negative weight).")
+    rho = np.clip(rho, 0.0, None)
+    s = float(rho.sum())
+    if s <= 0.0:
+        raise SemiMarkovError("observed embedded chain is not ergodic.")
+    rho /= s
+    if np.max(np.abs(rho @ P - rho)) > 1e-7:
+        raise SemiMarkovError("stationary embedded distribution residual is too large.")
+    mean_wait = float(rho @ mean_wait_edge)
+    if not np.isfinite(mean_wait) or mean_wait <= 0.0:
+        raise SemiMarkovError("mean observed waiting time is not positive.")
+    flux: dict[tuple[int, int], float] = {}
+    for a, b in edges:
+        idx_a, idx_b = blocks[a], blocks[b]
+        flux[(a, b)] = float(
+            np.sum(pi[idx_a, None] * W[np.ix_(idx_a, idx_b)])
+        )
+    observed_activity = float(sum(flux.values()))
+    if observed_activity <= 0.0:
+        raise SemiMarkovError("observed activity must be positive.")
+    flux_weights = np.array([flux[e] / observed_activity for e in edges], dtype=float)
+    if np.max(np.abs(flux_weights - rho)) > 1e-6:
+        raise SemiMarkovError(
+            "hidden flux weights do not match the stationary embedded edge chain."
+        )
+    return {
+        "blocks": blocks,
+        "adjacency": adjacency,
+        "edges": edges,
+        "edge_index": eidx,
+        "entry": entries,
+        "exit": exits,
+        "Q": Qs,
+        "invQ": invQs,
+        "P": P,
+        "edge_stationary": rho,
+        "mean_wait_by_edge": mean_wait_edge,
+        "mean_wait": mean_wait,
+        "flux": flux,
+        "flux_weights": flux_weights,
+        "observed_activity": observed_activity,
+        "stationary_hidden": pi,
         "n_edges": ne,
         "n_obs": n_obs,
     }
@@ -345,6 +508,7 @@ def observed_kl_rate(W, mapping) -> float:
 
 __all__ = [
     "SemiMarkovError",
-    "observed_kl_rate_semimarkov",
     "observed_kl_rate",
+    "observed_kl_rate_semimarkov",
+    "semimarkov_reduction",
 ]

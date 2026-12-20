@@ -1,0 +1,138 @@
+# Project A — observed semi-Markov entropy production for general hidden CTMCs
+
+Status: blueprint + Python prototype (M0–M1). Lean general core is M2.
+
+## Goal
+
+Replace the single canonical 5-state blind-cycle calculation by a general
+theory of dissipation visible through a block partition of a finite-state
+stationary hidden CTMC:
+
+1. exact semi-Markov reduction of the observed block process;
+2. exact phase-type/flux formula for the observed relative-entropy rate
+   `R_obs` (Theorem A3);
+3. data-processing / residual decomposition
+   `sigma_hidden = R_obs + sigma_cond`, hence `0 <= R_obs <= sigma_hidden`
+   (Theorem A4);
+4. visibility functional `kappa = R_obs / sigma_hidden`, equality cases and
+   examples; the canonical blind cycle is one corollary.
+
+## Setup
+
+* Hidden finite state space `S = Fin n`, generator `W` (off-diagonal >= 0,
+  row sums 0), irreducible with stationary `pi > 0`, `sum_i pi_i = 1`,
+  `pi W = 0`.
+* Finite set of observed blocks `B`, deterministic observation
+  `obs : S -> B`. For block `b`, let `S_b = {i : obs i = b}`.
+* Block sub-generator `Q_b = W[S_b, S_b]` (diagonal includes exits).
+* Exit-rate vector from block `b` to distinct block `c`:
+  `r_{b,c}(i) = sum_{j in S_c} W[i,j]`, `i in S_b`.
+* Entry flux and entry distribution for `a -> b`:
+  `mu_{a,b}(i) = sum_{k in S_a} pi_k W[k,i]`,
+  `J_{a,b} = sum_{i in S_b} mu_{a,b}(i)`,
+  `v_{a,b}(i) = mu_{a,b}(i) / J_{a,b}` when `J_{a,b} > 0`.
+* Observed activity `A_obs = sum_{a != b} J_{a,b}`.
+* Directed observed edges `E = {(a,b) : a != b, J_{a,b} > 0}`;
+  `prev(a,b)=a`, `curr(a,b)=b`, reversal `rev(a,b)=(b,a)`.
+
+## Renewal / conditional-entry hypothesis
+
+A partition is **rank-one renewal-lumpable** if for every ordered pair of
+distinct blocks `a,b` and every `k in S_a` with positive transition rate into
+`b`, the conditional distribution of the entry state in `b` given a jump
+`a -> b` from hidden state `k` is a fixed vector `v_{a,b}` independent of `k`
+(and hence of earlier history). Equivalently, all nonzero rows of the
+off-diagonal block matrix `W[S_a, S_b]` are proportional to one vector.
+
+For singleton blocks `S_a = {k}` this is automatic. The canonical blind-cycle
+model satisfies it (`A = {1}`, `B = {0}`, `D = {3,4}`; only `A->D` and
+`B->D` enter the non-singleton block `D`, and both source blocks are
+singletons). More generally this is a checkable sufficient condition; the
+Python module `sttools.semimarkov` verifies it numerically.
+
+Under this hypothesis the observed block process is a time-homogeneous
+Markov-renewal process on `E` with phase-type kernels
+
+    phi_{(a,b),(b,c)}(t) = v_{a,b} exp(Q_b t) r_{b,c},   t > 0,
+
+and zero for incompatible pairs `(curr e != prev f)`.
+
+## Theorems targeted by Project A
+
+### A1. Exact semi-Markov reduction
+Under the renewal hypothesis, the observed block process is a stationary
+semi-Markov process on edge states `E` with kernels `phi` above. (Strong
+Markov property at entry times + phase-type semigroup.)
+
+### A2. Kernel and flux algebra
+* `phi_{e,f}(t) >= 0`, integrable on `(0,infty)`.
+* `sum_f int_0^infty phi_{e,f}(t) dt = 1`.
+* Stationary edge weights `rho_e = J_e / A_obs` sum to 1 and are stationary
+  for the embedded chain `P_{e,f} = int_0^infty phi_{e,f}(t) dt`.
+* The abstract reversed kernel `psi^R` is row-stochastic. (The abstract
+  finite-edge layer is already formalised in Lean:
+  `SemiMarkovHidden.lean` + `PhaseType.lean`.)
+
+### A3. Exact observed relative-entropy rate
+For the stationary semi-Markov edge process,
+
+    R_obs = (1/A_obs) * sum_{a,b,c} J_{a,b} *
+      int_0^infty phi_{(a,b),(b,c)}(t) *
+        log( phi_{(a,b),(b,c)}(t) /
+             ((J_{c,b}/J_{b,a}) * phi_{(c,b),(b,a)}(t)) ) dt
+
+(compatible triples only). Equivalently `R_obs = semiMarkovRateObs rho rev phi`,
+and the exact finite-path reversal identity of `SemiMarkovHidden.lean` applies.
+
+### A4. Data-processing inequality and residual decomposition
+* `0 <= R_obs <= sigma_hidden`.
+* Chain rule:
+  `sigma_hidden = R_obs + sigma_cond`,
+  where `sigma_cond >= 0` is the hidden conditional entropy production given
+  the observed block path.
+* Equality `R_obs = sigma_hidden` iff the conditional hidden path law given
+  the observed block path is time-reversal symmetric (no hidden conditional
+  current). Sufficient examples: singleton observations (fully observed),
+  reversible hidden chains, or zero hidden conditional current.
+* For the canonical blind-cycle model in `rho -> 0`, the leading residual
+  rate is the invisible internal `3 -> 4` flux `pi_3^0 c`, matching
+  `A_hidden - A_obs`.
+
+### A5. Visibility functional and examples
+* `kappa = R_obs / sigma_hidden in [0,1]` when `sigma_hidden > 0`.
+* Canonical blind-cycle corollary:
+  `kappa = 3(a+b+e)/(3a+4b+3e)`, `3/4 <= kappa <= 1`, already proved in Lean
+  (`ObservedAsymptotics.lean`, `BlindCycle.lean`).
+* Further examples: multi-state blocks with singleton neighbours, blocks
+  coupled to reversible hidden chains, and networks with small residual
+  dissipation.
+
+## Python prototype (M0–M1)
+
+`sttools/semimarkov.py` already implements the exact reduction and quadrature
+of `R_obs`; Project A extends it to expose the structural data:
+
+* `semimarkov_reduction(W, mapping)` returns blocks, edges, survival data,
+  entry vectors `v_{a,b}`, exit vectors `r_{b,c}`, sub-generators `Q_b`,
+  fluxes `J_e`, edge weights `rho_e`, mean waiting times and diagnostics;
+* `observed_kl_rate_semimarkov(W, mapping)` returns `rate`, `sigma_hidden` and
+  `residual = sigma_hidden - rate` diagnostics;
+* tests validate `0 <= R_obs <= sigma_hidden`, residual >= 0, equality for
+  singleton observations and reversible chains, and non-examples raising
+  `SemiMarkovError`.
+
+## Lean plan (M2+)
+
+Planned new files:
+
+* `LeanL2/ObservedReduction.lean`: general finite matrix-exponential
+  positivity for Metzler generators via shift `Q + B I` and nonnegative series;
+  entry/exit vectors, kernel `phi`, nonnegativity/integrability/normalisation,
+  flux stationarity for finite block systems.
+* `LeanL2/ObservedDissipation.lean`: finite/skeleton data-processing core and
+  residual decomposition; continuous-time limit on paper if needed.
+* Canonical corollaries remain in `CanonicalSemiMarkov.lean` /
+  `ObservedAsymptotics.lean`.
+
+Full verification gate: `python scripts/verify_all.py` (tests, Lean build,
+axiom audit standard axioms only, no `sorry`/`admit`).
