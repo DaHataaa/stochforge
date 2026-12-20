@@ -174,3 +174,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   blocks A={0}, B={1}, D={2,3}, state-independent exits from D, reversible block
   dynamics and irreversible internal hidden cycle; R_obs=0, sigma_hidden>0, kappa=0.
   Paper updated and Python test `test_three_block_complete_shielding_explicit_family`.
+- A8 (v1.25.0): `ProjectAReversible.lean` proves reversible-law zero-rate
+  (`edgeKLIntegral_eq_zero_of_revKernel_eq`, `semiMarkovRateObs_eq_zero_of_revKernel_eq`);
+  `ProjectADissipation.lean` proves injective-observation equality case
+  (`fiberKL_of_injective`, `sum_fiberKL_eq_zero_of_injective`, `observed_path_kl_eq_hidden_of_injective`).

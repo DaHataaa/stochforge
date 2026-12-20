@@ -512,6 +512,37 @@ and the exact numerical reduction yields \(R_{\rm obs}=0\)
 (\(\kappa=0\)). Several one-parameter choices are covered by the test
 `test_three_block_complete_shielding_explicit_family`.
 
+### Proposition A8 (Reversible laws and equality cases)
+
+If a finite-edge semi-Markov law satisfies the pointwise detailed-balance
+identity
+\[
+\psi^R_{e,f}(t)=\psi_{e,f}(t)\qquad\forall e,f,t,
+\]
+then every edge KL integrand vanishes and
+\[
+R_{\rm obs}=0.
+\]
+This is the abstract mechanism behind Theorems A6 and A7 and applies, under
+the exact reduction, to any reversible observed block CTMC (and to a
+reversible hidden chain pushed forward deterministically). At the other
+extreme, if the observation map \(g:S\to O\) is injective (fully observed
+case, all blocks singletons), then every observation fiber has one point, so
+\[
+\mathrm{fiberKL}(g,p,q,j)=0\quad\forall j,
+\qquad
+\mathrm{KL}_{\rm obs}=\mathrm{KL}_{\rm hidden}.
+\]
+Thus for a fully observed stationary CTMC the residual vanishes identically
+and \(R_{\rm obs}=\sigma_{\rm hidden}\) (\(\kappa=1\)).
+
+*Lean status.* The reversible-law zero-rate statement is formalised in
+`LeanL2/ProjectAReversible.lean` (`edgeKLIntegral_eq_zero_of_revKernel_eq`,
+`semiMarkovRateObs_eq_zero_of_revKernel_eq`). The injective-observation
+equality case is formalised in `LeanL2/ProjectADissipation.lean`
+(`fiberKL_of_injective`, `sum_fiberKL_eq_zero_of_injective`,
+`observed_path_kl_eq_hidden_of_injective`).
+
 ---
 
 ## 4. Canonical blind-cycle model
@@ -686,6 +717,13 @@ no `sorry`/`admit` in the source.
   (`canonical_residual_div_log_tendsto`).
 - `ProjectATwoBlock.lean` — abstract two-edge shielding
   (`edgeKLIntegral_two_eq_zero`, `semiMarkovRateObs_two_eq_zero`).
+- `ProjectAReversible.lean` — general reversible-law zero-rate theorem
+  (`edgeKLIntegral_eq_zero_of_revKernel_eq`,
+  `semiMarkovRateObs_eq_zero_of_revKernel_eq`); injective-observation
+  equality case (`fiberKL_of_injective`,
+  `sum_fiberKL_eq_zero_of_injective`,
+  `observed_path_kl_eq_hidden_of_injective`) lives in
+  `ProjectADissipation.lean`.
 
 ### 6.3 Reproducibility
 

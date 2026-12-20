@@ -432,4 +432,4 @@ __all__ = [
     "wtd_bound_for_model",
 ]
 
-__version__ = "1.24.0"
+__version__ = "1.25.0"

@@ -170,4 +170,65 @@ theorem observed_path_kl_eq_hidden_minus_residual_support
   have hhidden := pathWeight_klDiv_eq_support π P hπ_pos hP0 hP_supp hP_row hstat N
   linarith
 
+/-- For an injective observation map, every fiber residual vanishes. -/
+lemma fiberKL_of_injective (g : X → Y) (hg : Function.Injective g)
+    (p q : X → ℝ) (j : Y) : fiberKL g p q j = 0 := by
+  unfold fiberKL
+  by_cases hj : ∃ x, g x = j
+  · rcases hj with ⟨x0, hx0⟩
+    have hfilter : Finset.univ.filter (fun x => g x = j) = {x0} := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      constructor
+      · intro hx
+        exact hg (hx.trans hx0.symm)
+      · intro hx
+        rw [hx]
+        exact hx0
+    have hp : push g p j = p x0 := by
+      rw [push_apply, hfilter, Finset.sum_singleton]
+    have hq : push g q j = q x0 := by
+      rw [push_apply, hfilter, Finset.sum_singleton]
+    rw [hfilter, Finset.sum_singleton, hp, hq]
+    ring
+  · push_neg at hj
+    have hfilter : Finset.univ.filter (fun x => g x = j) = ∅ := by
+      ext x
+      simp [hj x]
+    have hp : push g p j = 0 := by
+      rw [push_apply, hfilter]
+      simp
+    have hq : push g q j = 0 := by
+      rw [push_apply, hfilter]
+      simp
+    rw [hfilter, hp, hq]
+    simp
+
+/-- Injective observation has zero total residual. -/
+lemma sum_fiberKL_eq_zero_of_injective (g : X → Y) (hg : Function.Injective g)
+    (p q : X → ℝ) :
+    (∑ j : Y, fiberKL g p q j) = 0 := by
+  apply Finset.sum_eq_zero
+  intro j _
+  exact fiberKL_of_injective g hg p q j
+
+/-- For an injective observation of a finite path, observed KL equals hidden KL
+(fully observed equality case of Theorem A4). -/
+theorem observed_path_kl_eq_hidden_of_injective
+    (π : S → ℝ) (P : S → S → ℝ) (g : S → Z) (hg : Function.Injective g) (N : ℕ) :
+    klDiv (push (pathObs g N) (pathWeight π P N))
+        (push (pathObs g N) (pathWeight π (reverseP π P) N))
+      = klDiv (pathWeight π P N) (pathWeight π (reverseP π P) N) := by
+  have hpath : Function.Injective (pathObs g N) := by
+    intro x y h
+    funext k
+    exact hg (congrFun h k)
+  have hsum : (∑ y : (Fin (N + 1) → Z),
+      fiberKL (pathObs g N) (pathWeight π P N)
+        (pathWeight π (reverseP π P) N) y) = 0 :=
+    sum_fiberKL_eq_zero_of_injective (pathObs g N) hpath _ _
+  have hdecomp := klDiv_eq_push_add_sum_fiberKL (pathObs g N)
+    (pathWeight π P N) (pathWeight π (reverseP π P) N)
+  linarith
+
 end BlindL2

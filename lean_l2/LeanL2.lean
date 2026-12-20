@@ -15,3 +15,4 @@ public import LeanL2.ProjectATwoBlock
 public import LeanL2.ProjectADissipation
 public import LeanL2.ProjectASkeleton
 public import LeanL2.ProjectAResolvent
+public import LeanL2.ProjectAReversible
