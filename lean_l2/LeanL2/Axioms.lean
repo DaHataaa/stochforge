@@ -14,6 +14,7 @@ public import LeanL2.ProjectACanonical
 public import LeanL2.ProjectATwoBlock
 public import LeanL2.ProjectADissipation
 public import LeanL2.ProjectASkeleton
+public import LeanL2.ProjectAResolvent
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -142,3 +143,14 @@ set_option linter.style.header false
 #print axioms BlindL2.observed_path_kl_eq_hidden_minus_residual_support
 #print axioms BlindL3.observed_skeleton_kl_residual_decomp_support
 #print axioms BlindL3.observed_skeleton_residual_nonneg_support
+
+#print axioms BlindL3.obsFundamental_mul_negQ
+#print axioms BlindL3.negQ_mul_obsFundamental
+#print axioms BlindL3.sum_obsEntryVec_eq_one
+#print axioms BlindL3.obsBlockFlux_mul_entryVec
+#print axioms BlindL3.sum_obsExitVec_eq
+#print axioms BlindL3.sum_obsEmbeddedP_eq_one
+#print axioms BlindL3.sum_obsEntryFlux_eq
+#print axioms BlindL3.sum_pi_obsExitVec_eq_blockFlux
+#print axioms BlindL3.obsEdgeWeight_stationary
+#print axioms BlindL3.sum_obsEdgeWeight_eq_one

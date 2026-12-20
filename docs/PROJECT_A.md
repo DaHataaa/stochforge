@@ -163,3 +163,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - M4d (v1.21.0): sparse-support residual decomposition: `fiberKL_nonneg_support`,
   `observed_path_residual_nonneg_support`, `observed_path_kl_eq_hidden_minus_residual_support`,
   `observed_skeleton_kl_residual_decomp_support`, `observed_skeleton_residual_nonneg_support`.
+- M4e (v1.22.0): `ProjectAResolvent.lean` proves general resolvent-form normalisation
+  and stationarity: `sum_obsEmbeddedP_eq_one`, `obsEdgeWeight_stationary`,
+  `sum_obsEdgeWeight_eq_one`, plus flux/exit sum identities.

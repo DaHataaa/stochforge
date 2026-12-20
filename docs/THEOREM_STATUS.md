@@ -318,3 +318,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A M4d (v1.21.0): sparse-support residual decomposition
 
 Добавлены sparse-support версии: `fiberKL_nonneg_support`, `observed_path_residual_nonneg_support`, `observed_path_kl_eq_hidden_minus_residual_support`, `observed_skeleton_kl_residual_decomp_support`, `observed_skeleton_residual_nonneg_support`. Теперь разложение применимо к скелету канонической blind-cycle модели с симметричным носителем.
+
+
+## Project A M4e (v1.22.0): нормализация и стационарность общих semi-Markov ядер
+
+`ProjectAResolvent.lean`: фундаментальная матрица `obsFundamental`, вложенное ядро `obsEmbeddedP`, flux-веса `obsEdgeWeight`. Доказаны `sum_obsEmbeddedP_eq_one` (нормировка строк), `obsEdgeWeight_stationary` (стационарность flux-весов), `sum_obsEdgeWeight_eq_one`, а также суммы потоков/выходов. Аксиомы стандартные.

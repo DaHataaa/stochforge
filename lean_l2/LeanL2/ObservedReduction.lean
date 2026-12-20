@@ -255,10 +255,13 @@ def obsBlockSubGenerator (W : Matrix S S ℝ) (obs : S → B) (b : B) :
     Matrix {i : S // obs i = b} {i : S // obs i = b} ℝ :=
   fun i j => W i.1 j.1
 
-/-- Hidden stationary entry flux into hidden state `i` of block `b` from block `a`. -/
+/-- Hidden stationary entry flux into hidden state `i` of block `b` from block `a`
+(for distinct observed blocks; equals `0` when `a = b`). -/
 noncomputable def obsEntryFlux (W : Matrix S S ℝ) (π : S → ℝ) (obs : S → B)
     (a b : B) (i : {i : S // obs i = b}) : ℝ :=
-  ∑ k : {k : S // obs k = a}, π k.1 * W k.1 i.1
+  if a = b then 0
+  else ∑ k : {k : S // obs k = a},
+    if k.1 = i.1 then 0 else π k.1 * W k.1 i.1
 
 /-- Total hidden stationary flux from block `a` into block `b`. -/
 noncomputable def obsBlockFlux (W : Matrix S S ℝ) (π : S → ℝ) (obs : S → B)
@@ -270,10 +273,12 @@ noncomputable def obsEntryVec (W : Matrix S S ℝ) (π : S → ℝ) (obs : S →
     (a b : B) (i : {i : S // obs i = b}) : ℝ :=
   obsEntryFlux W π obs a b i / obsBlockFlux W π obs a b
 
-/-- Exit-rate vector from hidden state `i` of block `b` to block `c`. -/
+/-- Exit-rate vector from hidden state `i` of block `b` to distinct block `c`
+(equals `0` when `b = c`). -/
 noncomputable def obsExitVec (W : Matrix S S ℝ) (obs : S → B)
     (b c : B) (i : {i : S // obs i = b}) : ℝ :=
-  ∑ j : {j : S // obs j = c}, W i.1 j.1
+  if b = c then 0
+  else ∑ j : {j : S // obs j = c}, W i.1 j.1
 
 /-- Observed edge phase-type kernel for the transition
 `(a,b) -> (b,c)` with waiting time `t`:
@@ -286,7 +291,13 @@ lemma obsEntryFlux_nonneg {W : Matrix S S ℝ} {π : S → ℝ} {obs : S → B}
     (hπ : ∀ i, 0 ≤ π i) (hW : ∀ i j, 0 ≤ W i j) (a b : B)
     (i : {i : S // obs i = b}) : 0 ≤ obsEntryFlux W π obs a b i := by
   unfold obsEntryFlux
-  exact Finset.sum_nonneg fun k _ => mul_nonneg (hπ k.1) (hW k.1 i.1)
+  split_ifs with hab
+  · simp
+  · apply Finset.sum_nonneg
+    intro k _
+    split_ifs with hki
+    · simp
+    · exact mul_nonneg (hπ k.1) (hW k.1 i.1)
 
 lemma obsBlockFlux_nonneg {W : Matrix S S ℝ} {π : S → ℝ} {obs : S → B}
     (hπ : ∀ i, 0 ≤ π i) (hW : ∀ i j, 0 ≤ W i j) (a b : B) :
@@ -304,7 +315,9 @@ lemma obsExitVec_nonneg {W : Matrix S S ℝ} {obs : S → B}
     (hW : ∀ i j, 0 ≤ W i j) (b c : B) (i : {i : S // obs i = b}) :
     0 ≤ obsExitVec W obs b c i := by
   unfold obsExitVec
-  exact Finset.sum_nonneg fun j _ => hW i.1 j.1
+  split_ifs with hbc
+  · simp
+  · exact Finset.sum_nonneg fun j _ => hW i.1 j.1
 
 /-- Nonnegativity of the general observed edge kernel from a nonnegative shift
 of the block sub-generator. -/
