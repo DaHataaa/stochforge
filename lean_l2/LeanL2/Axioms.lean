@@ -5,6 +5,7 @@ public import LeanL2.BlindCycle
 public import LeanL2.CTMCIntegral
 public import LeanL2.SemiMarkovFull
 public import LeanL2.PhaseType
+public import LeanL2.CanonicalPhase
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -52,3 +53,21 @@ set_option linter.style.header false
 #print axioms BlindL3.revKernel_row_stochastic
 #print axioms BlindL3.canonicalEntryA_sum
 #print axioms BlindL3.canonicalQD_row_balance
+#print axioms BlindL3.canonicalLam_prod
+#print axioms BlindL3.canonicalLamPlus_neg
+#print axioms BlindL3.canonicalLamMinus_neg
+#print axioms BlindL3.canonicalQD_spectral
+#print axioms BlindL3.canonicalPhaseKernel_eq_spectral
+#print axioms BlindL3.canonicalPhaseKernel_zero
+#print axioms BlindL3.canonicalPhaseKernel_hasDerivAt
+#print axioms BlindL3.canonicalQMat_exp_spectral
+#print axioms BlindL3.canonicalQMat_exp_bilinear
+#print axioms BlindL3.canonicalPPlus_nonneg
+#print axioms BlindL3.canonicalPhaseKernel_nonneg
+#print axioms BlindL3.canonicalPhaseKernel_integral_one_D_block
+#print axioms BlindL3.integrableOn_canonicalPhaseKernel
+#print axioms BlindL3.integral_canonicalPhaseKernel
+#print axioms BlindL3.canonicalKernelD_sum
+#print axioms BlindL3.canonicalKernelDB_nonneg
+#print axioms BlindL3.canonicalKernelDA_nonneg
+#print axioms BlindL3.integral_canonicalKernelDB_add_DA

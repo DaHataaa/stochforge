@@ -6,7 +6,7 @@ Project pinned to Lean `v4.37.1` and Mathlib `v4.37.1` (see `lean-toolchain`,
 
 ## What is formally proved
 
-All declarations are in namespace `BlindL2`:
+L2 declarations are in namespace `BlindL2`; L3 declarations are in namespace `BlindL3`:
 
 | file | declaration | statement |
 |---|---|---|
@@ -30,6 +30,7 @@ All declarations are in namespace `BlindL2`:
 | `LeanL2/CTMCIntegral.lean` (L3) | `observed_skeleton_kl_le_CTMC`, `observed_skeleton_kl_le_CTMC_support` | uniformization corollary: `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC π W` for every horizon `N`; full positive and sparse symmetric support |
 | `LeanL2/SemiMarkovFull.lean` (L3) | `expKernel`, `edgeStationary`, `semiMarkovRateFull`, `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | exact semi-Markov rate for a **fully observed** CTMC via exponential kernels and Mathlib integrals: `R_semiMarkov = sigmaCTMC π W` |
 | `LeanL2/PhaseType.lean` (L3) | `phaseKernel2`, `diagonal_exp_bilinear`, `diagonal_phaseType_kernel`, `integral_phaseKernel2`, `phaseKernel2_integral_normalized`, `revKernel`, `revKernel_involutive`, `integral_revKernel`, `revKernel_row_stochastic`, `canonicalQD`, `canonicalEntryA`, `canonicalExitA/B`, `canonicalQD_row_balance` | two-component exponential phase-type kernel (positivity, integral, normalization) and its identity with `v exp(diagonal(λ1,λ2) t) r` via Mathlib matrix exponential, semi-Markov time-reversal kernel involution and row-stochasticity, explicit hidden block `D={3,4}` sub-generator/entry/exit algebra |
+| `LeanL2/CanonicalPhase.lean` (L3) | `canonicalTrace`, `canonicalDet`, `canonicalDisc`, `canonicalLamPlus/Minus`, `canonicalPPlus/Minus`, `canonicalQD_spectral`, `canonicalPhaseKernel`, `canonicalQMat_exp_spectral`, `canonicalQMat_exp_bilinear`, `canonicalPPlus_nonneg`, `canonicalPhaseKernel_nonneg`, `canonicalPhaseKernel_integral_one_D_block`, `canonicalKernelD_sum`, `integral_canonicalKernelDB_add_DA` | **explicit phase-type kernel of the non-diagonal hidden block `D={3,4}`**: discriminant/eigenvalues/Vieta, spectral projectors `P±`, `Q=λ+P++λ-P-`, diagonalisation of the matrix exponential `exp(t Q_D)=e^{λ+t}P++e^{λ-t}P-` via `Matrix.exp_conj`/`Matrix.exp_diagonal`, identification `v exp(t Q_D) r = canonicalPhaseKernel = c+e^{λ+t}+c-e^{λ-t}`, entrywise nonnegativity of `P+` and of the kernel for `v,r≥0, t≥0`, integrability, closed-form integral and normalisation `∫(K_DB+K_DA)=1` |
 
 Assumptions for the hidden-Markov theorem: finite state spaces `S`, `O`;
 `π i > 0`, `∑ i, π i = 1`; `P i j > 0`, `∀ i, ∑ j, P i j = 1`;
@@ -76,8 +77,15 @@ kernel integration/normalization, semi-Markov time-reversal kernel involution,
 and explicit algebra of the hidden block `D={3,4}` (`canonicalQD`, entry and
 exit vectors, row balance).
 
-Not yet formalised: connecting `canonicalQD` to the explicit exponential
-mixture `v exp(Q_D t) r`, the exact hidden semi-Markov KL rate integral for
-non-singleton hidden blocks, and the `rho -> 0` visibility limit
-(`Theorem 2` of the article); L1 (`../lean/BlindCertificate.lean`) covers the
-rational algebra and TUR inequalities of the canonical blind-cycle instance.
+`CanonicalPhase.lean` closes point 1 of L3: the non-diagonal sub-generator
+`canonicalQD` is diagonalised, the matrix exponential is computed explicitly,
+the two-exponential phase kernel is identified with `v exp(t Q_D) r`, and its
+nonnegativity, integrability, closed-form integral and normalisation
+`∫(K_DB + K_DA) = 1` are proved.
+
+Not yet formalised: the general hidden semi-Markov KL rate formula as an
+integral over phase-type kernels (general case of Theorem 1; the fully
+observed case is `semiMarkovRateFull_eq_sigma`), and the `rho -> 0` visibility
+limit (`Theorem 2` of the article); L1 (`../lean/BlindCertificate.lean`)
+covers the rational algebra and TUR inequalities of the canonical blind-cycle
+instance.

@@ -5,3 +5,4 @@ public import LeanL2.BlindCycle
 public import LeanL2.CTMCIntegral
 public import LeanL2.SemiMarkovFull
 public import LeanL2.PhaseType
+public import LeanL2.CanonicalPhase

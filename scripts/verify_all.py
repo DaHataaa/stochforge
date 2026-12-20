@@ -178,7 +178,11 @@ def check_lean() -> dict:
                      "observed_path_kl_le_sigma_support", "semiMarkovRateFull_eq_sigma",
                      "integral_phaseKernel2", "diagonal_phaseType_kernel",
                      "revKernel_involutive", "revKernel_row_stochastic",
-                     "reverseW_row_sum", "canonicalQD_row_balance"]
+                     "reverseW_row_sum", "canonicalQD_row_balance",
+                     "canonicalQMat_exp_bilinear", "canonicalPPlus_nonneg",
+                     "canonicalPhaseKernel_nonneg",
+                     "canonicalPhaseKernel_integral_one_D_block",
+                     "canonicalKernelDB_nonneg", "integral_canonicalKernelDB_add_DA"]
     )
     return report
 

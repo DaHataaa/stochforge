@@ -462,3 +462,37 @@
   scripts/verify_all.py. Version 1.7.0.
 - Remaining L3: diagonalize non-diagonal canonicalQD (eigenvalues/projectors),
   exact hidden semi-Markov KL rate integral, rho -> 0 limit.
+
+## 2026-12-20 - 1.8.0: L3 point 1 closed - explicit phase-type kernel for non-diagonal canonicalQD (D={3,4})
+
+- CanonicalPhase.lean greatly extended (new file since 1.7.0 work):
+  * eigenvalues lambda+/lambda- of canonicalQD via trace/det/discriminant > 0,
+    Vieta identities, strict negativity;
+  * spectral projectors P+/P- = (Q - lambda-/+ I)/(lambda+ - lambda-),
+    P+ + P- = I, Q = lambda+ P+ + lambda- P-, explicit two-exponential
+    kernel canonicalPhaseKernel = c+ exp(lambda+ t) + c- exp(lambda- t);
+  * generic 2x2 matrix algebra: explicit eigenvectors U, right inverse V,
+    projectors as U diag(1,0) V and U diag(0,1) V, matrix exponential
+    exp(t Q) = exp(l1 t) P1 + exp(l2 t) P2 proved via eigenvector
+    diagonalisation and Mathlib Matrix.exp_conj + Matrix.exp_diagonal
+    (no ODE/norm-instance pain);
+  * instantiation to canonicalQD:
+    exp(t Q_D) = exp(lambda+ t) P+ + exp(lambda- t) P- and
+    v exp(t Q_D) r = canonicalPhaseKernel v r t for all v,r,t;
+  * nonnegativity: P+ entrywise nonnegative (sqrt(disc) >= |delta-alpha|),
+    coefficients c+ >= 0 and c+ + c- = v.r >= 0, hence
+    canonicalPhaseKernel >= 0 for v,r >= 0 and t >= 0;
+    canonicalKernelDB/DA/D nonnegativity;
+  * integrability, closed-form integral c+/(-lambda+) + c-/(-lambda-),
+    exit-vector row action P r_exit = (-lambda) P 1, and normalization:
+    integral of total exit kernel D->(A u B) equals 1,
+    integral K_DB + integral K_DA = 1, K_DB + K_DA = total exit kernel.
+- Axioms audit: 60 declarations, only [propext, Classical.choice, Quot.sound];
+  no sorry/admit.
+- Full verification: 27 Python modules, 197 tests, ruff/pip clean, L1 compiled,
+  L2/L3 build ok; canonical/hero values OK.
+- Updated Axioms.lean, LeanL2.lean, README, lean_l2/README,
+  docs/THEOREM_STATUS.md, tests/test_lean_l2.py, scripts/verify_all.py,
+  pyproject.toml, sttools/__init__.py. Version 1.8.0.
+- Remaining L3: point 2 exact hidden semi-Markov R_obs integral over phase-type
+  kernels; point 3 rho -> 0 limit and R_obs/sigma -> kappa.

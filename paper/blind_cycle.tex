@@ -641,9 +641,16 @@ N\sigma_{\mathrm{DTMC}}$;
 вещественнозначная алгебра канонической модели и $3/4\le\kappa\le1$.
 \end{itemize}
 \texttt{LeanL2.Axioms} подтверждает стандартные аксиомы
-$[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$. L2 пока
-дискретный и конечногогоризонтный; непрерывное время, semi-Markov ядра и
-предел $\rho\to0$ --- следующий уровень (L3).
+$[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$. L2
+дискретный и конечногогоризонтный. L3
+(\texttt{LeanL2/\{CTMC,CTMCIntegral,SemiMarkovFull,PhaseType,CanonicalPhase\}.lean})
+добавляет непрерывное время: униформизацию
+$\sigma_{\mathrm{CTMC}}=\lambda\sigma_{\mathrm{DTMC}}$, второе начало,
+точную semi-Markov формулу $R_{\mathrm{semiMarkov}}=\sigma_{\mathrm{CTMC}}$
+для полностью наблюдаемой CTMC и явный фазовый kernel скрытого блока
+$D=\{3,4\}$ ($\exp(tQ_D)$, $v\exp(tQ_D)r$, неотрицательность,
+интегрируемость, нормировка). Общая скрытая формула $R_{\mathrm{obs}}$ и
+предел $\rho\to0$ остаются вне Lean.
 
 \section{Обсуждение, ограничения и следующие шаги}
 
