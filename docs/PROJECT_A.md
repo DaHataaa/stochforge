@@ -147,3 +147,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - A5/A6 (v1.16.0): two-block shielding proposition (for any renewal-lumpable
   two-block observation R_obs = 0 even with sigma_hidden > 0, hence kappa = 0);
   Python test for sizes [1,2], [2,1], [2,2], [1,3]; paper updated.
+- A6 Lean (v1.17.0): `ProjectATwoBlock.lean` proves `edgeKLIntegral_two_eq_zero` and
+  `semiMarkovRateObs_two_eq_zero` for a two-edge semi-Markov system with equal weights and
+  swapped reversal; abstract core of two-block shielding, audited in `Axioms.lean`.

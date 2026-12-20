@@ -11,6 +11,7 @@ public import LeanL2.CanonicalSemiMarkov
 public import LeanL2.ObservedAsymptotics
 public import LeanL2.ObservedReduction
 public import LeanL2.ProjectACanonical
+public import LeanL2.ProjectATwoBlock
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -120,3 +121,6 @@ set_option linter.style.header false
 
 #print axioms BlindL3.canonical_residual_activity
 #print axioms BlindL3.canonical_residual_div_log_tendsto
+
+#print axioms BlindL3.edgeKLIntegral_two_eq_zero
+#print axioms BlindL3.semiMarkovRateObs_two_eq_zero

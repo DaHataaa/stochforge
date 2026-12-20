@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.16.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
+Версия **1.17.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -33,6 +33,10 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
   модели: `canonical_residual_activity` (`A_hidden - A_obs = pi_3^0 c`) и
   `canonical_residual_div_log_tendsto` (`(sigma - R_obs)/log(1/rho) -> pi_3^0 c`).
   В A5 доказано наблюдение A6: для двух наблюдаемых блоков наблюдаемый процесс обратим и `R_obs = 0` при `sigma_hidden > 0` (полная невидимость, `kappa = 0`).
+  В `ProjectATwoBlock.lean` абстрактное ядро A6 формализовано в Lean:
+  `edgeKLIntegral_two_eq_zero` и `semiMarkovRateObs_two_eq_zero` — для двух рёбер
+  с равными весами, обращением `false <-> true` и нулевыми диагональными ядрами
+  все edge-KL интегралы и `R_obs` тождественно равны нулю.
   Добавлен численный отчёт `observed_dissipation_report` (`sigma_hidden`, `R_obs`,
   `residual`, `visibility_kappa`, флаги data-processing), случайные rank-one
   multi-block тесты и черновик статьи [`paper/project_a.md`](paper/project_a.md).
@@ -358,7 +362,7 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.16.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
+Версия `1.17.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
 проверены локально (L3: униформизация, второе начало, экспоненциальные
 интегралы, точная semi-Markov формула для полностью наблюдаемой CTMC,
 разреженный симметричный носитель, фазовый слой `PhaseType`, явный фазовый
@@ -370,4 +374,4 @@ Lean-тесты параллельно с `lake build`). История реше
 `docs/RESEARCH_LOG.md`.
 
 
-**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.16.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
+**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.17.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.

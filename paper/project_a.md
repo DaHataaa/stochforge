@@ -189,6 +189,6 @@ Lean 4 + Mathlib formalises the abstract semi-Markov path reversal layer, the
 canonical blind-cycle model and its full `rho -> 0` visibility theorem
 (`canonicalRObs_div_sigma_tendsto`), and the general finite matrix-exponential
 positivity and phase-type kernel nonnegativity layer
-(`LeanL2/ObservedReduction.lean`). The full general data-processing theorem and
+(`LeanL2/ObservedReduction.lean`). The abstract two-edge core of Proposition A6 is also formalised in `LeanL2/ProjectATwoBlock.lean` (`edgeKLIntegral_two_eq_zero`, `semiMarkovRateObs_two_eq_zero`). The full general data-processing theorem and
 residual decomposition are currently paper/numerical results with finite
 skeleton formalisation planned next.
