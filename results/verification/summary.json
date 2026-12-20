@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-21T00:07:15+0300",
+  "started": "2026-12-21T00:10:42+0300",
   "python": {
     "modules": {},
     "canonical": {
@@ -23,22 +23,22 @@
       }
     },
     "n_modules_imported": 27,
-    "version": "1.20.0",
+    "version": "1.21.0",
     "dll_exists": true
   },
   "pytest": {
     "returncode": 0,
-    "tail": "........................................................................ [ 70%]\n.............................................................            [100%]\n205 passed in 50.08s"
+    "tail": "........................................................................ [ 70%]\n.............................................................            [100%]\n205 passed in 33.66s"
   },
   "lean": {
     "lean_sources_checked": 22,
     "lean_found": true,
     "lean_l1": "compiled",
     "lean_l2_l3_build": "ok",
-    "axioms_checked": 110,
+    "axioms_checked": 115,
     "axioms": "[propext, Classical.choice, Quot.sound]",
     "lean_l3_names_present": true
   },
-  "elapsed_s": 64.2037805,
-  "finished": "2026-12-21T00:08:19+0300"
+  "elapsed_s": 55.15623219999998,
+  "finished": "2026-12-21T00:11:37+0300"
 }

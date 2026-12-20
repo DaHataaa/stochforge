@@ -160,3 +160,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - M4c (v1.20.0): `ProjectASkeleton.lean` connects finite residual decomposition to
   uniformization: `observed_skeleton_kl_residual_decomp` and
   `observed_skeleton_residual_nonneg`.
+- M4d (v1.21.0): sparse-support residual decomposition: `fiberKL_nonneg_support`,
+  `observed_path_residual_nonneg_support`, `observed_path_kl_eq_hidden_minus_residual_support`,
+  `observed_skeleton_kl_residual_decomp_support`, `observed_skeleton_residual_nonneg_support`.

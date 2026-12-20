@@ -136,3 +136,9 @@ set_option linter.style.header false
 
 #print axioms BlindL3.observed_skeleton_kl_residual_decomp
 #print axioms BlindL3.observed_skeleton_residual_nonneg
+
+#print axioms BlindL2.fiberKL_nonneg_support
+#print axioms BlindL2.observed_path_residual_nonneg_support
+#print axioms BlindL2.observed_path_kl_eq_hidden_minus_residual_support
+#print axioms BlindL3.observed_skeleton_kl_residual_decomp_support
+#print axioms BlindL3.observed_skeleton_residual_nonneg_support

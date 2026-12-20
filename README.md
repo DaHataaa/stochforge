@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.20.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
+Версия **1.21.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -38,6 +38,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
   `observed_skeleton_kl_residual_decomp`
   (`lam * KL_obs(skeleton) = N * sigmaCTMC(W) - lam * residual`) и
   `observed_skeleton_residual_nonneg`.
+  Добавлены sparse-support версии разложения (`observed_skeleton_kl_residual_decomp_support`, `observed_skeleton_residual_nonneg_support`), применимые к канонической blind-cycle модели.
   В `ProjectADissipation.lean` формализовано точное конечнопутевое разложение A4:
   `fiberKL`, `klDiv_eq_push_add_sum_fiberKL`, `observed_path_kl_residual_decomp`,
   `observed_path_residual_nonneg` и `observed_path_kl_eq_hidden_minus_residual`
@@ -371,7 +372,7 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.20.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
+Версия `1.21.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
 проверены локально (L3: униформизация, второе начало, экспоненциальные
 интегралы, точная semi-Markov формула для полностью наблюдаемой CTMC,
 разреженный симметричный носитель, фазовый слой `PhaseType`, явный фазовый
@@ -383,4 +384,4 @@ Lean-тесты параллельно с `lake build`). История реше
 `docs/RESEARCH_LOG.md`.
 
 
-**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.20.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
+**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.21.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.

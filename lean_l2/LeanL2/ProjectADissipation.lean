@@ -122,4 +122,52 @@ theorem observed_path_kl_eq_hidden_minus_residual
   have hhidden := pathWeight_klDiv_eq π P hπ_pos hP_pos hP_row hstat N
   linarith
 
+/-- Sparse-support version of fiberwise residual nonnegativity. -/
+lemma fiberKL_nonneg_support (g : X → Y) (p q : X → ℝ)
+    (hp : ∀ x, 0 ≤ p x) (hq0 : ∀ x, 0 ≤ q x)
+    (hqs : ∀ x, p x ≠ 0 → 0 < q x) (j : Y) :
+    0 ≤ fiberKL g p q j := by
+  unfold fiberKL
+  exact sub_nonneg.mpr (fiber_kl_le_support g p q hp hq0 hqs j)
+
+/-- Sparse-support finite-horizon residual nonnegativity. -/
+theorem observed_path_residual_nonneg_support
+    (π : S → ℝ) (P : S → S → ℝ) (g : S → Z)
+    (hπ_pos : ∀ i, 0 < π i) (hπ_sum : ∑ i, π i = 1)
+    (hP0 : ∀ i j, 0 ≤ P i j)
+    (hP_supp : ∀ i j, P i j ≠ 0 → P j i ≠ 0)
+    (hP_row : ∀ i, ∑ j, P i j = 1)
+    (hstat : ∀ i, ∑ j, π j * P j i = π i) (N : ℕ) :
+    0 ≤ ∑ y : (Fin (N + 1) → Z),
+      fiberKL (pathObs g N) (pathWeight π P N)
+        (pathWeight π (reverseP π P) N) y := by
+  apply Finset.sum_nonneg
+  intro y _
+  apply fiberKL_nonneg_support
+  · exact pathWeight_nonneg π P (fun i => le_of_lt (hπ_pos i)) hP0 N
+  · exact pathWeight_nonneg π (reverseP π P) (fun i => le_of_lt (hπ_pos i))
+      (fun i j => reverseP_nonneg π P hπ_pos hP0 i j) N
+  · intro x hx
+    exact pathWeight_reverse_pos_of_ne_zero π P hπ_pos hP0 hP_supp N x hx
+
+/-- Sparse-support finite-horizon decomposition
+`KL_obs = N * sigmaDTMC - residual`. -/
+theorem observed_path_kl_eq_hidden_minus_residual_support
+    (π : S → ℝ) (P : S → S → ℝ) (g : S → Z)
+    (hπ_pos : ∀ i, 0 < π i) (hπ_sum : ∑ i, π i = 1)
+    (hP0 : ∀ i j, 0 ≤ P i j)
+    (hP_supp : ∀ i j, P i j ≠ 0 → P j i ≠ 0)
+    (hP_row : ∀ i, ∑ j, P i j = 1)
+    (hstat : ∀ i, ∑ j, π j * P j i = π i) (N : ℕ) :
+    klDiv (push (pathObs g N) (pathWeight π P N))
+        (push (pathObs g N) (pathWeight π (reverseP π P) N))
+      = (N : ℝ) * sigmaDTMC π P
+        - ∑ y : (Fin (N + 1) → Z),
+            fiberKL (pathObs g N) (pathWeight π P N)
+              (pathWeight π (reverseP π P) N) y := by
+  have hdecomp := klDiv_eq_push_add_sum_fiberKL (pathObs g N)
+    (pathWeight π P N) (pathWeight π (reverseP π P) N)
+  have hhidden := pathWeight_klDiv_eq_support π P hπ_pos hP0 hP_supp hP_row hstat N
+  linarith
+
 end BlindL2
