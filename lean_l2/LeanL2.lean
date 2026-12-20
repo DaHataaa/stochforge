@@ -10,3 +10,4 @@ public import LeanL2.SemiMarkovHidden
 public import LeanL2.CanonicalSemiMarkov
 public import LeanL2.ObservedAsymptotics
 public import LeanL2.ObservedReduction
+public import LeanL2.ProjectACanonical

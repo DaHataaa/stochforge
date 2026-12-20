@@ -24,6 +24,7 @@ def test_lean_l2_sources_present_and_no_sorry():
     assert (PROJECT / "LeanL2" / "SemiMarkovHidden.lean").exists()
     assert (PROJECT / "LeanL2" / "CanonicalSemiMarkov.lean").exists()
     assert (PROJECT / "LeanL2" / "ObservedReduction.lean").exists()
+    assert (PROJECT / "LeanL2" / "ProjectACanonical.lean").exists()
     assert (PROJECT / "LeanL2" / "ObservedAsymptotics.lean").exists()
     assert (PROJECT / "LeanL2" / "DBlockBounds.lean").exists()
     assert (PROJECT / "LeanL2" / "ObservedLimit.lean").exists()
@@ -41,6 +42,7 @@ def test_lean_l2_sources_present_and_no_sorry():
         PROJECT / "LeanL2" / "SemiMarkovHidden.lean",
         PROJECT / "LeanL2" / "CanonicalSemiMarkov.lean",
         PROJECT / "LeanL2" / "ObservedReduction.lean",
+        PROJECT / "LeanL2" / "ProjectACanonical.lean",
         PROJECT / "LeanL2" / "ObservedAsymptotics.lean",
         PROJECT / "LeanL2" / "DBlockBounds.lean",
         PROJECT / "LeanL2" / "ObservedLimit.lean",

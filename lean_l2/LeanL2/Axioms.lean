@@ -10,6 +10,7 @@ public import LeanL2.SemiMarkovHidden
 public import LeanL2.CanonicalSemiMarkov
 public import LeanL2.ObservedAsymptotics
 public import LeanL2.ObservedReduction
+public import LeanL2.ProjectACanonical
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -116,3 +117,6 @@ set_option linter.style.header false
 #print axioms BlindL3.obsEntryVec_nonneg
 #print axioms BlindL3.obsExitVec_nonneg
 #print axioms BlindL3.obsEdgeKernel_nonneg_of_shift
+
+#print axioms BlindL3.canonical_residual_activity
+#print axioms BlindL3.canonical_residual_div_log_tendsto

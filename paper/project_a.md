@@ -95,15 +95,54 @@ observed block path. Equality `R_obs = sigma_hidden` holds iff the conditional
 hidden path law given the observed path is invariant under time reversal (no
 hidden conditional current).
 
-*Proof sketch.* The hidden path law `P_T` and its time reversal `P_T^R` push
-forward under deterministic observation to the observed law `Q_T` and its
-time reversal `Q_T^R` (the latter equals the semi-Markov reversed law by
-Theorem A1–A3). The chain rule for relative entropy gives
-`KL(P_T || P_T^R) = KL(Q_T || Q_T^R) + E[KL(P_T(.|Q_T) || P_T^R(.|Q_T))]`;
-both conditional terms are nonnegative. Dividing by `T` and using uniformization
-(or the skeleton CTMC limit) yields the rate statement. The canonical
-blind-cycle limit gives `sigma_cond` leading coefficient `pi_3^0 c`, the
-invisible internal `3 -> 4` flux.
+*Proof.*
+
+1. **Finite-horizon identities.** Fix `T > 0`. Let `P_T` be the law of the
+   stationary hidden path `(X_t)_{0<=t<=T}` and `P_T^R` the law of the
+   time-reversed path `(X_{T-t})_{0<=t<=T}` (which is a CTMC with generator
+   `W^R_{ij} = pi_j W_{ji}/pi_i`). For a CTMC path with jump times
+   `0 < t_1 < ... < t_m < T` and states `x_0,...,x_m`, the forward density is
+   `pi_{x_0} prod_k W_{x_{k-1},x_k} exp(-q_{x_{k-1}} tau_k)` (times the
+   survival factor on the last interval), while the reversed density has the
+   same form with `W^R` and `pi`. Their ratio is the product of stationary flux
+   ratios along jumps; therefore
+   `D(P_T || P_T^R) = T * sigma_hidden` (equivalently, for the Poissonized
+   skeleton with `N` uniformization steps, `D = N * sigmaDTMC(P_lambda)` and
+   `sigmaCTMC(W) = lambda * sigmaDTMC(P_lambda)`; this identity is already
+   formalised in Lean in `CTMC.lean` / `CTMCIntegral.lean`).
+
+2. **Pushforward by observation.** Let `Q_T = obs_* P_T`. Because reversal
+   commutes with the deterministic block map, the time-reversed observed path
+   law is `Q_T^R = obs_* P_T^R`. By Theorem A1–A3 the reversed observed
+   process is again semi-Markov with reversed kernels `psi^R`; hence
+   `lim_{T->infty} (1/T) D(Q_T || Q_T^R) = R_obs` (the renewal-reward theorem
+   for the finite-state edge chain; boundary terms at `0,T` are `O(1)`).
+
+3. **Data processing.** Deterministic pushforward can only decrease relative
+   entropy, and the standard entropy chain rule for regular conditional laws
+   gives
+   `D(P_T || P_T^R) = D(Q_T || Q_T^R) + E_{Q_T}[D(P_T(.|Q_T) || P_T^R(.|Q_T))]`.
+   Equivalently the conditional KL term is nonnegative. Dividing by `T` and
+   taking `T -> infty` yields
+   `sigma_hidden = R_obs + sigma_cond` with
+   `sigma_cond = liminf_{T->infty} (1/T) E[D(P_T(.|Q_T) || P_T^R(.|Q_T))] >= 0`,
+   hence `0 <= R_obs <= sigma_hidden`.
+
+4. **Equality.** `R_obs = sigma_hidden` iff the conditional KL term has zero
+   rate, i.e. the conditional hidden path law given the observed block path is
+   invariant under time reversal (no hidden conditional current). This is
+   automatic for singleton observations (fully observed) and for reversible
+   hidden chains; it fails for the canonical blind-cycle model, where the
+   invisible internal `3 -> 4` transition produces positive residual
+   dissipation.
+
+For the canonical blind-cycle model the already formalised Lean asymptotic
+theorems give
+`R_obs / log(1/rho) -> A_obs`, `sigma_hidden / log(1/rho) -> A_hidden`, and
+`A_hidden - A_obs = pi_3^0 c`; therefore
+`sigma_cond / log(1/rho) -> pi_3^0 c`, the leading flux of the invisible
+internal edge. This refinement is formally proved in Lean in
+`LeanL2/ProjectACanonical.lean` (`canonical_residual_div_log_tendsto`).
 
 ### Theorem A5 (Visibility functional)
 Whenever `sigma_hidden > 0`, define `kappa = R_obs / sigma_hidden`. Then

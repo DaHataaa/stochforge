@@ -283,3 +283,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A M3 (v1.14.0): отчёт о диссипации и черновик статьи
 
 Добавлены `observed_dissipation_report`, случайные rank-one multi-block тесты и `paper/project_a.md` (формулировки A1–A5, proof sketches, Lean/численный статус). Проверки: 201+ тестов, Lean-сборка и аксиомы без изменений.
+
+
+## Project A M4a (v1.15.0): остаточная диссипация канонической модели
+
+`ProjectACanonical.lean`: `canonical_residual_activity` и `canonical_residual_div_log_tendsto : (sigmaCTMC - canonicalRObs)/log(1/rho) -> pi_3^0 c`. В статье `paper/project_a.md` развёрнуто доказательство A4 (finite-horizon chain rule, data processing, residual). Добавлен численный тест масштабирования residual.

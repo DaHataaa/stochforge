@@ -223,6 +223,16 @@ def test_random_rank_one_multiblock_models_report_data_processing():
                 assert -1e-8 <= report["visibility_kappa"] <= 1.0 + 1e-6
 
 
+def test_canonical_residual_asymptotic_matches_invisible_internal_flux():
+    for rho in (1e-3, 1e-4, 1e-5):
+        model = BlindCycleModel(rho=rho)
+        detail = observed_kl_rate_semimarkov(model.generator(), model.mapping)
+        target = model.hidden_activity_unidirectional() - model.observed_activity_unidirectional()
+        scaled = detail["residual"] / np.log(1.0 / rho)
+        assert 0.0 <= scaled <= target * 1.1
+        assert abs(scaled - target) < 0.01
+
+
 def test_dissipation_report_canonical_and_equality_cases():
     model = BlindCycleModel()
     report = observed_dissipation_report(model.generator(), model.mapping)
