@@ -87,6 +87,27 @@ lemma integral_phaseKernel2 {lam1 lam2 w1 w2 : ℝ}
   rw [integral_exp_mul_Ioi_zero h1, integral_exp_mul_Ioi_zero h2]
   field_simp [h1.ne, h2.ne]
 
+/-- Bilinear form `v exp(diagonal μ) r` on `Fin 2` in terms of `Real.exp`. -/
+lemma diagonal_exp_bilinear (v r μ : Fin 2 → ℝ) :
+    (∑ i : Fin 2, ∑ j : Fin 2,
+        v i * (NormedSpace.exp (Matrix.diagonal μ)) i j * r j)
+      = v 0 * r 0 * Real.exp (μ 0) + v 1 * r 1 * Real.exp (μ 1) := by
+  rw [Matrix.exp_diagonal]
+  simp [Fin.sum_univ_two, Matrix.diagonal_apply, ← Real.exp_eq_exp_ℝ]
+  ring
+
+/-- `phaseKernel2` is exactly the diagonal two-state phase-type kernel
+`v exp(Q t) r` with `Q = diagonal(λ1, λ2)`, entries `v = (v0,v1)`,
+`r = (r0,r1)` and weights `w_i = v_i r_i`. -/
+lemma diagonal_phaseType_kernel (v r : Fin 2 → ℝ) (lam1 lam2 : ℝ) (t : ℝ) :
+    (∑ i : Fin 2, ∑ j : Fin 2,
+        v i * (NormedSpace.exp (Matrix.diagonal
+          (fun k : Fin 2 => if k = 0 then lam1 * t else lam2 * t))) i j * r j)
+      = phaseKernel2 lam1 lam2 (v 0 * r 0) (v 1 * r 1) t := by
+  rw [diagonal_exp_bilinear]
+  unfold phaseKernel2
+  simp
+
 /-- Normalised two-component phase-type density (integral equals 1). -/
 lemma phaseKernel2_integral_normalized {lam1 lam2 w1 w2 : ℝ}
     (h1 : lam1 < 0) (h2 : lam2 < 0)

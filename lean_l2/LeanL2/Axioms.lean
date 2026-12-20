@@ -26,6 +26,9 @@ set_option linter.style.header false
 #print axioms BlindL2.bc_AObs_eq
 #print axioms BlindL2.bc_kappa_formula
 #print axioms BlindL2.bc_kappa_bounds
+#print axioms BlindL3.reverseW_row_sum
+#print axioms BlindL3.reverseW_stationary
+#print axioms BlindL3.reverseW_involutive
 #print axioms BlindL3.reverseP_uniformP
 #print axioms BlindL3.sigmaCTMC_uniform
 #print axioms BlindL3.sigmaCTMC_nonneg
@@ -40,6 +43,8 @@ set_option linter.style.header false
 #print axioms BlindL3.kernel_ratio_const
 #print axioms BlindL3.sigmaCTMC_eq_sum_erase
 #print axioms BlindL3.semiMarkovRateFull_eq_sigma
+#print axioms BlindL3.diagonal_exp_bilinear
+#print axioms BlindL3.diagonal_phaseType_kernel
 #print axioms BlindL3.integral_phaseKernel2
 #print axioms BlindL3.phaseKernel2_integral_normalized
 #print axioms BlindL3.revKernel_involutive

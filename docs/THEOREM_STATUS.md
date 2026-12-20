@@ -1,9 +1,10 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-Дата: 2026-12-20. Версия кода: `1.6.0`. Состояние: L3 semi-Markov
+Дата: 2026-12-20. Версия кода: `1.7.0`. Состояние: L3 semi-Markov
 full-observation + разреженный носитель + фазовый слой `PhaseType`
-(двухкомпонентное ядро, обращение и ряд-стохастичность ядер, алгебра скрытого
-блока `D`).
+(двухкомпонентное ядро, связка с `Matrix.exp` для диагонального 2×2 блока,
+обращение и ряд-стохастичность ядер, алгебра скрытого блока `D`) +
+свойства обращённого CTMC-генератора.
 Машиночитаемый отчёт последней полной проверки:
 `results/verification/summary.json` (скрипт `scripts/verify_all.py`).
 
@@ -34,7 +35,7 @@ full-observation + разреженный носитель + фазовый сл
 | Lean L1 `lean/BlindCertificate.lean` | компилируется |
 | Lean L2/L3 `lake build LeanL2.Axioms` | успешно, ~3.7 с после кэша |
 | `sorry`/`admit` в 8 Lean-файлах | не найдено |
-| `#print axioms` | 37 деклараций, только `[propext, Classical.choice, Quot.sound]` |
+| `#print axioms` | 43 декларации, только `[propext, Classical.choice, Quot.sound]` |
 | каноническая модель: `σ`, old MTUR/σ, exact `R_obs/σ`, `κ` | совпадают с эталоном до `1e-10` |
 | герои `352406173`, `1356991480`: `σ`, exact `R_obs/σ` | совпадают с эталоном до `1e-9` |
 | DPI для героев `R_obs ≤ σ` | выполнено |
@@ -123,6 +124,7 @@ full-observation + разреженный носитель + фазовый сл
 |---|---|---|
 | `uniformP_row_sum`, `uniformP_nonneg`, `uniformP_pos`, `uniformP_stationary` | генератор `W` (строки 0; внедиагональ >0 для pos), `λ>0`, `−λ < W_ii`, стационарность `π` | скелет `P = I + W/λ`: строки 1, положителен, `πP=π` |
 | `uniformP_pos` | `W_ij>0` при `i≠j`, `−λ < W_ii` | `P_ij > 0` |
+| `reverseW_offdiag_nonneg`, `reverseW_row_sum`, `reverseW_stationary`, `reverseW_involutive` | `π>0`, строки/стационарность `W` | `reverseW π W` — корректный обращённый генератор: внедиагональ ≥0, строки 0, `π` стационарна, инволюция |
 | `reverseP_uniformP` | `π>0`, `λ≠0` | `reverseP π (uniformP W λ) = uniformP (reverseW π W) λ` |
 | `sigmaCTMC_uniform` | `π>0`, `λ>0`, строки/стационарность `W`, двусторонний носитель (`W_ij≠0→W_ji≠0`) | `sigmaCTMC π W = λ · sigmaDTMC π (uniformP W λ)` |
 | `sigmaCTMC_nonneg` | то же + **строго положительная внедиагональ** `W_ij>0` и `−λ < W_ii` | `0 ≤ sigmaCTMC π W` (непрерывное второе начало для полного носителя) |
@@ -135,7 +137,7 @@ full-observation + разреженный носитель + фазовый сл
 | **`observed_skeleton_kl_le_CTMC_support`** | `W_ij ≥ 0`, `W_ij≠0→W_ji≠0`, `−λ ≤ W_ii`, строки/стационарность | то же для разреженного симметричного носителя (включая каноническую blind-cycle модель) |
 | **`SemiMarkovFull.lean`** (L3) | `[Nontrivial S]`, `π>0`, строки/стационарность `W`, `W_ij>0` при `i≠j` | определён полный semi-Markov rate `semiMarkovRateFull π W` через `expKernel W b c t = W_bc exp(-q_b t)`, `edgeStationary`, `∫_{t>0} ψ log(ψ/ψ^R) dt` |
 | `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | то же | **`R_semiMarkov(fully observed CTMC) = sigmaCTMC π W`** — полностью наблюдаемый непрерывновременной случай Теоремы 1, с реальными `Real.exp/log` и интегралами Лебега |
-| **`PhaseType.lean`** (L3) | `lam1,lam2<0`, `w1,w2≥0`, условие нормировки | `phaseKernel2 = w1 exp(λ1 t)+w2 exp(λ2 t)`: неотрицательность, интегрируемость, `∫ = w1/(-λ1)+w2/(-λ2)`, `phaseKernel2_integral_normalized` |
+| **`PhaseType.lean`** (L3) | `lam1,lam2<0`, `w1,w2≥0`, условие нормировки | `phaseKernel2 = w1 exp(λ1 t)+w2 exp(λ2 t)`: неотрицательность, интегрируемость, `∫ = w1/(-λ1)+w2/(-λ2)`, `phaseKernel2_integral_normalized`; `diagonal_exp_bilinear`, `diagonal_phaseType_kernel`: `phaseKernel2` совпадает с `v exp(diagonal(λ1,λ2) t) r` через Mathlib `NormedSpace.exp`/`Matrix.exp_diagonal` |
 | **`PhaseType.lean`** (L3) | `ρ>0`, инволюция `rev` | `revKernel` — semi-Markov обращённое ядро; `revKernel_involutive`: двойное обращение с обращёнными весами `ρ(rev e)` возвращает исходное ядро; `integral_revKernel`, `revKernel_row_stochastic`: если `ρ` стационарно для вложенной цепи `P=∫ψ`, то обращённое ядро ряд-стохастично |
 | **`PhaseType.lean`** (L3) | положительные параметры канонической модели | `canonicalQD` — 2×2 субгенератор блока `D={3,4}`, `canonicalEntryA`, `canonicalExitA/B`; доказаны неотрицательность внедиагонали, `canonicalEntryA_sum`, `canonicalQD_row_balance` (выходы `D` — ровно `A` и `B`) |
 
@@ -213,11 +215,12 @@ full-observation + разреженный носитель + фазовый сл
 
 ## 6. Ближайшие итерации (по приоритету)
 
-1. **L3: скрытые блоки фазового типа.** Алгебра `Q_D`, вход/выходы и общий
-   двухкомпонентный фазовый kernel уже formalised (`PhaseType.lean`). Далее:
-   связать `canonicalQD` с явной экспоненциальной смесью `v exp(Q_D t) r`
-   (диагонализация/задача Коши), вывести точную скрытую `R_obs` как интеграл
-   semi-Markov и затем предел `rho -> 0`.
+1. **L3: скрытые блоки фазового типа.** Алгебра `Q_D`, вход/выходы и
+   двухкомпонентный фазовый kernel formalised; `phaseKernel2` связан с
+   `v exp(diagonal(λ1,λ2) t) r` через Mathlib `NormedSpace.exp`. Далее:
+   диагонализовать недиагональный `canonicalQD` (собственные значения/проекторы),
+   получить явную экспоненциальную смесь для `D={3,4}`, вывести точную скрытую
+   `R_obs` как интеграл semi-Markov и затем предел `rho -> 0`.
 2. **L3: расширить semi-Markov на скрытые блоки.** Одноэлементный случай уже
    formalised (`semiMarkovRateFull_eq_sigma`); далее — 2×2 фазовый тип
    `exp(Q_D t)` и точная `R_obs` для канонической мотивы; затем предел

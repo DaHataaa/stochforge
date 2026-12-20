@@ -444,3 +444,21 @@
   scripts/verify_all.py. Version 1.6.0.
 - Remaining L3: connect canonicalQD to explicit v exp(Q_D t) r via eigen/ODE;
   exact hidden semi-Markov KL rate integral; rho -> 0 limit.
+
+## 2026-12-20 - 1.7.0: reversed CTMC generator properties and diagonal Matrix.exp phase kernel
+
+- CTMC.lean: added reverseW_offdiag_nonneg, reverseW_row_sum,
+  reverseW_stationary, reverseW_involutive - the time-reversed generator is a
+  valid generator with the same stationary pi and time reversal is an involution.
+- PhaseType.lean: added diagonal_exp_bilinear and diagonal_phaseType_kernel:
+  the two-component phaseKernel2 is identified with the diagonal 2x2 phase-type
+  kernel v exp(diagonal(lam1,lam2) * t) r using Mathlib NormedSpace.exp and
+  Matrix.exp_diagonal (and Real.exp_eq_exp_R).
+- Axioms audit: 42 declarations, only [propext, Classical.choice, Quot.sound];
+  no sorry/admit in 10 Lean files.
+- Full verification: 27 Python modules, 197 tests, ruff/pip clean, L1 compiled,
+  L2/L3 build ok; canonical/hero values OK.
+- Updated Axioms.lean, README, lean_l2/README, docs/THEOREM_STATUS.md,
+  scripts/verify_all.py. Version 1.7.0.
+- Remaining L3: diagonalize non-diagonal canonicalQD (eigenvalues/projectors),
+  exact hidden semi-Markov KL rate integral, rho -> 0 limit.

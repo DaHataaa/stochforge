@@ -57,6 +57,88 @@ lemma reverseW_offdiag (π : S → ℝ) (W : S → S → ℝ) {i j : S} (hij : i
     reverseW π W i j = π j * W j i / π i := by
   simp [reverseW, hij]
 
+lemma reverseW_offdiag_nonneg (π : S → ℝ) (W : S → S → ℝ)
+    (hπ : ∀ i, 0 < π i) (hW0 : ∀ i j, i ≠ j → 0 ≤ W i j)
+    {i j : S} (hij : i ≠ j) :
+    0 ≤ reverseW π W i j := by
+  rw [reverseW_offdiag π W hij]
+  exact div_nonneg (mul_nonneg (le_of_lt (hπ j)) (hW0 j i (Ne.symm hij)))
+    (le_of_lt (hπ i))
+
+/-- The time-reversed generator has zero row sums. -/
+lemma reverseW_row_sum (π : S → ℝ) (W : S → S → ℝ)
+    (hπ : ∀ i, 0 < π i)
+    (hstat : ∀ j, ∑ i, π i * W i j = 0) (i : S) :
+    ∑ j, reverseW π W i j = 0 := by
+  classical
+  have hsplit := Finset.add_sum_erase (s := Finset.univ)
+    (f := fun j => π j * W j i) (Finset.mem_univ i)
+  have hzero_i : π i * W i i + ∑ j ∈ Finset.univ.erase i, π j * W j i = 0 := by
+    rw [hsplit]
+    exact hstat i
+  have herase : ∑ j ∈ Finset.univ.erase i, π j * W j i = -π i * W i i := by
+    linarith
+  have hsplit2 := Finset.add_sum_erase (s := Finset.univ)
+    (f := fun j => reverseW π W i j) (Finset.mem_univ i)
+  rw [← hsplit2]
+  rw [reverseW_self]
+  have hsum : ∑ j ∈ Finset.univ.erase i, reverseW π W i j
+      = (∑ j ∈ Finset.univ.erase i, π j * W j i) / π i := by
+    rw [Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hji : j ≠ i := (Finset.mem_erase.mp hj).1
+    rw [reverseW_offdiag π W (Ne.symm hji)]
+  rw [hsum, herase]
+  have hne : π i ≠ 0 := (hπ i).ne'
+  field_simp [hne]
+  ring
+
+/-- The time-reversed generator has the same stationary distribution `π`:
+`∑ i, π i * reverseW π W i j = 0`. -/
+lemma reverseW_stationary (π : S → ℝ) (W : S → S → ℝ)
+    (hπ : ∀ i, 0 < π i)
+    (hrow : ∀ i, ∑ j, W i j = 0) (j : S) :
+    ∑ i, π i * reverseW π W i j = 0 := by
+  classical
+  have hsplit := Finset.add_sum_erase (s := Finset.univ)
+    (f := fun i => π i * reverseW π W i j) (Finset.mem_univ j)
+  rw [← hsplit]
+  have hdiag : π j * reverseW π W j j = π j * W j j := by rw [reverseW_self]
+  have hsum : ∑ i ∈ Finset.univ.erase j, π i * reverseW π W i j
+      = π j * ∑ i ∈ Finset.univ.erase j, W j i := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hij : i ≠ j := (Finset.mem_erase.mp hi).1
+    rw [reverseW_offdiag π W hij]
+    have hne : π i ≠ 0 := (hπ i).ne'
+    field_simp [hne]
+  have hrow_j : W j j + ∑ i ∈ Finset.univ.erase j, W j i = 0 := by
+    have h := Finset.add_sum_erase (s := Finset.univ) (f := fun i => W j i)
+      (Finset.mem_univ j)
+    rw [h]
+    exact hrow j
+  rw [hdiag, hsum]
+  have hfact : π j * W j j + π j * ∑ i ∈ Finset.univ.erase j, W j i
+      = π j * (W j j + ∑ i ∈ Finset.univ.erase j, W j i) := by ring
+  rw [hfact, hrow_j, mul_zero]
+
+/-- Time reversal is an involution. -/
+lemma reverseW_involutive (π : S → ℝ) (W : S → S → ℝ)
+    (hπ : ∀ i, 0 < π i) :
+    reverseW π (reverseW π W) = W := by
+  funext i j
+  by_cases hij : i = j
+  · subst j
+    rw [reverseW_self, reverseW_self]
+  · have hji : j ≠ i := fun h => hij h.symm
+    rw [reverseW_offdiag π (reverseW π W) hij,
+      reverseW_offdiag π W hji]
+    have hne_i : π i ≠ 0 := (hπ i).ne'
+    have hne_j : π j ≠ 0 := (hπ j).ne'
+    field_simp [hne_i, hne_j]
+
 lemma uniformP_apply (W : S → S → ℝ) (lam : ℝ) (i j : S) :
     uniformP W lam i j = (if i = j then 1 else 0) + W i j / lam := rfl
 
