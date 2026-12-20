@@ -178,3 +178,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   (`edgeKLIntegral_eq_zero_of_revKernel_eq`, `semiMarkovRateObs_eq_zero_of_revKernel_eq`);
   `ProjectADissipation.lean` proves injective-observation equality case
   (`fiberKL_of_injective`, `sum_fiberKL_eq_zero_of_injective`, `observed_path_kl_eq_hidden_of_injective`).
+- A9 (v1.26.0): same observed three-block semi-Markov law admits hidden realizations
+  with sigma_hidden=0 (reversible lift) and with sigma_hidden arbitrarily large
+  (alpha->infty), while R_obs=0 is fixed; universal lower bound sharp, no finite upper bound.

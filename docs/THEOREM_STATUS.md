@@ -338,3 +338,8 @@ Theorem A7: явное семейство с блоками A={0}, B={1}, D={2,3
 ## Project A A8 (v1.25.0): обратимые законы и полное наблюдение
 
 `ProjectAReversible.lean`: если `revKernel = ψ` поточечно, все edge-KL интегралы и `R_obs` равны нулю. `ProjectADissipation.lean`: для инъективного наблюдения `fiberKL=0`, residual=0, `observed_path_kl_eq_hidden_of_injective` (`KL_obs=KL_hidden`, случай `kappa=1`). Аксиомы стандартные.
+
+
+## Project A A9 (v1.26.0): одно наблюдаемое ядро — неограниченная скрытая диссипация
+
+Theorem A9: для одного и того же трёхблочного наблюдаемого semi-Markov закона существует обратимое скрытое realization с `sigma_hidden=0` и семейства с `sigma_hidden -> infinity` при `alpha -> infinity`; `R_obs=0` не меняется. Нижняя граница A4 точна, конечной верхней границы нет. Добавлен Python-тест.

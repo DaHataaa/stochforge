@@ -37,8 +37,9 @@ blind-cycle model is analysed as the main example, recovering the closed-form
 limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), whose proof is complete in
 Lean 4 + Mathlib. The finite-state reduction, normalization/stationarity of the
 general semi-Markov kernels, finite-horizon residual decomposition and its
-CTMC-skeleton version are formally verified; an audited Lean build and a
-reproducible numerical scan accompany the paper.
+CTMC-skeleton version are formally verified; the same observed semi-Markov law can even admit hidden realizations with zero
+and arbitrarily large hidden entropy production (Theorem A9). An audited
+Lean build and a reproducible numerical scan accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
 process, semi-Markov process, coarse-graining, phase-type distribution,
@@ -542,6 +543,50 @@ and \(R_{\rm obs}=\sigma_{\rm hidden}\) (\(\kappa=1\)).
 equality case is formalised in `LeanL2/ProjectADissipation.lean`
 (`fiberKL_of_injective`, `sum_fiberKL_eq_zero_of_injective`,
 `observed_path_kl_eq_hidden_of_injective`).
+
+### Theorem A9 (Same observed law, unbounded hidden dissipation)
+
+Consider the three-block family of Theorem A7 with fixed block-level rates
+\[
+p=q=k=l=r_A=r_B=1,\qquad k_2+k_3=1,\qquad l_2+l_3=1,
+\]
+and arbitrary positive internal rates \(\alpha,\beta\) and entry splits
+\(k_2,k_3,l_2,l_3\). Because the exits from \(D\) are state-independent and
+the total rates \(k,l\) are fixed, the *observed* semi-Markov law (embedded
+matrix \(P\), edge flux weights and waiting-time kernels) depends only on the
+six fixed block rates and is completely independent of
+\((k_2,k_3,l_2,l_3,\alpha,\beta)\). In particular \(R_{\rm obs}=0\) for every
+choice.
+
+1. **Zero hidden dissipation is achievable.** With
+   \(k_2=l_2=\tfrac13\), \(k_3=l_3=\tfrac23\), \(\alpha=2\), \(\beta=1\),
+   the hidden stationary distribution
+   \((\pi_0,\pi_1,\pi_2,\pi_3)=\tfrac19(3,3,1,2)\) satisfies detailed balance
+   on every hidden pair, so \(\sigma_{\rm hidden}=0\).
+2. **Hidden dissipation is unbounded at the same observed law.** Take
+   \(k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14\), \(\beta=1\) and
+   send \(\alpha\to\infty\). The hidden stationary probabilities are
+   \[
+   \pi_0=\pi_1=\frac13,\qquad
+   \pi_2=\frac{25}{36(\alpha+3)},\qquad
+   \pi_3=\frac{11+12\alpha}{36(\alpha+3)}.
+   \]
+   The hidden flux \(J_{0,2}=\pi_0k_2=\tfrac19\) is constant, while
+   \(J_{2,0}=\pi_2r_A\to0\). The corresponding pair contribution to the
+   hidden entropy production is
+   \[
+   (J_{0,2}-J_{2,0})\log\frac{J_{0,2}}{J_{2,0}}\longrightarrow+\infty,
+   \]
+   and all other pair contributions are nonnegative; hence
+   \(\sigma_{\rm hidden}\to+\infty\).
+
+Consequently the observed semi-Markov law provides **no finite upper bound**
+on hidden entropy production, even with only three observed blocks. The
+universal lower bound of Theorem A4 is still sharp: in this family
+\(R_{\rm obs}=0\) and the reversible lift attains \(\sigma_{\rm hidden}=0\).
+The numerical test `test_same_observed_law_admits_zero_and_unbounded_hidden_sigma`
+verifies the identical observed reduction and the growth of
+\(\sigma_{\rm hidden}\) with \(\alpha\).
 
 ---
 

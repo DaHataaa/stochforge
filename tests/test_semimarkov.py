@@ -280,6 +280,46 @@ def test_three_block_complete_shielding_explicit_family():
             assert report["visibility_kappa"] == pytest.approx(0.0, abs=1e-8)
 
 
+def test_same_observed_law_admits_zero_and_unbounded_hidden_sigma():
+    mapping = np.array([0, 1, 2, 2])
+
+    def build(k2, k3, l2, l3, alpha, beta):
+        off = np.zeros((4, 4), dtype=float)
+        off[0, 1] = off[1, 0] = 1.0
+        off[0, 2], off[0, 3] = k2, k3
+        off[1, 2], off[1, 3] = l2, l3
+        off[2, 0], off[2, 1] = 1.0, 1.0
+        off[3, 0], off[3, 1] = 1.0, 1.0
+        off[2, 3], off[3, 2] = alpha, beta
+        return off - np.diag(off.sum(axis=1))
+
+    # Reversible lift: all hidden fluxes balance, hidden sigma = 0.
+    W_rev = build(1 / 3, 2 / 3, 1 / 3, 2 / 3, 2.0, 1.0)
+    # Non-reversible internal/split choices: hidden sigma grows with alpha.
+    W_big = build(1 / 3, 2 / 3, 3 / 4, 1 / 4, 1000.0, 1.0)
+    rep_rev = observed_dissipation_report(W_rev, mapping)
+    rep_big = observed_dissipation_report(W_big, mapping)
+    red_rev = semimarkov_reduction(W_rev, mapping)
+    red_big = semimarkov_reduction(W_big, mapping)
+    # Same observed semi-Markov law: embedded P, flux weights and mean wait agree.
+    assert np.allclose(red_rev["P"], red_big["P"], atol=1e-10)
+    assert np.allclose(red_rev["flux_weights"], red_big["flux_weights"], atol=1e-10)
+    assert red_rev["mean_wait"] == pytest.approx(red_big["mean_wait"], rel=1e-10)
+    # Hidden sigma is 0 in the reversible lift and arbitrarily large in the other.
+    assert rep_rev["sigma_hidden"] == pytest.approx(0.0, abs=1e-12)
+    assert rep_big["sigma_hidden"] > 2.0
+    assert rep_rev["rate"] == pytest.approx(0.0, abs=1e-10)
+    assert rep_big["rate"] == pytest.approx(0.0, abs=1e-10)
+    # Increasing alpha at fixed observed law increases hidden sigma.
+    sigmas = [
+        observed_dissipation_report(build(1 / 3, 2 / 3, 3 / 4, 1 / 4, a, 1.0), mapping)[
+            "sigma_hidden"
+        ]
+        for a in (1.0, 10.0, 100.0, 1000.0)
+    ]
+    assert all(sigmas[i] < sigmas[i + 1] for i in range(len(sigmas) - 1))
+
+
 def test_dissipation_report_canonical_and_equality_cases():
     model = BlindCycleModel()
     report = observed_dissipation_report(model.generator(), model.mapping)
