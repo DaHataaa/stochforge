@@ -616,6 +616,41 @@ The numerical test `test_same_observed_law_admits_zero_and_unbounded_hidden_sigm
 verifies the identical observed reduction and the growth of
 \(\sigma_{\rm hidden}\) with \(\alpha\).
 
+### Proposition A13 (Exact logarithmic divergence in the A9 family)
+
+In the three-block unbounded family of Theorem A9 with
+\(k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14,\beta=1\), the hidden
+entropy production satisfies
+\[
+\sigma_{\rm hidden}(\alpha)
+ = \frac{13}{36}\log\alpha
+   + \frac{9\log 3-4\log 2}{36} + o(1)
+ \qquad(\alpha\to\infty).
+\]
+In particular \(\sigma_{\rm hidden}(\alpha)\to+\infty\) at rate
+\(\frac{13}{36}\log\alpha\).
+
+**Proof.** Insert the stationary probabilities
+\(\pi_0=\pi_1=\frac13\), \(\pi_2=\frac{25}{36(\alpha+3)}\),
+\(\pi_3=\frac{11+12\alpha}{36(\alpha+3)}\) into the pair-sum formula
+\[
+\sigma_{\rm hidden}
+ = \sum_{i<j}(J_{ij}-J_{ji})\log\frac{J_{ij}}{J_{ji}},
+ \qquad J_{ij}=\pi_i W_{ij}.
+\]
+Only pairs \((0,2)\) and \((1,2)\) have ratios growing like \(\alpha\):
+\(J_{02}=1/9\), \(J_{20}=\pi_2\), \(J_{12}=1/4\), \(J_{21}=\pi_2\), giving
+the logarithmic coefficient \(1/9+1/4=13/36\). The remaining pairs have
+finite limits of their contributions minus their logarithmic parts; summing
+the exact limits gives
+\(\log(4/25)/9 + \log(3/5)/2 + (\log 3-\log 2)/9 + \log 2/2
+ + 13\log(25/12)/36 = (9\log 3-4\log 2)/36\). ∎
+
+Numerically, at \(\alpha=10^3\) the exact value is \(2.68225776\) versus
+\(2.69210390\) from the two-term asymptotic; at \(\alpha=10^4\) the values are
+\(3.52228599\) and \(3.52359296\) (the test
+`test_three_block_unbounded_hidden_sigma_asymptotic` checks this convergence).
+
 ### Theorem A10 (Dissipation hierarchy and timing irreversibility)
 
 Under the assumptions of Theorem A2, let \(P_{e,f}=\int_0^\infty
@@ -1028,7 +1063,7 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 209 passing Python tests,
+At the time of writing `verify_all.py` reports 210 passing Python tests,
 successful Lean L1/L2/L3 build, 139 audited declarations with standard axioms
 only, and no `sorry`/`admit`.
 

@@ -194,3 +194,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   R_obs=sigma_hidden iff conditional hidden reversibility; kappa=0/1 equivalences;
   both endpoints attainable for every k>=2. Added deterministic hidden-dissipation
   scan (`examples/project_a_hidden_dissipation_scan.py`, 20 models, k=2..5).
+- A13 (v1.30.0): exact logarithmic divergence of hidden entropy production in the
+  three-block unbounded family A9: sigma_hidden(alpha) = (13/36) log alpha +
+  (9 log 3 - 4 log 2)/36 + o(1); paper proposition and Python asymptotic test.

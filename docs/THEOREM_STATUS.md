@@ -358,3 +358,8 @@ Theorem A11: для любого `k >= 2` существует семейств�
 ## Project A A12 (v1.29.0): точные характеризации концов видимости
 
 Theorem A12: `R_obs=0` <=> `phi^R = phi` почти всюду (наблюдаемая обратимость); `R_obs = sigma_hidden` <=> `sigma_cond=0` (условная скрытая обратимость); `kappa=0` <=> `R_obs=0`, `kappa=1` <=> `sigma_cond=0`; оба конца достижимы при любом `k>=2`. Добавлен артефакт `results/project_a/hidden_dissipation_scan.json` (20 моделей, k=2..5; одинаковое наблюдаемое ядро, `sigma_hidden` от ~0 до 2.68, `R_obs=0`).
+
+
+## Project A A13 (v1.30.0): точная логарифмическая асимптотика скрытой диссипации
+
+Proposition A13: в трёхблочном семействе A9 `sigma_hidden(alpha) = (13/36) log alpha + (9 log 3 - 4 log 2)/36 + o(1)` при `alpha -> infinity`; следовательно расходимость логарифмическая с точным коэффициентом `13/36`. Добавлен Python-тест `test_three_block_unbounded_hidden_sigma_asymptotic`; статья обновлена.

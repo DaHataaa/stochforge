@@ -437,6 +437,27 @@ def test_complete_shielding_all_block_counts_two_to_six():
         assert np.allclose(Ps[0], Ps[-1], atol=1e-10)
 
 
+def test_three_block_unbounded_hidden_sigma_asymptotic():
+    def build(alpha):
+        off = np.zeros((4, 4), dtype=float)
+        off[0, 1] = off[1, 0] = 1.0
+        off[0, 2], off[0, 3] = 1 / 3, 2 / 3
+        off[1, 2], off[1, 3] = 3 / 4, 1 / 4
+        off[2, 0] = off[2, 1] = off[3, 0] = off[3, 1] = 1.0
+        off[2, 3], off[3, 2] = alpha, 1.0
+        return off - np.diag(off.sum(axis=1)), np.array([0, 1, 2, 2])
+
+    const = (9.0 * np.log(3.0) - 4.0 * np.log(2.0)) / 36.0
+    for alpha, tol in ((1000.0, 0.02), (10000.0, 0.005)):
+        W, mapping = build(alpha)
+        rep = observed_dissipation_report(W, mapping)
+        assert rep["rate"] == pytest.approx(0.0, abs=1e-8)
+        predicted = (13.0 / 36.0) * np.log(alpha) + const
+        assert abs(rep["sigma_hidden"] - predicted) < tol
+        # Convergence improves as alpha grows.
+        assert rep["sigma_hidden"] < predicted
+
+
 def test_dissipation_report_canonical_and_equality_cases():
     model = BlindCycleModel()
     report = observed_dissipation_report(model.generator(), model.mapping)
