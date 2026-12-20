@@ -6,3 +6,5 @@ public import LeanL2.CTMCIntegral
 public import LeanL2.SemiMarkovFull
 public import LeanL2.PhaseType
 public import LeanL2.CanonicalPhase
+public import LeanL2.SemiMarkovHidden
+public import LeanL2.CanonicalSemiMarkov

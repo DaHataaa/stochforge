@@ -1,12 +1,12 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-Дата: 2026-12-20. Версия кода: `1.8.0`. Состояние: L3 semi-Markov
+Дата: 2026-12-20. Версия кода: `1.9.0`. Состояние: L3 semi-Markov
 full-observation + разреженный носитель + фазовый слой `PhaseType` +
-закрытый пункт 1: явный спектральный фазовый kernel недиагонального блока
-`D={3,4}` (`CanonicalPhase.lean`: собственные значения, проекторы,
-`Q=λ+P++λ-P-`, `exp(t Q_D)=e^{λ+t}P++e^{λ-t}P-`,
-`canonicalPhaseKernel = v exp(t Q_D) r`, неотрицательность, интегрируемость,
-точный интеграл и нормировка exit-ядра блока `D`).
+закрытый пункт 1 (явный спектральный фазовый kernel недиагонального блока
+`D={3,4}`) + закрытый пункт 2 (общий слой скрытой semi-Markov `R_obs`,
+обращение конечных путей и стационарные flux-веса рёбер канонической модели;
+`SemiMarkovHidden.lean`, `CanonicalSemiMarkov.lean`). Остаётся пункт 3:
+предел `rho -> 0` и `R_obs/sigma -> kappa` (Теорема 2).
 Машиночитаемый отчёт последней полной проверки:
 `results/verification/summary.json` (скрипт `scripts/verify_all.py`).
 
@@ -37,7 +37,7 @@ full-observation + разреженный носитель + фазовый сл
 | Lean L1 `lean/BlindCertificate.lean` | компилируется |
 | Lean L2/L3 `lake build LeanL2.Axioms` | успешно, ~3.7 с после кэша |
 | `sorry`/`admit` в Lean-файлах | не найдено |
-| `#print axioms` | 60 деклараций, только `[propext, Classical.choice, Quot.sound]` |
+| `#print axioms` | 74 декларации, только `[propext, Classical.choice, Quot.sound]` |
 | каноническая модель: `σ`, old MTUR/σ, exact `R_obs/σ`, `κ` | совпадают с эталоном до `1e-10` |
 | герои `352406173`, `1356991480`: `σ`, exact `R_obs/σ` | совпадают с эталоном до `1e-9` |
 | DPI для героев `R_obs ≤ σ` | выполнено |
@@ -148,6 +148,9 @@ full-observation + разреженный носитель + фазовый сл
 | **`CanonicalPhase.lean`** (L3) | `a,b,c,d,rho>0`, `t:ℝ` | **матричная экспонента недиагонального блока:** `exp_spectral2` (общая 2×2 теорема через `Matrix.exp_conj`/`Matrix.exp_diagonal`), `canonicalQMat_exp_spectral`: `exp(t Q_D) = e^{λ+ t} P+ + e^{λ- t} P-`; `canonicalQMat_exp_bilinear`: `v exp(t Q_D) r = canonicalPhaseKernel v r t` |
 | **`CanonicalPhase.lean`** (L3) | `a,b,c,d,rho>0`; `v,r ≥ 0`; `t ≥ 0` | **неотрицательность:** `canonicalPPlus_nonneg` (`P+ ≥ 0` поэлементно, из `√Δ ≥ |δ−α|`), `phaseKernel2_nonneg_of_coeff`, `canonicalPhaseKernel_nonneg`; `canonicalKernelDB_nonneg`, `canonicalKernelDA_nonneg`, `canonicalKernelD_nonneg` |
 | **`CanonicalPhase.lean`** (L3) | `a,b,c,d,rho>0` | **интегрируемость и нормировка:** `integrableOn_canonicalPhaseKernel`, `integral_canonicalPhaseKernel` (`∫ = c+/(-λ+) + c-/(-λ-)`), `canonicalCoeffPlus_exitD`/`Minus_exitD`, `canonicalPhaseKernel_integral_one_D_block` (`∫` тотального exit-ядра `D→(A∪B)` равна 1), `canonicalKernelD_sum`, `integral_canonicalKernelDB_add_DA` (`∫K_DB + ∫K_DA = 1`) |
+| **`SemiMarkovHidden.lean`** (L3) | абстрактные `E, rev, ρ, ψ` | определённые `edgeP`, `edgeMean`, `meanJumpTime`, `semiMarkovRateObs` (точная формула `(1/m)∑_e ρ_e ∑_f ∫ ψ log(ψ/ψ^R)`); `edgePathWeight_rev`: вес обращённого пути под обращённым законом равен весу исходного пути; `revKernel_nonneg`, `semiMarkovRateObs_eq` |
+| **`CanonicalSemiMarkov.lean`** (L3) | `k,a,b,c,d,e,g,rho>0`, `π>0`, `∑π=1`, стационарность `πW=0` | явный 5-состояниевый генератор `canonicalHiddenW`, блоки `A,B,C,D`, 10 рёбер `Edge`, фазовые ядра `canonicalPhi`/`canonicalPsi`; `canonicalPsi_nonneg`, `canonicalPsi_integrableOn`, `canonicalPsi_row_integral` (вложенная цепь стохастична) |
+| **`CanonicalSemiMarkov.lean`** (L3) | то же | `integral_canonicalQMat_exp_apply` (`∫ e^{tQ_D} dt = S`), `integral_canonicalPhaseKernel_eq_matrix`, `canonicalInFluxD_dot_integral`, `canonicalFlux_stationary` (`∑_u J_u P[u,v]=J_v`), `canonicalEdgeWeight_stationary`, `canonicalEdgeWeight_sum_one`; `canonicalPsi_revKernel_row_integral` (`∑_f ∫ ψ^R = 1`); определён `canonicalRObs` |
 
 Граница L3: разреженный симметричный носитель покрыт в L2 DPI/path bound
 (`observed_path_kl_le_sigma_support`), в L3 second law
@@ -160,9 +163,13 @@ full-observation + разреженный носитель + фазовый сл
 `exp(t Q_D) = e^{λ+t} P+ + e^{λ-t} P-`, отождествление
 `canonicalPhaseKernel = v exp(t Q_D) r`, неотрицательность (для `v,r ≥ 0`,
 `t ≥ 0`), интегрируемость, точный интеграл и нормировка exit-ядра блока `D`.
-Остаются: инстанцирование и сборка общей **скрытой** semi-Markov формулы
-`R_obs` (Теорема 1; полностью наблюдаемый случай —
-`semiMarkovRateFull_eq_sigma`) и предел `rho -> 0` (Теорема 2).
+Пункт 2 также закрыт: `SemiMarkovHidden.lean` формализует абстрактный слой
+скрытой semi-Markov `R_obs` (формула, обращение конечных путей), а
+`CanonicalSemiMarkov.lean` инстанцирует его на каноническую 5-состояниевую
+модель: явные фазовые ядра рёбер, их неотрицательность/интегрируемость/
+ряд-стохастичность, стационарные flux-веса рёбер, ряд-стохастичность
+обращённых ядер и функция `canonicalRObs`. Остаётся пункт 3: предел
+`rho -> 0` и `R_obs/sigma -> kappa` (Теорема 2).
 
 ---
 
@@ -197,15 +204,15 @@ full-observation + разреженный носитель + фазовый сл
 
 ## 5. Что НЕ доказано / открытые зазоры
 
-1. **Полный L3 не завершён.** Уже формализованы: экспоненциальные semi-Markov
-   ядра, точная формула `R_semiMarkov = sigmaCTMC` для **полностью
-   наблюдаемой** CTMC, а также фазовый слой скрытого блока `D={3,4}`:
-   `phaseKernel2 = v exp(t Q_D) r`, неотрицательность, интегрируемость и
-   нормировка exit-ядра `D`. Не формализованы:
-   - мера на непрерывных путях CTMC;
-   - общая сборка скрытой semi-Markov формулы `R_obs` как интеграла по
-     фазовым ядрам (общий случай Теоремы 1; для одного блока `D` ядра и
-     их нормировка готовы);
+1. **L3: закрыты пункты 1 и 2, остаётся пункт 3.** Формализованы:
+   экспоненциальные semi-Markov ядра, точная формула
+   `R_semiMarkov = sigmaCTMC` для **полностью наблюдаемой** CTMC, фазовый
+   слой скрытого блока `D={3,4}` (`v exp(t Q_D) r`, неотрицательность,
+   интегрируемость, нормировка), а также общий слой скрытой semi-Markov
+   `R_obs` и его каноническая инстанцирование (ядра рёбер, стационарные
+   flux-веса, `canonicalRObs`). Не формализованы:
+   - мера на непрерывных путях CTMC (вероятностный вывод формулы Теоремы 1;
+     сама формула и обращение путейformalised на уровне ядер и весов путей);
    - предел `rho -> 0` и `R_obs/σ -> κ` (Теорема 2).
 2. **Разреженный носитель закрыт для основных оценок.** Доказаны
    `klDiv_push_le_support`, `pathWeight_klDiv_eq_support`,
@@ -236,13 +243,11 @@ full-observation + разреженный носитель + фазовый сл
    интегрируемость и нормировка exit-ядра `D` formalised в
    `CanonicalPhase.lean`. Следующий шаг — пункт 2: общая скрытая
    semi-Markov формула `R_obs` (интеграл по фазовым ядрам).
-2. **L3: расширить semi-Markov на скрытые блоки.** Одноэлементный случай уже
-   formalised (`semiMarkovRateFull_eq_sigma`); фазовые ядра 2×2 блока `D`
-   готовы (`canonicalQMat_exp_bilinear`, `canonicalPhaseKernel_integral_one_D_block`);
-   далее — собрать точную `R_obs` для канонической модели; затем предел
-   `rho -> 0`.
-3. **L3: предел `rho -> 0`** — потребует асимптотики ядер и теоремы о
-   мажорируемой сходимости; это ключевой шаг к формальной Теореме 2.
+2. **L3: пункт 2 закрыт** (`SemiMarkovHidden.lean`, `CanonicalSemiMarkov.lean`):
+   абстрактная формула `semiMarkovRateObs`, обращение весов путей,
+   канонические фазовые ядра рёбер, стационарные flux-веса и `canonicalRObs`.
+3. **L3: предел `rho -> 0`** — единственный оставшийся пункт; требует
+   асимптотики стационарных весов/ядер и теоремы о мажорируемой сходимости.
 4. **Lean L1/L2:** интервальный сертификат для `R_obs` рационального
    экземпляра (квадратура + `Real.exp/log` bounds).
 5. **Эмпирика:** классифицировать все кампанийные сети через semi-Markov,

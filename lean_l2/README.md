@@ -30,6 +30,8 @@ L2 declarations are in namespace `BlindL2`; L3 declarations are in namespace `Bl
 | `LeanL2/CTMCIntegral.lean` (L3) | `observed_skeleton_kl_le_CTMC`, `observed_skeleton_kl_le_CTMC_support` | uniformization corollary: `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC π W` for every horizon `N`; full positive and sparse symmetric support |
 | `LeanL2/SemiMarkovFull.lean` (L3) | `expKernel`, `edgeStationary`, `semiMarkovRateFull`, `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | exact semi-Markov rate for a **fully observed** CTMC via exponential kernels and Mathlib integrals: `R_semiMarkov = sigmaCTMC π W` |
 | `LeanL2/PhaseType.lean` (L3) | `phaseKernel2`, `diagonal_exp_bilinear`, `diagonal_phaseType_kernel`, `integral_phaseKernel2`, `phaseKernel2_integral_normalized`, `revKernel`, `revKernel_involutive`, `integral_revKernel`, `revKernel_row_stochastic`, `canonicalQD`, `canonicalEntryA`, `canonicalExitA/B`, `canonicalQD_row_balance` | two-component exponential phase-type kernel (positivity, integral, normalization) and its identity with `v exp(diagonal(λ1,λ2) t) r` via Mathlib matrix exponential, semi-Markov time-reversal kernel involution and row-stochasticity, explicit hidden block `D={3,4}` sub-generator/entry/exit algebra |
+| `LeanL2/SemiMarkovHidden.lean` (L3) | `edgeP`, `edgeMean`, `meanJumpTime`, `semiMarkovRateObs`, `edgePathWeight`, `edgePathWeight_rev`, `revKernel_nonneg` | abstract hidden semi-Markov KL rate functional on finite directed edges; exact finite-path reversal identity for stationarity semi-Markov laws |
+| `LeanL2/CanonicalSemiMarkov.lean` (L3) | `canonicalHiddenW`, `Block`, `Edge`, `canonicalPhi`, `canonicalPsi`, `canonicalPhiD`, `canonicalPsi_nonneg`, `canonicalPsi_integrableOn`, `canonicalPsi_row_integral`, `integral_canonicalQMat_exp_apply`, `integral_canonicalPhaseKernel_eq_matrix`, `canonicalInFluxD_dot_integral`, `canonicalFlux_stationary`, `canonicalEdgeWeight_stationary`, `canonicalEdgeWeight_sum_one`, `canonicalPsi_revKernel_row_integral`, `canonicalRObs` | canonical 5-state blind-cycle hidden semi-Markov model: explicit edge phase-type kernels, row-stochastic embedded chain, hidden-stationary flux edge weights, stationarity, row-stochastic reversed kernels, and the exact `canonicalRObs` rate |
 | `LeanL2/CanonicalPhase.lean` (L3) | `canonicalTrace`, `canonicalDet`, `canonicalDisc`, `canonicalLamPlus/Minus`, `canonicalPPlus/Minus`, `canonicalQD_spectral`, `canonicalPhaseKernel`, `canonicalQMat_exp_spectral`, `canonicalQMat_exp_bilinear`, `canonicalPPlus_nonneg`, `canonicalPhaseKernel_nonneg`, `canonicalPhaseKernel_integral_one_D_block`, `canonicalKernelD_sum`, `integral_canonicalKernelDB_add_DA` | **explicit phase-type kernel of the non-diagonal hidden block `D={3,4}`**: discriminant/eigenvalues/Vieta, spectral projectors `P±`, `Q=λ+P++λ-P-`, diagonalisation of the matrix exponential `exp(t Q_D)=e^{λ+t}P++e^{λ-t}P-` via `Matrix.exp_conj`/`Matrix.exp_diagonal`, identification `v exp(t Q_D) r = canonicalPhaseKernel = c+e^{λ+t}+c-e^{λ-t}`, entrywise nonnegativity of `P+` and of the kernel for `v,r≥0, t≥0`, integrability, closed-form integral and normalisation `∫(K_DB+K_DA)=1` |
 
 Assumptions for the hidden-Markov theorem: finite state spaces `S`, `O`;
@@ -83,9 +85,14 @@ the two-exponential phase kernel is identified with `v exp(t Q_D) r`, and its
 nonnegativity, integrability, closed-form integral and normalisation
 `∫(K_DB + K_DA) = 1` are proved.
 
-Not yet formalised: the general hidden semi-Markov KL rate formula as an
-integral over phase-type kernels (general case of Theorem 1; the fully
-observed case is `semiMarkovRateFull_eq_sigma`), and the `rho -> 0` visibility
-limit (`Theorem 2` of the article); L1 (`../lean/BlindCertificate.lean`)
-covers the rational algebra and TUR inequalities of the canonical blind-cycle
-instance.
+`SemiMarkovHidden.lean` formalises the abstract hidden semi-Markov KL rate
+functional on finite directed edges and the exact finite-path reversal
+identity. `CanonicalSemiMarkov.lean` instantiates it for the canonical
+five-state blind-cycle model: explicit edge phase-type kernels, row
+stochasticity of the embedded edge chain, hidden-stationary flux edge weights,
+their stationarity, row-stochasticity of the reversed kernels, and the exact
+canonical observed rate `canonicalRObs`.
+
+Not yet formalised: the `rho -> 0` visibility limit (`Theorem 2` of the
+article); L1 (`../lean/BlindCertificate.lean`) covers the rational algebra and
+TUR inequalities of the canonical blind-cycle instance.

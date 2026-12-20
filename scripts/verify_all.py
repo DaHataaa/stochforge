@@ -182,7 +182,9 @@ def check_lean() -> dict:
                      "canonicalQMat_exp_bilinear", "canonicalPPlus_nonneg",
                      "canonicalPhaseKernel_nonneg",
                      "canonicalPhaseKernel_integral_one_D_block",
-                     "canonicalKernelDB_nonneg", "integral_canonicalKernelDB_add_DA"]
+                     "canonicalKernelDB_nonneg", "integral_canonicalKernelDB_add_DA",
+                     "edgePathWeight_rev", "canonicalPsi_row_integral",
+                     "canonicalPsi_revKernel_row_integral", "canonicalRObs"]
     )
     return report
 

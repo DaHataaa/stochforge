@@ -496,3 +496,29 @@
   pyproject.toml, sttools/__init__.py. Version 1.8.0.
 - Remaining L3: point 2 exact hidden semi-Markov R_obs integral over phase-type
   kernels; point 3 rho -> 0 limit and R_obs/sigma -> kappa.
+
+## 2026-12-20 - 1.9.0: L3 point 2 closed - hidden semi-Markov R_obs and canonical edge kernels
+
+- New SemiMarkovHidden.lean: abstract hidden semi-Markov layer on finite
+  directed edges E with involution rev: edgeP, edgeMean, meanJumpTime,
+  semiMarkovRateObs = (1/m) sum_e rho_e sum_f integral psi log(psi/revKernel),
+  revKernel_nonneg, and edgePathWeight_rev: the weight of a reversed finite
+  path under (rho o rev, revKernel rho rev psi) equals the original path
+  weight.
+- New CanonicalSemiMarkov.lean: explicit 5-state generator canonicalHiddenW,
+  blocks A,B,C,D (mapping [1,0,2,3,3]), ten observed edges Edge, block/edge
+  kernels canonicalPhi/canonicalPsi with singleton exponentials and the
+  two-state hidden-D phase-type kernel. Proved nonnegativity, integrability,
+  row stochasticity of the embedded edge chain; proved the matrix-integral
+  identity integral exp(t Q_D) dt = S and integral phase kernels = v S r;
+  proved hidden-stationary flux edge weights J_e/A_obs are positive, sum to
+  one and are stationary for the embedded edge chain; proved reversed kernels
+  are row stochastic; defined canonicalRObs.
+- Axioms audit: 74 declarations, only [propext, Classical.choice, Quot.sound];
+  no sorry/admit.
+- Full verification: 27 Python modules, 197 tests, ruff/pip clean, L1 compiled,
+  L2/L3 build ok; canonical/hero values OK.
+- Updated Axioms.lean, LeanL2.lean, README, lean_l2/README,
+  docs/THEOREM_STATUS.md, tests/test_lean_l2.py, scripts/verify_all.py,
+  pyproject.toml, sttools/__init__.py. Version 1.9.0.
+- Remaining L3: point 3 rho -> 0 limit and R_obs/sigma -> kappa.

@@ -6,6 +6,8 @@ public import LeanL2.CTMCIntegral
 public import LeanL2.SemiMarkovFull
 public import LeanL2.PhaseType
 public import LeanL2.CanonicalPhase
+public import LeanL2.SemiMarkovHidden
+public import LeanL2.CanonicalSemiMarkov
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -71,3 +73,17 @@ set_option linter.style.header false
 #print axioms BlindL3.canonicalKernelDB_nonneg
 #print axioms BlindL3.canonicalKernelDA_nonneg
 #print axioms BlindL3.integral_canonicalKernelDB_add_DA
+#print axioms BlindL3.revKernel_nonneg
+#print axioms BlindL3.edgePathWeight_rev
+#print axioms BlindL3.canonicalHiddenW_row_sum
+#print axioms BlindL3.canonicalPsi_nonneg
+#print axioms BlindL3.canonicalPsi_integrableOn
+#print axioms BlindL3.canonicalPsi_row_integral
+#print axioms BlindL3.integral_canonicalQMat_exp_apply
+#print axioms BlindL3.integral_canonicalPhaseKernel_eq_matrix
+#print axioms BlindL3.canonicalInFluxD_dot_integral
+#print axioms BlindL3.canonicalFlux_stationary
+#print axioms BlindL3.canonicalEdgeWeight_stationary
+#print axioms BlindL3.canonicalPsi_revKernel_row_integral
+#print axioms BlindL3.canonicalEdgeWeight_sum_one
+#print axioms BlindL3.canonicalRObs
