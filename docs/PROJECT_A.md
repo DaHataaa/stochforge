@@ -136,3 +136,8 @@ Planned new files:
 
 Full verification gate: `python scripts/verify_all.py` (tests, Lean build,
 axiom audit standard axioms only, no `sorry`/`admit`).
+
+## Progress log
+
+- M0–M1 (v1.11.0): blueprint, `semimarkov_reduction`, residual diagnostics, tests, README restructure.
+- M2a (v1.12.0): `LeanL2/ObservedReduction.lean` — general finite-dimensional matrix exponential shift/positivity/diagonal lower bound and `phaseKernelGen_nonneg_of_shift`; audited in `Axioms.lean`.

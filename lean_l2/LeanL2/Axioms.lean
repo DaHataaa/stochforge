@@ -9,6 +9,7 @@ public import LeanL2.CanonicalPhase
 public import LeanL2.SemiMarkovHidden
 public import LeanL2.CanonicalSemiMarkov
 public import LeanL2.ObservedAsymptotics
+public import LeanL2.ObservedReduction
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -101,3 +102,11 @@ set_option linter.style.header false
 #print axioms BlindL3.tendsto_canonicalTDd_div_log
 #print axioms BlindL3.canonicalRObs_div_log_tendsto
 #print axioms BlindL3.canonicalRObs_div_sigma_tendsto
+
+#print axioms BlindL3.matrix_pow_entry_nonneg_general
+#print axioms BlindL3.matrix_pow_entry_le_general
+#print axioms BlindL3.matrix_exp_entry_nonneg_general
+#print axioms BlindL3.matrix_exp_diag_ge_one_general
+#print axioms BlindL3.matrix_exp_shift_general
+#print axioms BlindL3.matrix_exp_entry_nonneg_of_shift_general
+#print axioms BlindL3.phaseKernelGen_nonneg_of_shift
