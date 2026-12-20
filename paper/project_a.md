@@ -38,8 +38,12 @@ limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), whose proof is complete in
 Lean 4 + Mathlib. The finite-state reduction, normalization/stationarity of the
 general semi-Markov kernels, finite-horizon residual decomposition and its
 CTMC-skeleton version are formally verified; the same observed semi-Markov law can even admit hidden realizations with zero
-and arbitrarily large hidden entropy production (Theorem A9). An audited
-Lean build and a reproducible numerical scan accompany the paper.
+and arbitrarily large hidden entropy production (Theorem A9). We also
+decompose the observed rate exactly into an embedded jump-chain (topological)
+part and a waiting-time (timing) part, \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\),
+giving the hierarchy \(0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden}\)
+(Theorem A10). An audited Lean build and a reproducible numerical scan
+accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
 process, semi-Markov process, coarse-graining, phase-type distribution,
@@ -102,12 +106,18 @@ example with a nontrivial \(\rho\to0\) asymptotic theorem.
   with \(R_{\rm obs}=0\) and \(\sigma_{\rm hidden}>0\) (complete hiding),
   and a numerical scan showing that \(\kappa\) can also be very small
   with three or more blocks.
+- **Observed dissipation hierarchy (Theorem A10).** Exact decomposition
+  \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\) into embedded jump-chain and
+  conditional waiting-time contributions, with
+  \(0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden}\), including
+  purely timing-driven observed irreversibility.
 - **Canonical blind cycle.** Exact finite-\(\rho\) reduction, Lean-verified
   limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), and residual asymptotic
   \((\sigma_{\rm hidden}-R_{\rm obs})/\log(1/\rho)\to \pi_3^0 c\).
 - **Reproducible artefact.** Python package `sttools` (exact reduction,
-  dissipation report, numerical tests, deterministic visibility scan) and Lean
-  library with 125 audited declarations and zero `sorry`/`admit`.
+  dissipation report, exact rate decomposition, numerical tests, deterministic
+  visibility scan) and Lean library with 135 audited declarations and zero
+  `sorry`/`admit`.
 
 ---
 
@@ -588,6 +598,95 @@ The numerical test `test_same_observed_law_admits_zero_and_unbounded_hidden_sigm
 verifies the identical observed reduction and the growth of
 \(\sigma_{\rm hidden}\) with \(\alpha\).
 
+### Theorem A10 (Dissipation hierarchy and timing irreversibility)
+
+Under the assumptions of Theorem A2, let \(P_{e,f}=\int_0^\infty
+\phi_{e,f}(t)\,dt\), \(P^R_{e,f}=\int_0^\infty \phi^R_{e,f}(t)\,dt\),
+\(\rho_e=J_e/A_{\rm obs}\), and \(m=\sum_e\rho_e\bar\tau_e\). Define the
+**embedded jump-chain rate**
+\[
+R_{\rm edge}
+ = \frac1m\sum_{e\in E}\rho_e\sum_{f\in E}
+   P_{e,f}\log\frac{\rho_e P_{e,f}}{\rho_{f^R}P_{f^R,e^R}},
+\]
+where terms with \(P_{e,f}=0\) are omitted, and the **timing contribution**
+\[
+R_{\rm time}
+ = \frac1m\sum_{e,f\in E}\rho_e
+   \int_0^\infty \phi_{e,f}(t)
+   \log\frac{\phi_{e,f}(t)/P_{e,f}}
+              {\phi^R_{e,f}(t)/P^R_{e,f}}\,dt .
+\]
+Then:
+
+1. exact decomposition
+   \[
+   R_{\rm obs}=R_{\rm edge}+R_{\rm time};
+   \]
+2. both parts are nonnegative and obey the hierarchy
+   \[
+   0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden};
+   \]
+3. \(R_{\rm edge}\) is the relative-entropy rate per unit time of the
+   embedded directed-edge Markov chain against its time reversal, while
+   \(R_{\rm time}\ge0\) is the average conditional KL divergence between the
+   forward and reversed waiting-time densities given the adjacent edge pair
+   \((e,f)\);
+4. for an all-singleton (fully observed) partition \(R_{\rm time}=0\) and
+   \(R_{\rm edge}=R_{\rm obs}=\sigma_{\rm hidden}\);
+5. if the embedded edge chain is reversible in the pointwise sense
+   \((\rho_e P_{e,f}=\rho_{f^R}P_{f^R,e^R})\), then \(R_{\rm edge}=0\), but
+   \(R_{\rm time}\) (and hence \(R_{\rm obs}\)) may still be positive: observed
+   irreversibility can be **purely timing-driven**.
+
+**Proof.** For each pair \((e,f)\) with \(P_{e,f}>0\), write
+\(\phi_{e,f}(t)=P_{e,f}p_{e,f}(t)\) and \(\phi^R_{e,f}(t)=P^R_{e,f}
+p^R_{e,f}(t)\), where \(p_{e,f}\) and \(p^R_{e,f}\) are probability
+densities on \(t>0\) (the reversed row is stochastic by Theorem A2). Then
+\[
+\int_0^\infty \phi_{e,f}(t)\log\frac{\phi_{e,f}(t)}{\phi^R_{e,f}(t)}\,dt
+ = P_{e,f}\log\frac{P_{e,f}}{P^R_{e,f}}
+   + P_{e,f}\int_0^\infty p_{e,f}(t)\log\frac{p_{e,f}(t)}{p^R_{e,f}(t)}\,dt .
+\]
+Multiplying by \(\rho_e/m\) and summing over \(e,f\) yields item 1. The second
+term is a nonnegative weighted sum of KL divergences between probability
+densities (Gibbs/Jensen), proving \(R_{\rm time}\ge0\); \(R_{\rm edge}\ge0\)
+is the finite Gibbs inequality on each row or, equivalently, the
+nonnegativity of entropy production of the finite Markov chain \(P\).
+Combining with Theorem A4 gives the hierarchy in item 2. Item 3 is the
+definition of the relative-entropy rate of a finite Markov chain (per jump)
+divided by the mean inter-jump time \(m\), and the conditional-density reading
+of the second term. Item 4: with singleton blocks the sojourn in block \(b\)
+is exponential with the single exit rate \(\lambda_b\) of that hidden state,
+so both \(p_{e,f}\) and \(p^R_{e,f}\) equal \(\lambda_b e^{-\lambda_b t}\);
+hence \(R_{\rm time}=0\). Item 5: reversibility makes \(P^R_{e,f}=P_{e,f}\)
+for every pair, so each jump-chain logarithm vanishes while the conditional
+waiting-time laws may still differ. ∎
+
+*Numerical illustration.* For the default canonical blind-cycle model,
+\[
+R_{\rm obs}=6.7663290801,\qquad
+R_{\rm edge}=6.7651771778,\qquad
+R_{\rm time}=0.0011519023,
+\]
+so almost all of the observed irreversibility is topological (edge-chain) and
+only a fraction \(1.7\times10^{-4}\) comes from waiting-time asymmetry. In
+contrast, the 36-model deterministic rank-one scan has timing fractions
+ranging up to \(0.405\), and in additional random rank-one multi-block models
+the timing fraction exceeds \(0.5\) (indeed can approach \(1\)); thus timing
+can carry the dominant share of observed dissipation even when the embedded
+edge chain is nearly reversible. The Python API exposes this split through
+`observed_rate_decomposition` and the fields `edge_kl_rate`,
+`timing_kl_rate`, `timing_fraction`.
+
+*Lean status.* The finite jump-chain layer is formalised in
+`LeanL2/ProjectATiming.lean`: `revTransition_row_sum`,
+`edgeChainKL_nonneg`, `edgeChainRate_nonneg`, and the zero-rate equality case
+`edgeChainKL_eq_zero_of_detailed_balance` /
+`edgeChainRate_eq_zero_of_detailed_balance`. The continuous-time
+decomposition and its density-level nonnegativity are proved in the paper and
+checked numerically.
+
 ---
 
 ## 4. Canonical blind-cycle model
@@ -706,6 +805,9 @@ rank-one renewal-lumpable models across block-size profiles `[1,2]`, `[2,1]`,
 | all `residual_nonnegative` | true |
 | multi-block (`>=3` blocks) \(\kappa_{\min}\) | 0.001047 |
 | multi-block (`>=3` blocks) \(\kappa_{\max}\) | 0.968940 |
+| multi-block timing fraction \(R_{\rm time}/R_{\rm obs}\) min | \(7.94\times10^{-7}\) |
+| multi-block timing fraction \(R_{\rm time}/R_{\rm obs}\) max | 0.405387 |
+| all hierarchy \(R_{\rm edge}\le R_{\rm obs}\) | true |
 
 Thus two-block shielding is exact numerically as proved in Theorem A6, while
 already three observed blocks permit very small visibility
@@ -769,6 +871,10 @@ no `sorry`/`admit` in the source.
   `sum_fiberKL_eq_zero_of_injective`,
   `observed_path_kl_eq_hidden_of_injective`) lives in
   `ProjectADissipation.lean`.
+- `ProjectATiming.lean` — embedded jump-chain dissipation layer of
+  Theorem A10 (`revTransition_row_sum`, `edgeChainKL_nonneg`,
+  `edgeChainRate_nonneg`, `edgeChainKL_eq_zero_of_detailed_balance`,
+  `edgeChainRate_eq_zero_of_detailed_balance`).
 
 ### 6.3 Reproducibility
 
@@ -779,8 +885,8 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 205 passing Python tests,
-successful Lean L1/L2/L3 build, 125 audited declarations with standard axioms
+At the time of writing `verify_all.py` reports 208 passing Python tests,
+successful Lean L1/L2/L3 build, 135 audited declarations with standard axioms
 only, and no `sorry`/`admit`.
 
 ---

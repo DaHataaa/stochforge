@@ -8,6 +8,7 @@ from sttools import (
     observed_dissipation_report,
     observed_kl_rate,
     observed_kl_rate_semimarkov,
+    observed_rate_decomposition,
     random_rate_matrix,
     reversible_generator,
     semimarkov_reduction,
@@ -318,6 +319,46 @@ def test_same_observed_law_admits_zero_and_unbounded_hidden_sigma():
         for a in (1.0, 10.0, 100.0, 1000.0)
     ]
     assert all(sigmas[i] < sigmas[i + 1] for i in range(len(sigmas) - 1))
+
+
+def test_observed_rate_hierarchy_and_timing_decomposition():
+    # Exact decomposition R_obs = R_edge + R_time and 0 <= R_edge <= R_obs <= sigma.
+    model = BlindCycleModel()
+    dec = observed_rate_decomposition(model.generator(), model.mapping)
+    assert dec["R_edge"] >= 0.0
+    assert dec["R_time"] >= 0.0
+    assert dec["R_edge"] + dec["R_time"] == pytest.approx(dec["R_obs"], rel=1e-12, abs=1e-12)
+    assert dec["R_obs"] <= dec["sigma_hidden"] + 1e-9
+    assert dec["R_edge"] == pytest.approx(6.765177177812706, rel=1e-8)
+    assert dec["R_time"] == pytest.approx(0.0011519022659527423, rel=1e-6)
+    assert dec["timing_fraction"] < 0.001
+
+    # Fully observed (all singleton blocks): conditional waiting times are
+    # exponential with the destination state's exit rate and have no timing
+    # contribution; R_obs = R_edge = sigma_hidden.
+    W = np.array([[-3.0, 1.0, 2.0], [4.0, -5.0, 1.0], [2.0, 3.0, -5.0]])
+    dec_id = observed_rate_decomposition(W, np.arange(3))
+    assert dec_id["R_edge"] == pytest.approx(dec_id["R_obs"], rel=1e-10, abs=1e-12)
+    assert dec_id["R_time"] == pytest.approx(0.0, abs=1e-10)
+    assert dec_id["R_obs"] == pytest.approx(dec_id["sigma_hidden"], rel=1e-9)
+
+    # Random rank-one multi-block models obey the full hierarchy, and timing
+    # can dominate the observed irreversibility.
+    rng = np.random.default_rng(123)
+    mapping = np.array([0, 0, 1, 1, 2])
+    max_timing = 0.0
+    for _ in range(40):
+        W = _random_rank_one_block_generator(rng, [2, 2, 1])
+        d = observed_rate_decomposition(W, mapping)
+        if d["R_time"] is None:
+            continue
+        assert -1e-9 <= d["R_edge"] <= d["R_obs"] + 1e-8
+        assert d["R_time"] >= -1e-9
+        assert d["R_edge"] + d["R_time"] == pytest.approx(d["R_obs"], rel=1e-8, abs=1e-10)
+        assert d["R_obs"] <= d["sigma_hidden"] * (1.0 + 1e-7) + 1e-10
+        if d["timing_fraction"] is not None:
+            max_timing = max(max_timing, d["timing_fraction"])
+    assert max_timing > 0.5
 
 
 def test_dissipation_report_canonical_and_equality_cases():

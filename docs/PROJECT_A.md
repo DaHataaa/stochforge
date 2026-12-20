@@ -181,3 +181,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - A9 (v1.26.0): same observed three-block semi-Markov law admits hidden realizations
   with sigma_hidden=0 (reversible lift) and with sigma_hidden arbitrarily large
   (alpha->infty), while R_obs=0 is fixed; universal lower bound sharp, no finite upper bound.
+- A10 (v1.27.0): Theorem A10 observed dissipation hierarchy: exact split
+  R_obs = R_edge + R_time, 0 <= R_edge <= R_obs <= sigma_hidden; Python API
+  `observed_rate_decomposition`, scan timing fields, `ProjectATiming.lean` Lean
+  layer (edgeChainKL_nonneg, edgeChainRate_nonneg, zero-rate detailed-balance case).

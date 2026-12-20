@@ -172,6 +172,7 @@ from .semimarkov import (
     observed_dissipation_report,
     observed_kl_rate,
     observed_kl_rate_semimarkov,
+    observed_rate_decomposition,
     semimarkov_reduction,
 )
 from .simulation import (
@@ -372,6 +373,7 @@ __all__ = [
     "observed_dissipation_report",
     "observed_kl_rate",
     "observed_kl_rate_semimarkov",
+    "observed_rate_decomposition",
     "observed_kl_ratios",
     "observed_link_tur_bound",
     "observed_link_tur_bound_dtmc",
@@ -432,4 +434,4 @@ __all__ = [
     "wtd_bound_for_model",
 ]
 
-__version__ = "1.26.0"
+__version__ = "1.27.0"

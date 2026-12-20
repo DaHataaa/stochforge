@@ -185,6 +185,9 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
             "n_obs": n_obs,
             "sigma_hidden": sigma_hidden,
             "residual": sigma_hidden,
+            "edge_kl_rate": 0.0,
+            "timing_kl_rate": 0.0,
+            "timing_fraction": None,
         }
     edges = [(a, b) for a in range(n_obs) for b in range(n_obs) if a != b and adjacency[a, b]]
     eidx = {e: i for i, e in enumerate(edges)}
@@ -271,6 +274,7 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
         raise SemiMarkovError("mean observed waiting time is not positive.")
 
     total = 0.0
+    edge_total = 0.0
     for ei, (a, b) in enumerate(edges):
         if rho[ei] <= 0.0:
             continue
@@ -290,6 +294,13 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
             rho_ratio = float(rho[eidx[rev_f]] / rho[eidx[rev_e]])
             if not np.isfinite(rho_ratio) or rho_ratio <= 0.0:
                 continue
+            # Embedded edge-chain contribution: the marginal of the joint
+            # edge-and-waiting-time kernel over the waiting time t.
+            p_rev = rho_ratio * float(P[eidx[rev_f], eidx[rev_e]])
+            if p_rev > 0.0:
+                edge_total += rho[ei] * p_ef * float(np.log(p_ef / p_rev))
+            else:
+                edge_total = float("inf")
             Kf = _PhaseTypeKernel(v, Q, exits[(b, c)])
             Kr = _PhaseTypeKernel(entries[(c, b)], Q, exits[(b, a)])
             log_const = float(np.log(rho_ratio))
@@ -320,6 +331,15 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
             break
 
     rate = max(0.0, float(total / mean_wait)) if np.isfinite(total) else float("inf")
+    edge_rate = (
+        max(0.0, float(edge_total / mean_wait)) if np.isfinite(edge_total) else float("inf")
+    )
+    if np.isfinite(rate) and np.isfinite(edge_rate):
+        timing_rate = max(0.0, rate - edge_rate)
+        timing_fraction = timing_rate / rate if rate > 1e-14 else None
+    else:
+        timing_rate = None
+        timing_fraction = None
     sigma_hidden = entropy_production_rate(W)
     residual = sigma_hidden - rate
     return {
@@ -333,6 +353,9 @@ def _observed_kl_rate_detail(W, mapping) -> dict:
         "n_obs": n_obs,
         "sigma_hidden": sigma_hidden,
         "residual": residual,
+        "edge_kl_rate": edge_rate,
+        "timing_kl_rate": timing_rate,
+        "timing_fraction": timing_fraction,
     }
 
 
@@ -531,10 +554,33 @@ def observed_kl_rate_semimarkov(W, mapping) -> dict:
     """Exact long-time observed-path KL rate for a block-observed CTMC.
 
     Returns a dictionary with ``rate`` (the exact relative-entropy rate between
-    the forward and time-reversed observed processes), ``observed_jump_rate``,
-    ``mean_wait``, ``edge_states``, ``edge_stationary`` and diagnostics.
+    the forward and time-reversed observed processes), ``edge_kl_rate`` (the
+    jump-chain/topological part ``R_edge``), ``timing_kl_rate`` (the
+    waiting-time conditional part ``R_time = R_obs - R_edge``),
+    ``timing_fraction``, ``observed_jump_rate``, ``mean_wait``, ``edge_states``,
+    ``edge_stationary`` and diagnostics.
     """
     return _observed_kl_rate_detail(W, mapping)
+
+
+def observed_rate_decomposition(W, mapping) -> dict:
+    """Return the exact observed-rate hierarchy ``R_obs = R_edge + R_time``.
+
+    ``R_edge`` is the relative-entropy rate of the embedded directed-edge
+    Markov chain (per unit time); ``R_time`` is the nonnegative conditional
+    waiting-time contribution. By the timing information inequality,
+    ``0 <= R_edge <= R_obs <= sigma_hidden``.
+    """
+    detail = observed_kl_rate_semimarkov(W, mapping)
+    return {
+        "R_obs": float(detail["rate"]),
+        "R_edge": float(detail["edge_kl_rate"]),
+        "R_time": detail["timing_kl_rate"],
+        "timing_fraction": detail["timing_fraction"],
+        "sigma_hidden": float(detail["sigma_hidden"]),
+        "mean_wait": float(detail["mean_wait"]),
+        "observed_jump_rate": float(detail["observed_jump_rate"]),
+    }
 
 
 def observed_kl_rate(W, mapping) -> float:
@@ -547,5 +593,6 @@ __all__ = [
     "observed_dissipation_report",
     "observed_kl_rate",
     "observed_kl_rate_semimarkov",
+    "observed_rate_decomposition",
     "semimarkov_reduction",
 ]

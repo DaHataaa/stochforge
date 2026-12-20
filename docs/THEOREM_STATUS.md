@@ -343,3 +343,8 @@ Theorem A7: явное семейство с блоками A={0}, B={1}, D={2,3
 ## Project A A9 (v1.26.0): одно наблюдаемое ядро — неограниченная скрытая диссипация
 
 Theorem A9: для одного и того же трёхблочного наблюдаемого semi-Markov закона существует обратимое скрытое realization с `sigma_hidden=0` и семейства с `sigma_hidden -> infinity` при `alpha -> infinity`; `R_obs=0` не меняется. Нижняя граница A4 точна, конечной верхней границы нет. Добавлен Python-тест.
+
+
+## Project A A10 (v1.27.0): иерархия наблюдаемой диссипации и timing-вклад
+
+Theorem A10: точное разложение `R_obs = R_edge + R_time`, где `R_edge` — скорость относительной энтропии вложенной цепи по направленным рёбрам, `R_time >= 0` — условный KL времён ожидания; `0 <= R_edge <= R_obs <= sigma_hidden`. Для полностью наблюдаемой цепи `R_time = 0`. При обратимой вложенной цепи `R_edge = 0`, но `R_obs` может быть положительным за счёт timing. Python: `observed_rate_decomposition`, поля `edge_kl_rate`, `timing_kl_rate`, `timing_fraction`; Lean `ProjectATiming.lean` (`revTransition_row_sum`, `edgeChainKL_nonneg`, `edgeChainRate_nonneg`, `edgeChainKL_eq_zero_of_detailed_balance`, `edgeChainRate_eq_zero_of_detailed_balance`).

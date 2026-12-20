@@ -61,6 +61,9 @@ def main():
                     "n_edges": rep["n_edges"],
                     "sigma_hidden": rep["sigma_hidden"],
                     "R_obs": rep["rate"],
+                    "R_edge": rep["edge_kl_rate"],
+                    "R_time": rep["timing_kl_rate"],
+                    "timing_fraction": rep["timing_fraction"],
                     "residual": rep["residual"],
                     "kappa": rep["visibility_kappa"],
                     "data_processing_ok": rep["data_processing_ok"],
@@ -70,12 +73,24 @@ def main():
     good = [r for r in records if "error" not in r and r["kappa"] is not None]
     two_block = [r for r in good if r["n_blocks"] == 2]
     multi = [r for r in good if r["n_blocks"] >= 3]
+    timing_good = [r for r in multi if r.get("timing_fraction") is not None]
     summary = {
         "n_records": len(records),
         "n_two_block": len(two_block),
         "two_block_max_abs_R_obs": max((abs(r["R_obs"]) for r in two_block), default=0.0),
         "multi_block_kappa_min": min((r["kappa"] for r in multi), default=None),
         "multi_block_kappa_max": max((r["kappa"] for r in multi), default=None),
+        "multi_block_timing_fraction_min": min(
+            (r["timing_fraction"] for r in timing_good), default=None
+        ),
+        "multi_block_timing_fraction_max": max(
+            (r["timing_fraction"] for r in timing_good), default=None
+        ),
+        "all_hierarchy_ok": all(
+            r["R_edge"] <= r["R_obs"] + 1e-7 * max(1.0, abs(r["R_obs"])) + 1e-12
+            for r in records
+            if "error" not in r
+        ),
         "all_data_processing_ok": all(r["data_processing_ok"] for r in records if "error" not in r),
         "all_residual_nonnegative": all(r["residual_nonnegative"] for r in records if "error" not in r),
     }
