@@ -157,3 +157,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - A5 scan (v1.19.0): deterministic `examples/project_a_visibility_scan.py` and
   `results/project_a/visibility_scan.json`; 36 models, 20 two-block with R_obs=0,
   multi-block kappa range 0.00105..0.96894, all data-processing/residual checks pass.
+- M4c (v1.20.0): `ProjectASkeleton.lean` connects finite residual decomposition to
+  uniformization: `observed_skeleton_kl_residual_decomp` and
+  `observed_skeleton_residual_nonneg`.

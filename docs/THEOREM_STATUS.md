@@ -308,3 +308,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A A5 scan (v1.19.0): численный скан видимости
 
 `examples/project_a_visibility_scan.py` и `results/project_a/visibility_scan.json`: 36 rank-one моделей, 20 двухблочных с `max |R_obs| = 0` (A6), мультиблочные `kappa in [0.00105, 0.96894]`, все проверки data-processing и residual >= 0 проходят.
+
+
+## Project A M4c (v1.20.0): residual decomposition на CTMC-скелете
+
+`ProjectASkeleton.lean`: `observed_skeleton_kl_residual_decomp` (`lam * KL_obs(skeleton) = N * sigmaCTMC(W) - lam * residual`) и `observed_skeleton_residual_nonneg`; связка конечнопутевого разложения A4 с униформизацией. Аксиомы стандартные.

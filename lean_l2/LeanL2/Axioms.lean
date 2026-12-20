@@ -13,6 +13,7 @@ public import LeanL2.ObservedReduction
 public import LeanL2.ProjectACanonical
 public import LeanL2.ProjectATwoBlock
 public import LeanL2.ProjectADissipation
+public import LeanL2.ProjectASkeleton
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -132,3 +133,6 @@ set_option linter.style.header false
 #print axioms BlindL2.observed_path_kl_residual_decomp
 #print axioms BlindL2.observed_path_residual_nonneg
 #print axioms BlindL2.observed_path_kl_eq_hidden_minus_residual
+
+#print axioms BlindL3.observed_skeleton_kl_residual_decomp
+#print axioms BlindL3.observed_skeleton_residual_nonneg
