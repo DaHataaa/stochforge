@@ -197,3 +197,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - A13 (v1.30.0): exact logarithmic divergence of hidden entropy production in the
   three-block unbounded family A9: sigma_hidden(alpha) = (13/36) log alpha +
   (9 log 3 - 4 log 2)/36 + o(1); paper proposition and Python asymptotic test.
+- Paper draft v1.1 (v1.30.0): paper integrated Theorems A7-A12, Proposition A13,
+  hidden-dissipation scan, timing decomposition and updated Lean/status counts; header
+  and README synchronised to sttools v1.30.0.

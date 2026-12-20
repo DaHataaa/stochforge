@@ -1,8 +1,8 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-**Project A — working paper draft v1.0**  
+**Project A — working paper draft v1.1**  
 Date: 2026-12-21  
-Code and Lean artefact: `sttools` v1.22.0, `lean_l2/LeanL2/`
+Code and Lean artefact: `sttools` v1.30.0, `lean_l2/LeanL2/`
 
 ---
 

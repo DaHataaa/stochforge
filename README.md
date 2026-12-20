@@ -398,4 +398,4 @@ Lean-тесты параллельно с `lake build`). История реше
 **L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.30.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
 
 
-**Project A:** общая теория наблюдаемой полумарковской диссипации; полный черновик статьи: `paper/project_a.md` (v1.0).
+**Project A:** общая теория наблюдаемой полумарковской диссипации; полный черновик статьи: `paper/project_a.md` (v1.1).
