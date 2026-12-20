@@ -55,6 +55,25 @@ def build_k(k, alpha, beta=1.0, reversible=False):
     return off - np.diag(off.sum(axis=1)), np.array(mapping)
 
 
+def build_full_spectrum(alpha, p=2.0, q=1.0, v1=0.7, beta=1.0):
+    """Five-state hidden CTMC of Theorem A14.
+
+    Blocks A={0}, B={1}, C={2}, D={3,4}; observed block process is the
+    four-state cycle with clockwise rate p and counter-clockwise rate q,
+    independent of alpha, beta and the entry split v.
+    """
+    v2 = 1.0 - v1
+    W = np.zeros((5, 5), dtype=float)
+    W[0, 1] = W[1, 2] = p
+    W[1, 0] = W[2, 1] = q
+    W[2, 3], W[2, 4] = p * v1, p * v2
+    W[3, 0] = W[4, 0] = p
+    W[3, 2] = W[4, 2] = q
+    W[0, 3], W[0, 4] = q * v1, q * v2
+    W[3, 4], W[4, 3] = alpha, beta
+    return W - np.diag(W.sum(axis=1)), np.array([0, 1, 2, 3, 3])
+
+
 def main():
     alphas = (1.0, 10.0, 100.0, 1000.0)
     records = []
@@ -152,10 +171,70 @@ def main():
             r["sigma_hidden"] for r in records if r["kind"] == "non_reversible"
         ),
     }
-    payload = {"summary": summary, "records": records}
+    # Theorem A14: full visibility spectrum at a fixed irreversible observed law.
+    p, q, v1, beta = 2.0, 1.0, 0.7, 1.0
+    v2 = 1.0 - v1
+    alpha_star = beta * v2 / v1
+    R_obs_theory = (p - q) * np.log(p / q)
+    W_ref, mapping_ref = build_full_spectrum(alpha_star, p, q, v1, beta)
+    red_ref = semimarkov_reduction(W_ref, mapping_ref)
+    spectrum_alphas = (0.1, alpha_star, 1.0, 10.0, 100.0, 1000.0)
+    spectrum_records = []
+    for alpha in spectrum_alphas:
+        W, mapping = build_full_spectrum(alpha, p, q, v1, beta)
+        red = semimarkov_reduction(W, mapping)
+        rep = observed_dissipation_report(W, mapping)
+        spectrum_records.append(
+            {
+                "alpha": alpha,
+                "alpha_star": alpha_star,
+                "sigma_hidden": rep["sigma_hidden"],
+                "R_obs": rep["rate"],
+                "R_edge": rep["edge_kl_rate"],
+                "R_time": rep["timing_kl_rate"],
+                "residual": rep["residual"],
+                "kappa": rep["visibility_kappa"],
+                "observed_P_max_diff": float(np.max(np.abs(red["P"] - red_ref["P"]))),
+                "observed_flux_max_diff": float(
+                    np.max(np.abs(red["flux_weights"] - red_ref["flux_weights"]))
+                ),
+                "observed_wait_diff": float(abs(red["mean_wait"] - red_ref["mean_wait"])),
+            }
+        )
+    spectrum_summary = {
+        "p": p,
+        "q": q,
+        "v1": v1,
+        "beta": beta,
+        "alpha_star": alpha_star,
+        "R_obs_theory": R_obs_theory,
+        "n_records": len(spectrum_records),
+        "max_abs_R_obs_diff": max(abs(r["R_obs"] - R_obs_theory) for r in spectrum_records),
+        "max_observed_law_difference": max(
+            max(
+                r["observed_P_max_diff"],
+                r["observed_flux_max_diff"],
+                r["observed_wait_diff"],
+            )
+            for r in spectrum_records
+        ),
+        "sigma_at_alpha_star": next(
+            r["sigma_hidden"] for r in spectrum_records if r["alpha"] == alpha_star
+        ),
+        "sigma_min": min(r["sigma_hidden"] for r in spectrum_records),
+        "sigma_max": max(r["sigma_hidden"] for r in spectrum_records),
+        "kappa_max": max(r["kappa"] for r in spectrum_records if r["kappa"] is not None),
+        "kappa_min": min(r["kappa"] for r in spectrum_records if r["kappa"] is not None),
+    }
+    payload = {
+        "summary": summary,
+        "records": records,
+        "full_spectrum_summary": spectrum_summary,
+        "full_spectrum_records": spectrum_records,
+    }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(summary, indent=2))
+    print(json.dumps({"summary": summary, "full_spectrum_summary": spectrum_summary}, indent=2))
 
 
 if __name__ == "__main__":

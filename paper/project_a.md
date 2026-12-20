@@ -1,8 +1,8 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-**Project A — working paper draft v1.1**  
+**Project A — working paper draft v1.2**  
 Date: 2026-12-21  
-Code and Lean artefact: `sttools` v1.30.0, `lean_l2/LeanL2/`
+Code and Lean artefact: `sttools` v1.31.0, `lean_l2/LeanL2/`
 
 ---
 
@@ -44,8 +44,11 @@ part and a waiting-time (timing) part, \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\)
 giving the hierarchy \(0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden}\)
 (Theorem A10); complete shielding with zero observed rate despite positive or
 even unbounded hidden dissipation is possible for every number of observed
-blocks \(k\ge2\) (Theorem A11); and the endpoints \(\kappa=0\) and \(\kappa=1\)
-admit exact reversibility characterizations (Theorem A12). An audited Lean
+blocks \(k\ge2\) (Theorem A11); the endpoints \(\kappa=0\) and \(\kappa=1\)
+admit exact reversibility characterizations (Theorem A12); and for a fixed
+irreversible observed law we construct hidden lifts whose entropy production
+fills the entire interval \([R_{\rm obs},+\infty)\), so the visibility
+functional attains every value in \((0,1]\) (Theorem A14). An audited Lean
 build and reproducible numerical scans accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
@@ -116,6 +119,10 @@ R_{\rm obs}\le\sigma_{\rm hidden}\).
   with \(R_{\rm obs}=0\) and \(\sigma_{\rm hidden}>0\) (complete hiding),
   and a numerical scan showing that \(\kappa\) can also be very small
   with three or more blocks.
+- **Full visibility spectrum (Theorem A14).** For a fixed irreversible
+  observed semi-Markov law with \(R_{\rm obs}>0\), hidden lifts realize every
+  \(\sigma_{\rm hidden}\in[R_{\rm obs},\infty)\) and hence every
+  \(\kappa\in(0,1]\); the lower bound \(R_{\rm obs}\) is attained.
 - **Endpoint characterizations (Theorem A12).** Exact equivalences for
   \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
   (conditional hidden reversibility), with both endpoints attainable for
@@ -850,6 +857,139 @@ The Lean formalisation covers the forward zero-rate direction
 (`ProjectATiming.lean`); the almost-everywhere converse is proved here at the
 measure-theoretic level. ∎
 
+### Theorem A14 (Full visibility spectrum at a fixed irreversible observed law)
+
+Fix \(p>q>0\), \(v_1\in(0,1)\), \(v_2=1-v_1\), and \(\beta>0\). Consider four
+observed blocks \(A=\{a\}\), \(B=\{b\}\), \(C=\{c\}\), \(D=\{d_1,d_2\}\) and
+the hidden CTMC with rates
+\[
+\begin{aligned}
+&A\to B,\;B\to C: p, && B\to A,\;C\to B: q,\\
+&C\to d_i: p v_i,\quad d_i\to A: p, && A\to d_i: q v_i,\quad d_i\to C: q,\\
+&d_1\to d_2:\alpha,\qquad d_2\to d_1:\beta ,
+\end{aligned}
+\]
+with all other off-diagonal rates zero and \(\alpha>0\), \(i=1,2\). Then:
+
+1. Hypothesis R holds. For every \(\alpha>0\) the observed block process is the
+   *same* four-state CTMC with clockwise rate \(p\) and counter-clockwise rate
+   \(q\), independent of \(\alpha,\beta,v_1\); its observed entropy-production
+   rate is
+   \[
+   R_{\rm obs}=(p-q)\log\frac pq>0.
+   \]
+2. The hidden stationary distribution is
+   \[
+   \pi_A=\pi_B=\pi_C=\frac14,\qquad
+   \pi_{d_1}=\frac{(p+q)v_1+\beta}{4(p+q+\alpha+\beta)},\qquad
+   \pi_{d_2}=\frac{(p+q)v_2+\alpha}{4(p+q+\alpha+\beta)}.
+   \]
+3. At
+   \[
+   \alpha_*:=\frac{\beta v_2}{v_1}
+   \]
+   one has \(\pi_{d_1}=v_1/4\), \(\pi_{d_2}=v_2/4\), the internal current
+   between \(d_1,d_2\) vanishes, and
+   \[
+   \sigma_{\rm hidden}(\alpha_*)=R_{\rm obs},\qquad \kappa(\alpha_*)=1.
+   \]
+4. As \(\alpha\to\infty\),
+   \[
+   \sigma_{\rm hidden}(\alpha)
+   =\frac{(p+q)v_1}{4}\log\alpha+O(1)\longrightarrow+\infty .
+   \]
+5. The map \(\alpha\mapsto\sigma_{\rm hidden}(\alpha)\) is continuous on
+   \((0,\infty)\), and its image is exactly \([R_{\rm obs},\infty)\).
+   Consequently, for the *same* irreversible observed semi-Markov law, the
+   visibility functional attains every value
+   \[
+   \{\kappa(\alpha):\alpha>0\}=(0,1],
+   \]
+   with \(\kappa=1\) attained at \(\alpha=\alpha_*\) and \(\kappa\to0^+\) as
+   \(\alpha\to\infty\).
+
+**Proof.** The block \(D\) is transparent: its sub-generator has constant row
+sum \(-(p+q)\), and both hidden states exit to \(A\) with rate \(p\) and to
+\(C\) with rate \(q\). By the transparent-block calculation (Theorem A7 and,
+in general finite dimension, `phaseKernelGen_transparent`),
+\[
+v\,e^{tQ_D}r_{D,A}=p\,e^{-(p+q)t},\qquad
+v\,e^{tQ_D}r_{D,C}=q\,e^{-(p+q)t}
+\]
+for any entry distribution \(v\); all singleton blocks have exponential
+sojourns of the same total rate \(p+q\). Therefore the observed block process
+is the four-state CTMC with clockwise rate \(p\) and counter-clockwise rate
+\(q\), independent of \(\alpha,\beta,v\). Its uniform stationary distribution
+gives the observed activity and entropy production
+\[
+R_{\rm obs}
+ = 4\cdot\frac{(p-q)}{4}\log\frac pq
+ =(p-q)\log\frac pq>0.
+\]
+
+Stationarity of the hidden chain at the singleton states is immediate from
+\(\pi_A=\pi_B=\pi_C=1/4\) and \(\pi_{d_1}+\pi_{d_2}=1/4\); at \(d_1\) the
+balance is
+\[
+(p+q+\alpha)\pi_{d_1}
+ = \frac{(p+q)v_1}{4}+\beta\pi_{d_2},
+\]
+which gives the stated \(\pi_{d_1}\) and \(\pi_{d_2}\).
+
+At \(\alpha=\alpha_*=\beta v_2/v_1\) these become
+\(\pi_{d_1}=v_1/4,\ \pi_{d_2}=v_2/4\), and
+\(\alpha_*\pi_{d_1}=\beta\pi_{d_2}\), so the pair \((d_1,d_2)\) contributes
+zero to \(\sigma_{\rm hidden}\). The remaining non-zero hidden pair
+contributions at \(\alpha_*\) are:
+- \(A\leftrightarrow B\) and \(B\leftrightarrow C\), each equal to
+  \(\frac{p-q}{4}\log(p/q)\);
+- \(A\leftrightarrow d_i\) and \(C\leftrightarrow d_i\), each equal to
+  \(\frac{(p-q)v_i}{4}\log(p/q)\); summed over \(i=1,2\) this gives another
+  \(\frac{p-q}{4}\log(p/q)\) for each of the two block adjacencies.
+
+Their sum is \((p-q)\log(p/q)=R_{\rm obs}\). By Theorem A4,
+\(\sigma_{\rm hidden}\ge R_{\rm obs}\) always; thus
+\(\sigma_{\rm hidden}(\alpha_*)=R_{\rm obs}\) is the sharp minimum.
+
+For large \(\alpha\), the explicit formula for \(\pi_{d_1}\) gives
+\(\pi_{d_1}=O(1/\alpha)\) and \(\pi_{d_2}\to1/4\). Consider the hidden pairs
+\((A,d_1)\) and \((C,d_1)\). Their forward fluxes are the positive constants
+\[
+J_{A,d_1}=\frac{q v_1}{4},\qquad J_{C,d_1}=\frac{p v_1}{4},
+\]
+while their reverse fluxes are \(\pi_{d_1}p=O(1/\alpha)\) and
+\(\pi_{d_1}q=O(1/\alpha)\), respectively. Hence these two nonnegative pair
+contributions alone yield
+\[
+\sigma_{\rm hidden}(\alpha)\ge
+ \frac{(p+q)v_1}{8}\log\alpha-O(1)\to+\infty.
+\]
+All remaining pair contributions are \(O(1)\), while the two pairs above
+have exact leading terms \(\frac{qv_1}{4}\log\alpha\) and
+\(\frac{pv_1}{4}\log\alpha\); hence
+\(\sigma_{\rm hidden}(\alpha)=\frac{(p+q)v_1}{4}\log\alpha+O(1)\).
+Finally, \(\sigma_{\rm hidden}(\alpha)\) is a finite sum of continuous
+functions of \(\alpha>0\) (rational stationary weights times logarithms of
+positive flux ratios); since it equals \(R_{\rm obs}\) at \(\alpha_*\) and
+tends to \(+\infty\), the intermediate value theorem gives every value in
+\([R_{\rm obs},\infty)\). Dividing by the fixed \(R_{\rm obs}>0\) yields
+\((0,1]\) for \(\kappa\). ∎
+
+*Numerical check.* For \(p=2\), \(q=1\), \(v_1=0.7\), \(\beta=1\) one has
+\(R_{\rm obs}=\log 2\approx0.693147\) and \(\alpha_*=3/7\). The deterministic
+scan records identical observed \(P\), flux weights and mean waiting time up
+to \(1.7\times10^{-16}\), \(\sigma_{\rm hidden}(\alpha_*)=\log 2\) to machine
+precision (\(\kappa=1\)), and \(\sigma_{\rm hidden}\) increasing to \(4.7466\)
+at \(\alpha=10^3\) where \(\kappa=0.1460\); the test
+`test_full_visibility_spectrum_fixed_irreversible_observed_law` checks these
+identities and the explicit stationary distribution.
+
+*Lean status.* The observed-law independence uses the finite-dimensional
+transparent-block theorem `phaseKernelGen_transparent`
+(`ProjectATransparent.lean`); the explicit stationary-distribution algebra,
+entropy-production limits and intermediate-value spectrum are proved in the
+paper and checked numerically.
+
 ---
 
 ## 4. Canonical blind-cycle model
@@ -984,7 +1124,12 @@ for \(k=2,\dots,5\), 20 models share the same observed reduction up to
 \(10^{-16}\), include reversible lifts with \(\sigma_{\rm hidden}\approx0\),
 and include non-reversible lifts with \(\sigma_{\rm hidden}\) up to
 \(2.68\) while \(R_{\rm obs}=0\), confirming Theorem A11 and the absence of a
-finite upper bound. The canonical default decomposition gives
+finite upper bound. Its fixed-irreversible-law block confirms Theorem A14:
+for \(p=2,q=1,v_1=0.7,\beta=1\) the observed rate is exactly \(\log
+2\approx0.693147\) across all \(\alpha\), the observed reduction agrees to
+\(1.7\times10^{-16}\), \(\sigma_{\rm hidden}(\alpha_*)=\log 2\) with
+\(\kappa=1\), and at \(\alpha=10^3\) one has \(\sigma_{\rm hidden}=4.7466\)
+and \(\kappa=0.1460\). The canonical default decomposition gives
 \(R_{\rm edge}=6.7651771778\), \(R_{\rm time}=0.0011519023\), whereas the
 36-model scan attains \(R_{\rm time}/R_{\rm obs}=0.405\) and additional
 random models exceed \(0.5\).
@@ -1063,7 +1208,7 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 210 passing Python tests,
+At the time of writing `verify_all.py` reports 211 passing Python tests,
 successful Lean L1/L2/L3 build, 139 audited declarations with standard axioms
 only, and no `sorry`/`admit`.
 
@@ -1095,12 +1240,15 @@ The framework separates three logically distinct layers:
    Markov-chain entropy production, while the density-level timing term
    \(R_{\rm time}\) is proved in the paper and checked numerically.
 
-The new shielding and endpoint results suggest several directions. First, on
-the class of observed laws admitting a reversible lift (equivalently, by
-Theorem A12, \(R_{\rm obs}=0\)), the hidden-entropy-production range over all
-lifts is \([0,\infty]\) already for every \(k\ge2\); it is an open inverse
-problem to determine the sharp infimum and supremum of \(\sigma_{\rm hidden}\)
-for an observed law with \(R_{\rm obs}>0\), and to relate the width of this
+The shielding, endpoint and spectrum results suggest several directions.
+First, on the class of observed laws admitting a reversible lift
+(equivalently, by Theorem A12, \(R_{\rm obs}=0\)), the
+hidden-entropy-production range over all lifts is \([0,\infty]\) already for
+every \(k\ge2\); Theorem A14 establishes the other extreme for a fixed
+irreversible observed law, with full range \([R_{\rm obs},\infty)\) and
+visibility spectrum \((0,1]\). It remains an open inverse problem to classify
+the range of \(\sigma_{\rm hidden}\) over all lifts for an arbitrary observed
+semi-Markov law with \(R_{\rm obs}>0\), and to relate the width of this
 interval to the observed timing asymmetry \(R_{\rm time}\). Second, the exact
 split \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\) invites a classification of
 purely timing-driven observed irreversibility and sharp thermodynamic

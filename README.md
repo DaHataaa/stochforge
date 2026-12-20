@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.30.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
+Версия **1.31.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -41,6 +41,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
   Theorem A11 + Lean: полное сокрытие при любом числе блоков `k >= 2` (одно наблюдаемое обратимое ядро, `sigma_hidden` от 0 до бесконечности); общий transparent-block результат `phaseKernelGen_transparent` в `ProjectATransparent.lean` доказывает, что ядро блока с независимыми от состояния выходами является одной экспонентой.
   Theorem A12: точные характеризации концов видимости: `R_obs=0` <=> наблюдаемая обратимость (`phi^R = phi` п.в.), `kappa=1` <=> обратимость условного скрытого закона; оба конца достижимы при любом `k>=2`. Артефакт: `examples/project_a_hidden_dissipation_scan.py` -> `results/project_a/hidden_dissipation_scan.json` (20 моделей для k=2..5, одинаковое наблюдаемое ядро, `sigma_hidden` от 0 до 2.68, `R_obs=0`).
   Proposition A13: точная логарифмическая асимптотика `sigma_hidden(alpha) = (13/36) log alpha + (9 log 3 - 4 log 2)/36 + o(1)` в трёхблочном семействе A9; Python-тест `test_three_block_unbounded_hidden_sigma_asymptotic`.
+  Theorem A14 (финальный результат A): полный спектр видимости при фиксированном необратимом наблюдаемом законе. Для `R_obs = (p-q) log(p/q) > 0` скрытые lifts реализуют все `sigma_hidden in [R_obs, +infinity)` и все `kappa in (0, 1]`; нижняя граница `R_obs` достигается (`kappa=1`), а при `alpha -> infinity` `sigma_hidden = ((p+q)v_1/4) log alpha + O(1)`, `kappa -> 0+`. Python-тест `test_full_visibility_spectrum_fixed_irreversible_observed_law`; обновлён `results/project_a/hidden_dissipation_scan.json`.
   В `ProjectAResolvent.lean` доказаны общая нормализация и стационарность
   полумарковских ядер в резольвентной форме: `sum_obsEmbeddedP_eq_one`
   (строки вложенной матрицы переходов равны 1), `obsEdgeWeight_stationary`
@@ -383,7 +384,7 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.30.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
+Версия `1.31.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
 проверены локально (L3: униформизация, второе начало, экспоненциальные
 интегралы, точная semi-Markov формула для полностью наблюдаемой CTMC,
 разреженный симметричный носитель, фазовый слой `PhaseType`, явный фазовый
@@ -395,7 +396,7 @@ Lean-тесты параллельно с `lake build`). История реше
 `docs/RESEARCH_LOG.md`.
 
 
-**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.30.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
+**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.31.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
 
 
-**Project A:** общая теория наблюдаемой полумарковской диссипации; полный черновик статьи: `paper/project_a.md` (v1.1).
+**Project A:** общая теория наблюдаемой полумарковской диссипации; полный черновик статьи: `paper/project_a.md` (v1.2).

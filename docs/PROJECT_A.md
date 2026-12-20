@@ -200,3 +200,8 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - Paper draft v1.1 (v1.30.0): paper integrated Theorems A7-A12, Proposition A13,
   hidden-dissipation scan, timing decomposition and updated Lean/status counts; header
   and README synchronised to sttools v1.30.0.
+- A14 (v1.31.0): full visibility spectrum theorem: for fixed irreversible observed
+  law (4-cycle with transparent block D), R_obs=(p-q)log(p/q)>0 fixed; hidden lifts
+  realize sigma_hidden in [R_obs,+infinity), kappa in (0,1]. Sharp minimum at
+  alpha*=beta*v2/v1 with sigma=R_obs; sigma=(p+q)v1/4 log alpha+O(1). Added Python
+  test and full-spectrum records in hidden_dissipation_scan.json.

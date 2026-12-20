@@ -300,5 +300,101 @@
       "observed_flux_max_diff": 1.3877787807814457e-17,
       "observed_wait_diff": 0.0
     }
+  ],
+  "full_spectrum_summary": {
+    "p": 2.0,
+    "q": 1.0,
+    "v1": 0.7,
+    "beta": 1.0,
+    "alpha_star": 0.42857142857142866,
+    "R_obs_theory": 0.6931471805599453,
+    "n_records": 6,
+    "max_abs_R_obs_diff": 2.220446049250313e-16,
+    "max_observed_law_difference": 1.6653345369377348e-16,
+    "sigma_at_alpha_star": 0.6931471805599454,
+    "sigma_min": 0.6931471805599454,
+    "sigma_max": 4.746591414835389,
+    "kappa_max": 1.0000000000000002,
+    "kappa_min": 0.14603051326337593
+  },
+  "full_spectrum_records": [
+    {
+      "alpha": 0.1,
+      "alpha_star": 0.42857142857142866,
+      "sigma_hidden": 0.7543757287610868,
+      "R_obs": 0.6931471805599453,
+      "R_edge": 0.6931471805599453,
+      "R_time": 0.0,
+      "residual": 0.06122854820114154,
+      "kappa": 0.9188354743309447,
+      "observed_P_max_diff": 0.0,
+      "observed_flux_max_diff": 2.7755575615628914e-17,
+      "observed_wait_diff": 1.1102230246251565e-16
+    },
+    {
+      "alpha": 0.42857142857142866,
+      "alpha_star": 0.42857142857142866,
+      "sigma_hidden": 0.6931471805599454,
+      "R_obs": 0.6931471805599455,
+      "R_edge": 0.6931471805599455,
+      "R_time": 0.0,
+      "residual": -1.1102230246251565e-16,
+      "kappa": 1.0000000000000002,
+      "observed_P_max_diff": 0.0,
+      "observed_flux_max_diff": 0.0,
+      "observed_wait_diff": 0.0
+    },
+    {
+      "alpha": 1.0,
+      "alpha_star": 0.42857142857142866,
+      "sigma_hidden": 0.7439850521831775,
+      "R_obs": 0.6931471805599452,
+      "R_edge": 0.6931471805599452,
+      "R_time": 0.0,
+      "residual": 0.05083787162323228,
+      "kappa": 0.9316681545226592,
+      "observed_P_max_diff": 1.1102230246251565e-16,
+      "observed_flux_max_diff": 2.7755575615628914e-17,
+      "observed_wait_diff": 1.6653345369377348e-16
+    },
+    {
+      "alpha": 10.0,
+      "alpha_star": 0.42857142857142866,
+      "sigma_hidden": 1.8237301691842864,
+      "R_obs": 0.6931471805599452,
+      "R_edge": 0.6931471805599452,
+      "R_time": 0.0,
+      "residual": 1.1305829886243413,
+      "kappa": 0.38007112689810596,
+      "observed_P_max_diff": 1.1102230246251565e-16,
+      "observed_flux_max_diff": 2.7755575615628914e-17,
+      "observed_wait_diff": 1.6653345369377348e-16
+    },
+    {
+      "alpha": 100.0,
+      "alpha_star": 0.42857142857142866,
+      "sigma_hidden": 3.433798787524066,
+      "R_obs": 0.6931471805599453,
+      "R_edge": 0.6931471805599453,
+      "R_time": 0.0,
+      "residual": 2.7406516069641205,
+      "kappa": 0.20186016230139617,
+      "observed_P_max_diff": 0.0,
+      "observed_flux_max_diff": 2.7755575615628914e-17,
+      "observed_wait_diff": 1.1102230246251565e-16
+    },
+    {
+      "alpha": 1000.0,
+      "alpha_star": 0.42857142857142866,
+      "sigma_hidden": 4.746591414835389,
+      "R_obs": 0.6931471805599455,
+      "R_edge": 0.6931471805599455,
+      "R_time": 0.0,
+      "residual": 4.053444234275443,
+      "kappa": 0.14603051326337593,
+      "observed_P_max_diff": 0.0,
+      "observed_flux_max_diff": 2.7755575615628914e-17,
+      "observed_wait_diff": 0.0
+    }
   ]
 }

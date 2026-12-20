@@ -458,6 +458,68 @@ def test_three_block_unbounded_hidden_sigma_asymptotic():
         assert rep["sigma_hidden"] < predicted
 
 
+def test_full_visibility_spectrum_fixed_irreversible_observed_law():
+    # Theorem A14: four-block cycle with transparent block D={3,4}.
+    p, q, v1, beta = 2.0, 1.0, 0.7, 1.0
+    v2 = 1.0 - v1
+    alpha_star = beta * v2 / v1
+    R_obs_theory = (p - q) * np.log(p / q)  # log 2
+
+    def build(alpha):
+        W = np.zeros((5, 5), dtype=float)
+        W[0, 1] = W[1, 2] = p
+        W[1, 0] = W[2, 1] = q
+        W[2, 3], W[2, 4] = p * v1, p * v2
+        W[3, 0] = W[4, 0] = p
+        W[3, 2] = W[4, 2] = q
+        W[0, 3], W[0, 4] = q * v1, q * v2
+        W[3, 4], W[4, 3] = alpha, beta
+        return W - np.diag(W.sum(axis=1)), np.array([0, 1, 2, 3, 3])
+
+    W_ref, mapping = build(alpha_star)
+    red_ref = semimarkov_reduction(W_ref, mapping)
+    assert red_ref["n_obs"] == 4
+    assert red_ref["n_edges"] == 8
+    s = p + q
+    sigmas = {}
+    for alpha in (0.1, alpha_star, 1.0, 10.0, 100.0, 1000.0):
+        W, _ = build(alpha)
+        red = semimarkov_reduction(W, mapping)
+        rep = observed_dissipation_report(W, mapping)
+        # Same observed law for every alpha.
+        assert np.allclose(red["P"], red_ref["P"], atol=1e-12)
+        assert np.allclose(red["flux_weights"], red_ref["flux_weights"], atol=1e-12)
+        assert red["mean_wait"] == pytest.approx(red_ref["mean_wait"], rel=1e-12)
+        assert rep["rate"] == pytest.approx(R_obs_theory, rel=1e-9, abs=1e-10)
+        # Explicit hidden stationary distribution.
+        pi_expected = np.array(
+            [
+                0.25,
+                0.25,
+                0.25,
+                (s * v1 + beta) / (4.0 * (s + alpha + beta)),
+                (s * v2 + alpha) / (4.0 * (s + alpha + beta)),
+            ]
+        )
+        assert np.allclose(red["stationary_hidden"], pi_expected, atol=1e-12)
+        # Data-processing bound and visibility in (0, 1].
+        assert rep["sigma_hidden"] >= rep["rate"] - 1e-9
+        assert 0.0 < rep["visibility_kappa"] <= 1.0 + 1e-9
+        sigmas[alpha] = rep["sigma_hidden"]
+        if alpha == alpha_star:
+            assert rep["sigma_hidden"] == pytest.approx(R_obs_theory, rel=1e-9, abs=1e-10)
+            assert rep["residual"] == pytest.approx(0.0, abs=1e-9)
+            assert rep["visibility_kappa"] == pytest.approx(1.0, abs=1e-9)
+        if alpha == 1000.0:
+            assert rep["sigma_hidden"] > 4.5
+            assert rep["visibility_kappa"] < 0.16
+            assert rep["residual"] == pytest.approx(
+                rep["sigma_hidden"] - rep["rate"], rel=1e-9
+            )
+    assert sigmas[alpha_star] == pytest.approx(R_obs_theory, rel=1e-9)
+    assert sigmas[1000.0] > 6.0 * sigmas[alpha_star]
+
+
 def test_dissipation_report_canonical_and_equality_cases():
     model = BlindCycleModel()
     report = observed_dissipation_report(model.generator(), model.mapping)

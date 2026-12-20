@@ -363,3 +363,8 @@ Theorem A12: `R_obs=0` <=> `phi^R = phi` почти всюду (наблюдае
 ## Project A A13 (v1.30.0): точная логарифмическая асимптотика скрытой диссипации
 
 Proposition A13: в трёхблочном семействе A9 `sigma_hidden(alpha) = (13/36) log alpha + (9 log 3 - 4 log 2)/36 + o(1)` при `alpha -> infinity`; следовательно расходимость логарифмическая с точным коэффициентом `13/36`. Добавлен Python-тест `test_three_block_unbounded_hidden_sigma_asymptotic`; статья обновлена.
+
+
+## Project A A14 (v1.31.0): полный спектр видимости при фиксированном необратимом законе
+
+Theorem A14: явное четырёхблочное семейство с прозрачным блоком D и фиксированным наблюдаемым законом (цикл с часовой скоростью p и против часовой q), `R_obs=(p-q) log(p/q) > 0`. Скрытое стационарное распределение выписано явно; при `alpha*=beta*v2/v1` достигается `sigma_hidden=R_obs`, `kappa=1`; при `alpha -> infinity` `sigma_hidden=((p+q)v1/4) log alpha + O(1) -> infinity`. По непрерывности образ `sigma_hidden` равен `[R_obs, infinity)`, а спектр видимости `kappa` равен `(0,1]`. Python-тест `test_full_visibility_spectrum_fixed_irreversible_observed_law`; обновлён артефакт `results/project_a/hidden_dissipation_scan.json`.
