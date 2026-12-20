@@ -27,9 +27,12 @@ which yields the data-processing inequality
 \(0\le R_{\rm obs}\le \sigma_{\rm hidden}\) in the long-time limit and identifies
 the deficit as conditional hidden entropy production. We define the visibility
 functional \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\in[0,1]\), characterise
-its equality case, and prove a two-block shielding proposition: with exactly
-two observed blocks the observed process is reversible, so \(R_{\rm obs}=0\)
-even when \(\sigma_{\rm hidden}>0\) (\(\kappa=0\)). The canonical five-state
+its equality case, and prove two shielding results: with exactly two observed
+blocks the observed process is reversible, so \(R_{\rm obs}=0\) even when
+\(\sigma_{\rm hidden}>0\) (\(\kappa=0\)); moreover complete shielding
+(\(\kappa=0\) with positive hidden dissipation) persists with three observed
+blocks when an invisible internal hidden cycle coexists with state-independent
+exits and a reversible block-level dynamics (Theorem A7). The canonical five-state
 blind-cycle model is analysed as the main example, recovering the closed-form
 limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), whose proof is complete in
 Lean 4 + Mathlib. The finite-state reduction, normalization/stationarity of the
@@ -92,10 +95,12 @@ example with a nontrivial \(\rho\to0\) asymptotic theorem.
 - **Hidden conditional residual (Theorem A4).** Exact finite-horizon chain rule
   and nonnegativity of the residual, yielding \(0\le R_{\rm obs}\le
   \sigma_{\rm hidden}\) and \(\sigma_{\rm hidden}=R_{\rm obs}+\sigma_{\rm cond}\).
-- **Visibility and shielding (Theorems A5–A6).** Function
+- **Visibility and shielding (Theorems A5–A7).** Function
   \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\in[0,1]\), two-block shielding
-  \(R_{\rm obs}=0\) for two-block observations, and a numerical scan showing
-  \(\kappa\) can be close to zero with three or more blocks.
+  \(R_{\rm obs}=0\) for two-block observations, a three-block construction
+  with \(R_{\rm obs}=0\) and \(\sigma_{\rm hidden}>0\) (complete hiding),
+  and a numerical scan showing that \(\kappa\) can also be very small
+  with three or more blocks.
 - **Canonical blind cycle.** Exact finite-\(\rho\) reduction, Lean-verified
   limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), and residual asymptotic
   \((\sigma_{\rm hidden}-R_{\rm obs})/\log(1/\rho)\to \pi_3^0 c\).
@@ -434,6 +439,78 @@ the reversed kernel on each edge equals the forward kernel scaled by
 \(J^R/J=1\), so every edge KL integral vanishes. The abstract two-edge core
 is formalised in Lean (`edgeKLIntegral_two_eq_zero`,
 `semiMarkovRateObs_two_eq_zero`). ∎
+
+### Theorem A7 (Complete hiding with three observed blocks)
+
+Complete shielding is not confined to two blocks. Take three observed
+blocks \(A=\{0\}\), \(B=\{1\}\), \(D=\{2,3\}\). Let the generator have:
+- transitions \(A\leftrightarrow B\) at rates \(p,q\);
+- entries \(A\to D\) at rates \(k_i\) into hidden \(i=2,3\), with
+  \(k=k_2+k_3\); entries \(B\to D\) at rates \(l_i\), \(l=l_2+l_3\);
+- exits from both hidden states of \(D\) to \(A\) and \(B\) at
+  state-independent rates \(r_A,r_B>0\), \(s=r_A+r_B\);
+- internal hidden transitions \(2\to3\) at rate \(\alpha>0\) and \(3\to2\)
+  at rate \(\beta>0\).
+
+Assume the block-level detailed-balance condition
+\[
+p\,l\,r_A = q\,k\,r_B
+\]
+(with all rates positive), and choose block weights \(w_A,w_B,w_D>0\)
+satisfying \(w_Ap=w_Bq\), \(w_Ak=w_Dr_A\), \(w_Bl=w_Dr_B\) (the third follows
+from the first two and the constraint). Then:
+
+1. the hidden stationary distribution has block marginals
+   \((\pi_0,\pi_1,\pi_2+\pi_3)=(w_A,w_B,w_D)\) and
+   \[
+   \pi_2=\frac{w_Ak_2+w_Bl_2+\beta w_D}{\alpha+\beta+s},\qquad
+   \pi_3=\frac{w_Ak_3+w_Bl_3+\alpha w_D}{\alpha+\beta+s}>0;
+   \]
+2. the internal hidden current is
+   \[
+   j_{2\to3}=\alpha\pi_2-\beta\pi_3
+     =\frac{\alpha(w_Ak_2+w_Bl_2)-\beta(w_Ak_3+w_Bl_3)}
+            {\alpha+\beta+s};
+   \]
+   whenever \(j_{2\to3}\ne0\) the hidden chain is not detailed-balanced and
+   \(\sigma_{\rm hidden}>0\);
+3. on \(D\), the sub-generator satisfies \(Q_D\mathbf 1=-s\mathbf 1\) and the
+   exit vectors are \(r_{D,A}=r_A\mathbf 1\), \(r_{D,B}=r_B\mathbf 1\).
+   Hence
+   \[
+   v\,e^{tQ_D}r_{D,A}=r_Ae^{-st},\qquad
+   v\,e^{tQ_D}r_{D,B}=r_Be^{-st}
+   \]
+   for every entry distribution \(v\); the observed block process is a
+   three-state CTMC on \(\{A,B,D\}\) with rates
+   \(p,k,q,l,r_A,r_B\);
+4. that three-state block CTMC is reversible by the detailed-balance
+   condition, so its path law is time-reversal invariant and
+   \[
+   R_{\rm obs}=0,\qquad \kappa=0,
+   \]
+   even though \(\sigma_{\rm hidden}>0\).
+
+**Proof.** Stationarity at hidden states \(2,3\) gives the two linear
+equations whose sum is the block balance and whose solution is the stated
+\(\pi_2,\pi_3\); states \(0,1\) follow from block detailed balance. The
+identity \(Q_D\mathbf 1=-s\mathbf 1\) implies
+\(e^{tQ_D}\mathbf 1=e^{-st}\mathbf 1\) (differentiate in \(t\)), hence the
+exit densities are \(r_Ae^{-st}\), \(r_Be^{-st}\) independent of entry.
+The observed block generator is therefore time-homogeneous with those rates
+and is reversible by construction; reversibility implies every observed
+path has the same weight as its reversal and hence \(R_{\rm obs}=0\). ∎
+
+A rational example:
+\[
+p=q=k=l=r_A=r_B=1,\quad (k_2,k_3)=\left(\tfrac13,\tfrac23\right),\quad
+(l_2,l_3)=\left(\tfrac34,\tfrac14\right),\quad
+\alpha=\beta=1,
+\]
+gives \(j_{2\to3}=1/18\ne0\), \(\sigma_{\rm hidden}\approx0.12724347>0\),
+and the exact numerical reduction yields \(R_{\rm obs}=0\)
+(\(\kappa=0\)). Several one-parameter choices are covered by the test
+`test_three_block_complete_shielding_explicit_family`.
 
 ---
 

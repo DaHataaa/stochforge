@@ -170,3 +170,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   (abstract, intro/contributions, full setup, Theorems A1-A6 with proofs,
   canonical blind-cycle section, visibility scan, Lean verification status,
   discussion/limitations, appendices and references).
+- A7 (v1.24.0): three-block complete shielding theorem: explicit family with
+  blocks A={0}, B={1}, D={2,3}, state-independent exits from D, reversible block
+  dynamics and irreversible internal hidden cycle; R_obs=0, sigma_hidden>0, kappa=0.
+  Paper updated and Python test `test_three_block_complete_shielding_explicit_family`.

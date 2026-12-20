@@ -248,6 +248,38 @@ def test_two_block_shielding_has_positive_hidden_and_zero_observed_rate():
                 assert report["visibility_kappa"] == pytest.approx(0.0, abs=1e-9)
 
 
+def test_three_block_complete_shielding_explicit_family():
+    # Blocks A={0}, B={1}, D={2,3}; D has state-independent exits to A/B
+    # and an irreversible internal current, while the observed 3-block
+    # process is reversible (detailed balance with equal weights).
+    cases = [
+        (1 / 3, 2 / 3, 3 / 4, 1 / 4, 1.0, 1.0, 1.0, 1.0),
+        (0.2, 0.8, 0.7, 0.3, 2.0, 0.5, 1.0, 1.0),
+        (0.6, 0.4, 0.1, 0.9, 0.3, 2.0, 1.0, 1.0),
+    ]
+    for k2, k3, l2, l3, alpha, beta, rA, rB in cases:
+        off = np.zeros((4, 4), dtype=float)
+        # A <-> B, A/B -> D, D -> A/B, internal D: 2 -> 3 (alpha), 3 -> 2 (beta)
+        off[0, 1] = off[1, 0] = 1.0
+        off[0, 2], off[0, 3] = k2, k3
+        off[1, 2], off[1, 3] = l2, l3
+        off[2, 0], off[2, 1] = rA, rB
+        off[3, 0], off[3, 1] = rA, rB
+        off[2, 3], off[3, 2] = alpha, beta
+        W = off - np.diag(off.sum(axis=1))
+        mapping = np.array([0, 1, 2, 2])
+        red = semimarkov_reduction(W, mapping)
+        assert red["n_obs"] == 3
+        assert red["n_edges"] == 6
+        report = observed_dissipation_report(W, mapping)
+        assert report["sigma_hidden"] > 1e-8
+        assert report["rate"] == pytest.approx(0.0, abs=1e-8)
+        assert report["residual"] == pytest.approx(report["sigma_hidden"], rel=1e-8)
+        assert report["data_processing_ok"] and report["residual_nonnegative"]
+        if report["visibility_kappa"] is not None:
+            assert report["visibility_kappa"] == pytest.approx(0.0, abs=1e-8)
+
+
 def test_dissipation_report_canonical_and_equality_cases():
     model = BlindCycleModel()
     report = observed_dissipation_report(model.generator(), model.mapping)

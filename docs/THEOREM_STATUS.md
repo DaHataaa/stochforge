@@ -328,3 +328,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A Paper draft v1.0 (v1.23.0)
 
 `paper/project_a.md` доведён до полноценного черновика: abstract, introduction/contributions, setup и Hypothesis R, Theorems A1-A6 с доказательствами (включая резольвентную нормализацию/стационарность и two-block shielding), canonical blind-cycle section, численный visibility scan, Lean formalisation status, limitations/outlook, appendices и references.
+
+
+## Project A A7 (v1.24.0): полное сокрытие диссипации при трёх блоках
+
+Theorem A7: явное семейство с блоками A={0}, B={1}, D={2,3}; выходы из D не зависят от скрытого состояния, блочная динамика детально сбалансирована, но внутренний скрытый цикл 2<->3 имеет ненулевой ток. Тогда observed block process обратим: `R_obs = 0`, `kappa = 0`, при этом `sigma_hidden > 0`. Добавлен тест на три набора параметров; статья обновлена (Theorem A7).
