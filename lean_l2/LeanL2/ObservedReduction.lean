@@ -30,6 +30,7 @@ set_option linter.unusedVariables false
 set_option linter.unusedTactic false
 set_option linter.style.header false
 set_option linter.style.longLine false
+set_option linter.style.numericProjections false
 
 @[expose] public section
 
@@ -240,5 +241,82 @@ lemma phaseKernelGen_nonneg_of_shift (Q : Matrix n n ℝ) {B M : ℝ}
   have hE : 0 ≤ (NormedSpace.exp (t • Q)) i j :=
     matrix_exp_entry_nonneg_of_shift_general Q hM hA0 hAM ht i j
   exact mul_nonneg (mul_nonneg (hv i) hE) (hr j)
+
+/-! ### General block-observation reduction data
+
+For an arbitrary finite hidden state type `S`, finite block type `B` and
+observation map `obs : S → B`, we define the block sub-generator, entry/exit
+vectors and the observed edge phase-type kernel. -/
+
+variable {S B : Type*} [Fintype S] [DecidableEq S] [Fintype B] [DecidableEq B]
+
+/-- Hidden sub-generator restricted to block `b = {i : obs i = b}`. -/
+def obsBlockSubGenerator (W : Matrix S S ℝ) (obs : S → B) (b : B) :
+    Matrix {i : S // obs i = b} {i : S // obs i = b} ℝ :=
+  fun i j => W i.1 j.1
+
+/-- Hidden stationary entry flux into hidden state `i` of block `b` from block `a`. -/
+noncomputable def obsEntryFlux (W : Matrix S S ℝ) (π : S → ℝ) (obs : S → B)
+    (a b : B) (i : {i : S // obs i = b}) : ℝ :=
+  ∑ k : {k : S // obs k = a}, π k.1 * W k.1 i.1
+
+/-- Total hidden stationary flux from block `a` into block `b`. -/
+noncomputable def obsBlockFlux (W : Matrix S S ℝ) (π : S → ℝ) (obs : S → B)
+    (a b : B) : ℝ :=
+  ∑ i : {i : S // obs i = b}, obsEntryFlux W π obs a b i
+
+/-- Entry distribution over block `b` for edge `a -> b` (junk `0` if flux is zero). -/
+noncomputable def obsEntryVec (W : Matrix S S ℝ) (π : S → ℝ) (obs : S → B)
+    (a b : B) (i : {i : S // obs i = b}) : ℝ :=
+  obsEntryFlux W π obs a b i / obsBlockFlux W π obs a b
+
+/-- Exit-rate vector from hidden state `i` of block `b` to block `c`. -/
+noncomputable def obsExitVec (W : Matrix S S ℝ) (obs : S → B)
+    (b c : B) (i : {i : S // obs i = b}) : ℝ :=
+  ∑ j : {j : S // obs j = c}, W i.1 j.1
+
+/-- Observed edge phase-type kernel for the transition
+`(a,b) -> (b,c)` with waiting time `t`:
+`obsEntryVec_{a,b} exp(t Q_b) obsExitVec_{b,c}`. -/
+noncomputable def obsEdgeKernel (W : Matrix S S ℝ) (π : S → ℝ) (obs : S → B)
+    (a b c : B) (t : ℝ) : ℝ :=
+  phaseKernelGen (obsBlockSubGenerator W obs b) (obsEntryVec W π obs a b) (obsExitVec W obs b c) t
+
+lemma obsEntryFlux_nonneg {W : Matrix S S ℝ} {π : S → ℝ} {obs : S → B}
+    (hπ : ∀ i, 0 ≤ π i) (hW : ∀ i j, 0 ≤ W i j) (a b : B)
+    (i : {i : S // obs i = b}) : 0 ≤ obsEntryFlux W π obs a b i := by
+  unfold obsEntryFlux
+  exact Finset.sum_nonneg fun k _ => mul_nonneg (hπ k.1) (hW k.1 i.1)
+
+lemma obsBlockFlux_nonneg {W : Matrix S S ℝ} {π : S → ℝ} {obs : S → B}
+    (hπ : ∀ i, 0 ≤ π i) (hW : ∀ i j, 0 ≤ W i j) (a b : B) :
+    0 ≤ obsBlockFlux W π obs a b := by
+  unfold obsBlockFlux
+  exact Finset.sum_nonneg fun i _ => obsEntryFlux_nonneg hπ hW a b i
+
+lemma obsEntryVec_nonneg {W : Matrix S S ℝ} {π : S → ℝ} {obs : S → B}
+    (hπ : ∀ i, 0 ≤ π i) (hW : ∀ i j, 0 ≤ W i j) (a b : B)
+    (i : {i : S // obs i = b}) : 0 ≤ obsEntryVec W π obs a b i := by
+  unfold obsEntryVec
+  exact div_nonneg (obsEntryFlux_nonneg hπ hW a b i) (obsBlockFlux_nonneg hπ hW a b)
+
+lemma obsExitVec_nonneg {W : Matrix S S ℝ} {obs : S → B}
+    (hW : ∀ i j, 0 ≤ W i j) (b c : B) (i : {i : S // obs i = b}) :
+    0 ≤ obsExitVec W obs b c i := by
+  unfold obsExitVec
+  exact Finset.sum_nonneg fun j _ => hW i.1 j.1
+
+/-- Nonnegativity of the general observed edge kernel from a nonnegative shift
+of the block sub-generator. -/
+lemma obsEdgeKernel_nonneg_of_shift {W : Matrix S S ℝ} {π : S → ℝ} {obs : S → B}
+    (hπ : ∀ i, 0 ≤ π i) (hW : ∀ i j, 0 ≤ W i j) {a b c : B} {Bshift M : ℝ}
+    (hM : 0 ≤ M)
+    (hA0 : ∀ i j, 0 ≤ (obsBlockSubGenerator W obs b + Bshift • (1 : Matrix {i : S // obs i = b} {i : S // obs i = b} ℝ)) i j)
+    (hAM : ∀ i j, (obsBlockSubGenerator W obs b + Bshift • (1 : Matrix {i : S // obs i = b} {i : S // obs i = b} ℝ)) i j ≤ M)
+    {t : ℝ} (ht : 0 ≤ t) :
+    0 ≤ obsEdgeKernel W π obs a b c t := by
+  unfold obsEdgeKernel
+  exact phaseKernelGen_nonneg_of_shift (obsBlockSubGenerator W obs b) hM hA0 hAM
+    (obsEntryVec_nonneg hπ hW a b) (obsExitVec_nonneg hW b c) ht
 
 end BlindL3

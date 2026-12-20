@@ -110,3 +110,9 @@ set_option linter.style.header false
 #print axioms BlindL3.matrix_exp_shift_general
 #print axioms BlindL3.matrix_exp_entry_nonneg_of_shift_general
 #print axioms BlindL3.phaseKernelGen_nonneg_of_shift
+
+#print axioms BlindL3.obsEntryFlux_nonneg
+#print axioms BlindL3.obsBlockFlux_nonneg
+#print axioms BlindL3.obsEntryVec_nonneg
+#print axioms BlindL3.obsExitVec_nonneg
+#print axioms BlindL3.obsEdgeKernel_nonneg_of_shift

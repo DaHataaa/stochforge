@@ -273,3 +273,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A M2a (v1.12.0): общий конечномерный матричный слой
 
 `ObservedReduction.lean`: `matrix_pow_entry_nonneg_general`, `matrix_pow_entry_le_general`, `matrix_exp_entry_nonneg_general`, `matrix_exp_diag_ge_one_general`, `matrix_exp_shift_general`, `matrix_exp_entry_nonneg_of_shift_general`, `phaseKernelGen_nonneg_of_shift`. Это обобщение D-блочных оценок на произвольный конечный индекс; аксиомы стандартные.
+
+
+## Project A M2b (v1.13.0): общие данные блочной редукции
+
+В `ObservedReduction.lean` добавлены `obsBlockSubGenerator`, `obsEntryFlux`, `obsBlockFlux`, `obsEntryVec`, `obsExitVec`, `obsEdgeKernel`; доказаны неотрицательность входа/выхода/ядра, включая `obsEdgeKernel_nonneg_of_shift`. Всё в Lean без `sorry`, аксиомы стандартные.

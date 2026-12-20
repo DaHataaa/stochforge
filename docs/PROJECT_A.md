@@ -141,3 +141,4 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 
 - M0–M1 (v1.11.0): blueprint, `semimarkov_reduction`, residual diagnostics, tests, README restructure.
 - M2a (v1.12.0): `LeanL2/ObservedReduction.lean` — general finite-dimensional matrix exponential shift/positivity/diagonal lower bound and `phaseKernelGen_nonneg_of_shift`; audited in `Axioms.lean`.
+- M2b (v1.13.0): general block-observation data in `ObservedReduction.lean` (`obsBlockSubGenerator`, `obsEntryFlux`, `obsEntryVec`, `obsExitVec`, `obsEdgeKernel`) with nonnegativity lemmas and `obsEdgeKernel_nonneg_of_shift`; Lean audit updated.
