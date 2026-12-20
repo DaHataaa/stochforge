@@ -12,3 +12,4 @@ public import LeanL2.ObservedAsymptotics
 public import LeanL2.ObservedReduction
 public import LeanL2.ProjectACanonical
 public import LeanL2.ProjectATwoBlock
+public import LeanL2.ProjectADissipation

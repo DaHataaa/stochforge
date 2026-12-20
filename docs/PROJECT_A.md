@@ -150,3 +150,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - A6 Lean (v1.17.0): `ProjectATwoBlock.lean` proves `edgeKLIntegral_two_eq_zero` and
   `semiMarkovRateObs_two_eq_zero` for a two-edge semi-Markov system with equal weights and
   swapped reversal; abstract core of two-block shielding, audited in `Axioms.lean`.
+- M4b (v1.18.0): `ProjectADissipation.lean` formalises the exact finite-horizon
+  conditional residual decomposition (`fiberKL`, `klDiv_eq_push_add_sum_fiberKL`,
+  `observed_path_kl_residual_decomp`, `observed_path_residual_nonneg`,
+  `observed_path_kl_eq_hidden_minus_residual`).

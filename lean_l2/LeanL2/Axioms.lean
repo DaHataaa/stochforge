@@ -12,6 +12,7 @@ public import LeanL2.ObservedAsymptotics
 public import LeanL2.ObservedReduction
 public import LeanL2.ProjectACanonical
 public import LeanL2.ProjectATwoBlock
+public import LeanL2.ProjectADissipation
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -124,3 +125,10 @@ set_option linter.style.header false
 
 #print axioms BlindL3.edgeKLIntegral_two_eq_zero
 #print axioms BlindL3.semiMarkovRateObs_two_eq_zero
+
+#print axioms BlindL2.fiberKL_nonneg
+#print axioms BlindL2.sum_fiberKL
+#print axioms BlindL2.klDiv_eq_push_add_sum_fiberKL
+#print axioms BlindL2.observed_path_kl_residual_decomp
+#print axioms BlindL2.observed_path_residual_nonneg
+#print axioms BlindL2.observed_path_kl_eq_hidden_minus_residual

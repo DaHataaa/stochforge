@@ -298,3 +298,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A A6 Lean (v1.17.0): двухрёберное экранирование
 
 `ProjectATwoBlock.lean`: `edgeKLIntegral_two_eq_zero` и `semiMarkovRateObs_two_eq_zero`. Для абстрактной двухрёберной semi-Markov системы с равными стационарными весами, обращением рёбер и нулевыми диагональными ядрами `R_obs = 0` тождественно. Аксиомы стандартные.
+
+
+## Project A M4b (v1.18.0): конечнопутевое разложение остаточной диссипации
+
+`ProjectADissipation.lean`: `fiberKL_nonneg`, `sum_fiberKL`, `klDiv_eq_push_add_sum_fiberKL`, `observed_path_kl_residual_decomp`, `observed_path_residual_nonneg`, `observed_path_kl_eq_hidden_minus_residual`. Точное конечнопутевое тождество `KL(hidden)=KL(observed)+sum fiberKL` и `KL(observed)=N*sigmaDTMC - residual`, residual >= 0. Аксиомы стандартные.
