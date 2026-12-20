@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.31.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
+Версия **1.32.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -376,7 +376,7 @@ toolchain недоступен.
 | `results/` | результаты кампаний, свипов, фазовая диаграмма |
 | `docs/ANALYTICAL_BLIND_MODEL.md` | полный вывод аналитической blind-модели |
 | `docs/RESEARCH_LOG.md` | журнал исследований, решения, тайминги, ограничения |
-| `paper/` | материалы статьи: `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md`, `README.md` |
+| `paper/` | материалы статей: `project_a.md/.tex/.html/.docx/.pdf`, `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md`, `README.md`, `figures/` |
 | `lean/` | Lean L1 сертификат (без Mathlib) |
 | `lean_l2/` | Lean L2 + Mathlib и L3 (CTMC/uniformization/integrals/semi-Markov/phase-type/CanonicalPhase), `README.md` |
 
@@ -384,19 +384,18 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.31.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
-проверены локально (L3: униформизация, второе начало, экспоненциальные
-интегралы, точная semi-Markov формула для полностью наблюдаемой CTMC,
-разреженный симметричный носитель, фазовый слой `PhaseType`, явный фазовый
-kernel недиагонального блока `D={3,4}`, абстрактный скрытый semi-Markov
-слой `R_obs` и каноническая flux-реализация рёбер; 74 декларации в
-`LeanL2.Axioms`). Тесты:
-`197 passed` (Lean-часть — при установленном toolchain; не запускать
-Lean-тесты параллельно с `lake build`). История решений и тайминги — в
+Версия `1.32.0`; статья Project A — `paper/project_a.md` (manuscript v1.3)
+и производные форматы `paper/project_a.tex`, `paper/project_a.html`,
+`paper/project_a.docx`, `paper/project_a.pdf`; Lean L1, L2 и L3 проверены
+локально (`LeanL2.Axioms`: 139 аудированных деклараций, только стандартные
+аксиомы; без `sorry`/`admit`). Тесты:
+`212 passed` (Lean-часть — при установленном toolchain; не запускать
+Lean-тесты параллельно с `lake build`; для сборки статьи используется
+`paper/build_article.py`). История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
 
 
-**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.31.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
+**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.32.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
 
 
-**Project A:** общая теория наблюдаемой полумарковской диссипации; полный черновик статьи: `paper/project_a.md` (v1.2).
+**Project A:** общая теория наблюдаемой полумарковской диссипации; статья: `paper/project_a.md` (v1.3), а также `project_a.tex`, `project_a.html`, `project_a.docx`, `project_a.pdf`.

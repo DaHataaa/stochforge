@@ -1,8 +1,8 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-**Project A — working paper draft v1.2**  
+**Project A — manuscript draft v1.3**  
 Date: 2026-12-21  
-Code and Lean artefact: `sttools` v1.31.0, `lean_l2/LeanL2/`
+Code and Lean artefact: `sttools` v1.32.0, `lean_l2/LeanL2/`
 
 ---
 
@@ -17,19 +17,19 @@ directed observed edges with phase-type kernels
 \psi_{(a,b),(b,c)}(t)=v_{a,b}\,e^{tQ_b}\,r_{b,c}.
 \]
 We develop the general finite-state theory of this reduction, give an explicit
-flux formula for the exact observed relative-entropy rate \(R_{\rm obs}\), and
+flux formula for the exact observed relative-entropy rate \(R_{\mathrm{obs}}\), and
 prove a finite-horizon conditional residual decomposition
 \[
-\mathrm{KL}_{\rm hidden}=\mathrm{KL}_{\rm observed}+\mathrm{residual},
+\mathrm{KL}_{\mathrm{hidden}}=\mathrm{KL}_{\mathrm{observed}}+\mathrm{residual},
 \qquad \mathrm{residual}\ge 0,
 \]
 which yields the data-processing inequality
-\(0\le R_{\rm obs}\le \sigma_{\rm hidden}\) in the long-time limit and identifies
+\(0\le R_{\mathrm{obs}}\le \sigma_{\mathrm{hidden}}\) in the long-time limit and identifies
 the deficit as conditional hidden entropy production. We define the visibility
-functional \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\in[0,1]\), characterise
-its equality case, and prove two shielding results: with exactly two observed
-blocks the observed process is reversible, so \(R_{\rm obs}=0\) even when
-\(\sigma_{\rm hidden}>0\) (\(\kappa=0\)); moreover complete shielding
+functional \(\kappa=R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}\in[0,1]\), characterise
+the equality cases, and prove two shielding results: with exactly two observed
+blocks the observed process is reversible, so \(R_{\mathrm{obs}}=0\) even when
+\(\sigma_{\mathrm{hidden}}>0\) (\(\kappa=0\)); moreover complete shielding
 (\(\kappa=0\) with positive hidden dissipation) persists with three observed
 blocks when an invisible internal hidden cycle coexists with state-independent
 exits and a reversible block-level dynamics (Theorem A7). The canonical five-state
@@ -40,14 +40,14 @@ general semi-Markov kernels, finite-horizon residual decomposition and its
 CTMC-skeleton version are formally verified; the same observed semi-Markov law can even admit hidden realizations with zero
 and arbitrarily large hidden entropy production (Theorem A9). We also
 decompose the observed rate exactly into an embedded jump-chain (topological)
-part and a waiting-time (timing) part, \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\),
-giving the hierarchy \(0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden}\)
+part and a waiting-time (timing) part, \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\),
+giving the hierarchy \(0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\)
 (Theorem A10); complete shielding with zero observed rate despite positive or
 even unbounded hidden dissipation is possible for every number of observed
 blocks \(k\ge2\) (Theorem A11); the endpoints \(\kappa=0\) and \(\kappa=1\)
 admit exact reversibility characterizations (Theorem A12); and for a fixed
 irreversible observed law we construct hidden lifts whose entropy production
-fills the entire interval \([R_{\rm obs},+\infty)\), so the visibility
+fills the entire interval \([R_{\mathrm{obs}},+\infty)\), so the visibility
 functional attains every value in \((0,1]\) (Theorem A14). An audited Lean
 build and reproducible numerical scans accompany the paper.
 
@@ -91,11 +91,11 @@ Quot.sound]`. The canonical blind-cycle model serves as an exactly solvable
 example with a nontrivial \(\rho\to0\) asymptotic theorem. Beyond the basic
 inequality, we establish a sharp picture of complete shielding: for every
 number \(k\ge2\) of observed blocks there are hidden CTMCs whose observed
-semi-Markov law is reversible (\(R_{\rm obs}=0\)) while the hidden entropy
+semi-Markov law is reversible (\(R_{\mathrm{obs}}=0\)) while the hidden entropy
 production ranges from \(0\) to \(+\infty\); and the observed rate itself
 splits exactly into an embedded jump-chain part and a nonnegative
-waiting-time (timing) part, giving the hierarchy \(0\le R_{\rm edge}\le
-R_{\rm obs}\le\sigma_{\rm hidden}\).
+waiting-time (timing) part, giving the hierarchy \(0\le R_{\mathrm{edge}}\le
+R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
 
 ### 1.1 Contributions
 
@@ -105,39 +105,39 @@ R_{\rm obs}\le\sigma_{\rm hidden}\).
 - **Resolvent normalisation and stationarity (Theorem A2).** Explicit
   phase-type fundamental matrix \(S_b=(-Q_b)^{-1}\), proof that the embedded
   kernel \(P[(a,b),(b,c)]=v_{a,b}S_b r_{b,c}\) has unit row sums and that the
-  hidden-flux edge weights \(\rho_{a,b}=J_{a,b}/A_{\rm obs}\) are stationary and
+  hidden-flux edge weights \(\rho_{a,b}=J_{a,b}/A_{\mathrm{obs}}\) are stationary and
   normalised (all formalised in Lean).
 - **Exact observed relative-entropy rate (Theorem A3).** Semi-Markov KL rate
   expressed as a flux average of edge KL integrals, with the exact finite-path
   reversal identity.
 - **Hidden conditional residual (Theorem A4).** Exact finite-horizon chain rule
-  and nonnegativity of the residual, yielding \(0\le R_{\rm obs}\le
-  \sigma_{\rm hidden}\) and \(\sigma_{\rm hidden}=R_{\rm obs}+\sigma_{\rm cond}\).
+  and nonnegativity of the residual, yielding \(0\le R_{\mathrm{obs}}\le
+  \sigma_{\mathrm{hidden}}\) and \(\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}}\).
 - **Visibility and shielding (Theorems A5–A7).** Function
-  \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\in[0,1]\), two-block shielding
-  \(R_{\rm obs}=0\) for two-block observations, a three-block construction
-  with \(R_{\rm obs}=0\) and \(\sigma_{\rm hidden}>0\) (complete hiding),
+  \(\kappa=R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}\in[0,1]\), two-block shielding
+  \(R_{\mathrm{obs}}=0\) for two-block observations, a three-block construction
+  with \(R_{\mathrm{obs}}=0\) and \(\sigma_{\mathrm{hidden}}>0\) (complete hiding),
   and a numerical scan showing that \(\kappa\) can also be very small
   with three or more blocks.
 - **Full visibility spectrum (Theorem A14).** For a fixed irreversible
-  observed semi-Markov law with \(R_{\rm obs}>0\), hidden lifts realize every
-  \(\sigma_{\rm hidden}\in[R_{\rm obs},\infty)\) and hence every
-  \(\kappa\in(0,1]\); the lower bound \(R_{\rm obs}\) is attained.
+  observed semi-Markov law with \(R_{\mathrm{obs}}>0\), hidden lifts realize every
+  \(\sigma_{\mathrm{hidden}}\in[R_{\mathrm{obs}},\infty)\) and hence every
+  \(\kappa\in(0,1]\); the lower bound \(R_{\mathrm{obs}}\) is attained.
 - **Endpoint characterizations (Theorem A12).** Exact equivalences for
   \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
   (conditional hidden reversibility), with both endpoints attainable for
   every \(k\ge2\).
 - **Universal complete shielding (Theorem A11).** For every \(k\ge2\) there
   are \(k\)-block hidden CTMCs with the same reversible observed law
-  (\(R_{\rm obs}=0\)) and hidden dissipation ranging from \(0\) to \(+\infty\).
+  (\(R_{\mathrm{obs}}=0\)) and hidden dissipation ranging from \(0\) to \(+\infty\).
 - **Observed dissipation hierarchy (Theorem A10).** Exact decomposition
-  \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\) into embedded jump-chain and
+  \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\) into embedded jump-chain and
   conditional waiting-time contributions, with
-  \(0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden}\), including
+  \(0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\), including
   purely timing-driven observed irreversibility.
 - **Canonical blind cycle.** Exact finite-\(\rho\) reduction, Lean-verified
   limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), and residual asymptotic
-  \((\sigma_{\rm hidden}-R_{\rm obs})/\log(1/\rho)\to \pi_3^0 c\).
+  \((\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to \pi_3^0 c\).
 - **Reproducible artefact.** Python package `sttools` (exact reduction,
   dissipation report, exact rate decomposition, numerical tests, deterministic
   visibility scan) and Lean library with 139 audited declarations and zero
@@ -180,7 +180,7 @@ v_{a,b}(i)=\frac{\mu_{a,b}(i)}{J_{a,b}}\quad(J_{a,b}>0)
 \]
 (set to \(0\) when \(J_{a,b}=0\)). The total observed activity is
 \[
-A_{\rm obs}=\sum_{a,b} J_{a,b}>0.
+A_{\mathrm{obs}}=\sum_{a,b} J_{a,b}>0.
 \]
 The directed observed edge set is
 \[
@@ -269,7 +269,7 @@ Assume Hypothesis R and suppose \(S_b=(-Q_b)^{-1}\) exists for every block
    \[
    \sum_{c:\,(b,c)\in E}P_{(a,b),(b,c)}=1;
    \]
-3. the flux weights \(\rho_{a,b}=J_{a,b}/A_{\rm obs}\) are normalised,
+3. the flux weights \(\rho_{a,b}=J_{a,b}/A_{\mathrm{obs}}\) are normalised,
    \(\sum_{e\in E}\rho_e=1\), and stationary for the embedded edge chain,
    \[
    \sum_{a:\,(a,b)\in E}\rho_{a,b}P_{(a,b),(b,c)}=\rho_{b,c}
@@ -285,7 +285,7 @@ For row normalisation, sum the exit vectors over target blocks. Using
 \(\sum_j W_{ij}=0\) and the fact that \(Q_b\) contains internal transitions,
 one obtains
 \[
-\sum_c r_{b,c}(i)=-\sum_{k\in S_b}Q_b(k,i)
+\sum_c r_{b,c}(i)=-\sum_{k\in S_b}Q_b(i,k)
 \]
 for every \(i\in S_b\); in vector form, with
 \(S_b=(-Q_b)^{-1}\),
@@ -315,7 +315,7 @@ Consequently
  = \sum_{i\in S_b}\pi_i\sum_{j\in S_c}W_{ij}
  = J_{b,c}.
 \]
-Dividing by \(A_{\rm obs}\) gives stationarity of \(\rho\). Summing the flux
+Dividing by \(A_{\mathrm{obs}}\) gives stationarity of \(\rho\). Summing the flux
 identity over all edges gives normalisation. Row-stochasticity of the
 reversed kernel is the abstract involution identity for finite semi-Markov
 kernels. ∎
@@ -331,17 +331,17 @@ phase-type layer.
 
 Under the assumptions of Theorem A2, define the observed semi-Markov rate
 \[
-R_{\rm obs}
+R_{\mathrm{obs}}
  = \frac{1}{m}\sum_{e\in E}\rho_e\sum_{f\in E}
    \int_0^\infty \phi_{e,f}(t)\log\frac{\phi_{e,f}(t)}{\phi^R_{e,f}(t)}\,dt,
  \qquad
  m=\sum_{e}\rho_e\int_0^\infty t\sum_f\phi_{e,f}(t)\,dt .
 \]
-Then \(R_{\rm obs}\) equals the exact long-time relative-entropy rate between
+Then \(R_{\mathrm{obs}}\) equals the exact long-time relative-entropy rate between
 the observed block path law and its time reversal, and can be written in the
 flux form
 \[
-R_{\rm obs}=\frac{1}{A_{\rm obs}}\sum_{e=(a,b)}J_{a,b}
+R_{\mathrm{obs}}=\frac{1}{A_{\mathrm{obs}}}\sum_{e=(a,b)}J_{a,b}
   \sum_{f=(b,c)}\int_0^\infty \phi_{e,f}(t)
    \log\!\left(
      \frac{\phi_{e,f}(t)}
@@ -362,7 +362,7 @@ edge \(e\) is the integral of \(\phi_{e,f}\log(\phi_{e,f}/\phi^R_{e,f})\).
 Averaging over the stationary edge chain at jump epochs and normalising by
 the mean sojourn time \(m\) yields the first formula (renewal-reward theorem
 for finite-state edge chains). Substituting
-\(\rho_e=J_e/A_{\rm obs}\) and
+\(\rho_e=J_e/A_{\mathrm{obs}}\) and
 \(\phi^R_{e,f}=(\rho_{f^R}/\rho_{e^R})\phi_{f^R,e^R}\) gives the flux form. ∎
 
 *Lean status.* The abstract rate functional `semiMarkovRateObs`, its
@@ -394,28 +394,28 @@ for any two finite distributions \(p,q\) and deterministic map \(g\). Each
 and
 \[
 \mathrm{KL}(Q_N\|Q_N^R)
- = N\,\sigma_{\rm DTMC} - \mathcal R_N.
+ = N\,\sigma_{\mathrm{DTMC}} - \mathcal R_N.
 \]
 In the continuous-time long-time limit
 \[
-\sigma_{\rm hidden}=R_{\rm obs}+\sigma_{\rm cond},
+\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}},
 \qquad
-\sigma_{\rm cond}=\liminf_{T\to\infty}\frac1T
+\sigma_{\mathrm{cond}}=\liminf_{T\to\infty}\frac1T
 \mathbb E\!\left[
   \mathrm{KL}\big(P_T(\cdot\mid Q_T)\,\|\,P_T^R(\cdot\mid Q_T)\big)
 \right]\ge0,
 \]
 hence
 \[
-0\le R_{\rm obs}\le \sigma_{\rm hidden}.
+0\le R_{\mathrm{obs}}\le \sigma_{\mathrm{hidden}}.
 \]
-Equality \(R_{\rm obs}=\sigma_{\rm hidden}\) holds iff the conditional hidden
+Equality \(R_{\mathrm{obs}}=\sigma_{\mathrm{hidden}}\) holds iff the conditional hidden
 path law given the observed block path is invariant under time reversal (no
 hidden conditional current). For the canonical blind-cycle model the residual
 rate satisfies
 \[
-\frac{\sigma_{\rm hidden}-R_{\rm obs}}{\log(1/\rho)}
- \longrightarrow A_{\rm hidden}-A_{\rm obs}=\pi_3^0 c,
+\frac{\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}}{\log(1/\rho)}
+ \longrightarrow A_{\mathrm{hidden}}-A_{\mathrm{obs}}=\pi_3^0 c,
 \]
 the invisible internal \(3\to4\) flux.
 
@@ -425,7 +425,7 @@ chain rule gives the exact identity; nonnegativity of each fiber term is
 Gibbs' inequality on the conditional distributions (Lean:
 `fiber_kl_le`, `fiberKL_nonneg`). Passing to continuous time can be done
 either by Poissonization/uniformization at rate \(\lambda\):
-\(\sigma_{\rm CTMC}(W)=\lambda\sigma_{\rm DTMC}(P_\lambda)\), with the
+\(\sigma_{\mathrm{CTMC}}(W)=\lambda\sigma_{\mathrm{DTMC}}(P_\lambda)\), with the
 observed skeleton KL multiplied by \(\lambda\), and then sending the horizon
 to infinity; the skeleton identity is formalised in
 `ProjectASkeleton.lean` (`observed_skeleton_kl_residual_decomp` and the
@@ -437,14 +437,14 @@ horizon and skeleton identities are Lean-verified. ∎
 skeleton form are formalised in `ProjectADissipation.lean` and
 `ProjectASkeleton.lean`, including sparse-support versions applicable to the
 canonical blind-cycle generator. The canonical residual asymptotic
-\((\sigma_{\rm hidden}-R_{\rm obs})/\log(1/\rho)\to\pi_3^0 c\) is formalised
+\((\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to\pi_3^0 c\) is formalised
 in `ProjectACanonical.lean`.
 
 ### Theorem A5 (Visibility functional)
 
-Whenever \(\sigma_{\rm hidden}>0\) define
+Whenever \(\sigma_{\mathrm{hidden}}>0\) define
 \[
-\kappa=\frac{R_{\rm obs}}{\sigma_{\rm hidden}}\in[0,1].
+\kappa=\frac{R_{\mathrm{obs}}}{\sigma_{\mathrm{hidden}}}\in[0,1].
 \]
 Then \(\kappa\) is the fraction of hidden dissipation visible in the
 relative entropy of the observed path. In the canonical blind-cycle model
@@ -460,20 +460,26 @@ If the observation has exactly two blocks \(A,B\), then under Hypothesis R
 the observed process is a stationary alternating renewal process and is
 invariant under time reversal. Consequently
 \[
-R_{\rm obs}=0,\qquad \kappa=0,
+R_{\mathrm{obs}}=0,\qquad \kappa=0,
 \]
-even when \(\sigma_{\rm hidden}>0\).
+even when \(\sigma_{\mathrm{hidden}}>0\).
 
 **Proof.** With two observed blocks, the observed edge chain alternates
-\(AB,BA,AB,BA,\ldots\). By Hypothesis R the waiting-time distribution in each
-block is fixed and successive sojourns are independent; reversing a finite
-sequence of i.i.d. pairs preserves its law, hence \(Q_T=Q_T^R\) for every
-horizon and \(R_{\rm obs}=0\). Algebraically, the embedded kernel is
-deterministic alternation; hidden column balance gives \(J_{AB}=J_{BA}\), and
-the reversed kernel on each edge equals the forward kernel scaled by
-\(J^R/J=1\), so every edge KL integral vanishes. The abstract two-edge core
-is formalised in Lean (`edgeKLIntegral_two_eq_zero`,
-`semiMarkovRateObs_two_eq_zero`). ∎
+\(AB,BA,AB,BA,\ldots\). By Hypothesis R the sojourn law in block \(A\) is a
+fixed density \(f_A\) and that in block \(B\) is a fixed density \(f_B\);
+successive sojourns are independent. Reversing a stationary alternating
+sequence preserves the sequence of \(A\)-sojourns and \(B\)-sojourns (each
+duration keeps its block type), hence \(Q_T=Q_T^R\) for every horizon and
+\(R_{\mathrm{obs}}=0\). Algebraically, the embedded kernel is deterministic
+alternation; hidden column balance gives \(J_{AB}=J_{BA}\), so
+\(\rho_{AB}=\rho_{BA}=1/2\). For \(e=(A,B)\), \(f=(B,A)\) one has
+\(f^R=e\), \(e^R=f\), and
+\[
+\phi^R_{e,f}(t)=\frac{\rho_{f^R}}{\rho_{e^R}}\phi_{f^R,e^R}(t)
+=\phi_{e,f}(t),
+\]
+so every edge KL integral vanishes. The abstract two-edge core is formalised
+in Lean (`edgeKLIntegral_two_eq_zero`, `semiMarkovRateObs_two_eq_zero`). ∎
 
 ### Theorem A7 (Complete hiding with three observed blocks)
 
@@ -491,9 +497,10 @@ Assume the block-level detailed-balance condition
 \[
 p\,l\,r_A = q\,k\,r_B
 \]
-(with all rates positive), and choose block weights \(w_A,w_B,w_D>0\)
-satisfying \(w_Ap=w_Bq\), \(w_Ak=w_Dr_A\), \(w_Bl=w_Dr_B\) (the third follows
-from the first two and the constraint). Then:
+(with all rates positive), and choose normalized block weights
+\(w_A,w_B,w_D>0\) with \(w_A+w_B+w_D=1\) satisfying \(w_Ap=w_Bq\),
+\(w_Ak=w_Dr_A\), \(w_Bl=w_Dr_B\) (the third follows from the first two and
+the constraint). Then:
 
 1. the hidden stationary distribution has block marginals
    \((\pi_0,\pi_1,\pi_2+\pi_3)=(w_A,w_B,w_D)\) and
@@ -508,7 +515,7 @@ from the first two and the constraint). Then:
             {\alpha+\beta+s};
    \]
    whenever \(j_{2\to3}\ne0\) the hidden chain is not detailed-balanced and
-   \(\sigma_{\rm hidden}>0\);
+   \(\sigma_{\mathrm{hidden}}>0\);
 3. on \(D\), the sub-generator satisfies \(Q_D\mathbf 1=-s\mathbf 1\) and the
    exit vectors are \(r_{D,A}=r_A\mathbf 1\), \(r_{D,B}=r_B\mathbf 1\).
    Hence
@@ -523,9 +530,9 @@ from the first two and the constraint). Then:
 4. that three-state block CTMC is reversible by the detailed-balance
    condition, so its path law is time-reversal invariant and
    \[
-   R_{\rm obs}=0,\qquad \kappa=0,
+   R_{\mathrm{obs}}=0,\qquad \kappa=0,
    \]
-   even though \(\sigma_{\rm hidden}>0\).
+   even though \(\sigma_{\mathrm{hidden}}>0\).
 
 **Proof.** Stationarity at hidden states \(2,3\) gives the two linear
 equations whose sum is the block balance and whose solution is the stated
@@ -535,7 +542,7 @@ identity \(Q_D\mathbf 1=-s\mathbf 1\) implies
 exit densities are \(r_Ae^{-st}\), \(r_Be^{-st}\) independent of entry.
 The observed block generator is therefore time-homogeneous with those rates
 and is reversible by construction; reversibility implies every observed
-path has the same weight as its reversal and hence \(R_{\rm obs}=0\). ∎
+path has the same weight as its reversal and hence \(R_{\mathrm{obs}}=0\). ∎
 
 A rational example:
 \[
@@ -543,8 +550,8 @@ p=q=k=l=r_A=r_B=1,\quad (k_2,k_3)=\left(\tfrac13,\tfrac23\right),\quad
 (l_2,l_3)=\left(\tfrac34,\tfrac14\right),\quad
 \alpha=\beta=1,
 \]
-gives \(j_{2\to3}=1/18\ne0\), \(\sigma_{\rm hidden}\approx0.12724347>0\),
-and the exact numerical reduction yields \(R_{\rm obs}=0\)
+gives \(j_{2\to3}=1/72\ne0\), \(\sigma_{\mathrm{hidden}}\approx0.12724347>0\),
+and the exact numerical reduction yields \(R_{\mathrm{obs}}=0\)
 (\(\kappa=0\)). Several one-parameter choices are covered by the test
 `test_three_block_complete_shielding_explicit_family`.
 
@@ -557,7 +564,7 @@ identity
 \]
 then every edge KL integrand vanishes and
 \[
-R_{\rm obs}=0.
+R_{\mathrm{obs}}=0.
 \]
 This is the abstract mechanism behind Theorems A6 and A7 and applies, under
 the exact reduction, to any reversible observed block CTMC (and to a
@@ -567,10 +574,10 @@ case, all blocks singletons), then every observation fiber has one point, so
 \[
 \mathrm{fiberKL}(g,p,q,j)=0\quad\forall j,
 \qquad
-\mathrm{KL}_{\rm obs}=\mathrm{KL}_{\rm hidden}.
+\mathrm{KL}_{\mathrm{obs}}=\mathrm{KL}_{\mathrm{hidden}}.
 \]
 Thus for a fully observed stationary CTMC the residual vanishes identically
-and \(R_{\rm obs}=\sigma_{\rm hidden}\) (\(\kappa=1\)).
+and \(R_{\mathrm{obs}}=\sigma_{\mathrm{hidden}}\) (\(\kappa=1\)).
 
 *Lean status.* The reversible-law zero-rate statement is formalised in
 `LeanL2/ProjectAReversible.lean` (`edgeKLIntegral_eq_zero_of_revKernel_eq`,
@@ -590,14 +597,14 @@ and arbitrary positive internal rates \(\alpha,\beta\) and entry splits
 the total rates \(k,l\) are fixed, the *observed* semi-Markov law (embedded
 matrix \(P\), edge flux weights and waiting-time kernels) depends only on the
 six fixed block rates and is completely independent of
-\((k_2,k_3,l_2,l_3,\alpha,\beta)\). In particular \(R_{\rm obs}=0\) for every
+\((k_2,k_3,l_2,l_3,\alpha,\beta)\). In particular \(R_{\mathrm{obs}}=0\) for every
 choice.
 
 1. **Zero hidden dissipation is achievable.** With
    \(k_2=l_2=\tfrac13\), \(k_3=l_3=\tfrac23\), \(\alpha=2\), \(\beta=1\),
    the hidden stationary distribution
    \((\pi_0,\pi_1,\pi_2,\pi_3)=\tfrac19(3,3,1,2)\) satisfies detailed balance
-   on every hidden pair, so \(\sigma_{\rm hidden}=0\).
+   on every hidden pair, so \(\sigma_{\mathrm{hidden}}=0\).
 2. **Hidden dissipation is unbounded at the same observed law.** Take
    \(k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14\), \(\beta=1\) and
    send \(\alpha\to\infty\). The hidden stationary probabilities are
@@ -613,15 +620,15 @@ choice.
    (J_{0,2}-J_{2,0})\log\frac{J_{0,2}}{J_{2,0}}\longrightarrow+\infty,
    \]
    and all other pair contributions are nonnegative; hence
-   \(\sigma_{\rm hidden}\to+\infty\).
+   \(\sigma_{\mathrm{hidden}}\to+\infty\).
 
 Consequently the observed semi-Markov law provides **no finite upper bound**
 on hidden entropy production, even with only three observed blocks. The
 universal lower bound of Theorem A4 is still sharp: in this family
-\(R_{\rm obs}=0\) and the reversible lift attains \(\sigma_{\rm hidden}=0\).
+\(R_{\mathrm{obs}}=0\) and the reversible lift attains \(\sigma_{\mathrm{hidden}}=0\).
 The numerical test `test_same_observed_law_admits_zero_and_unbounded_hidden_sigma`
 verifies the identical observed reduction and the growth of
-\(\sigma_{\rm hidden}\) with \(\alpha\).
+\(\sigma_{\mathrm{hidden}}\) with \(\alpha\).
 
 ### Proposition A13 (Exact logarithmic divergence in the A9 family)
 
@@ -629,19 +636,19 @@ In the three-block unbounded family of Theorem A9 with
 \(k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14,\beta=1\), the hidden
 entropy production satisfies
 \[
-\sigma_{\rm hidden}(\alpha)
+\sigma_{\mathrm{hidden}}(\alpha)
  = \frac{13}{36}\log\alpha
    + \frac{9\log 3-4\log 2}{36} + o(1)
  \qquad(\alpha\to\infty).
 \]
-In particular \(\sigma_{\rm hidden}(\alpha)\to+\infty\) at rate
+In particular \(\sigma_{\mathrm{hidden}}(\alpha)\to+\infty\) at rate
 \(\frac{13}{36}\log\alpha\).
 
 **Proof.** Insert the stationary probabilities
 \(\pi_0=\pi_1=\frac13\), \(\pi_2=\frac{25}{36(\alpha+3)}\),
 \(\pi_3=\frac{11+12\alpha}{36(\alpha+3)}\) into the pair-sum formula
 \[
-\sigma_{\rm hidden}
+\sigma_{\mathrm{hidden}}
  = \sum_{i<j}(J_{ij}-J_{ji})\log\frac{J_{ij}}{J_{ji}},
  \qquad J_{ij}=\pi_i W_{ij}.
 \]
@@ -662,16 +669,22 @@ Numerically, at \(\alpha=10^3\) the exact value is \(2.68225776\) versus
 
 Under the assumptions of Theorem A2, let \(P_{e,f}=\int_0^\infty
 \phi_{e,f}(t)\,dt\), \(P^R_{e,f}=\int_0^\infty \phi^R_{e,f}(t)\,dt\),
-\(\rho_e=J_e/A_{\rm obs}\), and \(m=\sum_e\rho_e\bar\tau_e\). Define the
-**embedded jump-chain rate**
+\(\rho_e=J_e/A_{\mathrm{obs}}\), \(m=\sum_e\rho_e\bar\tau_e\) with
+\(\bar\tau_e=\int_0^\infty t\sum_f\phi_{e,f}(t)\,dt\), and note that
 \[
-R_{\rm edge}
+P^R_{e,f}=\frac{\rho_{f^R}}{\rho_{e^R}}P_{f^R,e^R}.
+\]
+Define the **embedded jump-chain rate**
+\[
+R_{\mathrm{edge}}
  = \frac1m\sum_{e\in E}\rho_e\sum_{f\in E}
-   P_{e,f}\log\frac{\rho_e P_{e,f}}{\rho_{f^R}P_{f^R,e^R}},
+   P_{e,f}\log\frac{P_{e,f}}{P^R_{e,f}}
+ = \frac1m\sum_{e\in E}\rho_e\sum_{f\in E}
+   P_{e,f}\log\frac{\rho_{e^R} P_{e,f}}{\rho_{f^R}P_{f^R,e^R}},
 \]
 where terms with \(P_{e,f}=0\) are omitted, and the **timing contribution**
 \[
-R_{\rm time}
+R_{\mathrm{time}}
  = \frac1m\sum_{e,f\in E}\rho_e
    \int_0^\infty \phi_{e,f}(t)
    \log\frac{\phi_{e,f}(t)/P_{e,f}}
@@ -681,23 +694,23 @@ Then:
 
 1. exact decomposition
    \[
-   R_{\rm obs}=R_{\rm edge}+R_{\rm time};
+   R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}};
    \]
 2. both parts are nonnegative and obey the hierarchy
    \[
-   0\le R_{\rm edge}\le R_{\rm obs}\le\sigma_{\rm hidden};
+   0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}};
    \]
-3. \(R_{\rm edge}\) is the relative-entropy rate per unit time of the
+3. \(R_{\mathrm{edge}}\) is the relative-entropy rate per unit time of the
    embedded directed-edge Markov chain against its time reversal, while
-   \(R_{\rm time}\ge0\) is the average conditional KL divergence between the
+   \(R_{\mathrm{time}}\ge0\) is the average conditional KL divergence between the
    forward and reversed waiting-time densities given the adjacent edge pair
    \((e,f)\);
-4. for an all-singleton (fully observed) partition \(R_{\rm time}=0\) and
-   \(R_{\rm edge}=R_{\rm obs}=\sigma_{\rm hidden}\);
-5. if the embedded edge chain is reversible in the pointwise sense
-   \((\rho_e P_{e,f}=\rho_{f^R}P_{f^R,e^R})\), then \(R_{\rm edge}=0\), but
-   \(R_{\rm time}\) (and hence \(R_{\rm obs}\)) may still be positive: observed
-   irreversibility can be **purely timing-driven**.
+4. for an all-singleton (fully observed) partition \(R_{\mathrm{time}}=0\) and
+   \(R_{\mathrm{edge}}=R_{\mathrm{obs}}=\sigma_{\mathrm{hidden}}\);
+5. if the embedded edge chain is reversible under the edge involution
+   \((\rho_{e^R} P_{e,f}=\rho_{f^R}P_{f^R,e^R})\), then \(R_{\mathrm{edge}}=0\),
+   but \(R_{\mathrm{time}}\) (and hence \(R_{\mathrm{obs}}\)) may still be positive:
+   observed irreversibility can be **purely timing-driven**.
 
 **Proof.** For each pair \((e,f)\) with \(P_{e,f}>0\), write
 \(\phi_{e,f}(t)=P_{e,f}p_{e,f}(t)\) and \(\phi^R_{e,f}(t)=P^R_{e,f}
@@ -710,7 +723,7 @@ densities on \(t>0\) (the reversed row is stochastic by Theorem A2). Then
 \]
 Multiplying by \(\rho_e/m\) and summing over \(e,f\) yields item 1. The second
 term is a nonnegative weighted sum of KL divergences between probability
-densities (Gibbs/Jensen), proving \(R_{\rm time}\ge0\); \(R_{\rm edge}\ge0\)
+densities (Gibbs/Jensen), proving \(R_{\mathrm{time}}\ge0\); \(R_{\mathrm{edge}}\ge0\)
 is the finite Gibbs inequality on each row or, equivalently, the
 nonnegativity of entropy production of the finite Markov chain \(P\).
 Combining with Theorem A4 gives the hierarchy in item 2. Item 3 is the
@@ -719,23 +732,23 @@ divided by the mean inter-jump time \(m\), and the conditional-density reading
 of the second term. Item 4: with singleton blocks the sojourn in block \(b\)
 is exponential with the single exit rate \(\lambda_b\) of that hidden state,
 so both \(p_{e,f}\) and \(p^R_{e,f}\) equal \(\lambda_b e^{-\lambda_b t}\);
-hence \(R_{\rm time}=0\). Item 5: reversibility makes \(P^R_{e,f}=P_{e,f}\)
+hence \(R_{\mathrm{time}}=0\). Item 5: reversibility makes \(P^R_{e,f}=P_{e,f}\)
 for every pair, so each jump-chain logarithm vanishes while the conditional
 waiting-time laws may still differ. ∎
 
 *Numerical illustration.* For the default canonical blind-cycle model,
 \[
-R_{\rm obs}=6.7663290801,\qquad
-R_{\rm edge}=6.7651771778,\qquad
-R_{\rm time}=0.0011519023,
+R_{\mathrm{obs}}=6.7663290801,\qquad
+R_{\mathrm{edge}}=6.7651771778,\qquad
+R_{\mathrm{time}}=0.0011519023,
 \]
 so almost all of the observed irreversibility is topological (edge-chain) and
 only a fraction \(1.7\times10^{-4}\) comes from waiting-time asymmetry. In
 contrast, the 36-model deterministic rank-one scan has timing fractions
 ranging up to \(0.405\), and in additional random rank-one multi-block models
-the timing fraction exceeds \(0.5\) (indeed can approach \(1\)); thus timing
-can carry the dominant share of observed dissipation even when the embedded
-edge chain is nearly reversible. The Python API exposes this split through
+the timing fraction exceeds \(0.5\); thus timing can carry the dominant share
+of observed dissipation even when the embedded edge chain is nearly
+reversible. The Python API exposes this split through
 `observed_rate_decomposition` and the fields `edge_kl_rate`,
 `timing_kl_rate`, `timing_fraction`.
 
@@ -754,10 +767,10 @@ For every integer \(k\ge2\) there exists a family of hidden CTMCs with exactly
 
 1. all members of the family satisfy Hypothesis R and induce the *same*
    observed semi-Markov law, whose embedded block process is reversible and
-   has \(R_{\rm obs}=0\);
-2. the family contains a reversible lift with \(\sigma_{\rm hidden}=0\);
-3. the family contains lifts with \(\sigma_{\rm hidden}\) arbitrarily large
-   (in particular \(\kappa=0\) with \(\sigma_{\rm hidden}>0\)).
+   has \(R_{\mathrm{obs}}=0\);
+2. the family contains a reversible lift with \(\sigma_{\mathrm{hidden}}=0\);
+3. the family contains lifts with \(\sigma_{\mathrm{hidden}}\) arbitrarily large
+   (in particular \(\kappa=0\) with \(\sigma_{\mathrm{hidden}}>0\)).
 
 Thus no fixed number of observed blocks forces positive visible dissipation,
 and the sharpness/unboundedness phenomenon of Theorems A7–A9 is universal in
@@ -775,10 +788,10 @@ states, so by the transparent-block argument (Theorem A7) the waiting time in
 \(B\) is exponential with rate \(1\) independent of entry and of
 \((\alpha,\beta)\); the waiting time in \(A\) is exponential with rate \(1\).
 Hence the observed law is a two-block alternating renewal process and
-\(R_{\rm obs}=0\). For the symmetric split \(k_1=k_2=\tfrac12\) and
-\(\alpha=\beta=1\), detailed balance holds and \(\sigma_{\rm hidden}=0\).
+\(R_{\mathrm{obs}}=0\). For the symmetric split \(k_1=k_2=\tfrac12\) and
+\(\alpha=\beta=1\), detailed balance holds and \(\sigma_{\mathrm{hidden}}=0\).
 For the asymmetric split \((1/3,2/3)\), the internal current is nonzero and
-\(\sigma_{\rm hidden}\to\infty\) as \(\alpha\to\infty\) (the flux
+\(\sigma_{\mathrm{hidden}}\to\infty\) as \(\alpha\to\infty\) (the flux
 \(J_{01}=\pi_0/3\) stays bounded away from zero while
 \(J_{10}=\pi_1=O(1/\alpha)\to0\)). This proves the \(k=2\) case.
 
@@ -788,24 +801,30 @@ singleton blocks \(E_m=\{\ast_m\}\) to block \(A=\{0\}\) with rates
 \[
 0\to \ast_m:1,\qquad \ast_m\to0:1 .
 \]
-These new pairs satisfy detailed balance with respect to the existing
-block weight \(w_A=1\) and \(w_{E_m}=1\), so the hidden stationary
-distribution on the original four hidden states is unchanged, the internal
-current in \(D=\{2,3\}\) is unchanged, and the hidden entropy production
-gains only zero (reversible) pair contributions from the new edges. The
-observed block process is the previous reversible three-block process with
-extra reversible singleton branches, hence is a reversible CTMC on
-\(k\) blocks with \(R_{\rm obs}=0\). Taking the reversible choice on
-\((A,B,D)\) gives \(\sigma_{\rm hidden}=0\), while the choice with
-\(\alpha\to\infty\) gives \(\sigma_{\rm hidden}\to\infty\). ∎
+At stationarity every new state satisfies \(\pi_{\ast_m}=\pi_0\); the
+original balance equations for the four hidden states are preserved because
+each new reversible pair contributes equal incoming and outgoing flux at
+\(0\). Hence the hidden stationary vector on the original four states is
+simply rescaled by \(3/k\) (so that, with
+\(\pi_0=\pi_1=1/k\) and \(\pi_{\ast_m}=1/k\), the total mass is one), the
+internal current in \(D=\{2,3\}\) remains nonzero, and the new edges
+contribute zero entropy production. The hidden entropy production is
+therefore \((3/k)\) times that of the three-block model (up to the
+zero-contribution leaves), so it is positive for the non-reversible choice
+and diverges as \(\alpha\to\infty\). The observed block process is the
+previous reversible three-block process with extra reversible singleton
+branches (all block weights equal to \(1/k\)), hence is a reversible CTMC on
+\(k\) blocks with \(R_{\mathrm{obs}}=0\). Taking the reversible choice on
+\((A,B,D)\) gives \(\sigma_{\mathrm{hidden}}=0\), while the choice with
+\(\alpha\to\infty\) gives \(\sigma_{\mathrm{hidden}}\to\infty\). ∎
 
 The construction is checked for \(k=2,\dots,6\) in
 `test_complete_shielding_all_block_counts_two_to_six`, and the deterministic
 scan `examples/project_a_hidden_dissipation_scan.py` records 20 models for
 \(k=2,\dots,5\) with identical observed reduction (maximum observed-law
 difference \(1.1\times10^{-16}\)), reversible lifts with
-\(\sigma_{\rm hidden}\le8.2\times10^{-32}\), and non-reversible lifts with
-\(\sigma_{\rm hidden}\in[0.0385,2.6823]\) while \(R_{\rm obs}\le
+\(\sigma_{\mathrm{hidden}}\le8.2\times10^{-32}\), and non-reversible lifts with
+\(\sigma_{\mathrm{hidden}}\in[0.0385,2.6823]\) while \(R_{\mathrm{obs}}\le
 2.8\times10^{-32}\). The general
 transparent-block algebraic step—that a finite-dimensional sub-generator with
 constant row sum \(-s\) and state-independent exit vector \(r_0\mathbf 1\)
@@ -818,38 +837,41 @@ distribution \(v\) with \(\sum_i v_i=1\)—is formalised in Lean as
 Under the assumptions of Theorem A2, suppose the observed kernels are
 absolutely continuous and the forward/reverse supports are compatible.
 
-1. \(R_{\rm obs}=0\) iff \(\phi^R_{e,f}(t)=\phi_{e,f}(t)\) for Lebesgue-a.e.
+1. \(R_{\mathrm{obs}}=0\) iff \(\phi^R_{e,f}(t)=\phi_{e,f}(t)\) for Lebesgue-a.e.
    \(t>0\) and every compatible pair \(e,f\). Equivalently, the observed block
    process is time-reversal invariant.
-2. \(R_{\rm obs}=\sigma_{\rm hidden}\) iff \(\sigma_{\rm cond}=0\) iff the
+2. \(R_{\mathrm{obs}}=\sigma_{\mathrm{hidden}}\) iff \(\sigma_{\mathrm{cond}}=0\) iff the
    conditional hidden path law given the observed block path is
    time-reversal invariant (in the long-time rate sense of Theorem A4).
-3. Whenever \(\sigma_{\rm hidden}>0\),
+3. Whenever \(\sigma_{\mathrm{hidden}}>0\),
    \[
-   \kappa=0\iff R_{\rm obs}=0\iff\text{observed reversibility},
+   \kappa=0\iff R_{\mathrm{obs}}=0\iff\text{observed reversibility},
    \qquad
-   \kappa=1\iff \sigma_{\rm cond}=0.
+   \kappa=1\iff \sigma_{\mathrm{cond}}=0.
    \]
 4. Both endpoints are attainable for every \(k\ge2\): injective observation
    gives \(\kappa=1\), while Theorem A11 gives \(\kappa=0\) together with
-   \(\sigma_{\rm hidden}>0\) for every \(k\ge2\).
+   \(\sigma_{\mathrm{hidden}}>0\) for every \(k\ge2\).
 
 **Proof.** By Theorem A3,
 \[
-R_{\rm obs}
+R_{\mathrm{obs}}
  = \frac{1}{m}\sum_{e\in E}\rho_e\sum_{f\in E}
    \int_0^\infty \phi_{e,f}(t)\log
      \frac{\phi_{e,f}(t)}{\phi^R_{e,f}(t)}\,dt .
 \]
-Each summand is a nonnegative weighted KL divergence between the forward and
-reversed joint densities of the next edge and waiting time given \(e\); hence
-\(R_{\rm obs}=0\) iff every summand vanishes, which for absolutely continuous
-densities with compatible supports is equivalent to
-\(\phi^R_{e,f}=\phi_{e,f}\) a.e. (standard Gibbs equality case). Item 2 is
+For each fixed \(e\), the sum over \(f\) and integral over \(t\) is a
+nonnegative weighted KL divergence between the joint forward and reversed
+laws of the next edge and waiting time given \(e\) (Gibbs' inequality);
+summing over \(e\) with positive weights \(\rho_e\) gives \(R_{\mathrm{obs}}=0\)
+iff every such \(e\)-term vanishes. For absolutely continuous densities with
+compatible supports this is equivalent to
+\(\phi^R_{e,f}=\phi_{e,f}\) a.e. for every \(f\) (standard KL equality
+case). Item 2 is
 the equality case of the residual decomposition
-\(\sigma_{\rm hidden}=R_{\rm obs}+\sigma_{\rm cond}\) with
-\(\sigma_{\rm cond}\ge0\) established in Theorem A4; item 3 restates items 1–2
-in terms of \(\kappa=R_{\rm obs}/\sigma_{\rm hidden}\). Item 4 combines
+\(\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}}\) with
+\(\sigma_{\mathrm{cond}}\ge0\) established in Theorem A4; item 3 restates items 1–2
+in terms of \(\kappa=R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}\). Item 4 combines
 Theorem A8 (injective observation) with Theorem A11 (complete shielding).
 The Lean formalisation covers the forward zero-rate direction
 (`ProjectAReversible.lean`), the injective equality case
@@ -876,7 +898,7 @@ with all other off-diagonal rates zero and \(\alpha>0\), \(i=1,2\). Then:
    \(q\), independent of \(\alpha,\beta,v_1\); its observed entropy-production
    rate is
    \[
-   R_{\rm obs}=(p-q)\log\frac pq>0.
+   R_{\mathrm{obs}}=(p-q)\log\frac pq>0.
    \]
 2. The hidden stationary distribution is
    \[
@@ -891,15 +913,15 @@ with all other off-diagonal rates zero and \(\alpha>0\), \(i=1,2\). Then:
    one has \(\pi_{d_1}=v_1/4\), \(\pi_{d_2}=v_2/4\), the internal current
    between \(d_1,d_2\) vanishes, and
    \[
-   \sigma_{\rm hidden}(\alpha_*)=R_{\rm obs},\qquad \kappa(\alpha_*)=1.
+   \sigma_{\mathrm{hidden}}(\alpha_*)=R_{\mathrm{obs}},\qquad \kappa(\alpha_*)=1.
    \]
 4. As \(\alpha\to\infty\),
    \[
-   \sigma_{\rm hidden}(\alpha)
+   \sigma_{\mathrm{hidden}}(\alpha)
    =\frac{(p+q)v_1}{4}\log\alpha+O(1)\longrightarrow+\infty .
    \]
-5. The map \(\alpha\mapsto\sigma_{\rm hidden}(\alpha)\) is continuous on
-   \((0,\infty)\), and its image is exactly \([R_{\rm obs},\infty)\).
+5. The map \(\alpha\mapsto\sigma_{\mathrm{hidden}}(\alpha)\) is continuous on
+   \((0,\infty)\), and its image is exactly \([R_{\mathrm{obs}},\infty)\).
    Consequently, for the *same* irreversible observed semi-Markov law, the
    visibility functional attains every value
    \[
@@ -922,7 +944,7 @@ is the four-state CTMC with clockwise rate \(p\) and counter-clockwise rate
 \(q\), independent of \(\alpha,\beta,v\). Its uniform stationary distribution
 gives the observed activity and entropy production
 \[
-R_{\rm obs}
+R_{\mathrm{obs}}
  = 4\cdot\frac{(p-q)}{4}\log\frac pq
  =(p-q)\log\frac pq>0.
 \]
@@ -939,7 +961,7 @@ which gives the stated \(\pi_{d_1}\) and \(\pi_{d_2}\).
 At \(\alpha=\alpha_*=\beta v_2/v_1\) these become
 \(\pi_{d_1}=v_1/4,\ \pi_{d_2}=v_2/4\), and
 \(\alpha_*\pi_{d_1}=\beta\pi_{d_2}\), so the pair \((d_1,d_2)\) contributes
-zero to \(\sigma_{\rm hidden}\). The remaining non-zero hidden pair
+zero to \(\sigma_{\mathrm{hidden}}\). The remaining non-zero hidden pair
 contributions at \(\alpha_*\) are:
 - \(A\leftrightarrow B\) and \(B\leftrightarrow C\), each equal to
   \(\frac{p-q}{4}\log(p/q)\);
@@ -947,9 +969,9 @@ contributions at \(\alpha_*\) are:
   \(\frac{(p-q)v_i}{4}\log(p/q)\); summed over \(i=1,2\) this gives another
   \(\frac{p-q}{4}\log(p/q)\) for each of the two block adjacencies.
 
-Their sum is \((p-q)\log(p/q)=R_{\rm obs}\). By Theorem A4,
-\(\sigma_{\rm hidden}\ge R_{\rm obs}\) always; thus
-\(\sigma_{\rm hidden}(\alpha_*)=R_{\rm obs}\) is the sharp minimum.
+Their sum is \((p-q)\log(p/q)=R_{\mathrm{obs}}\). By Theorem A4,
+\(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}\) always; thus
+\(\sigma_{\mathrm{hidden}}(\alpha_*)=R_{\mathrm{obs}}\) is the sharp minimum.
 
 For large \(\alpha\), the explicit formula for \(\pi_{d_1}\) gives
 \(\pi_{d_1}=O(1/\alpha)\) and \(\pi_{d_2}\to1/4\). Consider the hidden pairs
@@ -961,26 +983,27 @@ while their reverse fluxes are \(\pi_{d_1}p=O(1/\alpha)\) and
 \(\pi_{d_1}q=O(1/\alpha)\), respectively. Hence these two nonnegative pair
 contributions alone yield
 \[
-\sigma_{\rm hidden}(\alpha)\ge
+\sigma_{\mathrm{hidden}}(\alpha)\ge
  \frac{(p+q)v_1}{8}\log\alpha-O(1)\to+\infty.
 \]
 All remaining pair contributions are \(O(1)\), while the two pairs above
 have exact leading terms \(\frac{qv_1}{4}\log\alpha\) and
 \(\frac{pv_1}{4}\log\alpha\); hence
-\(\sigma_{\rm hidden}(\alpha)=\frac{(p+q)v_1}{4}\log\alpha+O(1)\).
-Finally, \(\sigma_{\rm hidden}(\alpha)\) is a finite sum of continuous
+\(\sigma_{\mathrm{hidden}}(\alpha)=\frac{(p+q)v_1}{4}\log\alpha+O(1)\).
+Finally, \(\sigma_{\mathrm{hidden}}(\alpha)\) is a finite sum of continuous
 functions of \(\alpha>0\) (rational stationary weights times logarithms of
-positive flux ratios); since it equals \(R_{\rm obs}\) at \(\alpha_*\) and
+positive flux ratios); since it equals \(R_{\mathrm{obs}}\) at \(\alpha_*\) and
 tends to \(+\infty\), the intermediate value theorem gives every value in
-\([R_{\rm obs},\infty)\). Dividing by the fixed \(R_{\rm obs}>0\) yields
+\([R_{\mathrm{obs}},\infty)\). Dividing by the fixed \(R_{\mathrm{obs}}>0\) yields
 \((0,1]\) for \(\kappa\). ∎
 
 *Numerical check.* For \(p=2\), \(q=1\), \(v_1=0.7\), \(\beta=1\) one has
-\(R_{\rm obs}=\log 2\approx0.693147\) and \(\alpha_*=3/7\). The deterministic
+\(R_{\mathrm{obs}}=\log 2\approx0.693147\) and \(\alpha_*=3/7\). The deterministic
 scan records identical observed \(P\), flux weights and mean waiting time up
-to \(1.7\times10^{-16}\), \(\sigma_{\rm hidden}(\alpha_*)=\log 2\) to machine
-precision (\(\kappa=1\)), and \(\sigma_{\rm hidden}\) increasing to \(4.7466\)
-at \(\alpha=10^3\) where \(\kappa=0.1460\); the test
+to \(1.7\times10^{-16}\), \(\sigma_{\mathrm{hidden}}(\alpha_*)=\log 2\) to machine
+precision (\(\kappa=1\)), and \(\sigma_{\mathrm{hidden}}\) increasing for
+\(\alpha\ge\alpha_*\) up to \(4.7466\) at \(\alpha=10^3\), where
+\(\kappa=0.1460\); the test
 `test_full_visibility_spectrum_fixed_irreversible_observed_law` checks these
 identities and the explicit stationary distribution.
 
@@ -1023,17 +1046,17 @@ In the unidirectional limit \(\rho=0\) the stationary hidden distribution is
 \]
 The hidden forward activity is
 \[
-A_{\rm hidden}
+A_{\mathrm{hidden}}
  = c d g k\,\frac{3a+4b+3e}{\mathrm{bcDen}},
 \]
 while the observed block-jump activity is
 \[
-A_{\rm obs}
+A_{\mathrm{obs}}
  = 3 c d g k\,\frac{a+b+e}{\mathrm{bcDen}}.
 \]
 Their difference is the invisible internal flux
 \[
-A_{\rm hidden}-A_{\rm obs}
+A_{\mathrm{hidden}}-A_{\mathrm{obs}}
  = \pi_3^0 c
  = \frac{b d g k c}{\mathrm{bcDen}}.
 \]
@@ -1045,21 +1068,21 @@ summing to one; in the irreducible positive model it is unique). Then as
 \(\rho\to0^+\),
 \[
 \pi_\rho\to\pi^0,\qquad
-\frac{\sigma_{\rm hidden}(\pi_\rho,W_\rho)}{\log(1/\rho)}
-  \longrightarrow A_{\rm hidden},
+\frac{\sigma_{\mathrm{hidden}}(\pi_\rho,W_\rho)}{\log(1/\rho)}
+  \longrightarrow A_{\mathrm{hidden}},
 \]
 \[
-\frac{R_{\rm obs}(\pi_\rho,W_\rho)}{\log(1/\rho)}
-  \longrightarrow A_{\rm obs},
+\frac{R_{\mathrm{obs}}(\pi_\rho,W_\rho)}{\log(1/\rho)}
+  \longrightarrow A_{\mathrm{obs}},
 \qquad
-\frac{R_{\rm obs}(\pi_\rho,W_\rho)}
-     {\sigma_{\rm hidden}(\pi_\rho,W_\rho)}
+\frac{R_{\mathrm{obs}}(\pi_\rho,W_\rho)}
+     {\sigma_{\mathrm{hidden}}(\pi_\rho,W_\rho)}
  \longrightarrow \kappa
  = \frac{3(a+b+e)}{3a+4b+3e},
 \]
 and \(3/4\le\kappa\le1\). Moreover
 \[
-\frac{\sigma_{\rm hidden}-R_{\rm obs}}{\log(1/\rho)}
+\frac{\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}}{\log(1/\rho)}
  \longrightarrow \pi_3^0 c.
 \]
 
@@ -1068,13 +1091,13 @@ stationary linear system with Cramer/adjugate continuity at \(\rho=0\), where
 the limit matrix is invertible by the exact stationary balance. The entropy
 production decomposes exactly into forward activity times
 \(\log(1/\rho)\) plus the sum of forward flux times log-stationary ratios
-(the reverse flux is \(O(\rho)\)). For \(R_{\rm obs}\), the exact
+(the reverse flux is \(O(\rho)\)). For \(R_{\mathrm{obs}}\), the exact
 flux-form decomposition separates singleton-current contributions
 (\(A,B,C\) blocks, whose block kernels are exponential) from the D-block
 phase-type terms; the persistent D transition \(AD\to DB\) contributes
 \(\pi_1^0(a+b)\) in the limit, while the remaining terms are \(O(\rho)\) or
 bounded relative to \(\log(1/\rho)\). The total leading coefficient is
-\(A_{\rm obs}=A_{\rm hidden}-\pi_3^0 c\), yielding the quotient limit and the
+\(A_{\mathrm{obs}}=A_{\mathrm{hidden}}-\pi_3^0 c\), yielding the quotient limit and the
 bounds. All steps, including the matrix-exponential estimates for the
 \(2\times2\) block, are formalised in Lean (`VisibilityLimit.lean`,
 `ObservedLimit.lean`, `DBlockBounds.lean`, `ObservedAsymptotics.lean`). ∎
@@ -1084,12 +1107,12 @@ bounds. All steps, including the matrix-exponential estimates for the
 ## 5. Numerical validation and visibility scan
 
 The Python module `sttools.semimarkov` implements the general reduction and
-the exact quadrature of \(R_{\rm obs}\); the report function
+the exact quadrature of \(R_{\mathrm{obs}}\); the report function
 `observed_dissipation_report` returns `sigma_hidden`, `R_obs`, `residual` and
 `visibility_kappa` with data-processing diagnostics. Tests in
 `tests/test_semimarkov.py` cover identity observation, reversible chains,
 the canonical regression value
-\(R_{\rm obs}/\sigma_{\rm hidden}=0.9716000275452624\) at default parameters,
+\(R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}=0.9716000275452624\) at default parameters,
 and random rank-one multi-block models of sizes `[2,2]`, `[2,3]`, `[3,2]`,
 `[1,3,2]`.
 
@@ -1103,14 +1126,14 @@ rank-one renewal-lumpable models across block-size profiles `[1,2]`, `[2,1]`,
 |---|---:|
 | records | 36 |
 | two-block records | 20 |
-| two-block \(\max |R_{\rm obs}|\) | 0.0 |
+| two-block \(\max |R_{\mathrm{obs}}|\) | 0.0 |
 | all `data_processing_ok` | true |
 | all `residual_nonnegative` | true |
 | multi-block (`>=3` blocks) \(\kappa_{\min}\) | 0.001047 |
 | multi-block (`>=3` blocks) \(\kappa_{\max}\) | 0.968940 |
-| multi-block timing fraction \(R_{\rm time}/R_{\rm obs}\) min | \(7.94\times10^{-7}\) |
-| multi-block timing fraction \(R_{\rm time}/R_{\rm obs}\) max | 0.405387 |
-| all hierarchy \(R_{\rm edge}\le R_{\rm obs}\) | true |
+| multi-block timing fraction \(R_{\mathrm{time}}/R_{\mathrm{obs}}\) min | \(7.94\times10^{-7}\) |
+| multi-block timing fraction \(R_{\mathrm{time}}/R_{\mathrm{obs}}\) max | 0.405387 |
+| all hierarchy \(R_{\mathrm{edge}}\le R_{\mathrm{obs}}\) | true |
 
 Thus two-block shielding is exact numerically as proved in Theorem A6, while
 already three observed blocks permit very small visibility
@@ -1121,25 +1144,46 @@ The dedicated hidden-dissipation scan
 (`examples/project_a_hidden_dissipation_scan.py`,
 `results/project_a/hidden_dissipation_scan.json`) complements this picture:
 for \(k=2,\dots,5\), 20 models share the same observed reduction up to
-\(10^{-16}\), include reversible lifts with \(\sigma_{\rm hidden}\approx0\),
-and include non-reversible lifts with \(\sigma_{\rm hidden}\) up to
-\(2.68\) while \(R_{\rm obs}=0\), confirming Theorem A11 and the absence of a
+\(10^{-16}\), include reversible lifts with \(\sigma_{\mathrm{hidden}}\approx0\),
+and include non-reversible lifts with \(\sigma_{\mathrm{hidden}}\) up to
+\(2.68\) while \(R_{\mathrm{obs}}=0\), confirming Theorem A11 and the absence of a
 finite upper bound. Its fixed-irreversible-law block confirms Theorem A14:
 for \(p=2,q=1,v_1=0.7,\beta=1\) the observed rate is exactly \(\log
 2\approx0.693147\) across all \(\alpha\), the observed reduction agrees to
-\(1.7\times10^{-16}\), \(\sigma_{\rm hidden}(\alpha_*)=\log 2\) with
-\(\kappa=1\), and at \(\alpha=10^3\) one has \(\sigma_{\rm hidden}=4.7466\)
+\(1.7\times10^{-16}\), \(\sigma_{\mathrm{hidden}}(\alpha_*)=\log 2\) with
+\(\kappa=1\), and at \(\alpha=10^3\) one has \(\sigma_{\mathrm{hidden}}=4.7466\)
 and \(\kappa=0.1460\). The canonical default decomposition gives
-\(R_{\rm edge}=6.7651771778\), \(R_{\rm time}=0.0011519023\), whereas the
-36-model scan attains \(R_{\rm time}/R_{\rm obs}=0.405\) and additional
+\(R_{\mathrm{edge}}=6.7651771778\), \(R_{\mathrm{time}}=0.0011519023\), whereas the
+36-model scan attains \(R_{\mathrm{time}}/R_{\mathrm{obs}}=0.405\) and additional
 random models exceed \(0.5\).
+
+![](figures/project_a_visibility_scan.png)
+
+**Figure 1.** Deterministic rank-one visibility scan. (a) Two-block models
+(blue) have \(\kappa=0\), while multi-block models (red) span roughly
+\(10^{-3}\) to \(0.97\); the dashed line is the canonical lower bound
+\(3/4\). (b) The timing fraction \(R_{\mathrm{time}}/R_{\mathrm{obs}}\) for models with
+at least three blocks, showing purely topological as well as strongly
+timing-dominated observed irreversibility.
+
+![](figures/project_a_full_spectrum.png)
+
+**Figure 2.** Hidden-dissipation ranges at fixed observed laws. (a) For
+\(k=2,\dots,5\) the non-reversible lifts share the observed reduction with
+\(R_{\mathrm{obs}}=0\) (numerically at \(10^{-32}\)) while \(\sigma_{\mathrm{hidden}}\)
+grows with \(\alpha\); reversible lifts give \(\sigma_{\mathrm{hidden}}=0\).
+(b) The fixed irreversible four-block law of Theorem A14:
+\(\sigma_{\mathrm{hidden}}(\alpha)\) (left axis, blue) attains the sharp lower
+bound \(R_{\mathrm{obs}}=\log2\) (dashed) at \(\alpha_*=3/7\), while
+\(\kappa(\alpha)\in(0,1]\) (right axis, purple) covers the full interval.
 
 ---
 
 ## 6. Formal verification in Lean 4 + Mathlib
 
-The Lean development is in `lean_l2/LeanL2/`. All declarations listed below
-are checked by `lake build LeanL2.Axioms`; the axiom audit reports only
+The Lean development is in `lean_l2/LeanL2/`. All files and declarations
+listed below are compiled by `lake build LeanL2.Axioms` (which imports the
+library); the axiom audit reports only
 `[propext, Classical.choice, Quot.sound]` for all audited declarations, with
 no `sorry`/`admit` in the source.
 
@@ -1150,13 +1194,13 @@ no `sorry`/`admit` in the source.
 - `HMMPath.lean` — finite-horizon hidden and observed path KL
   (`pathWeight_klDiv_eq`, `observed_path_kl_le_sigma`).
 - `CTMC.lean`, `CTMCIntegral.lean` — time-reversed generator, uniformization,
-  \(\sigma_{\rm CTMC}=\lambda\sigma_{\rm DTMC}\), skeleton bound.
+  \(\sigma_{\mathrm{CTMC}}=\lambda\sigma_{\mathrm{DTMC}}\), skeleton bound.
 - `SemiMarkovHidden.lean`, `PhaseType.lean` — abstract semi-Markov rate,
   finite-path reversal, reversed kernel row-stochasticity.
 - `CanonicalPhase.lean`, `CanonicalSemiMarkov.lean` — canonical blind-cycle
   model, explicit D-block phase-type kernel, exact `canonicalRObs`.
 - `VisibilityLimit.lean`, `ObservedLimit.lean`, `DBlockBounds.lean`,
-  `ObservedAsymptotics.lean` — complete proof of Theorem 2 for the canonical
+  `ObservedAsymptotics.lean` — complete proof of Theorem B1 for the canonical
   model (`canonicalRObs_div_sigma_tendsto`).
 
 ### 6.2 Project A general core
@@ -1174,7 +1218,10 @@ no `sorry`/`admit` in the source.
 - `ProjectADissipation.lean` — finite-horizon conditional residual
   decomposition (`fiberKL`, `klDiv_eq_push_add_sum_fiberKL`,
   `observed_path_kl_residual_decomp`, `observed_path_residual_nonneg`,
-  `observed_path_kl_eq_hidden_minus_residual`) and sparse-support versions.
+  `observed_path_kl_eq_hidden_minus_residual`), sparse-support versions, and
+  the injective-observation equality case (`fiberKL_of_injective`,
+  `sum_fiberKL_eq_zero_of_injective`,
+  `observed_path_kl_eq_hidden_of_injective`).
 - `ProjectASkeleton.lean` — uniformized-skeleton residual decomposition
   (`observed_skeleton_kl_residual_decomp`, `observed_skeleton_residual_nonneg`)
   including sparse-support versions.
@@ -1185,11 +1232,7 @@ no `sorry`/`admit` in the source.
   (`edgeKLIntegral_two_eq_zero`, `semiMarkovRateObs_two_eq_zero`).
 - `ProjectAReversible.lean` — general reversible-law zero-rate theorem
   (`edgeKLIntegral_eq_zero_of_revKernel_eq`,
-  `semiMarkovRateObs_eq_zero_of_revKernel_eq`); injective-observation
-  equality case (`fiberKL_of_injective`,
-  `sum_fiberKL_eq_zero_of_injective`,
-  `observed_path_kl_eq_hidden_of_injective`) lives in
-  `ProjectADissipation.lean`.
+  `semiMarkovRateObs_eq_zero_of_revKernel_eq`).
 - `ProjectATiming.lean` — embedded jump-chain dissipation layer of
   Theorem A10 (`revTransition_row_sum`, `edgeChainKL_nonneg`,
   `edgeChainRate_nonneg`, `edgeChainKL_eq_zero_of_detailed_balance`,
@@ -1208,7 +1251,7 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 211 passing Python tests,
+At the time of writing `verify_all.py` reports 212 passing Python tests,
 successful Lean L1/L2/L3 build, 139 audited declarations with standard axioms
 only, and no `sorry`/`admit`.
 
@@ -1218,8 +1261,9 @@ only, and no `sorry`/`admit`.
 
 The framework separates three logically distinct layers:
 
-1. **Exact structural reduction** (Hypothesis R → finite semi-Markov edge
-   process). The condition is checkable and automatic for singleton source
+1. **Exact structural reduction** (Hypothesis R leading to a finite
+   semi-Markov edge process). The condition is checkable and automatic for
+   singleton source
    blocks; it excludes hidden-memory partitions with adjacent multi-state
    blocks whose entry distribution depends on the hidden state inside the
    source block. Extending the reduction to those models requires augmenting
@@ -1236,21 +1280,21 @@ The framework separates three logically distinct layers:
    and Lean-verified, as is the uniformized skeleton identity; passing to the
    continuous-time rate limit is a standard uniformization/renewal-reward
    argument written out in the paper. The embedded jump-chain part
-   \(R_{\rm edge}\) of the observed rate is also Lean-verified as a finite
+   \(R_{\mathrm{edge}}\) of the observed rate is also Lean-verified as a finite
    Markov-chain entropy production, while the density-level timing term
-   \(R_{\rm time}\) is proved in the paper and checked numerically.
+   \(R_{\mathrm{time}}\) is proved in the paper and checked numerically.
 
 The shielding, endpoint and spectrum results suggest several directions.
 First, on the class of observed laws admitting a reversible lift
-(equivalently, by Theorem A12, \(R_{\rm obs}=0\)), the
+(equivalently, by Theorem A12, \(R_{\mathrm{obs}}=0\)), the
 hidden-entropy-production range over all lifts is \([0,\infty]\) already for
 every \(k\ge2\); Theorem A14 establishes the other extreme for a fixed
-irreversible observed law, with full range \([R_{\rm obs},\infty)\) and
+irreversible observed law, with full range \([R_{\mathrm{obs}},\infty)\) and
 visibility spectrum \((0,1]\). It remains an open inverse problem to classify
-the range of \(\sigma_{\rm hidden}\) over all lifts for an arbitrary observed
-semi-Markov law with \(R_{\rm obs}>0\), and to relate the width of this
-interval to the observed timing asymmetry \(R_{\rm time}\). Second, the exact
-split \(R_{\rm obs}=R_{\rm edge}+R_{\rm time}\) invites a classification of
+the range of \(\sigma_{\mathrm{hidden}}\) over all lifts for an arbitrary observed
+semi-Markov law with \(R_{\mathrm{obs}}>0\), and to relate the width of this
+interval to the observed timing asymmetry \(R_{\mathrm{time}}\). Second, the exact
+split \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\) invites a classification of
 purely timing-driven observed irreversibility and sharp thermodynamic
 uncertainty relations using observed waiting-time statistics. Third, while
 complete shielding is universal in block count, the canonical blind-cycle
@@ -1285,15 +1329,15 @@ inequality; the sparse-support version holds under
 \mathrm{bcDen}=cdg(a+b+e)+cdgk+cdek+bdgk+cgk(a+b),
 \]
 \[
-A_{\rm hidden}=\frac{cdgk(3a+4b+3e)}{\mathrm{bcDen}},\qquad
-A_{\rm obs}=\frac{3cdgk(a+b+e)}{\mathrm{bcDen}},
+A_{\mathrm{hidden}}=\frac{cdgk(3a+4b+3e)}{\mathrm{bcDen}},\qquad
+A_{\mathrm{obs}}=\frac{3cdgk(a+b+e)}{\mathrm{bcDen}},
 \]
 \[
-\kappa=\frac{A_{\rm obs}}{A_{\rm hidden}}
+\kappa=\frac{A_{\mathrm{obs}}}{A_{\mathrm{hidden}}}
  =\frac{3(a+b+e)}{3a+4b+3e},\qquad
-A_{\rm hidden}-A_{\rm obs}=\pi_3^0 c.
+A_{\mathrm{hidden}}-A_{\mathrm{obs}}=\pi_3^0 c.
 \]
-At the default parameter set, \(R_{\rm obs}/\sigma_{\rm hidden}=
+At the default parameter set, \(R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}=
 0.9716000275452624\) exactly as a Markov-renewal quadrature value, while the
 unidirectional limit is \(\kappa=0.9677481777720441\).
 

@@ -1,69 +1,57 @@
-# Материалы статьи (draft v0.1)
+# Project A — статья о наблюдаемой semi-Markov диссипации
 
-Статус: **рабочие материалы**, не официальная подача. Цель — довести узкий
-результат до полностью доказанной теоремы и понятного текста.
+Полноценная рукопись Project A (`manuscript draft v1.3`) в нескольких форматах.
 
-## Файлы
+## Основные файлы статьи
 
-| файл | назначение |
+| Файл | Описание |
 |---|---|
-| `blind_cycle.md` | полный текст статьи на русском (Markdown, рендерится на GitHub): аннотация, введение, модель, Теорема 1, Теорема 2, механизм, численные результаты, ограничения, приложения с доказательствами, литература |
-| `blind_cycle.tex` | та же статья в LaTeX (стандартные пакеты `amsmath,amssymb,amsthm,graphicx,booktabs,geometry,hyperref`; компилировать `pdflatex`/`xelatex`) |
-| `one_pager.md` | краткая выжимка: главные формулы, теоремы, числа, что доказано/не доказано |
-| `figures/phase_diagram.png` | фазовая диаграмма (копия `results/analytical_blind_model/phase_diagram.png`) |
+| `project_a.md` | исходный Markdown-текст статьи (LaTeX-математика, таблицы, рисунки) |
+| `project_a.tex` | standalone LaTeX-версия (ASCII-safe, `pdflatex`/`xelatex`-совместимая структура) |
+| `project_a.pdf` | PDF-версия (22 страницы, A4, OMML-формулы через Word) |
+| `project_a.docx` | Word-версия с нативными формулами OMML и встроенными рисунками |
+| `project_a.html` | автономная HTML-версия (MathML, встроенные CSS и PNG) |
+| `project_a.css` | CSS для HTML-версии |
+| `figures/project_a_visibility_scan.png` | Рисунок 1: скан видимости и timing-вклад |
+| `figures/project_a_full_spectrum.png` | Рисунок 2: спектры скрытой диссипации A11 и A14 |
 
-## Что уже готово
+## Содержание статьи
 
-- **Теорема 1** (точная semi-Markov формула `R_obs`): полное доказательство в
-  Приложении A; проверки в `sttools/semimarkov.py` и `tests/test_semimarkov.py`.
-- **Теорема 2** (`R_obs/sigma -> kappa = 3(a+b+e)/(3a+4b+3e)` при `rho -> 0`,
-  `a > 0`): доказательство + таблица персистентных переходов в Приложении B;
-  вырожденный случай `a=0` — Предложение 2.1.
-- **Лемма 3.1** (`sigma = ln(1/rho) F_net`), замкнутые формулы `pi^0`,
-  `A_hidden`, `A_obs`, `kappa`.
-- **Точные значения героев:** `97.572%` и `99.882% sigma` (semi-Markov,
-  детерминированно).
-- **Lean L1 сертификат:** `lean/BlindCertificate.lean` (рациональная алгебра,
-  `pi`, активности, `kappa`, уравнение Пуассона, TUR-граница,
-  `1000 bound < 9 netFlux`).
-- **Lean L2 (Mathlib):** `lean_l2/` — Gibbs, детерминированное DPI,
-  `observed_path_kl_le_sigma` (`KL_obs <= N * sigmaDTMC` для любого горизонта
-  `N`), общая вещественнозначная алгебра `kappa in [3/4,1]`; без `sorry`,
-  только стандартные аксиомы.
-- **Численные свипы и фазовая диаграмма:** `results/analytical_blind_model/`.
+- Abstract, Introduction, Contributions.
+- Setup: скрытая CTMC, блочное наблюдение, Hypothesis R, каноническая blind-cycle модель.
+- **Theorem A1** — точная semi-Markov редукция.
+- **Theorem A2** — нормализация и стационарность ядер (резольвентная форма).
+- **Theorem A3** — точная observed KL rate и flux-формула.
+- **Theorem A4** — residual decomposition и data processing \(0\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
+- **Theorems A5–A7, Proposition A8** — видимость, two-block shielding, three-block complete hiding, обратимые законы и injective equality case.
+- **Theorem A9, Proposition A13** — одно наблюдаемое ядро: \(\sigma_{\mathrm{hidden}}\in[0,\infty]\), точная логарифмическая асимптотика.
+- **Theorem A10** — иерархия \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\).
+- **Theorem A11** — полное сокрытие при любом числе блоков \(k\ge2\).
+- **Theorem A12** — точные характеризации концов \(\kappa=0,1\).
+- **Theorem A14** — полный спектр видимости \((0,1]\) при фиксированном необратимом наблюдаемом законе.
+- Canonical blind-cycle (Theorem B1), численные сканы, Lean-верификация, обсуждение, приложения, references.
 
-## Что пока не сделано / открытые места
-
-1. **LaTeX не компилировался в этом окружении** (нет TeX). Синтаксис проверен
-   на баланс скобок/формул; перед подачей/печатью прогнать `pdflatex` или
-   `xelatex` и поправить переносы/ссылки.
-2. **Связь всех героев кампании с канонической моделью** — не доказана;
-   планируется прогнать semi-Markov формулу по всем валидным сетям 0.9.0.
-3. **Шумные каналы наблюдения** не включены.
-4. **Lean L3 начат и частично закрыт.** Формализованы непрерывновременное
-   второе начало, униформизация, экспоненциальные интегралы, точная
-   semi-Markov формула для полностью наблюдаемой CTMC и явный фазовый kernel
-   скрытого блока `D={3,4}` (`exp(t Q_D)`, `v exp(t Q_D) r`,
-   неотрицательность, интегрируемость, нормировка). Общая скрытая формула
-   `R_obs` как интеграл по фазовым ядрам и предел `rho -> 0` пока не
-   формализованы; интервальные оценки `R_obs` — открытый пункт.
-5. **Slow-trap scaling** (`B_link ~ g + g^2 W_active/e`) — расчёт в приближении
-   возобновления + точная численная проверка; в статье явно помечен как
-   механизм, а не часть доказательства Теоремы 2.
-6. **Предрегистрированная валидация** семейства и окончательная
-   библиография/оформление — перед внешней подачей.
-
-## Воспроизведение чисел
+## Пересборка
 
 ```powershell
 cd D:\Prog\Science
-python scripts/analytical_blind_model.py --out results\analytical_blind_model
-python scripts/generate_lean_certificate.py
-$env:ELAN_HOME = (Resolve-Path .tools\elan\home).Path
-.\.tools\elan\home\bin\lean.exe lean\BlindCertificate.lean
-python -m pytest -q
+python paper\make_project_a_figures.py
+python paper\build_article.py
+python paper\validate_article.py
 ```
 
-Все числа в таблицах статьи берутся из
-`results/analytical_blind_model/summary.json`; точные semi-Markov значения —
-из `BlindCycleModel.observed_kl_rate()` / `observed_kl_rate_semimarkov`.
+`build_article.py` использует Pandoc (через `pypandoc-binary`) для MD → HTML/LaTeX/DOCX и Word COM для DOCX → PDF. Для сборки PDF нужен установленный Microsoft Word; HTML, LaTeX и DOCX собираются без него.
+
+## Проверка
+
+```powershell
+cd D:\Prog\Science
+python scripts\verify_all.py
+```
+
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 139 деклараций, только стандартные аксиомы).
+
+## Другие материалы в `paper/`
+
+- `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md` — более ранние материалы по канонической blind-cycle модели (L3).
+- `figures/phase_diagram.png` — фазовая диаграмма канонической модели.

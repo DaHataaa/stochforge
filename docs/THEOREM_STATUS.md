@@ -368,3 +368,8 @@ Proposition A13: в трёхблочном семействе A9 `sigma_hidden(a
 ## Project A A14 (v1.31.0): полный спектр видимости при фиксированном необратимом законе
 
 Theorem A14: явное четырёхблочное семейство с прозрачным блоком D и фиксированным наблюдаемым законом (цикл с часовой скоростью p и против часовой q), `R_obs=(p-q) log(p/q) > 0`. Скрытое стационарное распределение выписано явно; при `alpha*=beta*v2/v1` достигается `sigma_hidden=R_obs`, `kappa=1`; при `alpha -> infinity` `sigma_hidden=((p+q)v1/4) log alpha + O(1) -> infinity`. По непрерывности образ `sigma_hidden` равен `[R_obs, infinity)`, а спектр видимости `kappa` равен `(0,1]`. Python-тест `test_full_visibility_spectrum_fixed_irreversible_observed_law`; обновлён артефакт `results/project_a/hidden_dissipation_scan.json`.
+
+
+## Project A manuscript v1.3 (v1.32.0): полная вычитка и форматы статьи
+
+Проведена полная перепроверка доказательств и численных значений: исправлены индекс в A2, формулировка A6, значение тока `j_{2->3}=1/72` в A7, формула `R_edge` и условие обратимости в A10, масштабирование стационарного вектора при добавлении листьев в A11, группировка KL в A12. Статья собрана в форматах `paper/project_a.md`, `.tex`, `.html`, `.docx`, `.pdf` (Pandoc + Word), добавлены рисунки и тест `tests/test_project_a_article.py`; полный `verify_all.py` пройден (`212 passed`, 139 аудированных Lean-деклараций).

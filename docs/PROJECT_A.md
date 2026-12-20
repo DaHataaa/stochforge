@@ -205,3 +205,8 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   realize sigma_hidden in [R_obs,+infinity), kappa in (0,1]. Sharp minimum at
   alpha*=beta*v2/v1 with sigma=R_obs; sigma=(p+q)v1/4 log alpha+O(1). Added Python
   test and full-spectrum records in hidden_dissipation_scan.json.
+- Manuscript v1.3 / v1.32.0: full proof audit corrections (A2 row-sum index,
+  A6 proof wording, A7 current 1/72, A10 edge-chain kernel formula and
+  reversibility condition, A11 leaf-rescaling argument, A12 KL grouping); two
+  deterministic figures; article built in MD/LaTeX/HTML/DOCX/PDF via Pandoc +
+  Word (`paper/build_article.py`); article artefact test added.
