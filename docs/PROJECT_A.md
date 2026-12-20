@@ -144,3 +144,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - M2b (v1.13.0): general block-observation data in `ObservedReduction.lean` (`obsBlockSubGenerator`, `obsEntryFlux`, `obsEntryVec`, `obsExitVec`, `obsEdgeKernel`) with nonnegativity lemmas and `obsEdgeKernel_nonneg_of_shift`; Lean audit updated.
 - M3 (v1.14.0): `observed_dissipation_report` and random rank-one multi-block tests; paper draft `paper/project_a.md` with Theorems A1–A5 and proof sketches.
 - M4a (v1.15.0): `ProjectACanonical.lean` proves `canonical_residual_activity` and `canonical_residual_div_log_tendsto : (sigma - R_obs)/log(1/rho) -> pi_3^0 c`; paper A4 proof expanded with finite-horizon chain rule and residual asymptotics; Python test for residual scaling.
+- A5/A6 (v1.16.0): two-block shielding proposition (for any renewal-lumpable
+  two-block observation R_obs = 0 even with sigma_hidden > 0, hence kappa = 0);
+  Python test for sizes [1,2], [2,1], [2,2], [1,3]; paper updated.

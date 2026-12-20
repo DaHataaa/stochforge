@@ -150,6 +150,22 @@ Whenever `sigma_hidden > 0`, define `kappa = R_obs / sigma_hidden`. Then
 Lean-verified theorem gives `kappa = 3(a+b+e)/(3a+4b+3e) in [3/4,1]` in the
 limit `rho -> 0`.
 
+### Proposition A6 (Two-block shielding)
+If the observation has exactly two blocks `A,B`, then every renewal-lumpable
+hidden CTMC has `R_obs = 0`, even when `sigma_hidden > 0`. Consequently
+`kappa = 0` and the whole hidden dissipation is invisible to observed-path
+time reversal.
+
+*Proof sketch.* With two blocks, the observed process alternates
+`A,B,A,B,...`; each block has a fixed entry distribution and fixed waiting-time
+distribution (by renewality), and successive waiting times are independent.
+The stationary alternating renewal process is invariant under time reversal
+(reversing a sequence of i.i.d. pairs leaves its law unchanged). Algebraically,
+the edge set is `{AB, BA}`, the embedded chain is deterministic alternation,
+and hidden flux balance gives `J_{AB} = J_{BA}`; the reversed kernel on each
+edge is the same kernel scaled by `J_rev/J`, so the flux formula / KL rate
+vanishes identically.
+
 ## 3. Examples and numerical validation
 
 The Python module `sttools.semimarkov` implements the general reduction
@@ -163,6 +179,8 @@ The Python module `sttools.semimarkov` implements the general reduction
 * rank-one multi-state adjacent blocks (blocks of sizes `[2,2]`, `[2,3]`,
   `[3,2]`, `[1,3,2]`): flux weights match the embedded stationary chain,
   `0 <= R_obs <= sigma_hidden`, residual nonnegative;
+* two-block models `[1,2]`, `[2,1]`, `[2,2]` exhibit `R_obs approx 0` and
+  `residual approx sigma_hidden > 0` (Proposition A6);
 * non-renewal partitions raise `SemiMarkovError`.
 
 ## 4. Formalisation status

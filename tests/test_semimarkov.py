@@ -233,6 +233,21 @@ def test_canonical_residual_asymptotic_matches_invisible_internal_flux():
         assert abs(scaled - target) < 0.01
 
 
+def test_two_block_shielding_has_positive_hidden_and_zero_observed_rate():
+    rng = np.random.default_rng(20261223)
+    for sizes in ([1, 2], [2, 1], [2, 2], [1, 3]):
+        mapping = np.concatenate([np.full(s, b) for b, s in enumerate(sizes)])
+        for _ in range(3):
+            W = _random_rank_one_block_generator(rng, sizes)
+            report = observed_dissipation_report(W, mapping)
+            assert report["sigma_hidden"] > 0.0
+            assert report["rate"] == pytest.approx(0.0, abs=1e-9)
+            assert report["residual"] == pytest.approx(report["sigma_hidden"], rel=1e-9)
+            assert report["data_processing_ok"] and report["residual_nonnegative"]
+            if report["visibility_kappa"] is not None:
+                assert report["visibility_kappa"] == pytest.approx(0.0, abs=1e-9)
+
+
 def test_dissipation_report_canonical_and_equality_cases():
     model = BlindCycleModel()
     report = observed_dissipation_report(model.generator(), model.mapping)

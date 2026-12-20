@@ -288,3 +288,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A M4a (v1.15.0): остаточная диссипация канонической модели
 
 `ProjectACanonical.lean`: `canonical_residual_activity` и `canonical_residual_div_log_tendsto : (sigmaCTMC - canonicalRObs)/log(1/rho) -> pi_3^0 c`. В статье `paper/project_a.md` развёрнуто доказательство A4 (finite-horizon chain rule, data processing, residual). Добавлен численный тест масштабирования residual.
+
+
+## Project A A5/A6 (v1.16.0): two-block shielding
+
+В `paper/project_a.md` добавлено Proposition A6: при двух наблюдаемых блоках наблюдаемый процесс является стационарным чередующимся renewal-процессом и обратим, поэтому `R_obs = 0`, даже если `sigma_hidden > 0`; видимость `kappa = 0`. Добавлен Python-тест для размеров блоков [1,2],[2,1],[2,2],[1,3].
