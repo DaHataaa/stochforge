@@ -8,6 +8,7 @@ public import LeanL2.PhaseType
 public import LeanL2.CanonicalPhase
 public import LeanL2.SemiMarkovHidden
 public import LeanL2.CanonicalSemiMarkov
+public import LeanL2.ObservedAsymptotics
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -87,3 +88,16 @@ set_option linter.style.header false
 #print axioms BlindL3.canonicalPsi_revKernel_row_integral
 #print axioms BlindL3.canonicalEdgeWeight_sum_one
 #print axioms BlindL3.canonicalRObs
+
+#print axioms BlindL3.canonicalStationary_tendsto_pi0
+#print axioms BlindL3.sigmaCTMC_canonical_asymptotic
+#print axioms BlindL3.canonicalSAd_eq_SA
+#print axioms BlindL3.canonicalSBd_eq_SB
+#print axioms BlindL3.canonicalSCd_eq_SC
+#print axioms BlindL3.canonicalRObs_eq_split
+#print axioms BlindL3.tendsto_canonicalSA_div_log
+#print axioms BlindL3.tendsto_canonicalSB_div_log
+#print axioms BlindL3.tendsto_canonicalSC_div_log
+#print axioms BlindL3.tendsto_canonicalTDd_div_log
+#print axioms BlindL3.canonicalRObs_div_log_tendsto
+#print axioms BlindL3.canonicalRObs_div_sigma_tendsto

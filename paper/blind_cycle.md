@@ -1133,3 +1133,8 @@ $env:ELAN_HOME = (Resolve-Path .tools\elan\home).Path
 8. J. L. Lebowitz and H. Spohn, *A Gallavotti–Cohen-type symmetry in the large
    deviation functional for stochastic dynamics*, J. Stat. Phys. **95**,
    333–365 (1999).
+
+
+## Lean formalisation status (v1.10.0)
+
+Theorem 2 is fully formalised in Lean 4 + Mathlib in `lean_l2/LeanL2/VisibilityLimit.lean` and `lean_l2/LeanL2/ObservedAsymptotics.lean`: `canonicalRObs_div_sigma_tendsto` proves `R_obs / sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` under the stated positivity/stationarity assumptions, with no `sorry`/`admit`.

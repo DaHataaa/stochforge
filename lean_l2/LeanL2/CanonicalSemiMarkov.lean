@@ -577,6 +577,106 @@ lemma canonicalCoeffMinus_exitD_of_sum {a b c d rho : ℝ}
   intro i _
   ring
 
+lemma integrableOn_time_mul_exp_mul_const (lam c : ℝ) (hl : lam < 0) :
+    IntegrableOn (fun t : ℝ => t * (Real.exp (lam * t) * c)) (Set.Ioi 0) := by
+  have hq : 0 < -lam := by linarith
+  have h : IntegrableOn (fun t : ℝ => t * Real.exp (-(-lam) * t)) (Set.Ioi 0) := by
+    simpa using integrableOn_time_mul_exp (-lam) hq
+  have hc : IntegrableOn (fun t : ℝ => (t * Real.exp (-(-lam) * t)) * c) (Set.Ioi 0) :=
+    MeasureTheory.Integrable.mul_const h c
+  refine hc.congr_fun ?_ measurableSet_Ioi
+  intro t ht
+  dsimp only
+  ring
+
+lemma integral_time_mul_exp_mul_const (lam c : ℝ) (hl : lam < 0) :
+    (∫ t in Set.Ioi (0 : ℝ), t * (Real.exp (lam * t) * c))
+      = c * (1 / (-lam)) ^ 2 := by
+  have hq : 0 < -lam := by linarith
+  have h : (∫ t in Set.Ioi (0 : ℝ), t * Real.exp (-(-lam) * t)) = (1 / (-lam)) ^ 2 := by
+    simpa using integral_time_mul_exp (-lam) hq
+  calc
+    (∫ t in Set.Ioi (0 : ℝ), t * (Real.exp (lam * t) * c))
+        = ∫ t in Set.Ioi (0 : ℝ), (t * Real.exp (-(-lam) * t)) * c := by
+          apply MeasureTheory.setIntegral_congr_fun measurableSet_Ioi
+          intro t ht
+          ring
+    _ = (∫ t in Set.Ioi (0 : ℝ), t * Real.exp (-(-lam) * t)) * c := by
+          rw [MeasureTheory.integral_mul_const]
+    _ = c * (1 / (-lam)) ^ 2 := by rw [h]; ring
+
+lemma integral_time_mul_phaseKernel2 {lam1 lam2 w1 w2 : ℝ}
+    (h1 : lam1 < 0) (h2 : lam2 < 0) :
+    (∫ t in Set.Ioi (0 : ℝ), t * phaseKernel2 lam1 lam2 w1 w2 t)
+      = w1 * (1 / (-lam1)) ^ 2 + w2 * (1 / (-lam2)) ^ 2 := by
+  unfold phaseKernel2
+  have hp1 : (fun t : ℝ => t * (w1 * Real.exp (lam1 * t)))
+      = (fun t : ℝ => t * (Real.exp (lam1 * t) * w1)) := by
+    funext t; ring
+  have hp2 : (fun t : ℝ => t * (w2 * Real.exp (lam2 * t)))
+      = (fun t : ℝ => t * (Real.exp (lam2 * t) * w2)) := by
+    funext t; ring
+  have hfun : (fun t : ℝ => t * (w1 * Real.exp (lam1 * t) + w2 * Real.exp (lam2 * t)))
+      = (fun t : ℝ => t * (Real.exp (lam1 * t) * w1) + t * (Real.exp (lam2 * t) * w2)) := by
+    funext t; ring
+  rw [show (∫ t in Set.Ioi (0 : ℝ), t * (w1 * Real.exp (lam1 * t) + w2 * Real.exp (lam2 * t)))
+      = ∫ t in Set.Ioi (0 : ℝ), (t * (Real.exp (lam1 * t) * w1) + t * (Real.exp (lam2 * t) * w2)) from by
+        rw [hfun]]
+  rw [MeasureTheory.integral_add (integrableOn_time_mul_exp_mul_const lam1 w1 h1)
+    (integrableOn_time_mul_exp_mul_const lam2 w2 h2)]
+  rw [integral_time_mul_exp_mul_const lam1 w1 h1, integral_time_mul_exp_mul_const lam2 w2 h2]
+
+/-- First time moment of the total D-block exit kernel:
+`∫_0^∞ t * (v exp(t Q_D) exit_D) dt = v S 1`, where
+`S = ∫_0^∞ exp(t Q_D) dt = (-1/λ+) P+ + (-1/λ-) P-`. -/
+lemma integral_time_mul_canonicalPhaseKernel_exitD {a b c d rho : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hrho : 0 < rho)
+    (v : Fin 2 → ℝ) :
+    (∫ t in Set.Ioi (0 : ℝ),
+        t * canonicalPhaseKernel a b c d rho v (canonicalExitD a b d rho) t)
+      = ∑ i : Fin 2, v i * (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j) := by
+  have hlamP : canonicalLamPlus a b c d rho < 0 := canonicalLamPlus_neg ha hb hc hd hrho
+  have hlamM : canonicalLamMinus a b c d rho < 0 := canonicalLamMinus_neg ha hb hc hd hrho
+  have hfun : (fun t : ℝ =>
+        t * canonicalPhaseKernel a b c d rho v (canonicalExitD a b d rho) t)
+      = (fun t : ℝ => t * phaseKernel2 (canonicalLamPlus a b c d rho)
+          (canonicalLamMinus a b c d rho)
+          (canonicalCoeffPlus a b c d rho v (canonicalExitD a b d rho))
+          (canonicalCoeffMinus a b c d rho v (canonicalExitD a b d rho)) t) := rfl
+  rw [hfun, integral_time_mul_phaseKernel2 hlamP hlamM]
+  rw [canonicalCoeffPlus_exitD_of_sum ha hb hc hd hrho v,
+    canonicalCoeffMinus_exitD_of_sum ha hb hc hd hrho v]
+  have hlamP0 : canonicalLamPlus a b c d rho ≠ 0 := hlamP.ne
+  have hlamM0 : canonicalLamMinus a b c d rho ≠ 0 := hlamM.ne
+  -- identify coefficients `(-λ) * (1/(-λ))^2 = -1/λ`
+  have hcoefP : (-canonicalLamPlus a b c d rho) * (1 / (-canonicalLamPlus a b c d rho)) ^ 2
+      = -1 / canonicalLamPlus a b c d rho := by
+    field_simp [hlamP0]
+  have hcoefM : (-canonicalLamMinus a b c d rho) * (1 / (-canonicalLamMinus a b c d rho)) ^ 2
+      = -1 / canonicalLamMinus a b c d rho := by
+    field_simp [hlamM0]
+  -- rewrite the sums as row sums of `S`
+  have hS : (-1 / canonicalLamPlus a b c d rho) *
+        (∑ i : Fin 2, v i * (∑ j : Fin 2, canonicalPPlus a b c d rho i j))
+      + (-1 / canonicalLamMinus a b c d rho) *
+        (∑ i : Fin 2, v i * (∑ j : Fin 2, canonicalPMinus a b c d rho i j))
+      = ∑ i : Fin 2, v i * (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j) := by
+    unfold canonicalIntegralMatrix
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum,
+      canonicalPPlusMat, canonicalPMinusMat, Matrix.of_apply]
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  -- combine
+  rw [← hS]
+  linear_combination
+    (∑ i : Fin 2, v i * (∑ j : Fin 2, canonicalPPlus a b c d rho i j)) * hcoefP
+      + (∑ i : Fin 2, v i * (∑ j : Fin 2, canonicalPMinus a b c d rho i j)) * hcoefM
+
 /-- Integral of the total D-block exit kernel for an arbitrary entry vector
 `v`: it equals `v 0 + v 1` (the total mass of `v`). -/
 lemma integral_canonicalPhaseKernel_exitD {a b c d rho : ℝ}
@@ -1179,5 +1279,295 @@ model in semi-Markov form (Markov-renewal formula of Theorem 1). -/
 noncomputable def canonicalRObs (π : Fin 5 → ℝ) (k a b c d e g rho : ℝ) : ℝ :=
   semiMarkovRateObs (canonicalEdgeWeight π k a b c d e g rho) Edge.rev
     (canonicalPsi k a b c d e g rho)
+
+/-! ### Mean waiting times and flux-weight form of `canonicalRObs` -/
+
+lemma integral_time_mul_exp_neg_mul (q : ℝ) (hq : 0 < q) :
+    (∫ t in Set.Ioi (0 : ℝ), t * (q * Real.exp (-q * t))) = 1 / q := by
+  have h := integral_time_mul_exp q hq
+  calc
+    (∫ t in Set.Ioi (0 : ℝ), t * (q * Real.exp (-q * t)))
+        = ∫ t in Set.Ioi (0 : ℝ), (t * Real.exp (-q * t)) * q := by
+          apply MeasureTheory.setIntegral_congr_fun measurableSet_Ioi
+          intro t ht
+          ring
+    _ = (∫ t in Set.Ioi (0 : ℝ), t * Real.exp (-q * t)) * q := by
+          rw [MeasureTheory.integral_mul_const]
+    _ = (1 / q) ^ 2 * q := by rw [h]
+    _ = 1 / q := by field_simp
+
+lemma sum_canonicalPsi_currA {k a b c d e g rho : ℝ} (u : Edge)
+    (hu : Edge.curr u = Block.A) (t : ℝ) :
+    ∑ f : Edge, canonicalPsi k a b c d e g rho u f t
+      = (rho * k + a + b + e) * Real.exp (-(rho * k + a + b + e) * t) := by
+  fin_cases u <;> simp_all [Edge.curr]
+  all_goals
+    rw [sum_edge_univ]
+    simp (config := {decide := true}) only [canonicalPsi, Edge.curr, Edge.prev, canonicalPhi,
+      expRateKernel, reduceCtorEq, ite_true, ite_false]
+    simp only [add_zero]
+    ring
+
+lemma sum_canonicalPsi_currB {k a b c d e g rho : ℝ} (u : Edge)
+    (hu : Edge.curr u = Block.B) (t : ℝ) :
+    ∑ f : Edge, canonicalPsi k a b c d e g rho u f t
+      = (k + rho * d + rho * g) * Real.exp (-(k + rho * d + rho * g) * t) := by
+  fin_cases u <;> simp_all [Edge.curr]
+  all_goals
+    rw [sum_edge_univ]
+    simp (config := {decide := true}) only [canonicalPsi, Edge.curr, Edge.prev, canonicalPhi,
+      expRateKernel, reduceCtorEq, ite_true, ite_false]
+    simp only [add_zero]
+    ring
+
+lemma sum_canonicalPsi_currC {k a b c d e g rho : ℝ} (u : Edge)
+    (hu : Edge.curr u = Block.C) (t : ℝ) :
+    ∑ f : Edge, canonicalPsi k a b c d e g rho u f t
+      = (g + rho * e) * Real.exp (-(g + rho * e) * t) := by
+  fin_cases u <;> simp_all [Edge.curr]
+  all_goals
+    rw [sum_edge_univ]
+    simp (config := {decide := true}) only [canonicalPsi, Edge.curr, Edge.prev, canonicalPhi,
+      expRateKernel, reduceCtorEq, ite_true, ite_false]
+    simp only [add_zero]
+    ring
+
+lemma edgeMean_canonicalPsi_currA {k a b c d e g rho : ℝ}
+    (hk : 0 < k) (ha : 0 < a) (hb : 0 < b) (he : 0 < e) (hrho : 0 < rho) (u : Edge)
+    (hu : Edge.curr u = Block.A) :
+    edgeMean (canonicalPsi k a b c d e g rho) u = 1 / (rho * k + a + b + e) := by
+  have hq : 0 < rho * k + a + b + e := by positivity
+  unfold edgeMean
+  simp_rw [sum_canonicalPsi_currA u hu]
+  exact integral_time_mul_exp_neg_mul _ hq
+
+lemma edgeMean_canonicalPsi_currB {k a b c d e g rho : ℝ}
+    (hk : 0 < k) (hd : 0 < d) (hg : 0 < g) (hrho : 0 < rho) (u : Edge)
+    (hu : Edge.curr u = Block.B) :
+    edgeMean (canonicalPsi k a b c d e g rho) u = 1 / (k + rho * d + rho * g) := by
+  have hq : 0 < k + rho * d + rho * g := by positivity
+  unfold edgeMean
+  simp_rw [sum_canonicalPsi_currB u hu]
+  exact integral_time_mul_exp_neg_mul _ hq
+
+lemma edgeMean_canonicalPsi_currC {k a b c d e g rho : ℝ}
+    (hg : 0 < g) (he : 0 < e) (hrho : 0 < rho) (u : Edge) (hu : Edge.curr u = Block.C) :
+    edgeMean (canonicalPsi k a b c d e g rho) u = 1 / (g + rho * e) := by
+  have hq : 0 < g + rho * e := by positivity
+  unfold edgeMean
+  simp_rw [sum_canonicalPsi_currC u hu]
+  exact integral_time_mul_exp_neg_mul _ hq
+
+lemma sum_canonicalPsi_AD {k a b c d e g rho : ℝ} (t : ℝ) :
+    ∑ f : Edge, canonicalPsi k a b c d e g rho Edge.AD f t
+      = canonicalPhaseKernel a b c d rho (canonicalEntryA a b) (canonicalExitD a b d rho) t := by
+  rw [sum_edge_univ]
+  simp (config := {decide := true}) only [canonicalPsi, Edge.curr, Edge.prev, canonicalPhi,
+    canonicalPhiD, reduceCtorEq, ite_true, ite_false]
+  simp only [zero_add, add_zero]
+  have hexitD : canonicalExitD a b d rho
+      = (fun i => canonicalExitA a b rho i + canonicalExitB d i) := rfl
+  rw [hexitD]
+  exact (canonicalPhaseKernel_add_right a b c d rho (canonicalEntryA a b)
+    (canonicalExitA a b rho) (canonicalExitB d) t).symm
+
+lemma sum_canonicalPsi_BD {k a b c d e g rho : ℝ} (t : ℝ) :
+    ∑ f : Edge, canonicalPsi k a b c d e g rho Edge.BD f t
+      = canonicalPhaseKernel a b c d rho canonicalEntryB (canonicalExitD a b d rho) t := by
+  rw [sum_edge_univ]
+  simp (config := {decide := true}) only [canonicalPsi, Edge.curr, Edge.prev, canonicalPhi,
+    canonicalPhiD, reduceCtorEq, ite_true, ite_false]
+  simp only [zero_add, add_zero]
+  have hexitD : canonicalExitD a b d rho
+      = (fun i => canonicalExitA a b rho i + canonicalExitB d i) := rfl
+  rw [hexitD]
+  exact (canonicalPhaseKernel_add_right a b c d rho canonicalEntryB
+    (canonicalExitA a b rho) (canonicalExitB d) t).symm
+
+lemma edgeMean_canonicalPsi_AD {k a b c d e g rho : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hrho : 0 < rho) :
+    edgeMean (canonicalPsi k a b c d e g rho) Edge.AD
+      = ∑ i : Fin 2, canonicalEntryA a b i *
+          (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j) := by
+  unfold edgeMean
+  simp_rw [sum_canonicalPsi_AD]
+  exact integral_time_mul_canonicalPhaseKernel_exitD ha hb hc hd hrho (canonicalEntryA a b)
+
+lemma edgeMean_canonicalPsi_BD {k a b c d e g rho : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hrho : 0 < rho) :
+    edgeMean (canonicalPsi k a b c d e g rho) Edge.BD
+      = ∑ i : Fin 2, canonicalEntryB i *
+          (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j) := by
+  unfold edgeMean
+  simp_rw [sum_canonicalPsi_BD]
+  exact integral_time_mul_canonicalPhaseKernel_exitD ha hb hc hd hrho canonicalEntryB
+
+/-- Hidden-stationary flux weights times edge mean waiting times sum to `1`. -/
+lemma canonicalFlux_edgeMean_sum {k a b c d e g rho : ℝ}
+    (hk : 0 < k) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (he : 0 < e) (hg : 0 < g) (hrho : 0 < rho) (π : Fin 5 → ℝ)
+    (hπ : ∀ i, 0 < π i)
+    (hstat : ∀ j : Fin 5, ∑ i : Fin 5, π i * canonicalHiddenW k a b c d e g rho i j = 0)
+    (hπsum : ∑ i : Fin 5, π i = 1) :
+    ∑ u : Edge, canonicalFlux π k a b c d e g rho u *
+        edgeMean (canonicalPsi k a b c d e g rho) u = 1 := by
+  rw [sum_edge_univ]
+  -- group by current block: A edges BA,CA,DA; B edges AB,CB,DB; C edges AC,BC; D edges AD,BD
+  have hA : canonicalFlux π k a b c d e g rho Edge.BA +
+      canonicalFlux π k a b c d e g rho Edge.CA + canonicalFlux π k a b c d e g rho Edge.DA
+      = π 1 * (rho * k + a + b + e) := flux_into_A π hstat
+  have hB : canonicalFlux π k a b c d e g rho Edge.AB +
+      canonicalFlux π k a b c d e g rho Edge.CB + canonicalFlux π k a b c d e g rho Edge.DB
+      = π 0 * (k + rho * d + rho * g) := flux_into_B π hstat
+  have hC : canonicalFlux π k a b c d e g rho Edge.AC + canonicalFlux π k a b c d e g rho Edge.BC
+      = π 2 * (g + rho * e) := flux_into_C π hstat
+  have hAD : canonicalFlux π k a b c d e g rho Edge.AD *
+        edgeMean (canonicalPsi k a b c d e g rho) Edge.AD
+      = canonicalFlux π k a b c d e g rho Edge.AD *
+          (∑ i : Fin 2, canonicalEntryA a b i *
+            (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j)) := by
+    rw [edgeMean_canonicalPsi_AD ha hb hc hd hrho]
+  have hBD : canonicalFlux π k a b c d e g rho Edge.BD *
+        edgeMean (canonicalPsi k a b c d e g rho) Edge.BD
+      = canonicalFlux π k a b c d e g rho Edge.BD *
+          (∑ i : Fin 2, canonicalEntryB i *
+            (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j)) := by
+    rw [edgeMean_canonicalPsi_BD ha hb hc hd hrho]
+  -- rewrite all edge means
+  have hBA := edgeMean_canonicalPsi_currA (c := c) (d := d) (g := g) hk ha hb he hrho Edge.BA rfl
+  have hCA := edgeMean_canonicalPsi_currA (c := c) (d := d) (g := g) hk ha hb he hrho Edge.CA rfl
+  have hDA := edgeMean_canonicalPsi_currA (c := c) (d := d) (g := g) hk ha hb he hrho Edge.DA rfl
+  have hAB := edgeMean_canonicalPsi_currB (a := a) (b := b) (c := c) (e := e) hk hd hg hrho Edge.AB rfl
+  have hCB := edgeMean_canonicalPsi_currB (a := a) (b := b) (c := c) (e := e) hk hd hg hrho Edge.CB rfl
+  have hDB := edgeMean_canonicalPsi_currB (a := a) (b := b) (c := c) (e := e) hk hd hg hrho Edge.DB rfl
+  have hAC := edgeMean_canonicalPsi_currC (a := a) (b := b) (c := c) (d := d) (k := k) hg he hrho Edge.AC rfl
+  have hBC := edgeMean_canonicalPsi_currC (a := a) (b := b) (c := c) (d := d) (k := k) hg he hrho Edge.BC rfl
+  rw [hBA, hCA, hDA, hAB, hCB, hDB, hAC, hBC, hAD, hBD]
+  have hqA : rho * k + a + b + e ≠ 0 := by positivity
+  have hqB : k + rho * d + rho * g ≠ 0 := by positivity
+  have hqC : g + rho * e ≠ 0 := by positivity
+  -- sum is
+  -- (flux_BA+flux_CA+flux_DA)/qA + (flux_AB+flux_CB+flux_DB)/qB + (flux_AC+flux_BC)/qC
+  -- + D-block contribution
+  have hDterm : canonicalFlux π k a b c d e g rho Edge.AD *
+        (∑ i : Fin 2, canonicalEntryA a b i *
+          (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j))
+      + canonicalFlux π k a b c d e g rho Edge.BD *
+        (∑ i : Fin 2, canonicalEntryB i *
+          (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j))
+      = π 3 + π 4 := by
+    have hr := canonicalFluxD_dot_integral (k := k) (a := a) (b := b) (c := c) (d := d)
+      (e := e) (g := g) (rho := rho) ha hb hc hd hrho π hstat (fun _ : Fin 2 => (1 : ℝ))
+    simpa only [Fin.sum_univ_two, one_mul, mul_one, mul_add, Finset.mul_sum, add_assoc] using hr
+  -- rearrange the sum into block sums
+  have hdecomp :
+      canonicalFlux π k a b c d e g rho Edge.AB * (1 / (k + rho * d + rho * g))
+        + canonicalFlux π k a b c d e g rho Edge.AC * (1 / (g + rho * e))
+        + canonicalFlux π k a b c d e g rho Edge.AD *
+            (∑ i : Fin 2, canonicalEntryA a b i *
+              (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j))
+        + canonicalFlux π k a b c d e g rho Edge.BA * (1 / (rho * k + a + b + e))
+        + canonicalFlux π k a b c d e g rho Edge.BC * (1 / (g + rho * e))
+        + canonicalFlux π k a b c d e g rho Edge.BD *
+            (∑ i : Fin 2, canonicalEntryB i *
+              (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j))
+        + canonicalFlux π k a b c d e g rho Edge.CA * (1 / (rho * k + a + b + e))
+        + canonicalFlux π k a b c d e g rho Edge.CB * (1 / (k + rho * d + rho * g))
+        + canonicalFlux π k a b c d e g rho Edge.DA * (1 / (rho * k + a + b + e))
+        + canonicalFlux π k a b c d e g rho Edge.DB * (1 / (k + rho * d + rho * g))
+      = (canonicalFlux π k a b c d e g rho Edge.BA +
+            canonicalFlux π k a b c d e g rho Edge.CA +
+            canonicalFlux π k a b c d e g rho Edge.DA) * (1 / (rho * k + a + b + e))
+        + (canonicalFlux π k a b c d e g rho Edge.AB +
+            canonicalFlux π k a b c d e g rho Edge.CB +
+            canonicalFlux π k a b c d e g rho Edge.DB) * (1 / (k + rho * d + rho * g))
+        + (canonicalFlux π k a b c d e g rho Edge.AC +
+            canonicalFlux π k a b c d e g rho Edge.BC) * (1 / (g + rho * e))
+        + (canonicalFlux π k a b c d e g rho Edge.AD *
+              (∑ i : Fin 2, canonicalEntryA a b i *
+                (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j))
+            + canonicalFlux π k a b c d e g rho Edge.BD *
+              (∑ i : Fin 2, canonicalEntryB i *
+                (∑ j : Fin 2, canonicalIntegralMatrix a b c d rho i j))) := by
+    ring
+  rw [hdecomp]
+  have hblockA : (canonicalFlux π k a b c d e g rho Edge.BA +
+        canonicalFlux π k a b c d e g rho Edge.CA +
+        canonicalFlux π k a b c d e g rho Edge.DA) * (1 / (rho * k + a + b + e))
+      = π 1 := by
+    rw [hA]; field_simp [hqA]
+  have hblockB : (canonicalFlux π k a b c d e g rho Edge.AB +
+        canonicalFlux π k a b c d e g rho Edge.CB +
+        canonicalFlux π k a b c d e g rho Edge.DB) * (1 / (k + rho * d + rho * g))
+      = π 0 := by
+    rw [hB]; field_simp [hqB]
+  have hblockC : (canonicalFlux π k a b c d e g rho Edge.AC +
+        canonicalFlux π k a b c d e g rho Edge.BC) * (1 / (g + rho * e))
+      = π 2 := by
+    rw [hC]; field_simp [hqC]
+  rw [hblockA, hblockB, hblockC, hDterm]
+  have hπsum' : π 0 + π 1 + π 2 + π 3 + π 4 = 1 := by
+    simpa [Fin.sum_univ_five] using hπsum
+  linarith
+
+/-- Mean time per observed jump equals `1 / A_obs` for the canonical model. -/
+lemma meanJumpTime_canonicalEdgeWeight {k a b c d e g rho : ℝ}
+    (hk : 0 < k) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (he : 0 < e) (hg : 0 < g) (hrho : 0 < rho) (π : Fin 5 → ℝ)
+    (hπ : ∀ i, 0 < π i)
+    (hstat : ∀ j : Fin 5, ∑ i : Fin 5, π i * canonicalHiddenW k a b c d e g rho i j = 0)
+    (hπsum : ∑ i : Fin 5, π i = 1) :
+    meanJumpTime (canonicalEdgeWeight π k a b c d e g rho) (canonicalPsi k a b c d e g rho)
+      = 1 / canonicalObsActivity π k a b c d e g rho := by
+  have hA : canonicalObsActivity π k a b c d e g rho ≠ 0 :=
+    (canonicalObsActivity_pos hk ha hb hc hd he hg hrho π hπ).ne'
+  unfold meanJumpTime
+  have hsplit : (∑ u : Edge, canonicalEdgeWeight π k a b c d e g rho u *
+        edgeMean (canonicalPsi k a b c d e g rho) u)
+      = (∑ u : Edge, canonicalFlux π k a b c d e g rho u *
+          edgeMean (canonicalPsi k a b c d e g rho) u) /
+          canonicalObsActivity π k a b c d e g rho := by
+    unfold canonicalEdgeWeight
+    rw [Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro u _
+    ring
+  rw [hsplit, canonicalFlux_edgeMean_sum hk ha hb hc hd he hg hrho π hπ hstat hπsum, one_div]
+
+lemma revKernel_canonicalEdgeWeight_eq_flux {k a b c d e g rho : ℝ}
+    (hA : canonicalObsActivity π k a b c d e g rho ≠ 0) (u v : Edge) (t : ℝ) :
+    revKernel (canonicalEdgeWeight π k a b c d e g rho) Edge.rev
+        (canonicalPsi k a b c d e g rho) u v t
+      = revKernel (canonicalFlux π k a b c d e g rho) Edge.rev
+        (canonicalPsi k a b c d e g rho) u v t := by
+  unfold revKernel canonicalEdgeWeight
+  field_simp [hA]
+
+/-- Flux-weight form of the canonical observed relative-entropy rate:
+`R_obs = ∑_e J_e ∑_f ∫ ψ log(ψ / ψ^R) dt`. -/
+lemma canonicalRObs_eq_flux {k a b c d e g rho : ℝ}
+    (hk : 0 < k) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (he : 0 < e) (hg : 0 < g) (hrho : 0 < rho) (π : Fin 5 → ℝ)
+    (hπ : ∀ i, 0 < π i)
+    (hstat : ∀ j : Fin 5, ∑ i : Fin 5, π i * canonicalHiddenW k a b c d e g rho i j = 0)
+    (hπsum : ∑ i : Fin 5, π i = 1) :
+    canonicalRObs π k a b c d e g rho
+      = ∑ u : Edge, canonicalFlux π k a b c d e g rho u *
+          ∑ v : Edge, edgeKLIntegral (canonicalFlux π k a b c d e g rho) Edge.rev
+            (canonicalPsi k a b c d e g rho) u v := by
+  have hA : canonicalObsActivity π k a b c d e g rho ≠ 0 :=
+    (canonicalObsActivity_pos hk ha hb hc hd he hg hrho π hπ).ne'
+  unfold canonicalRObs semiMarkovRateObs
+  rw [meanJumpTime_canonicalEdgeWeight hk ha hb hc hd he hg hrho π hπ hstat hπsum]
+  unfold edgeKLIntegral
+  simp_rw [revKernel_canonicalEdgeWeight_eq_flux (π := π) (k := k) (a := a) (b := b)
+    (c := c) (d := d) (e := e) (g := g) (rho := rho) hA]
+  unfold canonicalEdgeWeight
+  have hinv : (1 / canonicalObsActivity π k a b c d e g rho)⁻¹
+      = canonicalObsActivity π k a b c d e g rho := by field_simp [hA]
+  rw [hinv, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro u _
+  field_simp [hA]
 
 end BlindL3

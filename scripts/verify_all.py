@@ -184,7 +184,10 @@ def check_lean() -> dict:
                      "canonicalPhaseKernel_integral_one_D_block",
                      "canonicalKernelDB_nonneg", "integral_canonicalKernelDB_add_DA",
                      "edgePathWeight_rev", "canonicalPsi_row_integral",
-                     "canonicalPsi_revKernel_row_integral", "canonicalRObs"]
+                     "canonicalPsi_revKernel_row_integral", "canonicalRObs",
+                     "canonicalStationary_tendsto_pi0", "sigmaCTMC_canonical_asymptotic",
+                     "canonicalRObs_eq_split", "canonicalRObs_div_log_tendsto",
+                     "canonicalRObs_div_sigma_tendsto"]
     )
     return report
 

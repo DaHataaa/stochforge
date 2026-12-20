@@ -255,7 +255,7 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.9.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
+Версия `1.10.0`; материалы статьи — `paper/` (draft v0.1); Lean L1, L2 и L3
 проверены локально (L3: униформизация, второе начало, экспоненциальные
 интегралы, точная semi-Markov формула для полностью наблюдаемой CTMC,
 разреженный симметричный носитель, фазовый слой `PhaseType`, явный фазовый
@@ -265,3 +265,6 @@ kernel недиагонального блока `D={3,4}`, абстрактны
 `197 passed` (Lean-часть — при установленном toolchain; не запускать
 Lean-тесты параллельно с `lake build`). История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
+
+
+**L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.10.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.

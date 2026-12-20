@@ -1,6 +1,6 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-Дата: 2026-12-20. Версия кода: `1.9.0`. Состояние: L3 semi-Markov
+Дата: 2026-12-20. Версия кода: `1.10.0`. Состояние: L3 semi-Markov
 full-observation + разреженный носитель + фазовый слой `PhaseType` +
 закрытый пункт 1 (явный спектральный фазовый kernel недиагонального блока
 `D={3,4}`) + закрытый пункт 2 (общий слой скрытой semi-Markov `R_obs`,
@@ -253,3 +253,13 @@ full-observation + разреженный носитель + фазовый сл
 5. **Эмпирика:** классифицировать все кампанийные сети через semi-Markov,
    проверить, какие из них удовлетворяют условию (H), и сравнить точные
    `R_obs/σ` с `κ`.
+
+
+## L3 ???? (v1.10.0)
+
+????? 3 ??????? ?????????: `VisibilityLimit.lean` (`canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`), `ObservedLimit.lean` (?????????? `canonicalRObs` ?? ?????? ? ?????????????? ?????), `DBlockBounds.lean` (??????????? ?????? ???????? ???? `D={3,4}`), `ObservedAsymptotics.lean` (`canonicalRObs_div_log_tendsto`, `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa`). ??? ?????????? ??? `sorry`/`admit`; ????? `LeanL2.Axioms` ? ?????? `[propext, Classical.choice, Quot.sound]`.
+
+
+## L3 итог (v1.10.0)
+
+Точка 3 закрыта полностью: `VisibilityLimit.lean` (`canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`), `ObservedLimit.lean` (разложение `canonicalRObs` по блокам и одноэлементные блоки), `DBlockBounds.lean` (равномерные оценки фазового ядра `D={3,4}`), `ObservedAsymptotics.lean` (`canonicalRObs_div_log_tendsto`, `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa`). Все объявления без `sorry`/`admit`; аудит `LeanL2.Axioms` — только `[propext, Classical.choice, Quot.sound]`.

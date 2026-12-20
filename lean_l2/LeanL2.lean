@@ -8,3 +8,4 @@ public import LeanL2.PhaseType
 public import LeanL2.CanonicalPhase
 public import LeanL2.SemiMarkovHidden
 public import LeanL2.CanonicalSemiMarkov
+public import LeanL2.ObservedAsymptotics

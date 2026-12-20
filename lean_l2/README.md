@@ -93,6 +93,17 @@ stochasticity of the embedded edge chain, hidden-stationary flux edge weights,
 their stationarity, row-stochasticity of the reversed kernels, and the exact
 canonical observed rate `canonicalRObs`.
 
-Not yet formalised: the `rho -> 0` visibility limit (`Theorem 2` of the
-article); L1 (`../lean/BlindCertificate.lean`) covers the rational algebra and
+Theorem 2 (`rho -> 0` visibility limit) is now fully formalised in
+`VisibilityLimit.lean`, `ObservedLimit.lean`, `DBlockBounds.lean`, and
+`ObservedAsymptotics.lean`: `canonicalStationary_tendsto_pi0`,
+`sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto`, and
+`canonicalRObs_div_sigma_tendsto : R_obs / sigma -> bcKappa`.
+The earlier note follows: L1 (`../lean/BlindCertificate.lean`) covers the rational algebra and
 TUR inequalities of the canonical blind-cycle instance.
+
+
+## L3 point 3 closed
+
+- `VisibilityLimit.lean`: stationary convergence `pi_rho -> bcPi*`, entropy asymptotic `sigmaCTMC ~ bcAHidden * log(1/rho)`.
+- `ObservedLimit.lean` + `DBlockBounds.lean`: singleton-block collapse of `canonicalRObs`, explicit D-block phase-type kernel and matrix-exponential bounds.
+- `ObservedAsymptotics.lean`: exact decomposition of `R_obs`, `R_obs / log(1/rho) -> bcAObs`, and final `R_obs / sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)`.
