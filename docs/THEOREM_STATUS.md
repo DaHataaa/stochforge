@@ -1,8 +1,8 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-Дата: 2026-12-20. Версия кода: `1.4.0`. Состояние: L3 semi-Markov
-full-observation iteration + полное закрытие разреженного носителя для DPI,
-path bound, второго начала и skeleton bound.
+Дата: 2026-12-20. Версия кода: `1.5.0`. Состояние: L3 semi-Markov
+full-observation + разреженный носитель + фазовый слой `PhaseType`
+(двухкомпонентное ядро, обращение ядер, алгебра скрытого блока `D`).
 Машиночитаемый отчёт последней полной проверки:
 `results/verification/summary.json` (скрипт `scripts/verify_all.py`).
 
@@ -33,7 +33,7 @@ path bound, второго начала и skeleton bound.
 | Lean L1 `lean/BlindCertificate.lean` | компилируется |
 | Lean L2/L3 `lake build LeanL2.Axioms` | успешно, ~3.7 с после кэша |
 | `sorry`/`admit` в 8 Lean-файлах | не найдено |
-| `#print axioms` | 30 деклараций, только `[propext, Classical.choice, Quot.sound]` |
+| `#print axioms` | 35 деклараций, только `[propext, Classical.choice, Quot.sound]` |
 | каноническая модель: `σ`, old MTUR/σ, exact `R_obs/σ`, `κ` | совпадают с эталоном до `1e-10` |
 | герои `352406173`, `1356991480`: `σ`, exact `R_obs/σ` | совпадают с эталоном до `1e-9` |
 | DPI для героев `R_obs ≤ σ` | выполнено |
@@ -134,13 +134,19 @@ path bound, второго начала и skeleton bound.
 | **`observed_skeleton_kl_le_CTMC_support`** | `W_ij ≥ 0`, `W_ij≠0→W_ji≠0`, `−λ ≤ W_ii`, строки/стационарность | то же для разреженного симметричного носителя (включая каноническую blind-cycle модель) |
 | **`SemiMarkovFull.lean`** (L3) | `[Nontrivial S]`, `π>0`, строки/стационарность `W`, `W_ij>0` при `i≠j` | определён полный semi-Markov rate `semiMarkovRateFull π W` через `expKernel W b c t = W_bc exp(-q_b t)`, `edgeStationary`, `∫_{t>0} ψ log(ψ/ψ^R) dt` |
 | `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | то же | **`R_semiMarkov(fully observed CTMC) = sigmaCTMC π W`** — полностью наблюдаемый непрерывновременной случай Теоремы 1, с реальными `Real.exp/log` и интегралами Лебега |
+| **`PhaseType.lean`** (L3) | `lam1,lam2<0`, `w1,w2≥0`, условие нормировки | `phaseKernel2 = w1 exp(λ1 t)+w2 exp(λ2 t)`: неотрицательность, интегрируемость, `∫ = w1/(-λ1)+w2/(-λ2)`, `phaseKernel2_integral_normalized` |
+| **`PhaseType.lean`** (L3) | `ρ>0`, инволюция `rev` | `revKernel` — semi-Markov обращённое ядро; `revKernel_involutive`: двойное обращение с обращёнными весами `ρ(rev e)` возвращает исходное ядро |
+| **`PhaseType.lean`** (L3) | положительные параметры канонической модели | `canonicalQD` — 2×2 субгенератор блока `D={3,4}`, `canonicalEntryA`, `canonicalExitA/B`; доказаны неотрицательность внедиагонали, `canonicalEntryA_sum`, `canonicalQD_row_balance` (выходы `D` — ровно `A` и `B`) |
 
-Граница L3: разреженный симметричный носитель теперь покрыт в L2 DPI/path
-bound (`observed_path_kl_le_sigma_support`), в L3 second law
+Граница L3: разреженный симметричный носитель покрыт в L2 DPI/path bound
+(`observed_path_kl_le_sigma_support`), в L3 second law
 (`sigmaCTMC_nonneg_support`) и в skeleton bound
-(`observed_skeleton_kl_le_CTMC_support`) — то есть каноническая blind-cycle
-модель покрыта этими тремя результатами. Полная скрытая semi-Markov формула с
-фазовым типом `v exp(Q_D t) r` и предел `rho -> 0` ещё не формализованы;
+(`observed_skeleton_kl_le_CTMC_support`). Добавлен фазовый слой `PhaseType.lean`:
+двухкомпонентное экспоненциальное ядро, его интегрирование/нормировка,
+инволюция semi-Markov обращения ядер и явная алгебра скрытого блока
+`D={3,4}` (`canonicalQD`, вход/выходы). Полная **скрытая** semi-Markov формула
+с матричным `v exp(Q_D t) r` (диагонализация/явная экспоненциальная смесь),
+точная скрытая `R_obs` и предел `rho -> 0` ещё не формализованы;
 `semiMarkovRateFull_eq_sigma` относится к полностью наблюдаемой CTMC.
 
 ---
@@ -206,10 +212,11 @@ bound (`observed_path_kl_le_sigma_support`), в L3 second law
 
 ## 6. Ближайшие итерации (по приоритету)
 
-1. **L3: скрытые блоки фазового типа.** Формализовать 2×2 ядро
-   `v exp(Q_D t) r` для блока `D={3,4}` (экспоненциальная смесь через
-   собственные значения/задачу Коши) и вывести точную `R_obs` для
-   канонической blind-cycle модели; затем предел `rho -> 0`.
+1. **L3: скрытые блоки фазового типа.** Алгебра `Q_D`, вход/выходы и общий
+   двухкомпонентный фазовый kernel уже formalised (`PhaseType.lean`). Далее:
+   связать `canonicalQD` с явной экспоненциальной смесью `v exp(Q_D t) r`
+   (диагонализация/задача Коши), вывести точную скрытую `R_obs` как интеграл
+   semi-Markov и затем предел `rho -> 0`.
 2. **L3: расширить semi-Markov на скрытые блоки.** Одноэлементный случай уже
    formalised (`semiMarkovRateFull_eq_sigma`); далее — 2×2 фазовый тип
    `exp(Q_D t)` и точная `R_obs` для канонической мотивы; затем предел

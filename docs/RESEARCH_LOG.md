@@ -402,3 +402,25 @@
   tests/test_lean_l2.py, scripts/verify_all.py. Version 1.4.0.
 - Remaining L3 gaps (honest): hidden non-singleton phase-type kernels
   v exp(Q_D t) r and exact hidden R_obs; rho -> 0 visibility limit.
+
+## 2026-12-20 - 1.5.0: L3 phase-type layer (PhaseType.lean)
+
+- Added `lean_l2/LeanL2/PhaseType.lean` (namespace BlindL3):
+  - `phaseKernel2 lam1 lam2 w1 w2 t = w1 exp(lam1 t)+w2 exp(lam2 t)`:
+    nonnegativity, integrability, exact integral
+    `w1/(-lam1)+w2/(-lam2)`, normalization criterion;
+  - `revKernel rho rev psi e f t = (rho (rev f)/rho (rev e)) psi (rev f) (rev e) t`
+    and `revKernel_involutive`: double time reversal with reversed weights
+    `rhoR e = rho (rev e)` returns the original kernel;
+  - canonical hidden block D={3,4} algebra: `canonicalQD` (2x2 sub-generator),
+    `canonicalEntryA`, `canonicalExitA/B`, `canonicalEntryA_sum`,
+    `canonicalEntryA_nonneg`, `canonicalQD_offdiag_nonneg`,
+    `canonicalQD_row_balance` (row sums = -(exitA+exitB)).
+- Axioms audit: 35 declarations, only [propext, Classical.choice, Quot.sound];
+  no sorry/admit in 10 Lean sources.
+- Full verification: 27 Python modules, 197 tests, ruff/pip clean, L1 compiled,
+  L2/L3 build ok, canonical/hero values OK.
+- Updated LeanL2.lean, Axioms.lean, README, lean_l2/README,
+  docs/THEOREM_STATUS.md, scripts/verify_all.py. Version 1.5.0.
+- Remaining L3: connect canonicalQD to explicit v exp(Q_D t) r (eigen/ODE),
+  exact hidden semi-Markov KL rate integral, and rho -> 0 limit.

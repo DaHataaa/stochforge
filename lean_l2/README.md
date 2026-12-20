@@ -29,6 +29,7 @@ All declarations are in namespace `BlindL2`:
 | `LeanL2/CTMCIntegral.lean` (L3) | `integral_exp_density`, `integral_exp_density_mul_time`, `integral_exp_kl`, `integral_exp_kl_nonneg` | Mathlib integral calculus: `∫_{t>0} q e^{-qt} dt = 1`, `∫ q e^{-qt} t dt = 1/q`, exponential KL integral `log(q/q') + q'/q - 1 ≥ 0` |
 | `LeanL2/CTMCIntegral.lean` (L3) | `observed_skeleton_kl_le_CTMC`, `observed_skeleton_kl_le_CTMC_support` | uniformization corollary: `λ * KL_obs(skeleton path) ≤ N * sigmaCTMC π W` for every horizon `N`; full positive and sparse symmetric support |
 | `LeanL2/SemiMarkovFull.lean` (L3) | `expKernel`, `edgeStationary`, `semiMarkovRateFull`, `integral_expKernel`, `kernel_ratio_const`, `semiMarkov_integral_eq`, `sigmaCTMC_eq_sum_erase`, **`semiMarkovRateFull_eq_sigma`** | exact semi-Markov rate for a **fully observed** CTMC via exponential kernels and Mathlib integrals: `R_semiMarkov = sigmaCTMC π W` |
+| `LeanL2/PhaseType.lean` (L3) | `phaseKernel2`, `integral_phaseKernel2`, `phaseKernel2_integral_normalized`, `revKernel`, `revKernel_involutive`, `canonicalQD`, `canonicalEntryA`, `canonicalExitA/B`, `canonicalQD_row_balance` | two-component exponential phase-type kernel (positivity, integral, normalization), semi-Markov time-reversal kernel involution, explicit hidden block `D={3,4}` sub-generator/entry/exit algebra |
 
 Assumptions for the hidden-Markov theorem: finite state spaces `S`, `O`;
 `π i > 0`, `∑ i, π i = 1`; `P i j > 0`, `∀ i, ∑ j, P i j = 1`;
@@ -70,8 +71,13 @@ for a fully observed CTMC:
 proved via `expKernel W b c t = W b c exp(-q_b t)`, edge stationary weights
 and Lebesgue integrals.
 
-Not yet formalised: a full continuous-time path-space measure with hidden
-phase-type kernels (`v exp(Q_D t) r`), the exact semi-Markov KL rate integral
-for non-singleton hidden blocks, and the `rho -> 0` visibility limit
+`PhaseType.lean` adds the next L3 phase-type layer: two-component exponential
+kernel integration/normalization, semi-Markov time-reversal kernel involution,
+and explicit algebra of the hidden block `D={3,4}` (`canonicalQD`, entry and
+exit vectors, row balance).
+
+Not yet formalised: connecting `canonicalQD` to the explicit exponential
+mixture `v exp(Q_D t) r`, the exact hidden semi-Markov KL rate integral for
+non-singleton hidden blocks, and the `rho -> 0` visibility limit
 (`Theorem 2` of the article); L1 (`../lean/BlindCertificate.lean`) covers the
 rational algebra and TUR inequalities of the canonical blind-cycle instance.

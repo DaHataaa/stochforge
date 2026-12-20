@@ -4,6 +4,7 @@ public import LeanL2.HMMPath
 public import LeanL2.BlindCycle
 public import LeanL2.CTMCIntegral
 public import LeanL2.SemiMarkovFull
+public import LeanL2.PhaseType
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -39,3 +40,8 @@ set_option linter.style.header false
 #print axioms BlindL3.kernel_ratio_const
 #print axioms BlindL3.sigmaCTMC_eq_sum_erase
 #print axioms BlindL3.semiMarkovRateFull_eq_sigma
+#print axioms BlindL3.integral_phaseKernel2
+#print axioms BlindL3.phaseKernel2_integral_normalized
+#print axioms BlindL3.revKernel_involutive
+#print axioms BlindL3.canonicalEntryA_sum
+#print axioms BlindL3.canonicalQD_row_balance
