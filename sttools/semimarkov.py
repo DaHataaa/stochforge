@@ -491,6 +491,42 @@ def semimarkov_reduction(W, mapping) -> dict:
     }
 
 
+def observed_dissipation_report(W, mapping) -> dict:
+    """Numerical report for Project A: observed rate, hidden sigma, residual, visibility.
+
+    Wraps :func:`semimarkov_reduction` and :func:`observed_kl_rate_semimarkov`.
+    Returns the full rate detail plus structural fluxes, the residual
+    ``sigma_hidden - R_obs``, the visibility ratio ``kappa = R_obs / sigma_hidden``
+    (``None`` when ``sigma_hidden`` is infinite) and boolean sanity flags.
+    """
+    detail = observed_kl_rate_semimarkov(W, mapping)
+    red = semimarkov_reduction(W, mapping)
+    sigma = float(detail["sigma_hidden"])
+    rate = float(detail["rate"])
+    residual = float(detail["residual"])
+    tol = 1e-7 * max(1.0, abs(sigma)) if np.isfinite(sigma) else float("inf")
+    kappa = (
+        float(rate / sigma)
+        if np.isfinite(sigma) and sigma > 1e-12 and np.isfinite(rate)
+        else None
+    )
+    out = dict(detail)
+    out.update(
+        {
+            "flux": red["flux"],
+            "flux_weights": red["flux_weights"],
+            "observed_activity": red["observed_activity"],
+            "blocks": red["blocks"],
+            "entry": red["entry"],
+            "exit": red["exit"],
+            "visibility_kappa": kappa,
+            "data_processing_ok": bool(np.isfinite(sigma) and rate <= sigma + tol),
+            "residual_nonnegative": bool(residual >= -tol),
+        }
+    )
+    return out
+
+
 def observed_kl_rate_semimarkov(W, mapping) -> dict:
     """Exact long-time observed-path KL rate for a block-observed CTMC.
 
@@ -508,6 +544,7 @@ def observed_kl_rate(W, mapping) -> float:
 
 __all__ = [
     "SemiMarkovError",
+    "observed_dissipation_report",
     "observed_kl_rate",
     "observed_kl_rate_semimarkov",
     "semimarkov_reduction",

@@ -278,3 +278,8 @@ full-observation + разреженный носитель + фазовый сл
 ## Project A M2b (v1.13.0): общие данные блочной редукции
 
 В `ObservedReduction.lean` добавлены `obsBlockSubGenerator`, `obsEntryFlux`, `obsBlockFlux`, `obsEntryVec`, `obsExitVec`, `obsEdgeKernel`; доказаны неотрицательность входа/выхода/ядра, включая `obsEdgeKernel_nonneg_of_shift`. Всё в Lean без `sorry`, аксиомы стандартные.
+
+
+## Project A M3 (v1.14.0): отчёт о диссипации и черновик статьи
+
+Добавлены `observed_dissipation_report`, случайные rank-one multi-block тесты и `paper/project_a.md` (формулировки A1–A5, proof sketches, Lean/численный статус). Проверки: 201+ тестов, Lean-сборка и аксиомы без изменений.

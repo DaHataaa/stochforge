@@ -5,6 +5,7 @@ from sttools import (
     BlindCycleModel,
     SemiMarkovError,
     entropy_production_rate,
+    observed_dissipation_report,
     observed_kl_rate,
     observed_kl_rate_semimarkov,
     random_rate_matrix,
@@ -182,3 +183,58 @@ def test_non_renewal_partition_rejected_by_reduction():
     W = random_rate_matrix(4, rng=np.random.default_rng(3), sigma_log=0.8)
     with pytest.raises(SemiMarkovError):
         semimarkov_reduction(W, np.array([0, 0, 1, 1]))
+
+
+def _random_rank_one_block_generator(rng, sizes):
+    n = int(sum(sizes))
+    blocks = []
+    start = 0
+    for size in sizes:
+        blocks.append(np.arange(start, start + size))
+        start += size
+    off = np.zeros((n, n), dtype=float)
+    for a, ia in enumerate(blocks):
+        for b, ib in enumerate(blocks):
+            if a == b:
+                for i in ia:
+                    for j in ib:
+                        if i != j:
+                            off[i, j] = float(rng.uniform(0.05, 1.0))
+            else:
+                vec = rng.uniform(0.05, 1.0, size=len(ib))
+                scales = rng.uniform(0.05, 1.0, size=len(ia))
+                off[np.ix_(ia, ib)] = scales[:, None] * vec[None, :]
+    return off - np.diag(off.sum(axis=1))
+
+
+def test_random_rank_one_multiblock_models_report_data_processing():
+    rng = np.random.default_rng(20261221)
+    for sizes in ([2, 2], [2, 3], [3, 2], [1, 3, 2]):
+        mapping = np.concatenate([np.full(s, b) for b, s in enumerate(sizes)])
+        for _ in range(3):
+            W = _random_rank_one_block_generator(rng, sizes)
+            report = observed_dissipation_report(W, mapping)
+            assert report["data_processing_ok"]
+            assert report["residual_nonnegative"]
+            assert report["rate"] >= -1e-10
+            assert report["residual"] >= -1e-8
+            assert np.allclose(report["flux_weights"], report["edge_stationary"], atol=1e-6)
+            if report["visibility_kappa"] is not None:
+                assert -1e-8 <= report["visibility_kappa"] <= 1.0 + 1e-6
+
+
+def test_dissipation_report_canonical_and_equality_cases():
+    model = BlindCycleModel()
+    report = observed_dissipation_report(model.generator(), model.mapping)
+    assert report["data_processing_ok"] and report["residual_nonnegative"]
+    assert report["visibility_kappa"] == pytest.approx(
+        report["rate"] / report["sigma_hidden"], rel=1e-12
+    )
+    W = reversible_generator([(0, 1), (1, 2), (2, 0)], [0.0, 1.0, 0.5], 1.0, kind="glauber")
+    rep = observed_dissipation_report(W, np.arange(3))
+    assert rep["residual"] == pytest.approx(0.0, abs=1e-12)
+    assert rep["visibility_kappa"] is None
+    rng = np.random.default_rng(20261222)
+    Wr = random_rate_matrix(5, rng=rng, sigma_log=0.9)
+    rep_id = observed_dissipation_report(Wr, np.arange(5))
+    assert rep_id["visibility_kappa"] == pytest.approx(1.0, rel=1e-8, abs=1e-10)
