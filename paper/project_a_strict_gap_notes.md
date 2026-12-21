@@ -311,6 +311,54 @@ Candidate routes:
 
 ---
 
+## 5b. Attack on the uniform gap: structural and numerical observations
+
+Three additional lines of attack were checked after Theorems A15/A16.
+
+### 3-state realizations are block-triangular in an adapted basis
+
+Let \((Q,V,R)\) be any \(3\)-state linear realization of the canonical four-channel
+transfer matrix \(H(t)\), with \(V\in\mathbb{R}^{2\times 3}\),
+\(R\in\mathbb{R}^{3\times 2}\). Since \(H(0)=VR\) is invertible (rank \(2\)),
+choose the first two basis vectors to be the columns of \(R\), and the third
+to be a nonzero vector in \(\ker V\). In this basis
+\[
+R'=\begin{pmatrix}I_2\\0\end{pmatrix},\qquad
+V'=\begin{pmatrix}H(0)&0\end{pmatrix},\qquad
+Q'=\begin{pmatrix}A&B\\ C&D\end{pmatrix},
+\]
+and \(H(t)=H(0)\cdot(\text{top-left }2\times2\text{ block of }e^{tQ'})\).
+At \(t=0\) one finds \(A=H(0)^{-1}H'(0)\) is conjugate to \(Q_D\), and the
+\(t^2\) coefficient forces
+\[
+B C = 0.
+\]
+Since \(B\) is \(2\times1\) and \(C\) is \(1\times2\), \(BC=0\) implies either
+\(B=0\) or \(C=0\). Thus every \(3\)-state linear realization of the canonical
+channels is block-triangular: the extra mode is one-way coupled (either
+unobservable or uncontrollable). Positive \(3\)-state Markov realizations
+found numerically were lumpable refinements of two-state realizations or had
+larger hidden entropy production.
+
+### Direct-sum / mixture probes
+
+Mixtures of two tight two-state components (with independent source mixing
+weights) were also searched numerically for exact fits to the canonical
+channels. No exact fit with residual below the two-state similarity optimum
+\(\sigma_{\min,D_2}=6.956897\) was found; 30 multi-start nonlinear fits
+returned no exact solution (cost \(>10^{-6}\)) or only lumpable refinements.
+This is negative evidence only, not a proof: the parameterization does not
+cover all four-state positive realizations.
+
+### Current status
+
+The uniform-gap question remains open. The most promising next step is still
+a positive-realization reduction theorem (or a quantitative stability lemma
+for the A16 factorization), combined with a certified lower bound in the
+two-state similarity class.
+
+---
+
 ## 6. Strategy cycles already run
 
 1. Similarity-family optimization for 2-state \(D\): found a slightly lower
