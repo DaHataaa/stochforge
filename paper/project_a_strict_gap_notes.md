@@ -369,6 +369,29 @@ has two feasible components, exchanged by swapping the two hidden states of
 In particular the feasible region of the positive branch is contained in
 \(u\in[1,10]\), \(v\in[0,1]\), and the negative branch is its mirror image.
 
+More precisely, for \(u>v\) the feasible region is the wedge
+\[
+0\le v\le v_{\rm top},\qquad L(v)\le u\le 10-9v,
+\]
+where \(L(v)=\max(1,r_0v)\),
+\[
+r_0=\frac{9+\sqrt{1000081}}{10}\approx100.9040,\qquad
+v_{\rm top}=\frac{10}{r_0+9}\approx0.09099 .
+\]
+Its boundary has four pieces:
+1. \(v=0,\ 1\le u\le10\);
+2. \(u=1,\ 0\le v\le r_0^{-1}\approx0.00991\);
+3. the line \(u+9v=10,\ 0\le v\le v_{\rm top}\);
+4. the curve \(Q'_{10}=0\), i.e. \(u=r_0v,\ r_0^{-1}\le v\le v_{\rm top}\).
+The negative-det component is the image under \((u,v)\mapsto(1-u,1-v)\).
+
+A float-interval evaluator with outward rounding (`nextafter`) reproduces
+the tight enclosure at the optimizer and makes the branch-and-bound much
+faster, but still stalls on the same four boundary pieces. This shows the
+exact next technical task: certify the four 1D boundary segments
+parametrically (each is a line or the explicit curve \(u=r_0v\)) and run
+the 2D branch only on the strict interior with a small margin.
+
 An interval (`mpmath.iv`) evaluator for \(\sigma_{\mathrm{hidden}}(u,v)\)
 was written and tested: at the numerical minimizer
 \((u,v)=(1.20530726,0.00199221)\) it gives the rigorous box
