@@ -417,6 +417,20 @@ R_{\mathrm{obs}}+0.18\) (about 0.13 ms per box) before stopping at the
 boundary layer, confirming that only the boundary-layer reduction remains
 for the 2D certificate.
 
+A useful simplification: in the two-state similarity class the hidden
+stationary masses of the singleton blocks \(A,B,C\) and all transition rates
+among them are fixed by the observed law. Consequently the hidden
+entropy-production contributions of the three pairs \((A,B),(A,C),(B,C)\)
+are independent of \((u,v)\):
+\[
+\sigma_{\mathrm{hidden}}^{ABC}\approx 2.2474449567
+\]
+(the dominant part is the \(A\leftrightarrow B\) pair,
+\(2.2465465565\)). Only the \(D\)-related pairs depend on \((u,v)\); in
+particular at the optimizer their sum is \(\approx4.7094523\). This isolates
+the genuinely two-dimensional core of the certificate and rules out any
+hidden entropy reduction from the singleton-graph part.
+
 A random boundary-layer diagnostic (\(5\times10^5\) feasible points in the
 positive component) showed a clear divergence of \(\sigma_{\mathrm{hidden}}\)
 as the minimum nonnegativity constraint \(\delta\) tends to zero:
