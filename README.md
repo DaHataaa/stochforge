@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.39.2** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; статья Project A v1.8.2 подготовлена к arXiv):
+Версия **1.40.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; статья Project A v1.8.2 подготовлена к arXiv; запущен Project B — симметричный тилт и Loewner/Hankel-препятствия для общих semi-Markov законов):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -384,8 +384,9 @@ toolchain недоступен.
 | `scripts/` | кампании, аналитические свипы, генератор Lean L1 |
 | `results/` | результаты кампаний, свипов, фазовая диаграмма |
 | `docs/ANALYTICAL_BLIND_MODEL.md` | полный вывод аналитической blind-модели |
+| `docs/PROJECT_B.md` | план и инфраструктура второй статьи (Project B: общий symmetric-tilt критерий) |
 | `docs/RESEARCH_LOG.md` | журнал исследований, решения, тайминги, ограничения |
-| `paper/` | материалы статей: `project_a.md/.tex/.html/.docx/.pdf`, `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md`, `README.md`, `figures/` |
+| `paper/` | материалы статей: `project_a.md/.tex/.html/.docx/.pdf`, `project_b_notes.md`, `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md`, `README.md`, `figures/` |
 | `lean/` | Lean L1 сертификат (без Mathlib) |
 | `lean_l2/` | Lean L2 + Mathlib и L3 (CTMC/uniformization/integrals/semi-Markov/phase-type/CanonicalPhase), `README.md` |
 
@@ -393,14 +394,16 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.39.2`; статья Project A — `paper/project_a.md` (preprint v1.8.2, arXiv-ready bundle in `paper/arxiv/`)
+Версия `1.40.0`; статья Project A — `paper/project_a.md` (preprint v1.8.2, tag v1.39.2, arXiv-ready bundle in `paper/arxiv/`)
 и производные форматы `paper/project_a.tex`, `paper/project_a.html`,
 `paper/project_a.docx`, `paper/project_a.pdf`; Lean L1, L2 и L3 проверены
 локально (`LeanL2.Axioms`: 148 аудированных деклараций, только стандартные
 аксиомы; без `sorry`/`admit`). Тесты:
-`217 passed` (Lean-часть — при установленном toolchain; не запускать
+`221 passed` (Lean-часть — при установленном toolchain; не запускать
 Lean-тесты параллельно с `lake build`; для сборки статьи используется
-`paper/build_article.py`). История решений и тайминги — в
+`paper/build_article.py`). Project B: план — `docs/PROJECT_B.md`, заметки —
+`paper/project_b_notes.md`, инструменты — `sttools/symmetric_tilt.py`,
+артефакт — `results/project_b/symmetric_tilt_probe.json`. История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
 
 
@@ -408,3 +411,5 @@ Lean-тесты параллельно с `lake build`; для сборки ст
 
 
 **Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.8.2 (preprint) закрывает A19 и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 и точный рациональный сертификат A19; `paper/project_a.md` (v1.8.2), `project_a.tex/.html/.docx/.pdf`, arXiv-bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`. Автор — Danila Hatuncev, Ryazan State Radio Engineering University.
+
+**Project B (старт, v1.40.0):** общий критерий симметричного тилта для произвольных наблюдаемых semi-Markov законов. Реализован точный модуль `sttools/symmetric_tilt.py` (производные ядер, Loewner PSD-проверка, скалярные и блочные ганкелевы матрицы, JSON-сертификаты), скрипт `examples/project_b_symmetric_tilt_probe.py`, артефакт `results/project_b/symmetric_tilt_probe.json` (7 сертифицированных рациональных случаев). Первый результат: для канонического default-блока скалярный ганкелев минор `H_AA(0) H_AA''(0) - (H_AA'(0))^2 = -25066932883/312500000000000000000 < 0` уже даёт более простое препятствие, чем исходный матричный детерминант A19 порядка 4. План — `docs/PROJECT_B.md`, заметки — `paper/project_b_notes.md`.

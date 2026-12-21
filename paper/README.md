@@ -66,3 +66,9 @@ python scripts\verify_all.py
 
 - `project_a_strict_gap_notes.md` — исследовательские заметки по строгому зазору: Theorem A15/A16, Proposition A17, Theorem A18, доказательство A19 и точный рациональный сертификат (равномерный зазор закрыт).
 - `arxiv/` и `project_a_arxiv.zip` — готовый arXiv-бандл (`main.tex`, `figures/`, `metadata.txt`); пересборка: `python paper/build_article.py && python paper/build_arxiv.py`.
+
+## Project B (вторая статья): общий symmetric-tilt критерий
+
+- `project_b_notes.md` — рабочий план доказательства и первые результаты: Loewner complete monotonicity для произвольного блока, производные и блочные ганкелевы препятствия, скалярное следствие для диагональных ядер.
+- План и дорожная карта — `docs/PROJECT_B.md`.
+- Инструменты — `sttools/symmetric_tilt.py`; probe — `examples/project_b_symmetric_tilt_probe.py` → `results/project_b/symmetric_tilt_probe.json`.

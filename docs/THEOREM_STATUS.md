@@ -1,14 +1,17 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-> **Актуальный статус Project A (2026-12-21, `sttools` v1.39.2):** препринт
-> `paper/project_a.md` v1.8.2 (arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
+> **Актуальный статус Project A (2026-12-21, `sttools` v1.40.0):** препринт
+> `paper/project_a.md` v1.8.2 (tag v1.39.2, arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
 > Theorem A18 (сертифицированная нижняя оценка `sigma_hidden >= R_obs + 0.1799`
 > для всего двухсостояниевого класса) и Theorem A19 — равномерный
 > положительный зазор для всех конечных Markov-renewal lift'ов канонического
 > закона (через симметричный тилт `theta=-1/2`, Loewner complete
 > monotonicity и точный рациональный определитель
 > `det S*^(4)(0) < 0`). Задача A19 закрыта.
-> Lean-статус: 148 проверенных деклараций, 217 Python-тестов, только
+> Открыт Project B (`docs/PROJECT_B.md`, `sttools/symmetric_tilt.py`):
+> общий symmetric-tilt критерий для произвольных semi-Markov блоков; первый
+> probe-артефакт `results/project_b/symmetric_tilt_probe.json`.
+> Lean-статус: 148 проверенных деклараций, 221 Python-тест, только
 > стандартные аксиомы. Таблицы ниже — исторический реестр L1–L3 на момент
 > v1.10.0; актуальная сводка ведётся в `README.md` и `paper/project_a.md`.
 

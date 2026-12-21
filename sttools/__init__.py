@@ -191,6 +191,19 @@ from .spins import (
     sparse_spectral_modes,
     spin_states,
 )
+from .symmetric_tilt import (
+    PSDCheck,
+    SymmetricTiltError,
+    block_hankel_matrix,
+    build_symmetric_tilt_certificate,
+    canonical_affinity_matrix_from_kernel,
+    derivative_matrix,
+    matrix_determinant,
+    observed_kernel_derivatives,
+    principal_minor_psd_check,
+    scalar_hankel_matrix,
+    symmetric_tilt_derivatives,
+)
 from .thermodynamics import (
     check_tur,
     entropy_production_rate,
@@ -254,6 +267,18 @@ __all__ = [
     # partial observation
     "ObservationError",
     "ObservationModel",
+    # symmetric-tilt Loewner/Hankel obstruction certificates
+    "PSDCheck",
+    "SymmetricTiltError",
+    "block_hankel_matrix",
+    "build_symmetric_tilt_certificate",
+    "canonical_affinity_matrix_from_kernel",
+    "derivative_matrix",
+    "matrix_determinant",
+    "observed_kernel_derivatives",
+    "principal_minor_psd_check",
+    "scalar_hankel_matrix",
+    "symmetric_tilt_derivatives",
     # semi-Markov exact observed KL rate and canonical blind-cycle model
     "SemiMarkovError",
     "SparseSpectralModes",
@@ -434,4 +459,4 @@ __all__ = [
     "wtd_bound_for_model",
 ]
 
-__version__ = "1.39.2"
+__version__ = "1.40.0"

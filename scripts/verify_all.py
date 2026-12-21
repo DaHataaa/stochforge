@@ -39,7 +39,8 @@ MODULES = [
     "sttools.discrete", "sttools.wtd", "sttools.spins", "sttools.classification",
     "sttools.observation", "sttools.hidden", "sttools.benchmarks", "sttools.inference",
     "sttools.estimators", "sttools.trajectory_inference", "sttools.cthmm",
-    "sttools.semimarkov", "sttools.blind_model", "sttools.native", "sttools.visualize",
+    "sttools.semimarkov", "sttools.symmetric_tilt", "sttools.blind_model",
+    "sttools.native", "sttools.visualize",
 ]
 
 ALLOWED_AXIOMS = "[propext, Classical.choice, Quot.sound]"

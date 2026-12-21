@@ -1,0 +1,710 @@
+{
+  "description": "General symmetric-tilt Loewner/Hankel certificates for canonical D-block kernels; the diagonal H_AA Hankel witness simplifies A19.",
+  "canonical_default": {
+    "parameters": {
+      "a": "9/10",
+      "b": "1/10",
+      "c": "1/1",
+      "d": "1/1",
+      "rho": "1/10000"
+    },
+    "certificate": {
+      "dimensions": {
+        "hidden": 2,
+        "ports": 2
+      },
+      "max_derivative_order": 6,
+      "block_hankel_order": 2,
+      "exact_arithmetic": true,
+      "certified_uniform_gap": true,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          0,
+          2
+        ],
+        "minor": "-25066932883/312500000000000000000",
+        "minor_float": -8.02141852256e-11
+      },
+      "witnesses": [
+        {
+          "kind": "derivative_psd",
+          "order": 4,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-19013141023389858065568655756875554259743/45000000000000000000000000000000000000000000000",
+          "minor_float": -4.225142449642191e-07
+        },
+        {
+          "kind": "derivative_psd",
+          "order": 5,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-38380056093451524085566966047911712117364171426548777/36450000000000000000000000000000000000000000000000000000000",
+          "minor_float": -1.0529507844568319e-06
+        },
+        {
+          "kind": "derivative_psd",
+          "order": 6,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-6213079943618921553085893056082641775480635971177069905423309167/3280500000000000000000000000000000000000000000000000000000000000000000",
+          "minor_float": -1.8939429793077035e-06
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            0,
+            2
+          ],
+          "minor": "-25066932883/312500000000000000000",
+          "minor_float": -8.02141852256e-11
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            0,
+            2
+          ],
+          "minor": "-25066932883/312500000000000000000",
+          "minor_float": -8.02141852256e-11
+        }
+      ],
+      "derivative_checks": [
+        {
+          "order": 0,
+          "psd": true,
+          "exact": true
+        },
+        {
+          "order": 1,
+          "psd": true,
+          "exact": true
+        },
+        {
+          "order": 2,
+          "psd": true,
+          "exact": true
+        },
+        {
+          "order": 3,
+          "psd": true,
+          "exact": true
+        },
+        {
+          "order": 4,
+          "psd": false,
+          "exact": true,
+          "witness": {
+            "principal_indices": [
+              0,
+              1
+            ],
+            "minor": "-19013141023389858065568655756875554259743/45000000000000000000000000000000000000000000000",
+            "minor_float": -4.225142449642191e-07
+          }
+        },
+        {
+          "order": 5,
+          "psd": false,
+          "exact": true,
+          "witness": {
+            "principal_indices": [
+              0,
+              1
+            ],
+            "minor": "-38380056093451524085566966047911712117364171426548777/36450000000000000000000000000000000000000000000000000000000",
+            "minor_float": -1.0529507844568319e-06
+          }
+        },
+        {
+          "order": 6,
+          "psd": false,
+          "exact": true,
+          "witness": {
+            "principal_indices": [
+              0,
+              1
+            ],
+            "minor": "-6213079943618921553085893056082641775480635971177069905423309167/3280500000000000000000000000000000000000000000000000000000000000000000",
+            "minor_float": -1.8939429793077035e-06
+          }
+        }
+      ],
+      "block_hankel_checks": [
+        {
+          "order": 0,
+          "psd": true,
+          "exact": true
+        },
+        {
+          "order": 1,
+          "psd": false,
+          "exact": true,
+          "witness": {
+            "principal_indices": [
+              0,
+              2
+            ],
+            "minor": "-25066932883/312500000000000000000",
+            "minor_float": -8.02141852256e-11
+          }
+        },
+        {
+          "order": 2,
+          "psd": false,
+          "exact": true,
+          "witness": {
+            "principal_indices": [
+              0,
+              2
+            ],
+            "minor": "-25066932883/312500000000000000000",
+            "minor_float": -8.02141852256e-11
+          }
+        }
+      ],
+      "symmetric_tilt_derivatives": [
+        [
+          [
+            "41/500000",
+            "9/1000"
+          ],
+          [
+            "9/1000",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-146029/2000000000",
+            "-425083/50000000"
+          ],
+          [
+            "-425083/50000000",
+            "-100019/100000"
+          ]
+        ],
+        [
+          [
+            "320177013721/5000000000000000",
+            "19940870231/2500000000000"
+          ],
+          [
+            "19940870231/2500000000000",
+            "10004800361/10000000000"
+          ]
+        ],
+        [
+          [
+            "-5506181098022129/100000000000000000000",
+            "-927423075552847/125000000000000000"
+          ],
+          [
+            "-927423075552847/125000000000000000",
+            "-1000870147306859/1000000000000000"
+          ]
+        ],
+        [
+          [
+            "2304641395824846952201/50000000000000000000000000",
+            "127965207429434275637/18750000000000000000000"
+          ],
+          [
+            "127965207429434275637/18750000000000000000000",
+            "100136038263865730321/100000000000000000000"
+          ]
+        ],
+        [
+          [
+            "-37127557132640424484428353/1000000000000000000000000000000",
+            "-52185058544873049118656221/8437500000000000000000000000"
+          ],
+          [
+            "-52185058544873049118656221/8437500000000000000000000000",
+            "-10019508011305993720976099/10000000000000000000000000"
+          ]
+        ],
+        [
+          [
+            "14082551244921207637242502743481/500000000000000000000000000000000000",
+            "6947513855531788588033291200191/1265625000000000000000000000000000"
+          ],
+          [
+            "6947513855531788588033291200191/1265625000000000000000000000000000",
+            "1002641471841918968115869445881/1000000000000000000000000000000"
+          ]
+        ]
+      ]
+    },
+    "scalar_H_AA_hankel": {
+      "derivatives": [
+        "41/500000",
+        "-146029/2000000000",
+        "320177013721/5000000000000000"
+      ],
+      "matrix": [
+        [
+          "41/500000",
+          "146029/2000000000"
+        ],
+        [
+          "146029/2000000000",
+          "320177013721/5000000000000000"
+        ]
+      ],
+      "det": "-25066932883/312500000000000000000",
+      "det_float": -8.02141852256e-11,
+      "proved_negative": true
+    },
+    "matrix_det_order4": {
+      "det": "-19013141023389858065568655756875554259743/45000000000000000000000000000000000000000000000",
+      "matches_A19_certificate": true,
+      "A19_det": "-19013141023389858065568655756875554259743/45000000000000000000000000000000000000000000000"
+    }
+  },
+  "parameter_probe": [
+    {
+      "name": "default",
+      "parameters": {
+        "a": "9/10",
+        "b": "1/10",
+        "c": "1/1",
+        "d": "1/1",
+        "rho": "1/10000"
+      },
+      "certified_uniform_gap": true,
+      "exact_arithmetic": true,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          0,
+          2
+        ],
+        "minor": "-25066932883/312500000000000000000",
+        "minor_float": -8.02141852256e-11
+      },
+      "witnesses": [
+        {
+          "kind": "derivative_psd",
+          "order": 4,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-19013141023389858065568655756875554259743/45000000000000000000000000000000000000000000000",
+          "minor_float": -4.225142449642191e-07
+        },
+        {
+          "kind": "derivative_psd",
+          "order": 5,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-38380056093451524085566966047911712117364171426548777/36450000000000000000000000000000000000000000000000000000000",
+          "minor_float": -1.0529507844568319e-06
+        },
+        {
+          "kind": "derivative_psd",
+          "order": 6,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-6213079943618921553085893056082641775480635971177069905423309167/3280500000000000000000000000000000000000000000000000000000000000000000",
+          "minor_float": -1.8939429793077035e-06
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            0,
+            2
+          ],
+          "minor": "-25066932883/312500000000000000000",
+          "minor_float": -8.02141852256e-11
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            0,
+            2
+          ],
+          "minor": "-25066932883/312500000000000000000",
+          "minor_float": -8.02141852256e-11
+        }
+      ]
+    },
+    {
+      "name": "rho_quarter_d2",
+      "parameters": {
+        "a": "1/1",
+        "b": "1/1",
+        "c": "1/1",
+        "d": "2/1",
+        "rho": "1/4"
+      },
+      "certified_uniform_gap": true,
+      "exact_arithmetic": true,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          0,
+          1,
+          2
+        ],
+        "minor": "-9/1024",
+        "minor_float": -0.0087890625
+      },
+      "witnesses": [
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1,
+            2
+          ],
+          "minor": "-9/1024",
+          "minor_float": -0.0087890625
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            1,
+            4
+          ],
+          "minor": "-10337/16384",
+          "minor_float": -0.63092041015625
+        }
+      ]
+    },
+    {
+      "name": "rho_quarter_b3",
+      "parameters": {
+        "a": "1/1",
+        "b": "3/1",
+        "c": "1/1",
+        "d": "1/1",
+        "rho": "1/4"
+      },
+      "certified_uniform_gap": true,
+      "exact_arithmetic": true,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          0,
+          1,
+          2
+        ],
+        "minor": "-405/8192",
+        "minor_float": -0.0494384765625
+      },
+      "witnesses": [
+        {
+          "kind": "derivative_psd",
+          "order": 3,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-118149849/4194304",
+          "minor_float": -28.169119119644165
+        },
+        {
+          "kind": "derivative_psd",
+          "order": 4,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-424897136289/268435456",
+          "minor_float": -1582.8651796616614
+        },
+        {
+          "kind": "derivative_psd",
+          "order": 5,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-2658203655809193/17179869184",
+          "minor_float": -154727.81703628093
+        },
+        {
+          "kind": "derivative_psd",
+          "order": 6,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1
+          ],
+          "minor": "-30387262627041926769/1099511627776",
+          "minor_float": -27637054.360677145
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1,
+            2
+          ],
+          "minor": "-405/8192",
+          "minor_float": -0.0494384765625
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            2,
+            5
+          ],
+          "minor": "-111126233/4194304",
+          "minor_float": -26.494558572769165
+        }
+      ]
+    },
+    {
+      "name": "rho_eighth_d2",
+      "parameters": {
+        "a": "2/1",
+        "b": "2/1",
+        "c": "1/1",
+        "d": "2/1",
+        "rho": "1/8"
+      },
+      "certified_uniform_gap": true,
+      "exact_arithmetic": true,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          0,
+          1,
+          2
+        ],
+        "minor": "-49/4096",
+        "minor_float": -0.011962890625
+      },
+      "witnesses": [
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1,
+            2
+          ],
+          "minor": "-49/4096",
+          "minor_float": -0.011962890625
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            1,
+            4
+          ],
+          "minor": "-230481/262144",
+          "minor_float": -0.8792152404785156
+        }
+      ]
+    },
+    {
+      "name": "rho_eighth_d4",
+      "parameters": {
+        "a": "1/2",
+        "b": "3/2",
+        "c": "1/1",
+        "d": "4/1",
+        "rho": "1/8"
+      },
+      "certified_uniform_gap": true,
+      "exact_arithmetic": true,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          0,
+          1,
+          2
+        ],
+        "minor": "-2205/131072",
+        "minor_float": -0.01682281494140625
+      },
+      "witnesses": [
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            0,
+            1,
+            2
+          ],
+          "minor": "-2205/131072",
+          "minor_float": -0.01682281494140625
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            1,
+            4
+          ],
+          "minor": "-857489/524288",
+          "minor_float": -1.6355304718017578
+        }
+      ]
+    },
+    {
+      "name": "rho_four",
+      "parameters": {
+        "a": "3/1",
+        "b": "1/1",
+        "c": "1/1",
+        "d": "1/1",
+        "rho": "4/1"
+      },
+      "certified_uniform_gap": true,
+      "exact_arithmetic": true,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          1,
+          2
+        ],
+        "minor": "-65/4",
+        "minor_float": -16.25
+      },
+      "witnesses": [
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            1,
+            2
+          ],
+          "minor": "-65/4",
+          "minor_float": -16.25
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            1,
+            2
+          ],
+          "minor": "-65/4",
+          "minor_float": -16.25
+        }
+      ]
+    },
+    {
+      "name": "nonsquare_radical",
+      "parameters": {
+        "a": "9/10",
+        "b": "1/10",
+        "c": "2/1",
+        "d": "3/1",
+        "rho": "1/100"
+      },
+      "certified_uniform_gap": true,
+      "exact_arithmetic": false,
+      "status": "exact_negative_witness",
+      "witness": {
+        "kind": "block_hankel_psd",
+        "order": 1,
+        "exact": true,
+        "principal_indices": [
+          1,
+          2
+        ],
+        "minor": "-90342837/10000000000",
+        "minor_float": -0.0090342837
+      },
+      "witnesses": [
+        {
+          "kind": "block_hankel_psd",
+          "order": 1,
+          "exact": true,
+          "principal_indices": [
+            1,
+            2
+          ],
+          "minor": "-90342837/10000000000",
+          "minor_float": -0.0090342837
+        },
+        {
+          "kind": "block_hankel_psd",
+          "order": 2,
+          "exact": true,
+          "principal_indices": [
+            1,
+            2
+          ],
+          "minor": "-90342837/10000000000",
+          "minor_float": -0.0090342837
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "n_cases": 7,
+    "n_certified": 7,
+    "all_certified": true
+  }
+}

@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+import json
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+import sympy as sp
+
+from sttools.symmetric_tilt import (
+    SymmetricTiltError,
+    build_symmetric_tilt_certificate,
+    principal_minor_psd_check,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+PROBE = ROOT / "results" / "project_b" / "symmetric_tilt_probe.json"
+
+
+def test_canonical_probe_artifact_and_scalar_hankel_simplification():
+    data = json.loads(PROBE.read_text(encoding="utf-8"))
+    summary = data["summary"]
+    assert summary["n_cases"] >= 7
+    assert summary["all_certified"] is True
+    assert summary["n_certified"] == summary["n_cases"]
+
+    default = data["canonical_default"]
+    cert = default["certificate"]
+    assert cert["certified_uniform_gap"] is True
+    assert cert["status"] == "exact_negative_witness"
+    assert cert["exact_arithmetic"] is True
+
+    witnesses = cert["witnesses"]
+    assert any(
+        w["kind"] == "derivative_psd" and w["order"] == 4 and w["exact"]
+        for w in witnesses
+    )
+    assert any(
+        w["kind"] == "block_hankel_psd" and w["order"] == 1 and w["exact"]
+        for w in witnesses
+    )
+
+    scalar = default["scalar_H_AA_hankel"]
+    assert scalar["proved_negative"] is True
+    assert scalar["det"] == "-25066932883/312500000000000000000"
+    assert Fraction(scalar["det"]) < 0
+
+    m4 = default["matrix_det_order4"]
+    assert m4["matches_A19_certificate"] is True
+    assert m4["det"] == m4["A19_det"]
+    assert Fraction(m4["det"]) < 0
+
+
+def test_certificate_accepts_completely_monotone_scalar_kernel():
+    cert = build_symmetric_tilt_certificate(
+        [[-2]], [[1]], [[3]], max_order=6, block_order=2
+    )
+    assert cert["dimensions"] == {"hidden": 1, "ports": 1}
+    assert cert["certified_uniform_gap"] is False
+    assert cert["status"] == "no_obstruction_through_tested_orders"
+    assert cert["exact_arithmetic"] is True
+    assert all(item["psd"] is True for item in cert["derivative_checks"])
+    assert all(item["psd"] is True for item in cert["block_hankel_checks"])
+
+
+def test_principal_minor_psd_check_and_boundary_errors():
+    good = principal_minor_psd_check(
+        [[sp.Integer(1), sp.Integer(0)], [sp.Integer(0), sp.Integer(2)]]
+    )
+    assert good.psd is True and good.exact is True
+
+    bad = principal_minor_psd_check(
+        [[sp.Integer(1), sp.Integer(2)], [sp.Integer(2), sp.Integer(1)]]
+    )
+    assert bad.psd is False and bad.exact is True
+    assert bad.witness_indices == (0, 1)
+    assert bad.witness_minor == -3
+
+    with pytest.raises(SymmetricTiltError):
+        build_symmetric_tilt_certificate(
+            [[-1, 0], [0, -2]],
+            [[1, 0], [0, 1]],
+            [[1, 0], [0, 1]],
+            max_order=2,
+            block_order=0,
+        )
+    with pytest.raises(SymmetricTiltError):
+        build_symmetric_tilt_certificate(
+            [[-1, 0, 0], [0, -1, 0]],
+            [[1, 0], [0, 1]],
+            [[1, 0], [0, 1]],
+            max_order=2,
+            block_order=0,
+        )
+
+
+def test_parameter_probe_has_exact_witnesses_in_multiple_regimes():
+    data = json.loads(PROBE.read_text(encoding="utf-8"))
+    probe = data["parameter_probe"]
+    assert {item["name"] for item in probe} >= {
+        "default",
+        "rho_quarter_d2",
+        "rho_quarter_b3",
+        "rho_four",
+        "nonsquare_radical",
+    }
+    for item in probe:
+        assert item["certified_uniform_gap"] is True
+        assert item["witness"]["exact"] is True
+        assert Fraction(item["witness"]["minor"]) < 0
+    assert any(item["exact_arithmetic"] is False for item in probe)
+    all_witnesses = [
+        witness for item in probe for witness in item["witnesses"]
+    ]
+    assert any(w["kind"] == "derivative_psd" for w in all_witnesses)
+    assert any(w["kind"] == "block_hankel_psd" for w in all_witnesses)
