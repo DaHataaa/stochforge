@@ -392,6 +392,18 @@ exact next technical task: certify the four 1D boundary segments
 parametrically (each is a line or the explicit curve \(u=r_0v\)) and run
 the 2D branch only on the strict interior with a small margin.
 
+Important boundary observation: on the relative interior of each of the four
+boundary pieces, at least one hidden off-diagonal rate (or entry/exit rate)
+vanishes while its reverse partner is strictly positive, so the corresponding
+hidden pair has a one-way stationary flux and \(\sigma_{\mathrm{hidden}}=+\infty\).
+For example, on the curve \(Q'_{10}=0\) one has \(Q'_{01}>0\) and
+\(\pi_{D_1}Q'_{01}>0\), giving an infinite contribution from the hidden pair
+\((D_1,D_2)\). Hence only isolated vertices of the boundary
+(\((1,0)\), \((10,0)\), \((1,r_0^{-1})\), \((r_0v_{\rm top},v_{\rm top})\))
+can have finite hidden entropy production; their values can be bounded
+separately. This reduces the remaining 2D certificate to the strict
+interior plus finitely many vertices.
+
 An interval (`mpmath.iv`) evaluator for \(\sigma_{\mathrm{hidden}}(u,v)\)
 was written and tested: at the numerical minimizer
 \((u,v)=(1.20530726,0.00199221)\) it gives the rigorous box
