@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.42.0): research program opened. Infrastructure
+Status (2026-12-21, `sttools` v1.43.0): research program opened. Infrastructure
 for exact symmetric-tilt derivative/block-Hankel certificates is implemented
 in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`; a working manuscript draft v0.1
@@ -63,8 +63,9 @@ not yet a formalized theorem.
 The scalar route is not universal: symbolic computation shows the diagonal
 Hankel minor has a sign-changing factor.  At
 \((a,b,c,d,\rho)=(1,1,1,2,1/4)\) both diagonal order-1 Hankel minors are
-positive, yet the full matrix block-Hankel test fails with exact minor
-\(-9/1024\).  Thus the off-diagonal/matrix criterion is genuinely needed.
+positive, and all matrix derivative PSD tests through order 6 pass, yet the
+full matrix block-Hankel test fails at order 1 with exact minor \(-9/1024\).
+Thus the off-diagonal/matrix block-Hankel criterion is genuinely needed.
 
 The rational probe certifies six additional points of the canonical parameter
 family (including \(\rho=1/4\), \(\rho=1/8\), \(\rho=4\), and a non-square

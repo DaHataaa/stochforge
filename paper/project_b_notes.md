@@ -6,7 +6,7 @@ is implemented in `sttools/symmetric_tilt.py`; exact probe artifact is
 manuscript claim until the proof audit is complete.
 
 Date: 2026-12-21
-Package: `sttools` v1.42.0
+Package: `sttools` v1.43.0
 
 ---
 
@@ -156,10 +156,12 @@ F_2&=a^2b\rho+a^2c\rho-ab^2\rho+abc\rho-abc+abd-b^2c.
 \]
 For the probe point \((a,b,c,d,\rho)=(1,1,1,2,1/4)\), this minor is positive
 (\(=1/64\)), and the second diagonal minor is
-\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\).  Nevertheless the full
-matrix block-Hankel test fails with exact minor \(-9/1024\).  Hence the
-off-diagonal/matrix part of the criterion is genuinely needed; the scalar
-corollary is only a convenient shortcut in favorable cases.
+\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\).  Moreover all matrix
+derivative PSD checks through order 6 pass, while the block-Hankel test at
+order 1 fails with exact minor \(-9/1024\).  Hence the off-diagonal/matrix
+Hankel part of the criterion is genuinely needed and is strictly stronger
+than termwise derivative positivity; the scalar corollary is only a
+convenient shortcut in favorable cases.
 
 **Audit item (done algebraically, still to be written into paper proof):**
 the exact derivative values above and the factorized formula for the scalar
@@ -255,7 +257,7 @@ finite lift of every canonical observed law with these \(D\)-block parameters
 (and arbitrary positive \(e,g,k\)) has a uniform positive gap.  The exact
 arithmetic certificate is `canonical_box_certificate.json`.
 
-## 5. First computational observations (v1.40.0-v1.42.0 probe)
+## 5. First computational observations (v1.40.0-v1.43.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

@@ -5,7 +5,7 @@ Ryazan State Radio Engineering University
 Email: `hata2019nc@gmail.com`
 
 **Working draft v0.1** — 21 December 2026  
-Not yet arXiv-ready. Code and certificates: `sttools` v1.42.0  
+Not yet arXiv-ready. Code and certificates: `sttools` v1.43.0  
 Repository: `https://github.com/DaHataaa/sttools`
 
 ---
@@ -402,9 +402,11 @@ F_2=a^2b\rho+a^2c\rho-ab^2\rho+abc\rho-abc+abd-b^2c.
 \]
 At \((a,b,c,d,\rho)=(1,1,1,2,\tfrac14)\) this minor is positive
 (\(=1/64\)), and the second diagonal minor is
-\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\), yet the full matrix
-block-Hankel test fails with exact minor \(-9/1024\). Hence the full matrix
-criterion is essential.
+\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\).  In fact all matrix
+derivative PSD tests \((-1)^kM^{(k)}(0)\succeq0\) pass through \(k=6\), yet
+the block Hankel test at order 1 fails with exact principal minor
+\(-9/1024\).  Hence the full matrix block-Hankel criterion is essential and
+is strictly stronger than termwise derivative positivity.
 
 ---
 

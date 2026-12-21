@@ -138,6 +138,22 @@ def main() -> None:
         )
         assert cert["certified_uniform_gap"] is True
 
+    # Hierarchy example: at (a,b,c,d,rho)=(1,1,1,2,1/4), all matrix derivative
+    # PSD tests through order 6 pass, but block Hankel order 1 fails.
+    Qh, Vh, Rh = canonical_block(
+        Fraction(1), Fraction(1), Fraction(1), Fraction(2), Fraction(1, 4)
+    )
+    hcert = build_symmetric_tilt_certificate(
+        Qh, Vh, Rh, max_order=6, block_order=2
+    )
+    assert all(item["psd"] is True for item in hcert["derivative_checks"])
+    h1 = next(
+        item for item in hcert["block_hankel_checks"] if item["order"] == 1
+    )
+    assert h1["psd"] is False
+    assert h1["witness"]["principal_indices"] == [0, 1, 2]
+    assert h1["witness"]["minor"] == "-9/1024"
+
     # Small exact rationality-preserving neighborhood around the canonical
     # default: vary a (with b=1-a, so a+b=1), c, keep d=1 and rho=1e-4.
     # Then H_AB(0)H_BA(0) = a^2/10000 is a rational square, so all
@@ -285,6 +301,22 @@ def main() -> None:
             },
         },
         "parameter_probe": probe,
+        "derivative_vs_hankel_example": {
+            "description": (
+                "At (a,b,c,d,rho)=(1,1,1,2,1/4) all matrix derivative PSD "
+                "tests through order 6 pass, but block Hankel order 1 fails."
+            ),
+            "parameters": {
+                "a": "1/1",
+                "b": "1/1",
+                "c": "1/1",
+                "d": "2/1",
+                "rho": "1/4",
+            },
+            "derivative_checks": hcert["derivative_checks"],
+            "block_hankel_checks": hcert["block_hankel_checks"],
+            "witness": hcert["witness"],
+        },
         "robustness_grid": {
             "description": (
                 "15 exact rational parameter points around the canonical "

@@ -139,6 +139,17 @@ def test_parameter_probe_has_exact_witnesses_in_multiple_regimes():
     assert any(w["kind"] == "derivative_psd" for w in all_witnesses)
     assert any(w["kind"] == "block_hankel_psd" for w in all_witnesses)
 
+    hierarchy = data["derivative_vs_hankel_example"]
+    assert all(item["psd"] is True for item in hierarchy["derivative_checks"])
+    h1 = next(
+        item
+        for item in hierarchy["block_hankel_checks"]
+        if item["order"] == 1
+    )
+    assert h1["psd"] is False
+    assert h1["witness"]["minor"] == "-9/1024"
+    assert h1["witness"]["principal_indices"] == [0, 1, 2]
+
     robust = data["robustness_grid"]
     assert robust["n_cases"] == 15
     assert robust["all_certified_exact"] is True
