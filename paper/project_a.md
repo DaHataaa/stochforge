@@ -1,8 +1,8 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-**Project A - manuscript draft v1.5**  
+**Project A - manuscript draft v1.6**  
 Date: 2026-12-21  
-Code and Lean artefact: `sttools` v1.36.0, `lean_l2/LeanL2/`
+Code and Lean artefact: `sttools` v1.37.0, `lean_l2/LeanL2/`
 
 ---
 
@@ -54,8 +54,16 @@ Markov-renewal hidden lift satisfies \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}
 strictly when \(a,b,c,d,\rho>0\) and \(\rho\ne1\) (Theorem A15). We also
 characterise residual-free Markov-renewal lifts: detailed balance of each block
 sub-generator combined with entry/exit factorization (Theorem A16), and give an
-explicit non-Markov semi-Markov law that attains the bound. An audited Lean
-build and reproducible numerical scans accompany the paper.
+explicit non-Markov semi-Markov law that attains the bound. Finally, we prove a
+general block normal form for arbitrary finite positive realizations of the
+canonical \(D\)-block transfer matrix and an exact convexity-defect identity
+for the conditional residual (Proposition A17), and we give a
+computer-assisted outward-rounded interval proof that every two-state
+realization of the canonical \(D\)-block satisfies
+\(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\)
+(Theorem A18). Whether this quantitative bound extends to all finite hidden
+dimensions is stated precisely as Open Problem A19. An audited Lean build and
+reproducible numerical and interval-arithmetic scans accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
 process, semi-Markov process, coarse-graining, phase-type distribution,
@@ -141,6 +149,29 @@ R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
   \(v_{a,b}(i)=c_{a,b}\gamma_b(i)r_{b,a}(i)\). This yields explicit
   non-Markov observed laws that attain the data-processing bound, and shows
   that the canonical obstruction is the failure of this factorization.
+- **Block normal form and convexity defects (Proposition A17).** Any finite
+  positive realization of the canonical \(D\)-block transfer matrix admits an
+  adapted basis with \(R'=\binom{I_2}{0}\), \(V'=(H(0)\;0)\) and
+  \(Q'=\begin{pmatrix}A_0&B\\ C&D\end{pmatrix}\), where
+  \(BD^pC=0\) for all \(p\ge0\). In the invariant case \(C=0\) this yields an
+  explicit stochastic weak lumping to a two-state realization with Metzler
+  generator; entropy production is nevertheless not monotone under this weak
+  lumping (explicit counterexample). For every lift the conditional residual
+  is exactly a sum of nonnegative convexity defects minus the observed timing
+  term \(T_{\mathrm{blk}}=R_{\mathrm{obs}}-S_{\mathrm{blk}}\).
+- **Certified two-state lower bound (Theorem A18).** For every two-state
+  positive realization of the canonical observed law,
+  \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\). The proof is a
+  reproducible outward-rounded interval branch-and-bound over the full
+  feasible similarity region, with \(3{,}983{,}838\) certified boxes and zero
+  unresolved boxes; the artefact is
+  `results/project_a/two_state_certificate.json`. This is a rigorous
+  statement about the full two-state class, not merely a numerical minimum.
+- **Open problem: uniform gap for all finite lifts (Open Problem A19).** The
+  remaining step is to prove that the certified two-state lower bound (or some
+  positive constant) extends to arbitrary finite hidden dimension; pointwise
+  strictness is already proved by Theorem A15, but the uniform positive
+  realization reduction is not yet established.
 - **Endpoint characterizations (Theorem A12).** Exact equivalences for
   \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
   (conditional hidden reversibility), with both endpoints attainable for
@@ -1109,7 +1140,8 @@ block has this property (all channels decay as \(e^{-st}\)), whereas the
 canonical block has a nonzero Wronskian. (iii) The theorem establishes
 pointwise strict inequality for every finite lift; the stronger uniform
 statement \(\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})>0\) over all
-lifts remains open and is discussed in Section 5.
+lifts remains open; it is stated precisely as Open Problem A19 and discussed
+in Section 7.
 
 *Lean status.* The exact algebraic obstruction is formalized in
 `LeanL2/ProjectAStrictGap.lean`:
@@ -1217,6 +1249,171 @@ laws; the canonical blind-cycle block violates precisely the entry/exit
 factorization (for \(\rho\ne1\)), which is the structural origin of
 Theorem A15. The example is recorded in
 `results/project_a/inverse_probe.json` (`tight_non_markov_example`).
+
+### Proposition A17 (General block normal form, weak lumping and convexity defects)
+
+Let \(H(t)=H(0)e^{tA_0}\) be the canonical four-channel \(D\)-block transfer
+matrix, with \(A_0=R_0^{-1}Q_DR_0\). Let \((Q,V,R)\) be any finite positive
+realization of \(H(t)\) (dimension \(m\), \(V\in\mathbb{R}^{2\times m}\),
+\(R\in\mathbb{R}^{m\times2}\), \(Q\) Metzler, \(VR=H(0)\), and the Markov row-sum
+relation \(Q\mathbf 1=-R\mathbf 1_2\)).
+
+1. **Adapted block form.** Since \(VR=H(0)\) has rank \(2\), choose a basis
+   whose first two vectors are the columns of \(R\) and whose remaining vectors
+   span \(\ker V\). In this basis
+   \[
+   R'=\binom{I_2}{0},\qquad V'=(H(0)\;0),\qquad
+   Q'=\begin{pmatrix}A_0&B\\ C&D\end{pmatrix},
+   \]
+   and
+   \[
+   BD^pC=0\qquad\text{for every }p\ge0.
+   \]
+   Indeed, the top-left block \(X(t)\) of \(e^{tQ'}\) satisfies
+   \(X'=A_0X+BY\), \(Y'=CX+DY\), \(Y(0)=0\); the identities
+   \(H(t)=H(0)X(t)=H(0)e^{tA_0}\) force \(BY(t)=0\) for all \(t\), and
+   differentiating at \(t=0\) gives \(BD^pCA_0^q=0\) for all \(p,q\ge0\).
+   Since \(A_0\) has two distinct eigenvalues, its powers span a unital
+   two-dimensional algebra, so \(BD^pC=0\) for all \(p\).
+
+2. **The invariant case \(C=0\).** If \(C=0\), then \(\operatorname{im}R\) is
+   \(Q\)-invariant. Writing \(\mathbf 1'=S^{-1}\mathbf 1=(a;c)\) one has
+   \(A_0a=-\mathbf 1_2\), \(Bc=0\) and \(Dc=0\). If \(c\ne0\), a vector in
+   \(\ker V\) is annihilated by \(Q'\) (because \(C=0\) and \(Dc=Bc=0\)),
+   producing a closed class inside \(D\) with zero exit flux, which contradicts
+   irreducibility of the full hidden chain. Hence \(c=0\), i.e.
+   \(\mathbf 1=Ra\in\operatorname{im}R\). With
+   \(a=(\alpha,-\beta)\), \(\alpha=1/(\rho b)\),
+   \(\beta=(a-b)/(bd)\), the rows of \(R\) satisfy
+   \[
+   r_B(i)=s\,r_A(i)-c_0,\qquad s=\alpha/\beta,\quad c_0=1/\beta.
+   \]
+   Let \(x_i=r_A(i)\) and \(h_i=(x_i-x_{\min})/(x_{\max}-x_{\min})\in[0,1]\).
+   Then \(h\) and \(\mathbf 1-h\) span \(\operatorname{im}R\), and
+   \[
+   L=\binom{h}{\mathbf 1-h},\qquad
+   Q_2=(LL^T)^{-1}LQL^T
+   \]
+   satisfies \(QL^T=L^TQ_2\), \(R=L^TR_2\) with \(R_2\ge0\) (the rows of
+   \(R_2\) are the affine exit vectors evaluated at \(x_{\min},x_{\max}\)),
+   and \(Q_2\) is Metzler: evaluating \(Q(\mathbf 1-h)\) at a state with
+   \(h_i=0\), respectively \(Qh\) at a state with \(h_i=1\), gives a sum of
+   nonnegative off-diagonal terms. Thus every \(C=0\) lift admits a stochastic
+   weak lumping to a two-state positive realization of the same \(H(t)\).
+   This weak lumping is **not** entropy-production monotone: for a four-state
+   \(C=0\) lift with
+   \(x=(1.02589433,2.12264414,4.38520181,9.04517865)\cdot10^{-5}\),
+   one finds
+   \[
+   \sigma_{\mathrm{hidden}}\approx6.9766496
+   <6.9860799\approx\sigma_{\mathrm{lumped}}.
+   \]
+   Hence pathwise data-processing (which requires deterministic strong
+   lumping) cannot be applied directly to this stochastic aggregation.
+
+3. **Convexity-defect identity.** Let
+   \[
+   \phi(u,v)=(u-v)\log\frac{u}{v},\qquad
+   S_{\mathrm{blk}}=\sum_{\{X,Y\}\subset\{A,B,C,D\}}\phi(J_{XY},J_{YX}),
+   \]
+   where \(J_{XY}=\sum_{i\in X,j\in Y}\pi_iW_{ij}\). Writing
+   \(K_{Ai}=J_{AD}v_A(i)\), \(E_{iA}=\pi_ir_A(i)\), and similarly for \(B\),
+   convexity and homogeneity of \(\phi\) give
+   \[
+   \sigma_{\mathrm{hidden}}-S_{\mathrm{blk}}
+    =\sum_{\{i,j\}\subset D}\phi(J_{ij},J_{ji})
+     +\sum_{i\in D}\bigl[\phi(K_{Ai},E_{iA})-\phi(K_A,E_A)\bigr]
+     +\sum_{i\in D}\bigl[\phi(K_{Bi},E_{iB})-\phi(K_B,E_B)\bigr]\ge0.
+   \]
+   The observed timing defect \(T_{\mathrm{blk}}=R_{\mathrm{obs}}-S_{\mathrm{blk}}\)
+   is fixed by the observed law (\(T_{\mathrm{blk}}\approx0.0038462\) at default
+   parameters), and therefore
+   \[
+   \sigma_{\mathrm{cond}}=\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}
+   =\text{(the convexity defect sum above)}-T_{\mathrm{blk}}.
+   \]
+   For the canonical two-state lift the defect sum is \(\approx0.201627\);
+   the certified two-state minimum corresponds to \(\approx0.194414\).
+
+General lifts with \(B\ne0\) and \(C\ne0\) already exist at \(m=4\): choosing
+rows of \(R\) on the exit line and solving for \(V\) with \(VR=H(0)\), the
+\(K,L\) block parameters
+\((\gamma_1,\gamma_2,b_0,b_1,d_{KL},d_L)
+\approx(-1.565\cdot10^{-6},5.893\cdot10^3,-0.530,-1.172,0.182,-1.055)\)
+give a Metzler generator with strictly positive off-diagonals, exact transfer
+\(H(t)\), and \(\sigma_{\mathrm{hidden}}\approx7.084\). Hence neither the
+three-state \(BC=0\) dichotomy nor the case \(C=0\) covers all lifts. ∎
+
+### Theorem A18 (Certified lower bound over all two-state realizations)
+
+For every two-state positive realization \((Q_2,V_2,R_2)\) of the canonical
+\(D\)-block transfer matrix \(H(t)\) at the default canonical parameters,
+\[
+\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799
+=6.946229080078659.
+\]
+
+**Proof.** Every two-state realization with \(V_2R_2=H(0)\) and the same
+\(H'(0)\) is parameterized by an invertible similarity matrix
+\[
+T=\begin{pmatrix}u&1-u\\ v&1-v\end{pmatrix},\qquad
+Q_2=T^{-1}Q_DT,\quad V_2=V_0T,\quad R_2=T^{-1}R_0,
+\]
+subject to the entrywise positivity constraints on
+\(V_2,R_2,Q_2\)'s off-diagonal rates. The feasible set consists of two
+components exchanged by swapping the hidden states; on the component \(u>v\)
+it is the wedge
+\[
+0\le v\le v_{\mathrm{top}},\qquad L(v)\le u\le 10-9v,
+\]
+where \(L(v)=\max(1,r_0v)\),
+\[
+r_0=\frac{9+\sqrt{1000081}}{10},\qquad v_{\mathrm{top}}=\frac{10}{r_0+9},
+\]
+and the other component is its mirror image under \((u,v)\mapsto(1-u,1-v)\).
+
+The proof is a vectorized interval branch-and-bound with outward rounding
+(`nextafter`) on every arithmetic operation. For each box in \((u,v)\) we
+enclose the transformed rates, the stationary masses of the two hidden \(D\)
+states, and every pair contribution
+\[
+\phi(J_f,J_r)=(J_f-J_r)\log\frac{J_f}{J_r}
+\]
+in rigorous interval arithmetic. Since \(\phi\ge0\) and is monotone away from
+the diagonal, an interval enclosure of \(J_f,J_r\) yields a rigorous lower
+bound; boxes violating the nonnegativity constraints are discarded, and boxes
+whose lower bound exceeds \(R_{\mathrm{obs}}+0.1799\) are certified. The run
+certifies \(3{,}983{,}838\) boxes, discards \(178{,}076\) infeasible boxes,
+terminates in \(29\) iterations with zero unresolved boxes and is recorded in
+`results/project_a/two_state_certificate.json` (`proved: true`). ∎
+
+*Remark.* The numerical global minimum in the two-state similarity class is
+\(\sigma_{\min,D_2}\approx6.9568972457\), with
+\(\sigma_{\min,D_2}-R_{\mathrm{obs}}\approx0.1905681656\); the interval
+certificate proves the slightly weaker explicit bound \(0.1799\), with a
+comfortable box margin.
+
+### Open Problem A19 (Uniform gap for arbitrary finite lifts)
+
+Theorem A15 proves pointwise strictness \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\)
+for every finite Markov-renewal lift of the canonical observed law, and
+Theorem A18 proves the uniform lower bound \(R_{\mathrm{obs}}+0.1799\) over the
+entire two-state class. What remains unproved is the uniform statement over
+all finite hidden dimensions:
+\[
+\exists\,\Delta_0>0\qquad
+\sigma_{\mathrm{hidden}}(W')\ge R_{\mathrm{obs}}+\Delta_0
+\quad\text{for every finite Markov-renewal lift }W'.
+\]
+A sufficient positive-realization reduction would be a lemma assigning to
+every finite lift a two-state positive realization with conditional residual
+no larger than that of the lift, or equivalently a lower bound of at least
+\(T_{\mathrm{blk}}+\Delta_0\) on the convexity-defect sum of Proposition
+A17. The naive weak-lumping reduction does not suffice (the stochastic
+lumping constructed in Proposition A17 can increase entropy production), and
+general lifts with \(B,C\ne0\) are not covered by the \(3\)-state \(BC=0\)
+analysis. A direct lower bound on the convexity-defect sum from the observed
+kernels \(H(t)\), or a different uniform argument, is the missing step.
 
 ---
 
@@ -1381,8 +1578,22 @@ two-state extensions of \(A,B,C\) and lumpable splittings of \(D\) do not
 lower this minimum; an exploratory random search over 3-state positive
 realizations found no lower exact fit (all fits found were lumpable
 refinements or had larger \(\sigma\)). Three further canonical parameter
-sets also gave positive two-state gaps. These are numerical probes of the
-uniform-gap conjecture, not a proof for arbitrary hidden dimensions.
+sets also gave positive two-state gaps. The numerical minimization is
+upgraded to a rigorous statement for the entire two-state class by the
+outward-rounded interval certificate of Theorem A18
+(`examples/project_a_two_state_certificate.py`, artefact
+`results/project_a/two_state_certificate.json`): \(3{,}983{,}838\) boxes
+certified, \(178{,}076\) infeasible boxes discarded, \(29\) iterations, zero
+unresolved boxes, and
+\[
+\sigma_{\mathrm{hidden}}(u,v)\ge R_{\mathrm{obs}}+0.1799
+=6.946229080078659
+\]
+for every feasible \((u,v)\), including the boundary. This is not merely a
+numerical minimum; it is a computer-assisted interval proof over the
+two-dimensional positive-realization class. It still does not cover lifts
+with three or more hidden states inside \(D\), which is precisely the scope of
+Open Problem A19.
 The same artefact also records the non-Markov tight example of Theorem A16,
 with
 \[
@@ -1495,9 +1706,13 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 213 passing Python tests,
+At the time of writing `verify_all.py` reports 214 passing Python tests,
 successful Lean L1/L2/L3 build, 148 audited declarations with standard axioms
-only, and no `sorry`/`admit`.
+only, and no `sorry`/`admit`. The new results A17 and A18 are paper-level and
+computer-assisted interval-arithmetic statements, respectively; A17 is not yet
+formalized in Lean, and the A18 certificate is a Python outward-rounded
+interval proof rather than a Lean proof. The existing Lean status A1–A16 is
+unchanged.
 
 ---
 
@@ -1539,11 +1754,19 @@ law is not in that tight class: every finite Markov-renewal lift satisfies
 \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\). Theorem A16 identifies the
 tight class structurally: detailed balance of each block sub-generator plus
 entry/exit factorization; this class contains genuinely non-Markov observed
-semi-Markov laws, but not the canonical block for \(\rho\ne1\). It remains open
-whether the
-strict gap is uniform, \(\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})>0\)
-over all lifts; the numerical probes of Section 5 give about \(0.1906\) in
-the two-state similarity class. More generally, it remains an open inverse
+semi-Markov laws, but not the canonical block for \(\rho\ne1\). The
+quantitative situation is now as follows. Proposition A17 gives the general
+block normal form \(BD^pC=0\), the structure of the \(C=0\) class, and the
+exact convexity-defect identity; it also shows why the natural stochastic weak
+lumping cannot be used for an entropy-monotonicity argument. Theorem A18
+proves rigorously, by outward-rounded interval arithmetic, that every
+two-state realization satisfies
+\(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\), with
+\(\sigma_{\min,D_2}\approx6.956897\). The remaining uniform question is
+Open Problem A19: extend this bound (or any positive constant) to arbitrary
+finite hidden dimensions. In the defect formulation this amounts to proving a
+positive lower bound on the convexity-defect sum of Proposition A17 from the
+fixed observed kernels \(H(t)\). More generally, it remains an open inverse
 problem to classify the range of \(\sigma_{\mathrm{hidden}}\) over all lifts
 for an arbitrary observed semi-Markov law with \(R_{\mathrm{obs}}>0\), and to
 relate the width of this interval to the observed timing asymmetry

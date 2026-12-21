@@ -1,6 +1,10 @@
 # Project A — observed semi-Markov entropy production for general hidden CTMCs
 
-Status: blueprint + Python prototype (M0–M1). Lean general core is M2.
+Status (2026-12-21, `sttools` v1.37.0): Project A manuscript v1.6; Theorems
+A1–A16 and Proposition A17 / Theorem A18 proved; Open Problem A19 (uniform
+gap over all finite lifts) precisely stated and remaining. Lean core covers
+A1–A16 (148 audited declarations); the A18 two-state certificate is a Python
+outward-rounded interval proof, and A17 is paper-level.
 
 ## Goal
 
@@ -224,3 +228,12 @@ axiom audit standard axioms only, no `sorry`/`admit`).
 - A16 (v1.36.0): characterization of residual-free Markov-renewal lifts: block
   detailed balance + entry/exit factorization; non-Markov tight example with
   residual ~7e-18; Lean ProjectATightness.lean; article v1.5 rebuilt.
+- A17 / A18 / Open Problem A19 (v1.37.0): general block normal form for finite
+  positive realizations (`BD^pC=0`), exact structure and stochastic weak lumping
+  for the `C=0` class, counterexample to entropy monotonicity of weak lumping,
+  exact convexity-defect identity for `sigma_cond`; certified outward-rounded
+  interval lower bound `sigma_hidden >= R_obs + 0.1799` for the entire two-state
+  realization class (`results/project_a/two_state_certificate.json`, 3,983,838
+  certified boxes, 0 unresolved); Open Problem A19 states precisely the missing
+  uniform positive-realization reduction for arbitrary finite hidden dimension;
+  manuscript v1.6 rebuilt in five formats and validated.

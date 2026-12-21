@@ -1,11 +1,14 @@
 # Project A — strict gap notes
 
-Status: research notes for the strict-gap theorem. The final paper is not
-modified yet; this file records the proved theorem, numerical probes, failed
-routes, and the remaining quantitative-gap program.
+Status: research notes for the strict-gap theorem. The final paper is now
+updated as manuscript v1.6 (`paper/project_a.md`): it contains Proposition A17
+(block normal form, weak lumping and convexity defects), Theorem A18 (certified
+two-state interval bound \(R_{\mathrm{obs}}+0.1799\)) and Open Problem A19
+(uniform gap for all finite lifts). This file records the proofs, numerical
+probes, failed routes, and the remaining positive-realization reduction.
 
 Date: 2026-12-21
-Code/Lean: `sttools` v1.33.0+ working tree, `lean_l2/LeanL2/ProjectAStrictGap.lean`
+Code/Lean: `sttools` v1.37.0, `lean_l2/LeanL2/ProjectAStrictGap.lean`
 
 ---
 

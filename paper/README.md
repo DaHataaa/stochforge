@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Полноценная рукопись Project A (`manuscript draft v1.5`) в нескольких форматах.
+Полноценная рукопись Project A (`manuscript draft v1.6`) в нескольких форматах.
 
 ## Основные файлы статьи
 
@@ -29,8 +29,11 @@
 - **Theorem A11** — полное сокрытие при любом числе блоков \(k\ge2\).
 - **Theorem A12** — точные характеризации концов \(\kappa=0,1\).
 - **Theorem A14** — полный спектр видимости \((0,1]\) при фиксированном необратимом наблюдаемом законе.
-- **Theorem A15** - ??????? ????? / ?????????????? data-processing bound ??? ????????????? ??????: ??? ?????? ????????? Markov-renewal lift-? \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\) ??? \(a,b,c,d,\rho>0\), \(\rho\ne1\); Lean-?????????? Wronskian `ProjectAStrictGap.lean`.
-- **Theorem A16** - характеризация residual-free Markov-renewal lift-ов: детальный баланс подгенератора блока и факторизация вход/выход; пример не-марковского наблюдаемого закона с точной границей; Lean `ProjectATightness.lean`.
+- **Theorem A15** — строгий зазор / недостижимость data-processing bound для канонического закона: любой конечный Markov-renewal lift при \(a,b,c,d,\rho>0\), \(\rho\ne1\) имеет \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\); Lean-сертификат Wronskian в `ProjectAStrictGap.lean`.
+- **Theorem A16** — характеризация residual-free Markov-renewal lift-ов: детальный баланс подгенератора блока и факторизация вход/выход; пример не-марковского наблюдаемого закона с точной границей; Lean `ProjectATightness.lean`.
+- **Proposition A17** — общая блочная нормальная форма \(Q'=\begin{pmatrix}A_0&B\\C&D\end{pmatrix}\), \(BD^pC=0\); структура случая \(C=0\) и явное слабое огрубление; контрпример к энтропийной монотонности слабого огрубления; точная convexity-defect формула.
+- **Theorem A18** — компьютерно-сертифицированная нижняя оценка \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\) для всех двухсостояниевых реализаций \(D\)-блока (outward-rounded interval branch-and-bound, `results/project_a/two_state_certificate.json`).
+- **Open Problem A19** — равномерный положительный зазор для всех конечных lift'ов: что именно осталось доказать (положительная редукция / нижняя оценка convexity-defect суммы).
 - Canonical blind-cycle (Theorem B1), численные сканы, Lean-верификация, обсуждение, приложения, references.
 
 ## Пересборка
@@ -51,7 +54,7 @@ cd D:\Prog\Science
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 139 деклараций, только стандартные аксиомы).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.37.0, 214 Python-тестов).
 
 ## Другие материалы в `paper/`
 

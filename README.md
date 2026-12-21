@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.36.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
+Версия **1.37.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -42,7 +42,11 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
   Theorem A12: точные характеризации концов видимости: `R_obs=0` <=> наблюдаемая обратимость (`phi^R = phi` п.в.), `kappa=1` <=> обратимость условного скрытого закона; оба конца достижимы при любом `k>=2`. Артефакт: `examples/project_a_hidden_dissipation_scan.py` -> `results/project_a/hidden_dissipation_scan.json` (20 моделей для k=2..5, одинаковое наблюдаемое ядро, `sigma_hidden` от 0 до 2.68, `R_obs=0`).
   Proposition A13: точная логарифмическая асимптотика `sigma_hidden(alpha) = (13/36) log alpha + (9 log 3 - 4 log 2)/36 + o(1)` в трёхблочном семействе A9; Python-тест `test_three_block_unbounded_hidden_sigma_asymptotic`.
   Theorem A14 (финальный результат A): полный спектр видимости при фиксированном необратимом наблюдаемом законе. Для `R_obs = (p-q) log(p/q) > 0` скрытые lifts реализуют все `sigma_hidden in [R_obs, +infinity)` и все `kappa in (0, 1]`; нижняя граница `R_obs` достигается (`kappa=1`), а при `alpha -> infinity` `sigma_hidden = ((p+q)v_1/4) log alpha + O(1)`, `kappa -> 0+`. Python-тест `test_full_visibility_spectrum_fixed_irreversible_observed_law`; обновлён `results/project_a/hidden_dissipation_scan.json`.
-  Inverse-probe (v1.36.0): `examples/project_a_inverse_probe.py` -> `results/project_a/inverse_probe.json`. Для канонической blind-cycle модели в классе двухсостояниевых реализаций D (similarity-семейство) минимум `sigma_hidden=6.956897` (ниже исходного `6.964110`, но строго выше `R_obs=6.766329`; зазор `0.190568`); прозрачные 2-состояниевые расширения A/B/C ниже не опускают; в трёх других точках канонического семейства зазор также положителен; A14-семейство даёт зазор `~1e-16`. Это численная улика в пользу гипотезы о строгом зазоре, а не доказательство для всех lifts.
+  Inverse-probe (v1.33.0): `examples/project_a_inverse_probe.py` -> `results/project_a/inverse_probe.json`. Для канонической blind-cycle модели в классе двухсостояниевых реализаций D (similarity-семейство) минимум `sigma_hidden=6.956897` (ниже исходного `6.964110`, но строго выше `R_obs=6.766329`; зазор `0.190568`); прозрачные 2-состояниевые расширения A/B/C ниже не опускают; в трёх других точках канонического семейства зазор также положителен; A14-семейство даёт зазор `~1e-16`.
+  Theorem A15 (v1.34.0): строгий зазор / недостижимость data-processing bound для канонического закона: любой конечный Markov-renewal lift при `a,b,c,d,rho>0, rho!=1` имеет `sigma_cond>0`, `sigma_hidden>R_obs`; Wronskian-сертификат в Lean `ProjectAStrictGap.lean`.
+  Theorem A16 (v1.36.0): характеризация residual-free lift-ов (детальный баланс блока + факторизация вход/выход); не-марковский tight-пример; Lean `ProjectATightness.lean`.
+  Theorem A18 / v1.37.0: сертифицированная нижняя оценка для всего двухсостояниевого класса канонического D-блока: `sigma_hidden >= R_obs + 0.1799 = 6.946229080078659` (vectorized outward-rounded interval branch-and-bound: 3 983 838 сертифицированных боксов, 178 076 отброшенных, 29 итераций, 0 неразрешённых; артефакт `results/project_a/two_state_certificate.json`, скрипт `examples/project_a_two_state_certificate.py`).
+  Proposition A17 / v1.37.0: общая блочная нормальная форма `Q'=[[A0,B],[C,D]]`, `B D^p C=0`; явное слабое огрубление в случае `C=0`; контрпример к энтропийной монотонности слабого огрубления; точная convexity-defect формула для `sigma_cond`. Открытая задача A19: доказать положительную редукцию/равномерный зазор для всех конечных скрытых размерностей (точечная строгость A15 уже доказана; оценка A18 пока только для двух состояний).
   В `ProjectAResolvent.lean` доказаны общая нормализация и стационарность
   полумарковских ядер в резольвентной форме: `sum_obsEmbeddedP_eq_one`
   (строки вложенной матрицы переходов равны 1), `obsEdgeWeight_stationary`
@@ -385,12 +389,12 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.36.0`; статья Project A — `paper/project_a.md` (manuscript v1.3)
+Версия `1.37.0`; статья Project A — `paper/project_a.md` (manuscript v1.6)
 и производные форматы `paper/project_a.tex`, `paper/project_a.html`,
 `paper/project_a.docx`, `paper/project_a.pdf`; Lean L1, L2 и L3 проверены
-локально (`LeanL2.Axioms`: 139 аудированных деклараций, только стандартные
+локально (`LeanL2.Axioms`: 148 аудированных деклараций, только стандартные
 аксиомы; без `sorry`/`admit`). Тесты:
-`212 passed` (Lean-часть — при установленном toolchain; не запускать
+`214 passed` (Lean-часть — при установленном toolchain; не запускать
 Lean-тесты параллельно с `lake build`; для сборки статьи используется
 `paper/build_article.py`). История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
@@ -399,4 +403,4 @@ Lean-тесты параллельно с `lake build`; для сборки ст
 **L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.36.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
 
 
-**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.4 включает Theorem A15 (строгий зазор); `paper/project_a.md` (v1.3), а также `project_a.tex`, `project_a.html`, `project_a.docx`, `project_a.pdf`.
+**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.6 включает Theorems A15–A16, Proposition A17, Theorem A18 (сертифицированная нижняя оценка для двухсостояниевого класса) и Open Problem A19; `paper/project_a.md` (v1.6), а также `project_a.tex`, `project_a.html`, `project_a.docx`, `project_a.pdf`.
