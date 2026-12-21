@@ -1,8 +1,8 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-**Project A — manuscript draft v1.3**  
+**Project A - manuscript draft v1.4**  
 Date: 2026-12-21  
-Code and Lean artefact: `sttools` v1.32.0, `lean_l2/LeanL2/`
+Code and Lean artefact: `sttools` v1.35.0, `lean_l2/LeanL2/`
 
 ---
 
@@ -48,7 +48,10 @@ blocks \(k\ge2\) (Theorem A11); the endpoints \(\kappa=0\) and \(\kappa=1\)
 admit exact reversibility characterizations (Theorem A12); and for a fixed
 irreversible observed law we construct hidden lifts whose entropy production
 fills the entire interval \([R_{\mathrm{obs}},+\infty)\), so the visibility
-functional attains every value in \((0,1]\) (Theorem A14). An audited Lean
+functional attains every value in \((0,1]\) (Theorem A14). For the canonical
+blind-cycle law we further prove a strict non-attainment theorem: every finite
+Markov-renewal hidden lift satisfies \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\)
+strictly when \(a,b,c,d,\rho>0\) and \(\rho\ne1\) (Theorem A15). An audited Lean
 build and reproducible numerical scans accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
@@ -123,6 +126,11 @@ R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
   observed semi-Markov law with \(R_{\mathrm{obs}}>0\), hidden lifts realize every
   \(\sigma_{\mathrm{hidden}}\in[R_{\mathrm{obs}},\infty)\) and hence every
   \(\kappa\in(0,1]\); the lower bound \(R_{\mathrm{obs}}\) is attained.
+- **Strict non-attainment for the canonical law (Theorem A15).** For every
+  finite Markov-renewal hidden lift of the canonical observed law with
+  \(a,b,c,d,\rho>0\) and \(\rho\ne1\), \(\sigma_{\mathrm{cond}}>0\) and
+  \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\) strictly; the bound
+  \(R_{\mathrm{obs}}\) is never attained.
 - **Endpoint characterizations (Theorem A12).** Exact equivalences for
   \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
   (conditional hidden reversibility), with both endpoints attainable for
@@ -1013,6 +1021,97 @@ transparent-block theorem `phaseKernelGen_transparent`
 entropy-production limits and intermediate-value spectrum are proved in the
 paper and checked numerically.
 
+### Theorem A15 (Strict non-attainment of the data-processing bound for the canonical law)
+
+Assume \(a,b,c,d>0\), \(\rho>0\) and \(\rho\ne1\). Let \(W'\) be any finite-state
+hidden CTMC with deterministic block partition satisfying Hypothesis R and
+inducing the same observed semi-Markov law as the canonical blind-cycle model,
+and assume \(\sigma_{\mathrm{hidden}}<\infty\). Then
+\[
+\sigma_{\mathrm{cond}}>0,\qquad
+\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}.
+\]
+Thus no finite Markov-renewal hidden lift of the canonical observed law
+attains the data-processing bound \(\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}\).
+
+**Proof.** In block \(D\), write the hidden state space as \(I\), the block
+sub-generator as \(Q=(Q_{ij})\), the entry distributions from blocks
+\(A,B\) as \(v_A,v_B\), and the exit-rate vectors to \(A,B\) as
+\(r_A,r_B\). The four observed D-block kernels are
+\[
+H_{ac}(t)=v_a e^{tQ}r_c,\qquad a,c\in\{A,B\}.
+\]
+The conditional residual rate is a nonnegative weighted average of the
+conditional KL divergences between the forward hidden path law and its time
+reversal inside the \(D\)-sojourns (given the observed block path). If
+\(\sigma_{\mathrm{cond}}=0\), then for almost every observed D-sojourn with
+endpoints \(a,c\) and duration \(t\), the conditional hidden path densities
+satisfy
+\[
+\frac{w_{ac}(\gamma)}{H_{ac}(t)}
+ =\frac{w_{ca}(\gamma^R)}{H_{ca}(t)}
+\]
+for almost every hidden path \(\gamma\) of duration \(t\), where
+\(w_{ac}(\gamma)\) is the forward path weight through hidden states of \(D\)
+and \(\gamma^R\) denotes the reversed path. The holding-time exponential
+factors cancel between \(\gamma\) and \(\gamma^R\), and the product of
+rates and boundary weights does not depend on the holding times. Hence
+\[
+\frac{w_{ac}(\gamma)}{w_{ca}(\gamma^R)}
+ =\frac{H_{ac}(t)}{H_{ca}(t)}
+\]
+has a left-hand side independent of \(t\). Integrating over hidden paths of
+duration \(t\), or simply letting \(t\) vary with the same jump sequence,
+forces
+\[
+\frac{H_{ac}(t)}{H_{ca}(t)}=\lambda_{ac}
+\]
+for a constant \(\lambda_{ac}\) independent of \(t\). Differentiating at
+\(t=0\) yields the necessary condition
+\[
+H'_{ac}(0)H_{ca}(0)-H_{ac}(0)H'_{ca}(0)=0.
+\]
+For the canonical block \(D\), with \(Q_D,v_A,v_B,r_A,r_B\) as in
+Section 2.3, direct differentiation of \(e^{tQ_D}\) at \(t=0\) gives
+\[
+H_{AB}(0)=\frac{ad}{a+b},\qquad H_{BA}(0)=a\rho,
+\]
+\[
+H'_{AB}(0)=-\frac{d(a^2\rho+ac\rho+ad-bc)}{a+b},\qquad
+H'_{BA}(0)=-\rho(a^2\rho+ac\rho+ad-bc\rho),
+\]
+and therefore
+\[
+H'_{AB}(0)H_{BA}(0)-H_{AB}(0)H'_{BA}(0)
+ =\frac{abcd\,\rho(1-\rho)}{a+b}.
+\]
+For \(a,b,c,d,\rho>0\) and \(\rho\ne1\) this is nonzero, a contradiction.
+Hence \(\sigma_{\mathrm{cond}}>0\), and
+\(\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}}>
+R_{\mathrm{obs}}\). ∎
+
+*Remarks.* (i) The argument is independent of the hidden dimension inside
+blocks and applies to arbitrary finite Markov-renewal realizations, including
+non-minimal positive realizations. (ii) More generally it shows that
+conditional reversibility forces every channel-kernel ratio
+\(H_{ac}(t)/H_{ca}(t)\) to be constant in \(t\); Theorem A14's transparent
+block has this property (all channels decay as \(e^{-st}\)), whereas the
+canonical block has a nonzero Wronskian. (iii) The theorem establishes
+pointwise strict inequality for every finite lift; the stronger uniform
+statement \(\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})>0\) over all
+lifts remains open and is discussed in Section 5.
+
+*Lean status.* The exact algebraic obstruction is formalized in
+`LeanL2/ProjectAStrictGap.lean`:
+`strictGap_wronskian_ne_zero` and `strictGap_wronskian_pos` prove
+\[
+H'_{AB}(0)H_{BA}(0)-H_{AB}(0)H'_{BA}(0)
+ =\frac{abcd\,\rho(1-\rho)}{a+b}\ne0
+\]
+under the stated positivity and \(\rho\ne1\) (or \(0<\rho<1\)). The passage
+from \(\sigma_{\mathrm{cond}}=0\) to path-weight constancy is proved in the
+paper at the measure-theoretic level.
+
 ---
 
 ## 4. Canonical blind-cycle model
@@ -1157,6 +1256,28 @@ and \(\kappa=0.1460\). The canonical default decomposition gives
 36-model scan attains \(R_{\mathrm{time}}/R_{\mathrm{obs}}=0.405\) and additional
 random models exceed \(0.5\).
 
+The strict-gap probe (`examples/project_a_inverse_probe.py`,
+`results/project_a/inverse_probe.json`) quantifies the canonical obstruction
+of Theorem A15. For the default parameters,
+\[
+R_{\mathrm{obs}}=6.7663290801,\qquad
+\sigma_{\mathrm{original}}=6.9641096009.
+\]
+Over the two-state similarity family of block-D realizations the global
+minimum is
+\[
+\sigma_{\min,D_2}=6.9568972457,\qquad
+\sigma_{\min,D_2}-R_{\mathrm{obs}}=0.1905681656>0,\qquad
+\kappa_{\max}=0.9726073048<1,
+\]
+with the observed rate preserved to \(3\times10^{-15}\). Transparent
+two-state extensions of \(A,B,C\) and lumpable splittings of \(D\) do not
+lower this minimum; an exploratory random search over 3-state positive
+realizations found no lower exact fit (all fits found were lumpable
+refinements or had larger \(\sigma\)). Three further canonical parameter
+sets also gave positive two-state gaps. These are numerical probes of the
+uniform-gap conjecture, not a proof for arbitrary hidden dimensions.
+
 ![](figures/project_a_visibility_scan.png)
 
 **Figure 1.** Deterministic rank-one visibility scan. (a) Two-block models
@@ -1237,10 +1358,15 @@ no `sorry`/`admit` in the source.
   Theorem A10 (`revTransition_row_sum`, `edgeChainKL_nonneg`,
   `edgeChainRate_nonneg`, `edgeChainKL_eq_zero_of_detailed_balance`,
   `edgeChainRate_eq_zero_of_detailed_balance`).
-- `ProjectATransparent.lean` — transparent-block exponential kernel behind
+- `ProjectATransparent.lean` - transparent-block exponential kernel behind
   Theorems A7, A9 and A11 (`sum_row_pow_of_row_sum`,
   `sum_row_exp_eq_exp_of_row_sum`, `sum_row_exp_eq_exp_of_row_sum_neg`,
   `phaseKernelGen_transparent`).
+- `ProjectAStrictGap.lean` - algebraic strict-gap certificate of
+  Theorem A15 (`strictGapQD`, `strictGapVA`, `strictGapVB`,
+  `strictGapRA`, `strictGapRB`, `strictGapHAB0_eq`, `strictGapHBA0_eq`,
+  `strictGapHAB1_eq`, `strictGapHBA1_eq`, `strictGap_wronskian_ne_zero`,
+  `strictGap_wronskian_pos`).
 
 ### 6.3 Reproducibility
 
@@ -1251,8 +1377,8 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 212 passing Python tests,
-successful Lean L1/L2/L3 build, 139 audited declarations with standard axioms
+At the time of writing `verify_all.py` reports 213 passing Python tests,
+successful Lean L1/L2/L3 build, 145 audited declarations with standard axioms
 only, and no `sorry`/`admit`.
 
 ---
@@ -1290,10 +1416,16 @@ First, on the class of observed laws admitting a reversible lift
 hidden-entropy-production range over all lifts is \([0,\infty]\) already for
 every \(k\ge2\); Theorem A14 establishes the other extreme for a fixed
 irreversible observed law, with full range \([R_{\mathrm{obs}},\infty)\) and
-visibility spectrum \((0,1]\). It remains an open inverse problem to classify
-the range of \(\sigma_{\mathrm{hidden}}\) over all lifts for an arbitrary observed
-semi-Markov law with \(R_{\mathrm{obs}}>0\), and to relate the width of this
-interval to the observed timing asymmetry \(R_{\mathrm{time}}\). Second, the exact
+visibility spectrum \((0,1]\). Theorem A15 shows that the canonical observed
+law is not in that tight class: every finite Markov-renewal lift satisfies
+\(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\). It remains open whether the
+strict gap is uniform, \(\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})>0\)
+over all lifts; the numerical probes of Section 5 give about \(0.1906\) in
+the two-state similarity class. More generally, it remains an open inverse
+problem to classify the range of \(\sigma_{\mathrm{hidden}}\) over all lifts
+for an arbitrary observed semi-Markov law with \(R_{\mathrm{obs}}>0\), and to
+relate the width of this interval to the observed timing asymmetry
+\(R_{\mathrm{time}}\). Second, the exact
 split \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\) invites a classification of
 purely timing-driven observed irreversibility and sharp thermodynamic
 uncertainty relations using observed waiting-time statistics. Third, while

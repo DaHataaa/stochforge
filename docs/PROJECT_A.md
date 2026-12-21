@@ -217,3 +217,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   H_AB(t)/H_BA(t) constant; the Wronskian at t=0 equals a*b*c*d*rho*(1-rho)/(a+b)
   != 0. Lean `ProjectAStrictGap.lean` audited; quantitative uniform gap remains open;
   notes in `paper/project_a_strict_gap_notes.md`.
+- Manuscript v1.4 (v1.35.0): Theorem A15 integrated into the main article
+  (abstract, contributions, proof, numerical probe paragraph, Lean section,
+  discussion/open uniform-gap statement); article rebuilt in MD/LaTeX/HTML/DOCX/PDF
+  (24-page PDF), validated; counts 213 tests / 145 audited axioms.
