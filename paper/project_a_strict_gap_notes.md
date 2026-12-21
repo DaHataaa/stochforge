@@ -669,6 +669,66 @@ non-tight hidden block can generate the negative diagonal residue through
 internally reversible but boundary-mismatched modes, for which a positive
 tight part is not explicitly available.
 
+### Audit of the one-dimensional ratio strategy and the Wronskian-defect route
+
+For a path \(\gamma\) inside \(D\) with endpoints \(A,B\), define
+\(R(\gamma)=w_{AB}(\gamma)/w_{BA}(\gamma^R)\).  The exponential holding
+factors cancel, so \(R(\gamma)\) depends only on the discrete state sequence
+and boundary weights.  For each \(t>0\), let \(\mu_t\) be the distribution of
+\(R(\gamma)\) under \(P_{AB}(\cdot\mid t)\).  Then
+\[
+\int_0^\infty \frac{1}{x}\,d\mu_t(x)=g(t):=\frac{H_{BA}(t)}{H_{AB}(t)},
+\]
+and data processing gives
+\[
+\mathrm{KL}(P_{AB}(\cdot\mid t)\|P_{BA}(\cdot\mid t))
+\ge \mathcal I(\mu_t,g(t))
+:=\int_0^\infty \log(xg(t))\,d\mu_t(x)\ge0.
+\]
+Equality holds iff \(\mu_t=\delta_{1/g(t)}\).  This reduction is exact and
+dimension-free.  Two caveats are important:
+
+1. **The path-ratio constraint is not a finite-state sub-generator.**  For a
+   Borel set \(B\subset(0,\infty)\), the weighted path sum
+   \(H_{AB}(t)\mu_t(B)=\sum_{\gamma:R(\gamma)\in B}w_{AB}(\gamma,t)\)
+   is **not** in general a matrix element \(v_Ae^{tQ_B}r_B\) for a restriction
+   \(Q_B\) of \(Q\): the value \(R(\gamma)\) is an accumulated product of
+   rate ratios along the whole path, not a function of the current hidden
+   state.  It is recognized by a weighted infinite automaton on
+   \((\text{current state},\log R)\), not by a finite sub-generator.  Thus the
+   proposed Bernstein-Widder step must be replaced by an argument for such
+   weighted automata (or by a direct path-space inequality).
+2. **Fast boundary layers.**  For a fixed lift, \(t\to0\) probes zero-jump
+   paths and \(t\to\infty\) probes the Perron modes, but across a family of
+   lifts the relevant time scale can shrink as \(1/q_{\max}\).  A rigorous
+   lower bound must show that fast internal cascades either carry positive
+   convexity-defect cost or can be eliminated without increasing
+   \(\sigma_{\mathrm{cond}}\); this is not yet proved.
+
+For the algebraic Wronskian route, the exact identity is
+\[
+W[H_{AB},H_{BA}](0)=\frac{1}{J_{AD}J_{BD}}
+\left[\Bigl(\sum_{i,j}K_{Ai}Q_{ij}\frac{E_{jB}}{\pi_j}\Bigr)
+\Bigl(\sum_k \frac{K_{Bk}E_{kA}}{\pi_k}\Bigr)
+-\Bigl(\sum_i \frac{K_{Ai}E_{iB}}{\pi_i}\Bigr)
+\Bigl(\sum_{j,k}K_{Bj}Q_{jk}\frac{E_{kA}}{\pi_k}\Bigr)\right].
+\]
+If \(K_{Ai}=c_AE_{iA}\), \(K_{Bi}=c_BE_{iB}\), and
+\(\pi_iQ_{ij}=\pi_jQ_{ji}\) (for all \(i,j\)), the bracket vanishes.  The
+vanishing conditions are **stronger** than the A16 tightness conditions
+(which use an auxiliary detailed-balance weight \(\gamma_i\), not the
+stationary \(\pi_i\)): a tight lift can have \(W=0\) while the three
+convexity defects have the fixed sum \(T_{\mathrm{blk}}\).  Consequently a
+quantitative inequality of the form
+\(|W|\le C\sqrt{D_A+D_B+D_{\mathrm{int}}}\) can only be used if \(C\) and
+the resulting lower bound on \(D_A+D_B+D_{\mathrm{int}}\) beat the fixed
+floor \(T_{\mathrm{blk}}\).  The central technical difficulty is controlling
+the factors \(1/\pi_i\) in the Wronskian formula for states with very small
+stationary mass; the proposed L1/Pinsker bounds on the boundary defects
+control \(K_{Ai}-(K_A/E_A)E_{iA}\) but do not by themselves control
+\(1/\pi_i\) without an additional moment estimate from the observed
+derivatives of \(H(t)\).
+
 ### Current status
 
 The uniform-gap question remains open.  The complete two-dimensional
@@ -679,11 +739,12 @@ lower bound for arbitrary finite realizations of the \(D\)-block:
 \inf_{\text{all finite }D\text{-lifts}}
 \sigma_{\mathrm{cond}}\ge\Delta_0>0.
 \]
-The A16 factorization criterion, the Wronskian obstruction, the convexity
-defect decomposition, the spectral PSD obstruction above, and the certified
-two-state bound \(\Delta_0=0.1799\) are the structural ingredients available
-for that reduction.  The naive weak-lumping monotonicity route is ruled out
-by an explicit counterexample, and general lifts already require the full
+The A16 factorization criterion, the Wronskian obstruction, the
+one-dimensional ratio reduction, the convexity-defect decomposition, the
+spectral PSD obstruction above, and the certified two-state bound
+\(\Delta_0=0.1799\) are the structural ingredients available for that
+reduction.  The naive weak-lumping monotonicity route is ruled out by an
+explicit counterexample, and general lifts already require the full
 \(B D^p C=0\) block analysis rather than the \(3\)-state \(BC=0\) dichotomy.
 
 ---
