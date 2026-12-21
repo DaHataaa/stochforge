@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.46.0): Project B preprint v1.0 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 9 pages).
+Status (2026-12-21, `sttools` v1.47.0): Project B preprint v1.1 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 10 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -101,6 +101,11 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `- b^2 c^2 d rho^2 (a^2+b^2)(rho-1)^2 / (4(a+b)^2) < 0` for all positive
   `a,b,c,d` and `rho != 1`; this proves Theorem B7 for the entire canonical
   family.
+* `examples/project_b_explicit_gap_certificate.py` ->
+  `results/project_b/explicit_gap_certificate.json`: exact Taylor/convolution
+  moment certificate proving the explicit dimension-free bound
+  `sigma_cond >= 1.4621356741e-8 > 1.4e-8` for every finite lift of the
+  default canonical model.
 * `tests/test_project_b_symmetric_tilt.py`.
 
 ## Roadmap
@@ -117,6 +122,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `-b^2 c^2 d rho^2 (a^2+b^2)(rho-1)^2/(4(a+b)^2) < 0` for all
   `a,b,c,d>0, rho != 1`; upgrades A19 from default parameters to the whole
   canonical family (`canonical_family_certificate.json`);
+- **Theorem B8 (explicit dimension-free bound):** positive-time convolution
+  moment certificate for the default canonical model gives
+  `sigma_cond >= 1.4621356741e-8 > 1.4e-8` for every finite lift
+  (`explicit_gap_certificate.json`);
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
@@ -143,9 +152,9 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.46.0)
-- preprint `paper/project_b.md` v1.0 built into `project_b.tex/.html/.docx/.pdf`
-  and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip` (9 pages);
+### Phase 4 - paper B (done, v1.47.0)
+- preprint `paper/project_b.md` v1.1 built into `project_b.tex/.html/.docx/.pdf`
+  and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip` (10 pages);
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 

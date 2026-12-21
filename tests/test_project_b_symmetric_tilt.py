@@ -203,3 +203,24 @@ def test_parameter_probe_has_exact_witnesses_in_multiple_regimes():
     assert numeric["R_obs"] > 0.0
     assert numeric["sigma_hidden"] > numeric["R_obs"]
     assert numeric["residual"] > 0.0
+
+
+def test_explicit_dimension_free_lower_bound_certificate():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "explicit_gap_certificate.json")
+        .read_text(encoding="utf-8")
+    )
+    assert data["proved_positive"] is True
+    assert Fraction(data["certified_clean_lower_bound"]) == Fraction(
+        7, 500_000_000
+    )
+    exact_bound = Fraction(data["sigma_cond_lower_bound_exact"])
+    assert exact_bound > Fraction(7, 500_000_000) > 0
+    det = data["determinant_obstruction"]
+    assert Fraction(det["R_lower"]) > 0
+    assert abs(det["R_lower_float"] - 5.995219787e-8) < 1e-12
+    assert abs(data["sigma_cond_lower_bound_float"] - float(exact_bound)) < 1e-20
+    assert data["taylor_certificate"]["order"] == 80
+    assert Fraction(data["taylor_certificate"]["remainder_bound_eps"]) > 0
+    assert Fraction(data["residual_weight"]["J_AD"]) > 0
+    assert Fraction(data["residual_weight"]["A_obs"]) > 0

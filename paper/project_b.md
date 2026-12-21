@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.0** — 21 December 2026  
-Code and certificates: `sttools` v1.46.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.46.0`)
+**Preprint v1.1** — 21 December 2026  
+Code and certificates: `sttools` v1.47.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.47.0`)
 
 ---
 
@@ -35,7 +35,9 @@ blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
 \(\rho\ne1\), upgrading Theorem A19 of \cite{project_a} from one parameter point to the
-full family. A concrete three-port example shows that diagonal
+full family. We also derive an explicit dimension-free lower bound
+\(\sigma_{\mathrm{cond}}\ge 1.4\cdot10^{-8}\) for all finite lifts of the
+default canonical model. A concrete three-port example shows that diagonal
 complete-monotonicity tests are not sufficient and that the full matrix
 criterion is genuinely stronger.
 
@@ -74,7 +76,10 @@ geometric means \(\sqrt{H_{ac}H_{ca}}\). The main result is that any tight
 sequence of finite lifts forces \(M\) to be completely monotone in Loewner
 order. This gives finite exact tests: a negative principal minor of a
 derivative or block Hankel matrix proves a uniform gap without any dimension
-bound or rate bound on the hidden realizations.
+bound or rate bound on the hidden realizations. For the default canonical
+model, positive-time convolution moments of the scalar kernel \(H_{AA}\) turn
+the obstruction into an explicit dimension-free bound
+\(\sigma_{\mathrm{cond}}\ge 1.4\cdot10^{-8}\) for every finite lift.
 
 The paper is organized as follows. Section 2 recalls the semi-Markov setup and
 the residual weights. Section 3 proves the general obstruction. Section 4
@@ -105,13 +110,12 @@ form that all \(H_{ac}(t)>0\) for \(t>0\) and \(H_{aa}(0)>0\),
 \(H_{ac}(0)H_{ca}(0)>0\) for \(a\ne c\).
 
 For a finite lift \(W'\) of the observed law, the conditional residual
-decomposes into nonnegative channel contributions. For fixed observed weights
-\(J_{a,D}>0\) (the stationary observed flux into \(D\) from \(a\)) there is a
-constant \(C_D>0\), depending only on the observed law and the block \(D\),
-such that for all \(t>0\)
+decomposes into nonnegative channel contributions. With \(J_{a,D}>0\) denoting
+the stationary observed flux per unit time into \(D\) from \(a\), and using
+\(1/m=A_{\mathrm{obs}}\) in the time-normalised residual decomposition,
 \[
 \sigma_{\mathrm{cond}}(W')\ge
-C_D\sum_{a,c\in I_D}J_{a,D}
+\sum_{a,c\in I_D}J_{a,D}
 \int_0^\infty H_{ac}(t)\,
 \mathrm{KL}\bigl(P_{ac,t}\,\|\,P_{ca,t}^{R}\bigr)\,dt ,
 \tag{2.2}
@@ -465,6 +469,79 @@ the block Hankel test at order 1 fails with exact principal minor
 \(-9/1024\). Hence the full matrix block-Hankel criterion is essential and
 is strictly stronger than termwise derivative positivity.
 
+### Theorem B8 (Explicit dimension-free lower bound for the default model)
+
+At the default canonical parameters, every finite Markov-renewal lift
+\(W'\) satisfies the explicit dimension-free bound
+\[
+\sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}}
+=\sigma_{\mathrm{cond}}(W')\ge 1.4\cdot 10^{-8}.
+\tag{6.5}
+\]
+More precisely, the exact rational certificate gives
+\(\sigma_{\mathrm{cond}}(W')\ge 1.46213\cdot 10^{-8}\).
+
+**Proof.** Let \(f(t)=H_{AA}(t)\) and let
+\(\mathrm{KL}_{AA}(t)=\mathrm{KL}(P_{AA,t}\|P_{AA,t}^{R})\). From (3.8),
+the Hellinger bound \(1-\mathrm{BC}\le\mathrm{KL}\), and
+\(\mathrm{BC}\le1\),
+\[
+0\le f(t)-S_{n,AA}(t)\le f(t)\,\mathrm{KL}_{AA}(t),
+\qquad t>0.
+\tag{6.6}
+\]
+Let \(\phi_0=\mathbf 1_{[0,1]}\) and \(\phi_1=\mathbf 1_{[1,2]}\), and define
+\[
+G_{ij}=\int_0^\infty\int_0^\infty
+\phi_i(s)\phi_j(t)\,f(s+t)\,ds\,dt,\qquad i,j\in\{0,1\}.
+\tag{6.7}
+\]
+Because \(S_{n,AA}(t)=\int e^{-t\lambda}\,d\nu_{n,A}(\lambda)\) is a Laplace
+transform of a positive measure, the analogous matrix \(G_n\) built from
+\(S_{n,AA}\) is positive semidefinite. Put
+\(R=\int_0^\infty f(t)\mathrm{KL}_{AA}(t)\,dt\). Since
+\(\sup_u(\phi_i*\phi_j)(u)=1\) and (6.6) holds,
+\[
+0\le (G-G_n)_{ij}\le R\qquad(i,j\in\{0,1\}).
+\tag{6.8}
+\]
+Write \(G=\begin{pmatrix}a&b\\b&c\end{pmatrix}\) and
+\(G_n=G-E\). Exact Taylor integration of
+\(f(t)=\sum_{k=0}^{N} h_k t^k/k!\) with \(N=80\), using
+\(\|Q_D\|_\infty=200001/100000\), \(4\|Q_D\|_\infty<9\),
+\(e^9<3^9<20000\) and \(\|r_A\|_1=10^{-4}\), gives rational intervals
+\[
+a\in[a_{\mathrm{lo}},a_{\mathrm{hi}}],\quad
+b\in[b_{\mathrm{lo}},b_{\mathrm{hi}}],\quad
+c\in[c_{\mathrm{lo}},c_{\mathrm{hi}}],
+\]
+with remainder at most
+\(\varepsilon=2\cdot 9^{81}/81!\approx6.78\cdot10^{-44}\).
+If \(G_n\succeq0\), then \(\det G_n\ge0\); for \(R<b_{\mathrm{lo}}\) this
+implies
+\[
+0\le\det G_n
+=(a-E_{00})(c-E_{11})-(b-E_{01})^2
+\le a_{\mathrm{hi}}c_{\mathrm{hi}}
+-(b_{\mathrm{lo}}-R)^2.
+\tag{6.9}
+\]
+Taking a rational upper bound \(s\ge\sqrt{a_{\mathrm{hi}}c_{\mathrm{hi}}}\)
+therefore yields \(R\ge
+b_{\mathrm{lo}}-s\approx5.99522\cdot10^{-8}\); the case
+\(R\ge b_{\mathrm{lo}}\) is even larger. Finally, the residual
+decomposition (2.2) applied to the canonical \(D\)-block gives
+\[
+\sigma_{\mathrm{cond}}(W')\ge J_{A,D}R,
+\tag{6.10}
+\]
+where \(J_{A,D}\approx0.24388358\) is the exact stationary flux from block
+\(A\) into \(D\). Hence
+\(\sigma_{\mathrm{cond}}(W')\ge1.46213\cdot10^{-8}>1.4\cdot10^{-8}\). ∎
+
+The exact rational bounds and all intermediate intervals are recorded in
+`results/project_b/explicit_gap_certificate.json`.
+
 ---
 
 ## 7. A three-port example beyond the blind cycle
@@ -521,12 +598,15 @@ finite Hankel tests does not by itself guarantee the existence of a tight
 sequence, and positive-realization constraints may introduce further
 obstructions \cite{benvenuti2004}. The proof currently assumes strictly
 positive cross kernels at \(t=0\); boundary cases with zeros require a
-limiting or support-restricted version. The theorem proves strict positivity
-of the gap on certified compact parameter sets but does not provide an
-explicit numerical lower bound for the gap. Extending the criterion to
-boundary supports, finding a converse in multi-port classes, and connecting
-the Loewner/Hankel tests to positive realization theory are natural next
-steps.
+limiting or support-restricted version. The theorem proves strict positivity of the gap on certified compact
+parameter sets. For the default canonical model, the convolution-moment
+argument of Theorem B8 yields the explicit dimension-free bound
+\(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\); it is much smaller than the
+two-state bound \(0.1799\) of the companion Project A manuscript, but unlike
+that bound it applies to all finite hidden dimensions. Extending the
+criterion to boundary supports, finding a converse in multi-port classes, and
+connecting the Loewner/Hankel tests to positive realization theory are
+natural next steps.
 
 ---
 
@@ -534,13 +614,15 @@ steps.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.46.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.47.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
-`examples/project_b_canonical_box_certificate.py`; and the universal
+`examples/project_b_canonical_box_certificate.py`; the universal
 canonical-family symbolic certificate by
-`examples/project_b_canonical_family_theorem.py`. Their outputs are stored in
+`examples/project_b_canonical_family_theorem.py`; and the explicit
+dimension-free gap certificate of Theorem B8 by
+`examples/project_b_explicit_gap_certificate.py`. Their outputs are stored in
 `results/project_b/`. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
 
@@ -549,7 +631,7 @@ canonical-family symbolic certificate by
 ## References
 
 1. <!-- ref:project_a --> D. Hatuncev, *Observed semi-Markov entropy production and hidden
-   dissipation in coarse-grained Markov chains*, preprint v1.8.2 (2026),
+   dissipation in coarse-grained Markov chains*, preprint v1.8.3 (2026),
    `https://github.com/DaHataaa/sttools`.
 2. <!-- ref:seifert2012 --> U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
    machines*, Rep. Prog. Phys. **75**, 126001 (2012).

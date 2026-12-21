@@ -1,6 +1,6 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-> **Актуальный статус Project A / B (2026-12-21, `sttools` v1.46.0):** Project A preprint `paper/project_a.md` v1.8.2 (tag v1.39.2, arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
+> **Актуальный статус Project A / B (2026-12-21, `sttools` v1.47.0):** Project A preprint `paper/project_a.md` v1.8.3 (tag v1.47.0, arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
 > Theorem A18 (сертифицированная нижняя оценка `sigma_hidden >= R_obs + 0.1799`
 > для всего двухсостояниевого класса) и Theorem A19 — равномерный
 > положительный зазор для всех конечных Markov-renewal lift'ов канонического
@@ -10,11 +10,13 @@
 > Открыт Project B (`docs/PROJECT_B.md`, `sttools/symmetric_tilt.py`):
 > общий symmetric-tilt критерий для произвольных semi-Markov блоков; первый
 > probe-артефакт `results/project_b/symmetric_tilt_probe.json`.
-> Project B preprint v1.0 (`paper/project_b.md`, tag v1.46.0, arXiv-bundle
+> Project B preprint v1.1 (`paper/project_b.md`, tag v1.47.0, arXiv-bundle
 > `paper/arxiv_b/`): Theorem B1 (general symmetric-tilt obstruction),
-> Corollary B2/B3, Proposition B4, Theorem B5, Proposition B6 and Theorem B7
-> (uniform gap for the entire canonical family `rho != 1`); 9 pages.
-> Lean-статус: 148 проверенных деклараций, 225 Python-тестов, только
+> Corollary B2/B3, Proposition B4, Theorem B5, Proposition B6, Theorem B7
+> (uniform gap for the entire canonical family `rho != 1`) and Theorem B8
+> (explicit dimension-free bound `sigma_cond >= 1.4e-8` for the default
+> model); 10 pages.
+> Lean-статус: 148 проверенных деклараций, 226 Python-тестов, только
 > стандартные аксиомы. Таблицы ниже — исторический реестр L1–L3 на момент
 > v1.10.0; актуальная сводка ведётся в `README.md` и `paper/project_a.md`.
 

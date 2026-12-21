@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.0</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.46.0<br />
+<p><strong>Preprint v1.1</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.47.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.46.0</code>)</p>
+<code>v1.47.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -206,9 +206,12 @@ that is strictly negative for the entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
-family. A concrete three-port example shows that diagonal
-complete-monotonicity tests are not sufficient and that the full matrix
-criterion is genuinely stronger.</p>
+family. We also derive an explicit dimension-free lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≥</mo><mn>1.4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\ge 1.4\cdot10^{-8}</annotation></semantics></math>
+for all finite lifts of the default canonical model. A concrete
+three-port example shows that diagonal complete-monotonicity tests are
+not sufficient and that the full matrix criterion is genuinely
+stronger.</p>
 <p><strong>Keywords:</strong> stochastic thermodynamics,
 coarse-graining, semi-Markov process, phase-type distribution, complete
 monotonicity, Loewner order, positive realization.</p>
@@ -246,7 +249,12 @@ The main result is that any tight sequence of finite lifts forces
 to be completely monotone in Loewner order. This gives finite exact
 tests: a negative principal minor of a derivative or block Hankel matrix
 proves a uniform gap without any dimension bound or rate bound on the
-hidden realizations.</p>
+hidden realizations. For the default canonical model, positive-time
+convolution moments of the scalar kernel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>A</mi><mi>A</mi></mrow></msub><annotation encoding="application/x-tex">H_{AA}</annotation></semantics></math>
+turn the obstruction into an explicit dimension-free bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≥</mo><mn>1.4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\ge 1.4\cdot10^{-8}</annotation></semantics></math>
+for every finite lift.</p>
 <p>The paper is organized as follows. Section 2 recalls the semi-Markov
 setup and the residual weights. Section 3 proves the general
 obstruction. Section 4 develops finite algebraic tests, the scalar
@@ -306,21 +314,18 @@ for
 <p>For a finite lift
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mo>′</mo></msup><annotation encoding="application/x-tex">W&#39;</annotation></semantics></math>
 of the observed law, the conditional residual decomposes into
-nonnegative channel contributions. For fixed observed weights
+nonnegative channel contributions. With
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J_{a,D}&gt;0</annotation></semantics></math>
-(the stationary observed flux into
+denoting the stationary observed flux per unit time into
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
 from
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>)
-there is a constant
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>D</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_D&gt;0</annotation></semantics></math>,
-depending only on the observed law and the block
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
-such that for all
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>C</mi><mi>D</mi></msub><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></munder><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>a</mi><mi>c</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><msubsup><mi>P</mi><mrow><mi>c</mi><mi>a</mi><mo>,</mo><mi>t</mi></mrow><mi>R</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+and using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi><mo>=</mo><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">1/m=A_{\mathrm{obs}}</annotation></semantics></math>
+in the time-normalised residual decomposition,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></munder><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>a</mi><mi>c</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><msubsup><mi>P</mi><mrow><mi>c</mi><mi>a</mi><mo>,</mo><mi>t</mi></mrow><mi>R</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
 \sigma_{\mathrm{cond}}(W&#39;)\ge
-C_D\sum_{a,c\in I_D}J_{a,D}
+\sum_{a,c\in I_D}J_{a,D}
 \int_0^\infty H_{ac}(t)\,
 \mathrm{KL}\bigl(P_{ac,t}\,\|\,P_{ca,t}^{R}\bigr)\,dt ,
 \tag{2.2}
@@ -791,6 +796,112 @@ yet the block Hankel test at order 1 fails with exact principal minor
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>9</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">-9/1024</annotation></semantics></math>.
 Hence the full matrix block-Hankel criterion is essential and is
 strictly stronger than termwise derivative positivity.</p>
+<h3 id="theorem-b8-explicit-dimension-free-lower-bound-for-the-default-model">Theorem
+B8 (Explicit dimension-free lower bound for the default model)</h3>
+<p>At the default canonical parameters, every finite Markov-renewal lift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mo>′</mo></msup><annotation encoding="application/x-tex">W&#39;</annotation></semantics></math>
+satisfies the explicit dimension-free bound
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1.4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{hidden}}(W&#39;)-R_{\mathrm{obs}}
+=\sigma_{\mathrm{cond}}(W&#39;)\ge 1.4\cdot 10^{-8}.
+\tag{6.5}
+</annotation></semantics></math> More precisely, the exact rational
+certificate gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1.46213</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}(W&#39;)\ge 1.46213\cdot 10^{-8}</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>H</mi><mrow><mi>A</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(t)=H_{AA}(t)</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi>A</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>A</mi><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">∥</mo><msubsup><mi>P</mi><mrow><mi>A</mi><mi>A</mi><mo>,</mo><mi>t</mi></mrow><mi>R</mi></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{KL}_{AA}(t)=\mathrm{KL}(P_{AA,t}\|P_{AA,t}^{R})</annotation></semantics></math>.
+From (3.8), the Hellinger bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">C</mi></mrow><mo>≤</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></mrow><annotation encoding="application/x-tex">1-\mathrm{BC}\le\mathrm{KL}</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">C</mi></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathrm{BC}\le1</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>A</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi>A</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0\le f(t)-S_{n,AA}(t)\le f(t)\,\mathrm{KL}_{AA}(t),
+\qquad t&gt;0.
+\tag{6.6}
+</annotation></semantics></math> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_0=\mathbf 1_{[0,1]}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_1=\mathbf 1_{[1,2]}</annotation></semantics></math>,
+and define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ϕ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{ij}=\int_0^\infty\int_0^\infty
+\phi_i(s)\phi_j(t)\,f(s+t)\,ds\,dt,\qquad i,j\in\{0,1\}.
+\tag{6.7}
+</annotation></semantics></math> Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>A</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><mi>λ</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_{n,AA}(t)=\int e^{-t\lambda}\,d\nu_{n,A}(\lambda)</annotation></semantics></math>
+is a Laplace transform of a positive measure, the analogous matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>n</mi></msub><annotation encoding="application/x-tex">G_n</annotation></semantics></math>
+built from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>A</mi><mi>A</mi></mrow></msub><annotation encoding="application/x-tex">S_{n,AA}</annotation></semantics></math>
+is positive semidefinite. Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi>A</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">R=\int_0^\infty f(t)\mathrm{KL}_{AA}(t)\,dt</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">sup</mi><mo>⁡</mo></mrow><mi>u</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>*</mo><msub><mi>ϕ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sup_u(\phi_i*\phi_j)(u)=1</annotation></semantics></math>
+and (6.6) holds,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>−</mo><msub><mi>G</mi><mi>n</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≤</mo><mi>R</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0\le (G-G_n)_{ij}\le R\qquad(i,j\in\{0,1\}).
+\tag{6.8}
+</annotation></semantics></math> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G=\begin{pmatrix}a&amp;b\\b&amp;c\end{pmatrix}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mo>=</mo><mi>G</mi><mo>−</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">G_n=G-E</annotation></semantics></math>.
+Exact Taylor integration of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>N</mi></msubsup><msub><mi>h</mi><mi>k</mi></msub><msup><mi>t</mi><mi>k</mi></msup><mi>/</mi><mi>k</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">f(t)=\sum_{k=0}^{N} h_k t^k/k!</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">N=80</annotation></semantics></math>,
+using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>Q</mi><mi>D</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>=</mo><mn>200001</mn><mi>/</mi><mn>100000</mn></mrow><annotation encoding="application/x-tex">\|Q_D\|_\infty=200001/100000</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="postfix">∥</mo><msub><mi>Q</mi><mi>D</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>&lt;</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">4\|Q_D\|_\infty&lt;9</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>9</mn></msup><mo>&lt;</mo><msup><mn>3</mn><mn>9</mn></msup><mo>&lt;</mo><mn>20000</mn></mrow><annotation encoding="application/x-tex">e^9&lt;3^9&lt;20000</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>r</mi><mi>A</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\|r_A\|_1=10^{-4}</annotation></semantics></math>,
+gives rational intervals
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>,</mo><msub><mi>c</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+a\in[a_{\mathrm{lo}},a_{\mathrm{hi}}],\quad
+b\in[b_{\mathrm{lo}},b_{\mathrm{hi}}],\quad
+c\in[c_{\mathrm{lo}},c_{\mathrm{hi}}],
+</annotation></semantics></math> with remainder at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><msup><mn>9</mn><mn>81</mn></msup><mi>/</mi><mn>81</mn><mi>!</mi><mo>≈</mo><mn>6.78</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>44</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon=2\cdot 9^{81}/81!\approx6.78\cdot10^{-44}</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_n\succeq0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><msub><mi>G</mi><mi>n</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det G_n\ge0</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&lt;</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R&lt;b_{\mathrm{lo}}</annotation></semantics></math>
+this implies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><msub><mi>G</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><msub><mi>E</mi><mn>00</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>−</mo><msub><mi>E</mi><mn>11</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><msub><mi>E</mi><mn>01</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≤</mo><msub><mi>a</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi></mrow></msub><msub><mi>c</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>−</mo><mi>R</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0\le\det G_n
+=(a-E_{00})(c-E_{11})-(b-E_{01})^2
+\le a_{\mathrm{hi}}c_{\mathrm{hi}}
+-(b_{\mathrm{lo}}-R)^2.
+\tag{6.9}
+</annotation></semantics></math> Taking a rational upper bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><msqrt><mrow><msub><mi>a</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi></mrow></msub><msub><mi>c</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi></mrow></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">s\ge\sqrt{a_{\mathrm{hi}}c_{\mathrm{hi}}}</annotation></semantics></math>
+therefore yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≥</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>−</mo><mi>s</mi><mo>≈</mo><mn>5.99522</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">R\ge
+b_{\mathrm{lo}}-s\approx5.99522\cdot10^{-8}</annotation></semantics></math>;
+the case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≥</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R\ge b_{\mathrm{lo}}</annotation></semantics></math>
+is even larger. Finally, the residual decomposition (2.2) applied to the
+canonical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-block
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>J</mi><mrow><mi>A</mi><mo>,</mo><mi>D</mi></mrow></msub><mi>R</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{cond}}(W&#39;)\ge J_{A,D}R,
+\tag{6.10}
+</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mrow><mi>A</mi><mo>,</mo><mi>D</mi></mrow></msub><mo>≈</mo><mn>0.24388358</mn></mrow><annotation encoding="application/x-tex">J_{A,D}\approx0.24388358</annotation></semantics></math>
+is the exact stationary flux from block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1.46213</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mo>&gt;</mo><mn>1.4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}(W&#39;)\ge1.46213\cdot10^{-8}&gt;1.4\cdot10^{-8}</annotation></semantics></math>.
+∎</p>
+<p>The exact rational bounds and all intermediate intervals are recorded
+in <code>results/project_b/explicit_gap_certificate.json</code>.</p>
 <hr />
 <h2 id="a-three-port-example-beyond-the-blind-cycle">7. A three-port
 example beyond the blind cycle</h2>
@@ -864,23 +975,32 @@ strictly positive cross kernels at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>;
 boundary cases with zeros require a limiting or support-restricted
 version. The theorem proves strict positivity of the gap on certified
-compact parameter sets but does not provide an explicit numerical lower
-bound for the gap. Extending the criterion to boundary supports, finding
-a converse in multi-port classes, and connecting the Loewner/Hankel
-tests to positive realization theory are natural next steps.</p>
+compact parameter sets. For the default canonical model, the
+convolution-moment argument of Theorem B8 yields the explicit
+dimension-free bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≥</mo><mn>1.4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}</annotation></semantics></math>;
+it is much smaller than the two-state bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>
+of the companion Project A manuscript, but unlike that bound it applies
+to all finite hidden dimensions. Extending the criterion to boundary
+supports, finding a converse in multi-port classes, and connecting the
+Loewner/Hankel tests to positive realization theory are natural next
+steps.</p>
 <hr />
 <h2 id="data-and-code-availability">Data and code availability</h2>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.46.0</code>. The exact symmetric-tilt derivative and
+<code>v1.47.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
 explicit scalar parameter-box certificate by
-<code>examples/project_b_canonical_box_certificate.py</code>; and the
+<code>examples/project_b_canonical_box_certificate.py</code>; the
 universal canonical-family symbolic certificate by
-<code>examples/project_b_canonical_family_theorem.py</code>. Their
+<code>examples/project_b_canonical_family_theorem.py</code>; and the
+explicit dimension-free gap certificate of Theorem B8 by
+<code>examples/project_b_explicit_gap_certificate.py</code>. Their
 outputs are stored in <code>results/project_b/</code>. The manuscript
 source and arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are
 included in the same repository.</p>
@@ -888,7 +1008,7 @@ included in the same repository.</p>
 <h2 id="references">References</h2>
 <ol type="1">
 <li>D. Hatuncev, <em>Observed semi-Markov entropy production and hidden
-dissipation in coarse-grained Markov chains</em>, preprint v1.8.2
+dissipation in coarse-grained Markov chains</em>, preprint v1.8.3
 (2026), <code>https://github.com/DaHataaa/sttools</code>.</li>
 <li>U. Seifert, <em>Stochastic thermodynamics, fluctuation theorems and
 molecular machines</em>, Rep. Prog. Phys. <strong>75</strong>, 126001

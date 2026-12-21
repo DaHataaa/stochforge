@@ -23,7 +23,9 @@ def test_project_b_article_formats_present_and_consistent():
     assert md.count("\\[") == md.count("\\]")
     assert "\\rm" not in md
     assert "Ryazan State Radio Engineering University" in md
-    assert "Theorem B7" in md and "Proposition B6" in md
+    assert "Theorem B7" in md and "Theorem B8" in md
+    assert "Proposition B6" in md
+    assert "1.4\\cdot 10^{-8}" in md
     refs = re.findall(r"^\d+\.\s+<!--\s*ref:([A-Za-z0-9_-]+)\s*-->", md, re.M)
     assert len(refs) == 15 and len(set(refs)) == 15
     cited_groups = re.findall(r"\\cite\{([^}]+)\}", md)
@@ -73,6 +75,7 @@ def test_project_b_article_formats_present_and_consistent():
         text = "\n".join(page.get_text() for page in pdf)
     assert "A symmetric-tilt Loewner obstruction" in text
     assert re.search(r"Theorem\s+B7", text)
+    assert re.search(r"Theorem\s+B8", text)
     assert "References" in text
 
 
@@ -89,7 +92,7 @@ def test_project_b_arxiv_bundle_present_and_consistent():
     assert "Author: Danila Hatuncev" in meta
     assert "Affiliation: Ryazan State Radio Engineering University" in meta
     assert "cond-mat.stat-mech" in meta
-    assert "tag v1.46.0" in meta
+    assert "tag v1.47.0" in meta
     tex = main_tex.read_text(encoding="utf-8")
     assert "\\author{Danila Hatuncev}" in tex
     assert "Ryazan State Radio Engineering University" in tex

@@ -223,10 +223,10 @@ dissipation in coarse-grained Markov chains</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.8.2</strong> — 21 December 2026<br />
-Code, data and Lean artefacts: <code>sttools</code> v1.39.2<br />
+<p><strong>Preprint v1.8.3</strong> — 21 December 2026<br />
+Code, data and Lean artefacts: <code>sttools</code> v1.47.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.39.2</code>)</p>
+<code>v1.47.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>We study dissipation visible through a deterministic coarse-graining
@@ -850,16 +850,21 @@ R_{\mathrm{obs}}
 equals the exact long-time relative-entropy rate between the observed
 block path law and its time reversal, and can be written in the flux
 form
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mfrac><munder><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><munder><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>J</mi><mrow><mi>c</mi><mo>,</mo><mi>b</mi></mrow></msub><mi>/</mi><msub><mi>J</mi><mrow><mi>b</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>ϕ</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
-R_{\mathrm{obs}}=\frac{1}{A_{\mathrm{obs}}}\sum_{e=(a,b)}J_{a,b}
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><munder><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>J</mi><mrow><mi>c</mi><mo>,</mo><mi>b</mi></mrow></msub><mi>/</mi><msub><mi>J</mi><mrow><mi>b</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>ϕ</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{obs}}=\sum_{e=(a,b)}J_{a,b}
   \sum_{f=(b,c)}\int_0^\infty \phi_{e,f}(t)
    \log\!\left(
      \frac{\phi_{e,f}(t)}
           {(J_{c,b}/J_{b,a})\,\phi_{(c,b),(b,a)}(t)}
    \right)dt,
-</annotation></semantics></math> with compatible triples only. Moreover,
-the exact finite-path reversal identity holds for every finite edge path
-and waiting-time vector:
+</annotation></semantics></math> with compatible triples only. Here the
+factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(m A_{\mathrm{obs}})</annotation></semantics></math>
+cancels because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mi>/</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">m=1/A_{\mathrm{obs}}</annotation></semantics></math>
+is the mean time per observed jump. Moreover, the exact finite-path
+reversal identity holds for every finite edge path and waiting-time
+vector:
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>;</mo><msup><mi>ρ</mi><mi>R</mi></msup><mo>,</mo><msup><mi>ϕ</mi><mi>R</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>τ</mi><mo>;</mo><mi>ρ</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \mathrm{weight}(\mathrm{revPath}(e),\mathrm{revTimes}(\tau);\rho^R,\phi^R)
  = \mathrm{weight}(e,\tau;\rho,\phi).
@@ -878,9 +883,10 @@ by the mean sojourn time
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
 yields the first formula (renewal-reward theorem for finite-state edge
 chains). Substituting
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>e</mi></msub><mo>=</mo><msub><mi>J</mi><mi>e</mi></msub><mi>/</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho_e=J_e/A_{\mathrm{obs}}</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow><mi>R</mi></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><msup><mi>f</mi><mi>R</mi></msup></msub><mi>/</mi><msub><mi>ρ</mi><msup><mi>e</mi><mi>R</mi></msup></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>ϕ</mi><mrow><msup><mi>f</mi><mi>R</mi></msup><mo>,</mo><msup><mi>e</mi><mi>R</mi></msup></mrow></msub></mrow><annotation encoding="application/x-tex">\phi^R_{e,f}=(\rho_{f^R}/\rho_{e^R})\phi_{f^R,e^R}</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>e</mi></msub><mo>=</mo><msub><mi>J</mi><mi>e</mi></msub><mi>/</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho_e=J_e/A_{\mathrm{obs}}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow><mi>R</mi></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><msup><mi>f</mi><mi>R</mi></msup></msub><mi>/</mi><msub><mi>ρ</mi><msup><mi>e</mi><mi>R</mi></msup></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>ϕ</mi><mrow><msup><mi>f</mi><mi>R</mi></msup><mo>,</mo><msup><mi>e</mi><mi>R</mi></msup></mrow></msub></mrow><annotation encoding="application/x-tex">\phi^R_{e,f}=(\rho_{f^R}/\rho_{e^R})
+\phi_{f^R,e^R}</annotation></semantics></math> and using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m A_{\mathrm{obs}}=1</annotation></semantics></math>
 gives the flux form. ∎</p>
 <p><em>Lean status.</em> The abstract rate functional
 <code>semiMarkovRateObs</code>, its finite-path reversal identity and
@@ -3313,7 +3319,7 @@ is a natural next step.</p>
 <p>All numerical and exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the Lean 4 development are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.39.2</code>. The exact rational certificate for Theorem A19 is
+<code>v1.47.0</code>. The exact rational certificate for Theorem A19 is
 produced by <code>examples/project_a_uniform_gap_certificate.py</code>;
 the two-state interval certificate by
 <code>examples/project_a_two_state_certificate.py</code>; their outputs

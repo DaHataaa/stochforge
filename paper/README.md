@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Препринт Project A (`v1.8.2`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
+Препринт Project A (`v1.8.3`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
 
 ## Основные файлы статьи
 
@@ -55,7 +55,7 @@ python paper\validate_article.py
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py` и `tests/test_project_b_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.46.0).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py` и `tests/test_project_b_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.47.0).
 
 ## Другие материалы в `paper/`
 
@@ -69,9 +69,9 @@ python scripts\verify_all.py
 
 ## Project B (вторая статья): общий symmetric-tilt критерий
 
-Препринт Project B (`v1.0`, 9 страниц, arXiv-ready) и производные форматы:
+Препринт Project B (`v1.1`, 10 страниц, arXiv-ready) и производные форматы:
 
-- `project_b.md/.tex/.html/.docx/.pdf` — Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), Proposition B6 (явный параметрический бокс), Theorem B7 (равномерный зазор для всего канонического семейства), канонический и трёхпортный примеры.
+- `project_b.md/.tex/.html/.docx/.pdf` — Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), Proposition B6 (явный параметрический бокс), Theorem B7 (равномерный зазор для всего канонического семейства), Theorem B8 (явная размерно-независимая оценка `sigma_cond >= 1.4e-8`), канонический и трёхпортный примеры.
 - `arxiv_b/` и `project_b_arxiv.zip` — готовый arXiv-бандл (`main.tex`, `metadata.txt`, `README.txt`).
 - Пересборка:
   ```powershell
@@ -81,4 +81,4 @@ python scripts\verify_all.py
   ```
 - `project_b_notes.md` — исследовательские заметки и proof skeleton.
 - План и дорожная карта — `docs/PROJECT_B.md`.
-- Инструменты — `sttools/symmetric_tilt.py`; probe — `examples/project_b_symmetric_tilt_probe.py` → `results/project_b/symmetric_tilt_probe.json`; сертификаты — `examples/project_b_canonical_box_certificate.py`, `examples/project_b_canonical_family_theorem.py`.
+- Инструменты — `sttools/symmetric_tilt.py`; probe — `examples/project_b_symmetric_tilt_probe.py` → `results/project_b/symmetric_tilt_probe.json`; сертификаты — `examples/project_b_canonical_box_certificate.py`, `examples/project_b_canonical_family_theorem.py`, `examples/project_b_explicit_gap_certificate.py`.

@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.8.2** — 21 December 2026  
-Code, data and Lean artefacts: `sttools` v1.39.2  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.39.2`)
+**Preprint v1.8.3** — 21 December 2026  
+Code, data and Lean artefacts: `sttools` v1.47.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.47.0`)
 
 ---
 
@@ -409,15 +409,17 @@ Then \(R_{\mathrm{obs}}\) equals the exact long-time relative-entropy rate betwe
 the observed block path law and its time reversal, and can be written in the
 flux form
 \[
-R_{\mathrm{obs}}=\frac{1}{A_{\mathrm{obs}}}\sum_{e=(a,b)}J_{a,b}
+R_{\mathrm{obs}}=\sum_{e=(a,b)}J_{a,b}
   \sum_{f=(b,c)}\int_0^\infty \phi_{e,f}(t)
    \log\!\left(
      \frac{\phi_{e,f}(t)}
           {(J_{c,b}/J_{b,a})\,\phi_{(c,b),(b,a)}(t)}
    \right)dt,
 \]
-with compatible triples only. Moreover, the exact finite-path reversal
-identity holds for every finite edge path and waiting-time vector:
+with compatible triples only. Here the factor \(1/(m A_{\mathrm{obs}})\)
+cancels because \(m=1/A_{\mathrm{obs}}\) is the mean time per observed jump.
+Moreover, the exact finite-path reversal identity holds for every finite edge
+path and waiting-time vector:
 \[
 \mathrm{weight}(\mathrm{revPath}(e),\mathrm{revTimes}(\tau);\rho^R,\phi^R)
  = \mathrm{weight}(e,\tau;\rho,\phi).
@@ -430,8 +432,8 @@ edge \(e\) is the integral of \(\phi_{e,f}\log(\phi_{e,f}/\phi^R_{e,f})\).
 Averaging over the stationary edge chain at jump epochs and normalising by
 the mean sojourn time \(m\) yields the first formula (renewal-reward theorem
 for finite-state edge chains). Substituting
-\(\rho_e=J_e/A_{\mathrm{obs}}\) and
-\(\phi^R_{e,f}=(\rho_{f^R}/\rho_{e^R})\phi_{f^R,e^R}\) gives the flux form. ∎
+\(\rho_e=J_e/A_{\mathrm{obs}}\), \(\phi^R_{e,f}=(\rho_{f^R}/\rho_{e^R})
+\phi_{f^R,e^R}\) and using \(m A_{\mathrm{obs}}=1\) gives the flux form. ∎
 
 *Lean status.* The abstract rate functional `semiMarkovRateObs`, its
 finite-path reversal identity and the flux form for the canonical model are
@@ -1915,7 +1917,7 @@ enforce such positive lower bounds on \(\kappa\) is a natural next step.
 
 All numerical and exact-arithmetic certificates, the Python package
 `sttools`, and the Lean 4 development are available at
-`https://github.com/DaHataaa/sttools` under tag `v1.39.2`. The exact rational
+`https://github.com/DaHataaa/sttools` under tag `v1.47.0`. The exact rational
 certificate for Theorem A19 is produced by
 `examples/project_a_uniform_gap_certificate.py`; the two-state interval
 certificate by `examples/project_a_two_state_certificate.py`; their outputs
