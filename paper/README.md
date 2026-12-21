@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Полноценная рукопись Project A (`manuscript draft v1.7`) в нескольких форматах.
+Препринт Project A (`v1.8`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
 
 ## Основные файлы статьи
 
@@ -63,4 +63,5 @@ python scripts\verify_all.py
 
 ## Заметки по строгому зазору
 
-- `project_a_strict_gap_notes.md` — Theorem A15 (non-attainment of data-processing bound for any finite hidden lift of the canonical observed law), доказательство через постоянство отношения ядер, Lean-сертификат `ProjectAStrictGap.lean`, численные пробы и открытая задача равномерного количественного зазора.
+- `project_a_strict_gap_notes.md` — исследовательские заметки по строгому зазору: Theorem A15/A16, Proposition A17, Theorem A18, доказательство A19 и точный рациональный сертификат (равномерный зазор закрыт).
+- `arxiv/` и `project_a_arxiv.zip` — готовый arXiv-бандл (`main.tex`, `figures/`, `metadata.txt`); пересборка: `python paper/build_article.py && python paper/build_arxiv.py`.

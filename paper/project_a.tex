@@ -134,22 +134,26 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains},
+  pdfauthor={Daniil},
   pdflang={en},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
 \title{Observed semi-Markov entropy production and hidden dissipation in
 coarse-grained Markov chains}
-\author{}
+\author{Daniil}
 \date{}
 
 \begin{document}
 \maketitle
 
-\textbf{Project A - manuscript draft v1.7}\\
-Date: 2026-12-21\\
-Code and Lean artefact: \texttt{sttools} v1.38.0,
-\texttt{lean\_l2/LeanL2/}
+Independent researcher\\
+Email: \texttt{hata2019nc@gmail.com}
+
+\textbf{Preprint v1.8} --- 21 December 2026\\
+Code, data and Lean artefacts: \texttt{sttools} v1.39.0\\
+Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
+\texttt{v1.39.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -214,9 +218,9 @@ an exact convexity-defect identity for the conditional residual
 interval proof that every two-state realization of the canonical
 \(D\)-block satisfies
 \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\) (Theorem A18).
-Finally, we prove that the strict gap is uniform over all finite hidden
-dimensions: there exists \(\Delta_0>0\) such that every finite
-Markov-renewal lift of the canonical observed law satisfies
+Most importantly, we prove that the strict gap is uniform over all
+finite hidden dimensions: there exists \(\Delta_0>0\) such that every
+finite Markov-renewal lift of the canonical observed law satisfies
 \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+\Delta_0\) (Theorem A19).
 The proof passes to the symmetric tilt \(\theta=-1/2\), where the tilted
 generator is symmetric negative semidefinite, and uses a matrix-valued
@@ -2048,7 +2052,7 @@ declarations, with no \texttt{sorry}/\texttt{admit} in the source.
 \end{Highlighting}
 \end{Shaded}
 
-At the time of writing \texttt{verify\_all.py} reports 215 passing
+At the time of writing \texttt{verify\_all.py} reports 216 passing
 Python tests, successful Lean L1/L2/L3 build, 148 audited declarations
 with standard axioms only, and no \texttt{sorry}/\texttt{admit}. The new
 results A17--A19 are paper-level and computer-assisted exact/interval
@@ -2139,6 +2143,20 @@ have strongly bounded visibility (\(\kappa\in[3/4,1]\)); characterising
 which structural conditions enforce such positive lower bounds on
 \(\kappa\) is a natural next step.
 
+\subsection{Data and code
+availability}\label{data-and-code-availability}
+
+All numerical and exact-arithmetic certificates, the Python package
+\texttt{sttools}, and the Lean 4 development are available at
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.39.0}.
+The exact rational certificate for Theorem A19 is produced by
+\texttt{examples/project\_a\_uniform\_gap\_certificate.py}; the
+two-state interval certificate by
+\texttt{examples/project\_a\_two\_state\_certificate.py}; their outputs
+are stored in \texttt{results/project\_a/}. The manuscript source and
+arXiv LaTeX bundle (\texttt{paper/arxiv/main.tex}) are included in the
+same repository.
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{Appendix A: Finite-horizon chain rule and
@@ -2204,10 +2222,16 @@ g_k=(H_{AB}H_{BA})^{(k)}(0),
 the exact certificate and writes
 \texttt{results/project\_a/uniform\_gap\_certificate.json}.
 
-\subsection{References (selected)}\label{references-selected}
+\subsection{References}\label{references}
 
 \begin{itemize}
 \tightlist
+\item
+  G. Gallavotti, E. G. D. Cohen, \emph{Dynamical ensembles in stationary
+  states}, J. Stat. Phys. \textbf{80}, 931 (1995).
+\item
+  T. Hatano, S.-i. Sasa, \emph{Steady-state thermodynamics of Langevin
+  systems}, Phys. Rev.~Lett. \textbf{86}, 3463 (2001).
 \item
   U. Seifert, \emph{Stochastic thermodynamics, fluctuation theorems and
   molecular machines}, Rep.~Prog. Phys. \textbf{75}, 126001 (2012).
@@ -2226,7 +2250,15 @@ the exact certificate and writes
   observable Markov networks}, PRX \textbf{11}, 041047 (2021).
 \item
   N. G. van Kampen, \emph{Stochastic Processes in Physics and Chemistry}
-  (North-Holland, 2007) --- semi-Markov and renewal processes.
+  (North-Holland, 2007).
+\item
+  D. R. Cox, \emph{Renewal Theory} (Methuen, 1962).
+\item
+  M. F. Neuts, \emph{Matrix-Geometric Solutions in Stochastic Models}
+  (Johns Hopkins University Press, 1981).
+\item
+  S. Asmussen, \emph{Applied Probability and Queues}, 2nd ed.~(Springer,
+  2003).
 \item
   The Mathlib Community, \emph{The Lean Mathematical Library}, CPP 2020;
   Lean 4 theorem prover, version used: \texttt{v4.37.1} with Mathlib

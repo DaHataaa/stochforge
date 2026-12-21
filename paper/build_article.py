@@ -17,6 +17,7 @@ TITLE = (
     "Observed semi-Markov entropy production and hidden dissipation "
     "in coarse-grained Markov chains"
 )
+AUTHOR = "Daniil"
 
 HEADER_TEX = r"""
 \usepackage{geometry}
@@ -76,6 +77,7 @@ def build_html(body):
             "--mathml",
             f"--css={PAPER / 'project_a.css'}",
             f"--metadata=title:{TITLE}",
+            f"--metadata=author:{AUTHOR}",
             "--metadata=lang:en",
             "-o",
             str(out),
@@ -101,6 +103,7 @@ def build_latex(body):
             "--variable=documentclass:article",
             "--variable=fontsize:11pt",
             f"--metadata=title:{TITLE}",
+            f"--metadata=author:{AUTHOR}",
             "--metadata=lang:en",
             "-o",
             str(out),
@@ -125,6 +128,7 @@ def build_docx(body):
             "-t",
             "docx",
             f"--metadata=title:{TITLE}",
+            f"--metadata=author:{AUTHOR}",
             "--metadata=lang:en",
             "--resource-path",
             str(PAPER),

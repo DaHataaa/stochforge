@@ -1,7 +1,8 @@
 # Project A — observed semi-Markov entropy production for general hidden CTMCs
 
-Status (2026-12-21, `sttools` v1.38.0): Project A manuscript v1.7; Theorems
-A1–A16, Proposition A17, Theorem A18 and Theorem A19 are proved. The uniform
+Status (2026-12-21, `sttools` v1.39.0): Project A preprint v1.8 is
+arXiv-ready (`paper/arxiv/`, `paper/project_a_arxiv.zip`); Theorems A1–A16,
+Proposition A17, Theorem A18 and Theorem A19 are proved. The uniform
 strict gap over all finite lifts (A19) is closed via the symmetric tilt
 \(\theta=-1/2\), Loewner complete monotonicity of the affinity matrix, and an
 exact rational determinant certificate. Lean core covers A1–A16 (148 audited
@@ -247,3 +248,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   \(-19013141023389858065568655756875554259743/45000000000000000000000000000000000000000000000<0\).
   Certificate `examples/project_a_uniform_gap_certificate.py`; manuscript
   v1.7 updated and rebuilt.
+- Preprint v1.8 / v1.39.0: arXiv-ready article (`paper/arxiv/main.tex`,
+  `paper/arxiv/metadata.txt`, `paper/project_a_arxiv.zip`), author metadata,
+  publication-style references and data/code availability section; repository
+  caches cleaned and arXiv bundle script `paper/build_arxiv.py` added.

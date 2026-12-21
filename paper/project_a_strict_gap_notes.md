@@ -10,7 +10,7 @@ records the proofs, numerical probes, failed routes, and the closed
 uniform-gap program.
 
 Date: 2026-12-21
-Code/Lean: `sttools` v1.38.0, `lean_l2/LeanL2/ProjectAStrictGap.lean`
+Code/Lean: `sttools` v1.39.0, `lean_l2/LeanL2/ProjectAStrictGap.lean`
 
 ---
 

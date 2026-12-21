@@ -53,3 +53,22 @@ def test_project_a_article_formats_present_and_consistent():
     else:
         with pymupdf.open(pdf_path) as pdf:
             assert pdf.page_count >= 15
+
+
+def test_arxiv_bundle_present_and_consistent():
+    arxiv = PAPER / "arxiv"
+    main_tex = arxiv / "main.tex"
+    metadata = arxiv / "metadata.txt"
+    zip_path = PAPER / "project_a_arxiv.zip"
+    assert main_tex.exists() and main_tex.stat().st_size > 50_000
+    assert metadata.exists()
+    meta = metadata.read_text(encoding="utf-8")
+    assert "Observed semi-Markov entropy production" in meta
+    assert "cond-mat.stat-mech" in meta
+    assert zip_path.exists() and zip_path.stat().st_size > 100_000
+    with zipfile.ZipFile(zip_path) as zf:
+        names = set(zf.namelist())
+    assert "main.tex" in names
+    assert "figures/project_a_visibility_scan.png" in names
+    assert "figures/project_a_full_spectrum.png" in names
+    assert "metadata.txt" in names

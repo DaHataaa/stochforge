@@ -1,7 +1,10 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 *.egg-info/
+paper/_project_a_body.md
+paper/_header.tex
 .venv/
 
 .tools/

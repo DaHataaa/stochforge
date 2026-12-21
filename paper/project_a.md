@@ -1,8 +1,11 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-**Project A - manuscript draft v1.7**  
-Date: 2026-12-21  
-Code and Lean artefact: `sttools` v1.38.0, `lean_l2/LeanL2/`
+Independent researcher  
+Email: `hata2019nc@gmail.com`
+
+**Preprint v1.8** — 21 December 2026  
+Code, data and Lean artefacts: `sttools` v1.39.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.39.0`)
 
 ---
 
@@ -61,8 +64,8 @@ for the conditional residual (Proposition A17), and we give a
 computer-assisted outward-rounded interval proof that every two-state
 realization of the canonical \(D\)-block satisfies
 \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\)
-(Theorem A18). Finally, we prove that the strict gap is uniform over all
-finite hidden dimensions: there exists \(\Delta_0>0\) such that every finite
+(Theorem A18). Most importantly, we prove that the strict gap is uniform over
+all finite hidden dimensions: there exists \(\Delta_0>0\) such that every finite
 Markov-renewal lift of the canonical observed law satisfies
 \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+\Delta_0\)
 (Theorem A19). The proof passes to the symmetric tilt \(\theta=-1/2\), where
@@ -1824,7 +1827,7 @@ python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 215 passing Python tests,
+At the time of writing `verify_all.py` reports 216 passing Python tests,
 successful Lean L1/L2/L3 build, 148 audited declarations with standard axioms
 only, and no `sorry`/`admit`. The new results A17–A19 are paper-level and
 computer-assisted exact/interval statements: A17 is paper-level, A18 uses a
@@ -1901,6 +1904,17 @@ model shows that individual families can still have strongly bounded
 visibility (\(\kappa\in[3/4,1]\)); characterising which structural conditions
 enforce such positive lower bounds on \(\kappa\) is a natural next step.
 
+## Data and code availability
+
+All numerical and exact-arithmetic certificates, the Python package
+`sttools`, and the Lean 4 development are available at
+`https://github.com/DaHataaa/sttools` under tag `v1.39.0`. The exact rational
+certificate for Theorem A19 is produced by
+`examples/project_a_uniform_gap_certificate.py`; the two-state interval
+certificate by `examples/project_a_two_state_certificate.py`; their outputs
+are stored in `results/project_a/`. The manuscript source and arXiv LaTeX
+bundle (`paper/arxiv/main.tex`) are included in the same repository.
+
 ---
 
 ## Appendix A: Finite-horizon chain rule and residual
@@ -1973,8 +1987,12 @@ followed by the formal square-root recurrence
 certificate and writes
 `results/project_a/uniform_gap_certificate.json`.
 
-## References (selected)
+## References
 
+- G. Gallavotti, E. G. D. Cohen, *Dynamical ensembles in stationary states*,
+  J. Stat. Phys. **80**, 931 (1995).
+- T. Hatano, S.-i. Sasa, *Steady-state thermodynamics of Langevin systems*,
+  Phys. Rev. Lett. **86**, 3463 (2001).
 - U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
   machines*, Rep. Prog. Phys. **75**, 126001 (2012).
 - M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E
@@ -1986,6 +2004,10 @@ certificate and writes
 - D. Hartich, A. Godec, *Thermodynamic inference in partially observable
   Markov networks*, PRX **11**, 041047 (2021).
 - N. G. van Kampen, *Stochastic Processes in Physics and Chemistry*
-  (North-Holland, 2007) — semi-Markov and renewal processes.
+  (North-Holland, 2007).
+- D. R. Cox, *Renewal Theory* (Methuen, 1962).
+- M. F. Neuts, *Matrix-Geometric Solutions in Stochastic Models* (Johns
+  Hopkins University Press, 1981).
+- S. Asmussen, *Applied Probability and Queues*, 2nd ed. (Springer, 2003).
 - The Mathlib Community, *The Lean Mathematical Library*, CPP 2020;
   Lean 4 theorem prover, version used: `v4.37.1` with Mathlib `v4.37.1`.

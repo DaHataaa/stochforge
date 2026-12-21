@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniil" />
   <title>Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains</title>
   <style>
 
@@ -218,11 +219,14 @@ figure, table, pre { break-inside: avoid; }
 <header id="title-block-header">
 <h1 class="title">Observed semi-Markov entropy production and hidden
 dissipation in coarse-grained Markov chains</h1>
+<p class="author">Daniil</p>
 </header>
-<p><strong>Project A - manuscript draft v1.7</strong><br />
-Date: 2026-12-21<br />
-Code and Lean artefact: <code>sttools</code> v1.38.0,
-<code>lean_l2/LeanL2/</code></p>
+<p>Independent researcher<br />
+Email: <code>hata2019nc@gmail.com</code></p>
+<p><strong>Preprint v1.8</strong> — 21 December 2026<br />
+Code, data and Lean artefacts: <code>sttools</code> v1.39.0<br />
+Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
+<code>v1.39.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>We study dissipation visible through a deterministic coarse-graining
@@ -306,8 +310,8 @@ canonical
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-block
 satisfies
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mn>0.1799</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799</annotation></semantics></math>
-(Theorem A18). Finally, we prove that the strict gap is uniform over all
-finite hidden dimensions: there exists
+(Theorem A18). Most importantly, we prove that the strict gap is uniform
+over all finite hidden dimensions: there exists
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta_0&gt;0</annotation></semantics></math>
 such that every finite Markov-renewal lift of the canonical observed law
 satisfies
@@ -3194,7 +3198,7 @@ Theorem A16 (<code>pathRateProduct</code>,
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">-</span>e <span class="op">.</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pytest <span class="op">-</span>q</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>python scripts\verify_all<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
-<p>At the time of writing <code>verify_all.py</code> reports 215 passing
+<p>At the time of writing <code>verify_all.py</code> reports 216 passing
 Python tests, successful Lean L1/L2/L3 build, 148 audited declarations
 with standard axioms only, and no <code>sorry</code>/<code>admit</code>.
 The new results A17–A19 are paper-level and computer-assisted
@@ -3303,6 +3307,17 @@ characterising which structural conditions enforce such positive lower
 bounds on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
 is a natural next step.</p>
+<h2 id="data-and-code-availability">Data and code availability</h2>
+<p>All numerical and exact-arithmetic certificates, the Python package
+<code>sttools</code>, and the Lean 4 development are available at
+<code>https://github.com/DaHataaa/sttools</code> under tag
+<code>v1.39.0</code>. The exact rational certificate for Theorem A19 is
+produced by <code>examples/project_a_uniform_gap_certificate.py</code>;
+the two-state interval certificate by
+<code>examples/project_a_two_state_certificate.py</code>; their outputs
+are stored in <code>results/project_a/</code>. The manuscript source and
+arXiv LaTeX bundle (<code>paper/arxiv/main.tex</code>) are included in
+the same repository.</p>
 <hr />
 <h2 id="appendix-a-finite-horizon-chain-rule-and-residual">Appendix A:
 Finite-horizon chain rule and residual</h2>
@@ -3385,8 +3400,12 @@ with
 The script <code>examples/project_a_uniform_gap_certificate.py</code>
 reproduces the exact certificate and writes
 <code>results/project_a/uniform_gap_certificate.json</code>.</p>
-<h2 id="references-selected">References (selected)</h2>
+<h2 id="references">References</h2>
 <ul>
+<li>G. Gallavotti, E. G. D. Cohen, <em>Dynamical ensembles in stationary
+states</em>, J. Stat. Phys. <strong>80</strong>, 931 (1995).</li>
+<li>T. Hatano, S.-i. Sasa, <em>Steady-state thermodynamics of Langevin
+systems</em>, Phys. Rev. Lett. <strong>86</strong>, 3463 (2001).</li>
 <li>U. Seifert, <em>Stochastic thermodynamics, fluctuation theorems and
 molecular machines</em>, Rep. Prog. Phys. <strong>75</strong>, 126001
 (2012).</li>
@@ -3402,8 +3421,12 @@ coarse-graining</em>, Phys. Rev. E <strong>76</strong>, 021112
 observable Markov networks</em>, PRX <strong>11</strong>, 041047
 (2021).</li>
 <li>N. G. van Kampen, <em>Stochastic Processes in Physics and
-Chemistry</em> (North-Holland, 2007) — semi-Markov and renewal
-processes.</li>
+Chemistry</em> (North-Holland, 2007).</li>
+<li>D. R. Cox, <em>Renewal Theory</em> (Methuen, 1962).</li>
+<li>M. F. Neuts, <em>Matrix-Geometric Solutions in Stochastic
+Models</em> (Johns Hopkins University Press, 1981).</li>
+<li>S. Asmussen, <em>Applied Probability and Queues</em>, 2nd
+ed. (Springer, 2003).</li>
 <li>The Mathlib Community, <em>The Lean Mathematical Library</em>, CPP
 2020; Lean 4 theorem prover, version used: <code>v4.37.1</code> with
 Mathlib <code>v4.37.1</code>.</li>
