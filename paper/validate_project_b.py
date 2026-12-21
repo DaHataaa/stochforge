@@ -66,6 +66,7 @@ assert "Theorem B9" in tex
 assert "Theorem B10" in tex
 assert "Theorem B11" in tex
 assert re.search(r"Boundary-support\s+version", tex)
+assert re.search(r"Support-general\s+version", tex)
 assert "Proposition B6" in tex
 assert "1.4\\cdot 10^{-8}" in tex
 assert len(re.findall(r"\\bibitem\{", tex)) == len(refs)
@@ -103,6 +104,7 @@ assert re.search(r"Theorem\s+B9", full_text)
 assert re.search(r"Theorem\s+B10", full_text)
 assert re.search(r"Theorem\s+B11", full_text)
 assert re.search(r"Boundary-support\s+version", full_text)
+assert re.search(r"Support-general\s+version", full_text)
 assert re.search(r"Proposition\s+B6", full_text)
 assert "\\cite{" not in full_text
 print("validation OK")

@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.4</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.50.0<br />
+<p><strong>Preprint v1.5</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.51.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.50.0</code>)</p>
+<code>v1.51.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -203,11 +203,12 @@ positive-time moment matrix into an explicit lower bound on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}</annotation></semantics></math>.
 The obstruction is stable under small perturbations of the observed
 kernels, extends to boundary-support kernels with zeros at the initial
-time via positive-time tests (Theorem B1b), and is sharp in the one-port
-class. For the canonical blind-cycle model the criterion yields a scalar
-Hankel obstruction at order 1 for the default parameters and an explicit
-block-Hankel minor that is strictly negative for the entire canonical
-family
+time via positive-time tests (Theorem B1b) and to arbitrary nonnegative
+supports with symmetric observed channel support (Theorem B1c), and is
+sharp in the one-port class. For the canonical blind-cycle model the
+criterion yields a scalar Hankel obstruction at order 1 for the default
+parameters and an explicit block-Hankel minor that is strictly negative
+for the entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -569,14 +570,123 @@ the same holds for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
 and taking derivatives at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_0&gt;0</annotation></semantics></math>
-gives (3.5) and the block Hankel positivity. ∎</p>
+gives the derivative inequalities and block Hankel positivity. ∎</p>
+<h3 id="theorem-b1c-support-general-version">Theorem B1c
+(Support-general version)</h3>
+<p>Assume Hypothesis R, finite observed rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>,
+and arbitrary nonnegative phase-type kernels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">H_{ac}</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>I</mi><mi>D</mi><mo>∘</mo></msubsup><mo>⊆</mo><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D^\circ\subseteq I_D</annotation></semantics></math>
+be the set of active ports (those with at least one positive kernel).
+Suppose the observed channel support is symmetric:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo>≡</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><msub><mi>H</mi><mrow><mi>c</mi><mi>a</mi></mrow></msub><mo>≡</mo><mn>0</mn><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><msubsup><mi>I</mi><mi>D</mi><mo>∘</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_{ac}\equiv0\quad\Longleftrightarrow\quad H_{ca}\equiv0
+\qquad(a,c\in I_D^\circ).
+</annotation></semantics></math> This is automatic for a finite
+stationary observed law with finite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>,
+where the reversed channels appear in the KL formula. For a nonzero
+entry,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{ac}(t)&gt;0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>.
+If a tight sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>W</mi><mi>n</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}(W_n&#39;)\to0</annotation></semantics></math>
+exists, then:</p>
+<ol type="1">
+<li>every active port satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{aa}(0)&gt;0</annotation></semantics></math>;</li>
+<li>the active submatrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>M</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">M^\circ</annotation></semantics></math>
+defined by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>M</mi><mrow><mi>a</mi><mi>a</mi></mrow><mo>∘</mo></msubsup><mo>=</mo><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>M</mi><mrow><mi>a</mi><mi>c</mi></mrow><mo>∘</mo></msubsup><mo>=</mo><msqrt><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><msub><mi>H</mi><mrow><mi>c</mi><mi>a</mi></mrow></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+M^\circ_{aa}=H_{aa},\qquad
+M^\circ_{ac}=\sqrt{H_{ac}H_{ca}}
+</annotation></semantics></math> is Loewner completely monotone on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\infty)</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>;</li>
+<li>every derivative matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>M</mi><mo>∘</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1)^k(M^\circ)^{(k)}(t_0)</annotation></semantics></math>
+and every block Hankel matrix of derivatives at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_0&gt;0</annotation></semantics></math>
+is positive semidefinite.</li>
+</ol>
+<p>Consequently, any strictly negative principal minor of these matrices
+at any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_0&gt;0</annotation></semantics></math>
+certifies the uniform gap (3.12), including blocks with identically zero
+cross channels and reducible hidden support.</p>
+<p><strong>Proof.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msubsup><mi>I</mi><mi>D</mi><mo>∘</mo></msubsup></mrow><annotation encoding="application/x-tex">a\in I_D^\circ</annotation></semantics></math>
+had
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{aa}(0)=0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\|u_{n,a}\|^2=H_{aa}(0)=0</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_{n,a}=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi><mi>b</mi></mrow></msub><mo>≡</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_{n,ab}\equiv0</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+By definition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>I</mi><mi>D</mi><mo>∘</mo></msubsup><annotation encoding="application/x-tex">I_D^\circ</annotation></semantics></math>
+and the support-symmetry assumption, there is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>,</mo><msub><mi>H</mi><mrow><mi>b</mi><mi>a</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{ab},H_{ba}&gt;0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>.
+The channel
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>
+has positive observed weight, so its conditional KL tends to zero for
+a.e.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>;
+Hellinger gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><msqrt><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>b</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_{n,ab}(t)\to\sqrt{H_{ab}(t)H_{ba}(t)}&gt;0</annotation></semantics></math>,
+a contradiction. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{aa}(0)&gt;0</annotation></semantics></math>
+for all active
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.</p>
+<p>For a nontrivial pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>,</mo><msub><mi>H</mi><mrow><mi>b</mi><mi>a</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{ab},H_{ba}&gt;0</annotation></semantics></math>,
+both ordered residual channels have positive weights, so their KLs tend
+to zero and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi><mi>b</mi></mrow></msub><mo>→</mo><msubsup><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow><mo>∘</mo></msubsup></mrow><annotation encoding="application/x-tex">S_{n,ab}\to M^\circ_{ab}</annotation></semantics></math>
+a.e. by the Hellinger bound. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>≡</mo><msub><mi>H</mi><mrow><mi>b</mi><mi>a</mi></mrow></msub><mo>≡</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{ab}\equiv H_{ba}\equiv0</annotation></semantics></math>,
+then every hidden path weight in either channel vanishes identically,
+hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi><mi>b</mi></mrow></msub><mo>≡</mo><mn>0</mn><mo>=</mo><msubsup><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow><mo>∘</mo></msubsup></mrow><annotation encoding="application/x-tex">S_{n,ab}\equiv0=M^\circ_{ab}</annotation></semantics></math>.
+The diagonal convergence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi><mi>a</mi></mrow></msub><mo>→</mo><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">S_{n,aa}\to H_{aa}</annotation></semantics></math>
+follows as in Theorem B1 since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{aa}(0)&gt;0</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_n(t)\to M^\circ(t)</annotation></semantics></math>
+entrywise for a.e.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>.
+The Helly argument of Theorem B1, whose mass bound now uses the strictly
+positive numbers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{aa}(0)</annotation></semantics></math>,
+yields Loewner complete monotonicity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>M</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">M^\circ</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\infty)</annotation></semantics></math>.
+Passing to derivatives at any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t_0&gt;0</annotation></semantics></math>
+gives the derivative and block-Hankel tests. ∎</p>
 <p>The canonical and three-port examples below satisfy strict positivity
 at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
 so their displayed finite certificates are evaluated directly at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>;
-Theorem B1b covers boundary phase-type kernels with zeros at the initial
-time.</p>
+Theorems B1b and B1c cover boundary zeros and identically zero cross
+channels respectively.</p>
 <h3 id="corollary-b2-uniform-gap-from-a-finite-certificate">Corollary B2
 (Uniform gap from a finite certificate)</h3>
 <p>If for some
@@ -1283,12 +1393,12 @@ semi-Markov laws.</p>
 passing all finite Hankel tests does not by itself guarantee the
 existence of a tight sequence, and positive-realization constraints may
 introduce further obstructions [13]. Zeros of the observed kernels at
-the initial time are covered by Theorem B1b through positive-time
-derivatives; the remaining boundary case of identically zero cross
-channels or reducible support requires a support-restricted formulation.
-The theorem proves strict positivity of the gap on certified compact
-parameter sets. For the default canonical model, the convolution-moment
-argument of Theorem B9 yields the explicit dimension-free bound
+the initial time are covered by Theorem B1b, and identically zero cross
+channels or reducible hidden support are covered by Theorem B1c under
+the natural symmetric observed-support condition. The theorem proves
+strict positivity of the gap on certified compact parameter sets. For
+the default canonical model, the convolution-moment argument of Theorem
+B9 yields the explicit dimension-free bound
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≥</mo><mn>1.4</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}</annotation></semantics></math>;
 it is much smaller than the two-state bound
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>
@@ -1307,7 +1417,7 @@ realization theory are natural next steps.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.50.0</code>. The exact symmetric-tilt derivative and
+<code>v1.51.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the

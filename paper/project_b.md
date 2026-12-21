@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.4** — 21 December 2026  
-Code and certificates: `sttools` v1.50.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.50.0`)
+**Preprint v1.5** — 21 December 2026  
+Code and certificates: `sttools` v1.51.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.51.0`)
 
 ---
 
@@ -33,8 +33,9 @@ block Hankel matrix of derivatives certifies a uniform positive gap above
 eigenvalue of a positive-time moment matrix into an explicit lower bound on
 \(\sigma_{\mathrm{cond}}\). The obstruction is stable under small perturbations of
 the observed kernels, extends to boundary-support kernels with zeros at the
-initial time via positive-time tests (Theorem B1b), and is sharp in the
-one-port class. For the canonical
+initial time via positive-time tests (Theorem B1b) and to arbitrary
+nonnegative supports with symmetric observed channel support (Theorem B1c),
+and is sharp in the one-port class. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
@@ -267,12 +268,63 @@ Theorem B1. Its Laplace transform is continuous on \((0,\infty)\) and equals
 \(z^TM(t)z\) for all \(t>0\), so \(z^TM(t)z\) is completely monotone on
 \((0,\infty)\). Since every \(H_{ac}\) is analytic and positive on
 \((0,\infty)\), the same holds for \(M\), and taking derivatives at
-\(t_0>0\) gives (3.5) and the block Hankel positivity. ∎
+\(t_0>0\) gives the derivative inequalities and block Hankel positivity. ∎
+
+### Theorem B1c (Support-general version)
+
+Assume Hypothesis R, finite observed rate \(R_{\mathrm{obs}}\), and arbitrary
+nonnegative phase-type kernels \(H_{ac}\). Let \(I_D^\circ\subseteq I_D\) be
+the set of active ports (those with at least one positive kernel). Suppose
+the observed channel support is symmetric:
+\[
+H_{ac}\equiv0\quad\Longleftrightarrow\quad H_{ca}\equiv0
+\qquad(a,c\in I_D^\circ).
+\]
+This is automatic for a finite stationary observed law with finite
+\(R_{\mathrm{obs}}\), where the reversed channels appear in the KL formula.
+For a nonzero entry, \(H_{ac}(t)>0\) for all \(t>0\). If a tight sequence
+\(\sigma_{\mathrm{cond}}(W_n')\to0\) exists, then:
+
+1. every active port satisfies \(H_{aa}(0)>0\);
+2. the active submatrix \(M^\circ\) defined by
+   \[
+   M^\circ_{aa}=H_{aa},\qquad
+   M^\circ_{ac}=\sqrt{H_{ac}H_{ca}}
+   \]
+   is Loewner completely monotone on \((0,\infty)\) for every \(t>0\);
+3. every derivative matrix \((-1)^k(M^\circ)^{(k)}(t_0)\) and every block
+   Hankel matrix of derivatives at \(t_0>0\) is positive semidefinite.
+
+Consequently, any strictly negative principal minor of these matrices at any
+\(t_0>0\) certifies the uniform gap (3.12), including blocks with identically
+zero cross channels and reducible hidden support.
+
+**Proof.** If \(a\in I_D^\circ\) had \(H_{aa}(0)=0\), then
+\(\|u_{n,a}\|^2=H_{aa}(0)=0\), so \(u_{n,a}=0\) and
+\(S_{n,ab}\equiv0\) for every \(b\). By definition of \(I_D^\circ\) and
+the support-symmetry assumption, there is \(b\) with
+\(H_{ab},H_{ba}>0\) for all \(t>0\). The
+channel \((a,b)\) has positive observed weight, so its conditional KL tends
+to zero for a.e. \(t>0\); Hellinger gives
+\(S_{n,ab}(t)\to\sqrt{H_{ab}(t)H_{ba}(t)}>0\), a contradiction. Thus
+\(H_{aa}(0)>0\) for all active \(a\).
+
+For a nontrivial pair \(a,b\) with \(H_{ab},H_{ba}>0\), both ordered residual
+channels have positive weights, so their KLs tend to zero and
+\(S_{n,ab}\to M^\circ_{ab}\) a.e. by the Hellinger bound. If
+\(H_{ab}\equiv H_{ba}\equiv0\), then every hidden path weight in either
+channel vanishes identically, hence \(S_{n,ab}\equiv0=M^\circ_{ab}\). The
+diagonal convergence \(S_{n,aa}\to H_{aa}\) follows as in Theorem B1 since
+\(H_{aa}(0)>0\). Thus \(S_n(t)\to M^\circ(t)\) entrywise for a.e. \(t>0\).
+The Helly argument of Theorem B1, whose mass bound now uses the strictly
+positive numbers \(H_{aa}(0)\), yields Loewner complete monotonicity of
+\(M^\circ\) on \((0,\infty)\). Passing to derivatives at any \(t_0>0\)
+gives the derivative and block-Hankel tests. ∎
 
 The canonical and three-port examples below satisfy strict positivity at
 \(t=0\), so their displayed finite certificates are evaluated directly at
-\(t=0\); Theorem B1b covers boundary phase-type kernels with zeros at the
-initial time.
+\(t=0\); Theorems B1b and B1c cover boundary zeros and identically zero cross
+channels respectively.
 
 ### Corollary B2 (Uniform gap from a finite certificate)
 
@@ -786,9 +838,9 @@ The obstruction theorem is necessary, not a full classification: passing all
 finite Hankel tests does not by itself guarantee the existence of a tight
 sequence, and positive-realization constraints may introduce further
 obstructions \cite{benvenuti2004}. Zeros of the observed kernels at the
-initial time are covered by Theorem B1b through positive-time derivatives;
-the remaining boundary case of identically zero cross channels or reducible
-support requires a support-restricted formulation. The theorem proves strict
+initial time are covered by Theorem B1b, and identically zero cross channels
+or reducible hidden support are covered by Theorem B1c under the natural
+symmetric observed-support condition. The theorem proves strict
 positivity of the gap on certified compact parameter sets. For the default canonical model, the convolution-moment
 argument of Theorem B9 yields the explicit dimension-free bound
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\); it is much smaller than the
@@ -807,7 +859,7 @@ natural next steps.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.50.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.51.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

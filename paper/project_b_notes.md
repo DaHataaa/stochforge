@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.50.0
+Package: `sttools` v1.51.0
 
 ---
 
@@ -341,10 +341,14 @@ derivatives and block Hankel matrices at any \(t_0>0\) are PSD, and a
 negative principal minor there implies a uniform gap. If some \(H_{aa}(0)=0\),
 the mass bound gives \(S_{n,aa}\equiv0\), already contradicting
 \(H_{aa}(t)>0\); otherwise the proof is the same as Theorem B1 without taking
-the limit \(t\downarrow0\). The remaining open boundary cases are
-identically zero cross channels or reducible hidden support.
+the limit \(t\downarrow0\). Theorem B1c further removes all positivity
+assumptions: for arbitrary nonnegative kernels with symmetric observed
+channel support, \(H_{ac}\equiv0\iff H_{ca}\equiv0\), every active port has
+\(H_{aa}(0)>0\), and the active submatrix \(M^\circ\) is Loewner completely
+monotone on \((0,\infty)\). This covers identically zero cross channels and
+reducible hidden support.
 
-## 5. First computational observations (v1.40.0-v1.50.0 probe)
+## 5. First computational observations (v1.40.0-v1.51.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

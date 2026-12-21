@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.50.0): Project B preprint v1.4 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 13 pages).
+Status (2026-12-21, `sttools` v1.51.0): Project B preprint v1.5 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 14 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -146,6 +146,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
   obstructions give a uniform gap;
+- **Theorem B1c (support-general version):** arbitrary nonnegative kernels
+  with symmetric observed channel support (`H_ac == 0` iff `H_ca == 0`) also
+  force Loewner complete monotonicity of the active submatrix on `(0,infty)`;
+  this covers identically zero cross channels and reducible hidden support;
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
@@ -172,8 +176,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.50.0)
-- preprint `paper/project_b.md` v1.4 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.51.0)
+- preprint `paper/project_b.md` v1.5 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.

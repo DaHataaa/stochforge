@@ -25,7 +25,9 @@ def test_project_b_article_formats_present_and_consistent():
     assert "Ryazan State Radio Engineering University" in md
     assert "Theorem B7" in md and "Theorem B8" in md and "Theorem B9" in md
     assert "Theorem B10" in md and "Theorem B11" in md
-    assert "Theorem B1b" in md and "Boundary-support version" in md
+    assert "Theorem B1b" in md and "Theorem B1c" in md
+    assert "Boundary-support version" in md
+    assert "Support-general version" in md
     assert "Proposition B6" in md
     assert "1.4\\cdot 10^{-8}" in md
     refs = re.findall(r"^\d+\.\s+<!--\s*ref:([A-Za-z0-9_-]+)\s*-->", md, re.M)
@@ -97,7 +99,7 @@ def test_project_b_arxiv_bundle_present_and_consistent():
     assert "Author: Danila Hatuncev" in meta
     assert "Affiliation: Ryazan State Radio Engineering University" in meta
     assert "cond-mat.stat-mech" in meta
-    assert "tag v1.50.0" in meta
+    assert "tag v1.51.0" in meta
     tex = main_tex.read_text(encoding="utf-8")
     assert "\\author{Danila Hatuncev}" in tex
     assert "Ryazan State Radio Engineering University" in tex
