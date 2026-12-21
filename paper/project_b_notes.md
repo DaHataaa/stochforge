@@ -1,13 +1,13 @@
 # Project B - symmetric-tilt obstruction notes
 
 Status: historical research notes and proof-development record for Project B.
-The final audited manuscript is preprint v1.1 in `paper/project_b.md`
+The final audited manuscript is preprint v1.2 in `paper/project_b.md`
 (arXiv-ready bundle in `paper/arxiv_b/`). Statements below document the
 derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.47.0
+Package: `sttools` v1.48.0
 
 ---
 
@@ -285,13 +285,15 @@ Hankel minor (B.14), which reduces at the default point to
 \(-4099180041/200000000000000000000\), while the scalar \(H_{AA}\) minor gives
 the simpler separate certificate (B.9).
 
-### 4.5 Explicit dimension-free bound from positive-time moments
+### 4.5 Quantitative moment obstruction and explicit dimension-free bound
 
-For the default canonical model, positive-time convolution moments of the
-scalar kernel \(H_{AA}\) convert the obstruction into a quantitative bound.
-With \(\phi_0=\mathbf 1_{[0,1]}\), \(\phi_1=\mathbf 1_{[1,2]}\), the moment
-matrix \(G_{ij}=\int\int\phi_i(s)\phi_j(t)H_{AA}(s+t)\,ds\,dt\) has negative
-determinant; exact Taylor integration at order \(N=80\) with rational
+Theorem B8 in the manuscript is the general quantitative form: a negative
+eigenvalue of a positive-time moment matrix yields an explicit lower bound on
+`sigma_cond` in terms of `J_{a,D}` and convolution sup-norms. Its default
+canonical instance (Theorem B9) uses \(\phi_0=\mathbf 1_{[0,1]}\),
+\(\phi_1=\mathbf 1_{[1,2]}\); the moment matrix
+\(G_{ij}=\int\int\phi_i(s)\phi_j(t)H_{AA}(s+t)\,ds\,dt\) has negative
+determinant, and exact Taylor integration at order \(N=80\) with rational
 remainder bound \(2\cdot9^{81}/81!\) gives rigorously
 \[
 \int_0^\infty H_{AA}(t)\,\mathrm{KL}_{AA}(t)\,dt
@@ -307,7 +309,7 @@ and stored in `results/project_b/explicit_gap_certificate.json`. This is much
 smaller than the two-state bound \(0.1799\) of Project A, but it is
 dimension-free.
 
-## 5. First computational observations (v1.40.0-v1.47.0 probe)
+## 5. First computational observations (v1.40.0-v1.48.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

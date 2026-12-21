@@ -62,6 +62,7 @@ assert "\\begin{thebibliography}{99}" in tex
 assert "\\bibliography{" not in tex
 assert "Theorem B7" in tex
 assert "Theorem B8" in tex
+assert "Theorem B9" in tex
 assert "Proposition B6" in tex
 assert "1.4\\cdot 10^{-8}" in tex
 assert len(re.findall(r"\\bibitem\{", tex)) == len(refs)
@@ -95,6 +96,7 @@ for needle in [
     assert needle in full_text
 assert re.search(r"Theorem\s+B7", full_text)
 assert re.search(r"Theorem\s+B8", full_text)
+assert re.search(r"Theorem\s+B9", full_text)
 assert re.search(r"Proposition\s+B6", full_text)
 assert "\\cite{" not in full_text
 print("validation OK")

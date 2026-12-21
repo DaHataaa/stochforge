@@ -86,7 +86,7 @@ def _bundle_b():
     arxiv = PAPER / "arxiv_b"
     zip_path = PAPER / "project_b_arxiv.zip"
     src_tex = PAPER / "project_b.tex"
-    version = "v1.47.0"
+    version = "v1.48.0"
     pages = _pdf_pages(PAPER / "project_b.pdf")
     pages_text = f"{pages} pages" if pages else "manuscript pages"
     metadata = f"""Title: {TITLE_B}

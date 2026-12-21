@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.1** — 21 December 2026  
-Code and certificates: `sttools` v1.47.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.47.0`)
+**Preprint v1.2** — 21 December 2026  
+Code and certificates: `sttools` v1.48.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.48.0`)
 
 ---
 
@@ -29,7 +29,9 @@ sequence of finite lifts with \(\sigma_{\mathrm{cond}}\to0\) forces \(M(t)\) to
 be completely monotone in Loewner order. Consequently, a single strictly
 negative principal minor of a derivative matrix \((-1)^kM^{(k)}(0)\) or of a
 block Hankel matrix of derivatives certifies a uniform positive gap above
-\(R_{\mathrm{obs}}\). The obstruction is stable under small perturbations of
+\(R_{\mathrm{obs}}\). A quantitative moment version turns a negative
+eigenvalue of a positive-time moment matrix into an explicit lower bound on
+\(\sigma_{\mathrm{cond}}\). The obstruction is stable under small perturbations of
 the observed kernels and is sharp in the one-port class. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
@@ -469,14 +471,65 @@ the block Hankel test at order 1 fails with exact principal minor
 \(-9/1024\). Hence the full matrix block-Hankel criterion is essential and
 is strictly stronger than termwise derivative positivity.
 
-### Theorem B8 (Explicit dimension-free lower bound for the default model)
+### Theorem B8 (General quantitative moment obstruction)
+
+Let \(a\in I_D\), let \(\phi_0,\dots,\phi_m\) be real compactly supported
+functions in \(L^1(0,\infty)\), and define
+\[
+G_{ij}=\int_0^\infty\!\!\int_0^\infty
+\phi_i(s)\phi_j(t)\,H_{aa}(s+t)\,ds\,dt,
+\]
+\[
+M_{ij}=\sup_{u\ge0}\int_0^u
+|\phi_i(s)\phi_j(u-s)|\,ds.
+\]
+If \(G\) has a negative eigenvalue \(-\mu<0\) (i.e.
+\(\mu=-\lambda_{\min}(G)>0\)), then every finite Markov-renewal lift \(W'\)
+satisfies
+\[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{J_{a,D}\,\mu}
+{\sqrt{\sum_{i,j=0}^{m}M_{ij}^{2}}}.
+\tag{6.5}
+\]
+
+**Proof.** Define \(G^{(n)}\) by replacing \(H_{aa}\) by \(S_{n,aa}\) in the
+definition of \(G\). Since
+\(S_{n,aa}(t)=u_{n,a}^{T}e^{tQ_n(-1/2)}u_{n,a}\) is a Laplace transform of a
+positive measure by (3.6)-(3.7), for every vector \(c\in\mathbb R^{m+1}\)
+\[
+\sum_{i,j}c_ic_jG^{(n)}_{ij}
+=\int_{[0,\infty)}
+\Bigl(\sum_i c_i\int_0^\infty\phi_i(s)e^{-\lambda s}ds\Bigr)^2
+\,d\nu_{n,a}(\lambda)\ge0,
+\]
+so \(G^{(n)}\succeq0\). By (3.8) and the Hellinger bound,
+\(0\le H_{aa}(t)-S_{n,aa}(t)\le
+H_{aa}(t)\,\mathrm{KL}_{aa}(t)\). Hence, with
+\(E_{ij}=G_{ij}-G^{(n)}_{ij}\),
+\[
+|E_{ij}|\le M_{ij}R,\qquad
+R:=\int_0^\infty H_{aa}(t)\,\mathrm{KL}_{aa}(t)\,dt.
+\]
+Therefore \(\|E\|_2\le\|E\|_F\le
+R\sqrt{\sum_{i,j}M_{ij}^2}\). If \(G^{(n)}\succeq0\), then
+\[
+0\le\lambda_{\min}(G^{(n)})
+\le\lambda_{\min}(G)+\|E\|_2
+=-\mu+\|E\|_2,
+\]
+so \(R\ge\mu/\sqrt{\sum_{i,j}M_{ij}^{2}}\). Applying (2.2) to the channel
+\(a\to D\to a\) gives \(\sigma_{\mathrm{cond}}(W')\ge J_{a,D}R\), which is
+(6.5). ∎
+
+### Theorem B9 (Explicit dimension-free lower bound for the default model)
 
 At the default canonical parameters, every finite Markov-renewal lift
 \(W'\) satisfies the explicit dimension-free bound
 \[
 \sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}}
 =\sigma_{\mathrm{cond}}(W')\ge 1.4\cdot 10^{-8}.
-\tag{6.5}
+\tag{6.6}
 \]
 More precisely, the exact rational certificate gives
 \(\sigma_{\mathrm{cond}}(W')\ge 1.46213\cdot 10^{-8}\).
@@ -488,22 +541,22 @@ the Hellinger bound \(1-\mathrm{BC}\le\mathrm{KL}\), and
 \[
 0\le f(t)-S_{n,AA}(t)\le f(t)\,\mathrm{KL}_{AA}(t),
 \qquad t>0.
-\tag{6.6}
+\tag{6.7}
 \]
 Let \(\phi_0=\mathbf 1_{[0,1]}\) and \(\phi_1=\mathbf 1_{[1,2]}\), and define
 \[
 G_{ij}=\int_0^\infty\int_0^\infty
 \phi_i(s)\phi_j(t)\,f(s+t)\,ds\,dt,\qquad i,j\in\{0,1\}.
-\tag{6.7}
+\tag{6.8}
 \]
 Because \(S_{n,AA}(t)=\int e^{-t\lambda}\,d\nu_{n,A}(\lambda)\) is a Laplace
 transform of a positive measure, the analogous matrix \(G_n\) built from
 \(S_{n,AA}\) is positive semidefinite. Put
 \(R=\int_0^\infty f(t)\mathrm{KL}_{AA}(t)\,dt\). Since
-\(\sup_u(\phi_i*\phi_j)(u)=1\) and (6.6) holds,
+\(\sup_u(\phi_i*\phi_j)(u)=1\) and (6.7) holds,
 \[
 0\le (G-G_n)_{ij}\le R\qquad(i,j\in\{0,1\}).
-\tag{6.8}
+\tag{6.9}
 \]
 Write \(G=\begin{pmatrix}a&b\\b&c\end{pmatrix}\) and
 \(G_n=G-E\). Exact Taylor integration of
@@ -524,7 +577,7 @@ implies
 =(a-E_{00})(c-E_{11})-(b-E_{01})^2
 \le a_{\mathrm{hi}}c_{\mathrm{hi}}
 -(b_{\mathrm{lo}}-R)^2.
-\tag{6.9}
+\tag{6.10}
 \]
 Taking a rational upper bound \(s\ge\sqrt{a_{\mathrm{hi}}c_{\mathrm{hi}}}\)
 therefore yields \(R\ge
@@ -533,7 +586,7 @@ b_{\mathrm{lo}}-s\approx5.99522\cdot10^{-8}\); the case
 decomposition (2.2) applied to the canonical \(D\)-block gives
 \[
 \sigma_{\mathrm{cond}}(W')\ge J_{A,D}R,
-\tag{6.10}
+\tag{6.11}
 \]
 where \(J_{A,D}\approx0.24388358\) is the exact stationary flux from block
 \(A\) into \(D\). Hence
@@ -600,7 +653,7 @@ obstructions \cite{benvenuti2004}. The proof currently assumes strictly
 positive cross kernels at \(t=0\); boundary cases with zeros require a
 limiting or support-restricted version. The theorem proves strict positivity of the gap on certified compact
 parameter sets. For the default canonical model, the convolution-moment
-argument of Theorem B8 yields the explicit dimension-free bound
+argument of Theorem B9 yields the explicit dimension-free bound
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\); it is much smaller than the
 two-state bound \(0.1799\) of the companion Project A manuscript, but unlike
 that bound it applies to all finite hidden dimensions. Extending the
@@ -614,14 +667,14 @@ natural next steps.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.47.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.48.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
 `examples/project_b_canonical_box_certificate.py`; the universal
 canonical-family symbolic certificate by
 `examples/project_b_canonical_family_theorem.py`; and the explicit
-dimension-free gap certificate of Theorem B8 by
+dimension-free gap certificate of Theorem B9 by
 `examples/project_b_explicit_gap_certificate.py`. Their outputs are stored in
 `results/project_b/`. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
