@@ -489,18 +489,138 @@ This closes the two-dimensional certificate part of the uniform-gap
 program; what remains for the full theorem is the positive-realization
 reduction from arbitrary finite lifts to the two-state class.
 
+### General positive realizations: block structure and obstructions
+
+Let \((Q,V,R)\) be a finite positive realization of the canonical \(D\)-block
+transfer matrix, with hidden space \(I\) of dimension \(m\).  Since
+\(H(0)=VR\) has rank \(2\), choose a basis whose first two vectors are the
+columns of \(R\) and whose remaining vectors span \(\ker V\).  In this basis
+\[
+R'=\binom{I_2}{0},\qquad V'=(H(0)\;0),\qquad
+Q'=\begin{pmatrix}A_0&B\\ C&D\end{pmatrix},
+\]
+and \(H(t)=H(0)\,\mathrm{TL}_{2}(e^{tQ'})\), where
+\(A_0=H(0)^{-1}H'(0)=R_0^{-1}Q_DR_0\) is fixed.  Expanding the top-left
+block of \(e^{tQ'}\) at \(t=0\) gives
+\[
+B D^p C=0\qquad\text{for all }p\ge 0.
+\]
+Equivalently, if \(K=\bigcap_{p\ge0}\ker(BD^p)\), then
+\(\operatorname{im}(C A_0^q)\subset K\) for all \(q\ge0\) (because \(A_0\) has
+two distinct eigenvalues, its powers generate the two spectral projectors).
+Thus one gets a decomposition of the complement into a \(D\)-invariant
+subspace \(K\) annihilated by \(B\) and a quotient direction.  Two important
+special cases are:
+- \(C=0\): \(\operatorname{im}R\) is \(Q\)-invariant;
+- \(B=0\): \(\ker V\) is \(Q\)-invariant, equivalently the row space of \(V\)
+  is \(Q\)-invariant.  Time reversal maps this case to the previous one
+  (with \(Q^R=\Pi^{-1}Q^T\Pi\), \(V^R\sim R^T\Pi\),
+  \(R^R\sim\Pi^{-1}V^T\)).
+
+Neither case is exhaustive already for \(m=4\): explicit positive
+realizations with both \(C\ne0\) and \(B\ne0\) exist.  For example, taking
+\(R\) with rows on the canonical exit line \(r_A\in\{2,5,7,9.001\}\cdot10^{-5}\)
+and \(V\) solving \(VR=H(0)\), the block parameters
+\[
+(\gamma_1,\gamma_2,b_0,b_1,d_{KL},d_L)
+ \approx(-1.565\cdot10^{-6},5.893\cdot10^3,-0.530,-1.172,0.182,-1.055)
+\]
+in the \(K,L\) block form give a Metzler \(Q\) with all off-diagonals positive,
+exact transfer \(H(t)\), and \(\sigma_{\mathrm{hidden}}\approx7.084\).
+Thus a proof cannot rely on \(BC=0\) alone.
+
+### Exact structure of the \(C=0\) class and a negative lumping result
+
+Assume \(C=0\), so \(QR=RA_0\).  Write the row sum condition in adapted
+coordinates: \(1'=S^{-1}\mathbf 1=(a;c)\) with \(a=H(0)^{-1}\mathbf1\) and
+\(a\) satisfying \(A_0a=-\mathbf1_2\).  One gets \(Bc=0\) and \(Dc=0\).
+If \(c\ne0\), a vector in \(\ker V\) is annihilated by both \(B\) and \(D\);
+since also \(C=0\), it produces a zero right eigenvector of \(Q\) with zero
+exit flux, i.e. a closed class inside \(D\), contradicting irreducibility
+of the full hidden chain.  Hence \(c=0\), i.e.
+\[
+\mathbf 1=R a\in\operatorname{im}R.
+\]
+Writing \(a=(\alpha,-\beta)\) with \(\alpha=1/(\rho b)\), \(\beta=(a-b)/(bd)\),
+the rows of \(R\) lie on the affine line
+\[
+r_B(i)=s\,r_A(i)-c_0,\qquad s=\alpha/\beta,\quad c_0=1/\beta .
+\]
+For \(m\) hidden states let \(h_i=(x_i-x_{\min})/(x_{\max}-x_{\min})\) with
+\(x_i=r_A(i)\).  Then \(h_i\in[0,1]\), the two vectors \(h,\mathbf1-h\) span
+\(\operatorname{im}R\), and
+\[
+L=\begin{pmatrix}h\\ \mathbf1-h\end{pmatrix},\qquad
+Q_2=(LL^T)^{-1}LQL^T
+\]
+satisfies \(QL^T=L^TQ_2\), \(R=L^TR_2\) with \(R_2\ge0\) (the rows of
+\(R_2\) are the values of the affine exit vectors at \(x_{\min},x_{\max}\)),
+and \(Q_2\) is Metzler: taking a state with \(x_i=x_{\min}\) (or
+\(x_i=x_{\max}\)) evaluates \(Q(\mathbf1-h)\) (resp. \(Qh\)) as a sum of
+nonnegative off-diagonal terms.  Thus every \(C=0\) lift admits a natural
+weak lumping to a 2-state positive realization with the same transfer.
+
+However, entropy production is **not** monotone under this weak lumping.
+For a 4-state \(C=0\) lift with
+\[
+x=(1.02589433,2.12264414,4.38520181,9.04517865)\cdot10^{-5}
+\]
+and the corresponding positive \(Q,V\), one finds
+\[
+\sigma_{\mathrm{hidden}}\approx6.9766496
+<6.9860799\approx\sigma_{\mathrm{lumped}}.
+\]
+(The same phenomenon occurs for arbitrary weak lumpings of closed chains;
+strong lumping is needed for pathwise data processing, weak lumping is not.)
+Hence the reduction to the two-state certificate cannot be proved by a
+naive entropy-monotonicity argument for the natural stochastic lumping.
+
+### Convexity-defect decomposition
+
+For any lift, let
+\[
+S_{\mathrm{blk}}=\sum_{\{X,Y\}\subset\{A,B,C,D\}}\phi(J_{XY},J_{YX}),
+\qquad J_{XY}=\sum_{i\in X,j\in Y}\pi_i W_{ij},
+\]
+where \(\phi(u,v)=(u-v)\log(u/v)\).  Since
+\(\phi\) is convex and homogeneous,
+\[
+\sigma_{\mathrm{hidden}}-S_{\mathrm{blk}}
+ =\sum_{\{i,j\}\subset D}\phi(J_{ij},J_{ji})
+ +\sum_{i\in D}\bigl[\phi(K_{Ai},E_{iA})-\phi(K_A,E_A)\bigr]
+ +\sum_{i\in D}\bigl[\phi(K_{Bi},E_{iB})-\phi(K_B,E_B)\bigr]\ge0.
+\]
+Here \(K_{Ai}=J_{AD}v_A(i)\), \(E_{iA}=\pi_i r_A(i)\), etc.  The observed
+timing defect
+\[
+T_{\mathrm{blk}}:=R_{\mathrm{obs}}-S_{\mathrm{blk}}
+\]
+is fixed by the observed law (\(T_{\mathrm{blk}}\approx0.0038462\) for the
+default canonical model).  Therefore
+\[
+\sigma_{\mathrm{cond}}=\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}
+=\text{(convexity defect sum above)}-T_{\mathrm{blk}}.
+\]
+This identity isolates the exact quantity that the positive-realization
+reduction must bound below; for the canonical two-state lift the defect sum
+is \(\approx0.201627\), while the certified two-state minimum corresponds to
+defect sum \(\approx0.194414\).
+
 ### Current status
 
-The uniform-gap question remains open. Two concrete technical steps are now
-clearly identified:
-
-1. prove the positive-realization reduction (start with \(m=3\), where the
-   \(BC=0\) block-triangular structure is already proved);
-2. handle the exact feasible boundary curves of the two-state similarity
-   class to turn the interval branch-and-bound into a full certificate.
-
-The A16 factorization criterion and the exact Wronskian obstruction remain
-the structural backbone of both steps.
+The uniform-gap question remains open.  The complete two-dimensional
+certificate is proved, and the remaining gap is exactly the
+positive-realization reduction for arbitrary finite lifts:
+\[
+\inf_{\text{all finite lifts}}
+\sigma_{\mathrm{cond}}\ge\Delta_0>0.
+\]
+The A16 factorization criterion, the Wronskian obstruction, the convexity
+defect decomposition, and the certified two-state bound \(\Delta_0=0.1799\)
+are the structural ingredients available for that reduction.  The naive
+weak-lumping monotonicity route is ruled out by an explicit counterexample,
+and general lifts already require the full \(B D^p C=0\) block analysis
+rather than the \(3\)-state \(BC=0\) dichotomy.
 
 ---
 
