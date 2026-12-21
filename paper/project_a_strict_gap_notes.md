@@ -729,6 +729,61 @@ control \(K_{Ai}-(K_A/E_A)E_{iA}\) but do not by themselves control
 \(1/\pi_i\) without an additional moment estimate from the observed
 derivatives of \(H(t)\).
 
+### Tilted generator \(Q(\theta)\): exact identity and remaining gap
+
+The path-ratio moment generating function is indeed a finite matrix element.
+The correct definition must keep the diagonal fixed:
+\[
+Q_{ij}(\theta)=Q_{ij}\left(\frac{Q_{ij}}{Q_{ji}}\right)^\theta\quad(i\ne j),
+\qquad Q_{ii}(\theta)=Q_{ii}=-q_i,
+\]
+because the holding-time factors \(e^{-q_i\tau_i}\) are unchanged by
+multiplication by \(R(\gamma)^\theta\).  With
+\[
+v_A^{(\theta)}(i)=v_A(i)^{1+\theta}r_A(i)^{-\theta},\qquad
+r_B^{(\theta)}(j)=r_B(j)^{1+\theta}v_B(j)^{-\theta},
+\]
+one has the exact finite-dimensional identity
+\[
+F(t,\theta):=\sum_\gamma w_{AB}(\gamma,t)R(\gamma)^\theta
+ =v_A^{(\theta)}e^{tQ(\theta)}r_B^{(\theta)}.
+\]
+In particular,
+\[
+F(t,0)=H_{AB}(t),\qquad F(t,-1)=H_{BA}(t),
+\]
+and the duality \(F_{AB}(t,\theta)=F_{BA}(t;-1-\theta)\) holds.  Moreover
+\[
+\partial_\theta\log F(t,0)
+ =\mathbb E_{P_{AB}(\cdot\mid t)}[\log R(\gamma)],
+\]
+so the exact conditional KL on the \(AB\) channel is
+\[
+I_{AB}(t):=\mathrm{KL}(P_{AB}(\cdot\mid t)\|P_{BA}(\cdot\mid t))
+ =\partial_\theta\log F(t,0)+\log\frac{H_{BA}(t)}{H_{AB}(t)}.
+\]
+This is a useful replacement for the non-existent finite sub-generator
+\(Q_B\).  However, log-convexity of \(\theta\mapsto F(t,\theta)\) gives only
+the Jensen inequality \(I_{AB}(t)\ge0\) from the two known endpoint values
+\(F(t,0),F(t,-1)\); to get a uniform positive lower bound one must use the
+variation in \(t\) together with the fact that for every fixed \(\theta\) the
+function \(t\mapsto F(t,\theta)\) is a finite matrix exponential.  The
+remaining difficulty is exactly to exclude a high-dimensional/fast spectral
+mixture making \(F(t,\theta)\approx H_{AB}(t)g(t)^{-\theta}\) for a.e. \(t\)
+while keeping the endpoint functions \(F(t,0)=H_{AB}\), \(F(t,-1)=H_{BA}\)
+fixed.
+
+Equivalently, integrating over \(t\) one obtains the exact identity
+\[
+\int_0^\infty H_{AB}(t)I_{AB}(t)\,dt
+=\Phi'(0)-\int_0^\infty H_{AB}(t)\log\frac{H_{AB}(t)}{H_{BA}(t)}\,dt,
+\]
+where \(\Phi(\theta)=\int_0^\infty F(t,\theta)\,dt
+=v_A^{(\theta)}(-Q(\theta))^{-1}r_B^{(\theta)}\) and the second integral is
+fixed by the observed law.  The open problem is to lower-bound
+\(\Phi'(0)\) uniformly over finite lifts from the two fixed functions
+\(F(t,0)\) and \(F(t,-1)\), i.e. from \(H_{AB}\) and \(H_{BA}\).
+
 ### Current status
 
 The uniform-gap question remains open.  The complete two-dimensional
