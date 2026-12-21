@@ -6,7 +6,7 @@ is implemented in `sttools/symmetric_tilt.py`; exact probe artifact is
 manuscript claim until the proof audit is complete.
 
 Date: 2026-12-21
-Package: `sttools` v1.43.0
+Package: `sttools` v1.44.0
 
 ---
 
@@ -257,7 +257,34 @@ finite lift of every canonical observed law with these \(D\)-block parameters
 (and arbitrary positive \(e,g,k\)) has a uniform positive gap.  The exact
 arithmetic certificate is `canonical_box_certificate.json`.
 
-## 5. First computational observations (v1.40.0-v1.43.0 probe)
+### 4.4 Universal canonical-family certificate (main new theorem B7)
+
+For arbitrary positive \(a,b,c,d\) and \(\rho\ne1\), direct symbolic
+differentiation gives for the order-1 block Hankel principal submatrix on
+indices \((0,A),(0,B),(1,A)\):
+\[
+\det\begin{pmatrix}
+H_{AA}(0)&M_{AB}(0)&-H_{AA}'(0)\\
+M_{AB}(0)&H_{BB}(0)&-M_{AB}'(0)\\
+-H_{AA}'(0)&-M_{AB}'(0)&H_{AA}''(0)
+\end{pmatrix}
+=-\frac{b^2c^2d\,\rho^2(a^2+b^2)(\rho-1)^2}{4(a+b)^2}<0.
+\tag{B.14}
+\]
+Thus the general obstruction proves a uniform positive gap for every fixed
+canonical parameter point with \(\rho\ne1\), and for arbitrary positive
+remaining rates \(e,g,k\). This strictly upgrades Theorem A19 of Project A
+(which treated the numerical default point) to the full canonical family.
+The exact symbolic identity and rational sample checks are stored in
+`results/project_b/canonical_family_certificate.json`.
+
+This does not contradict the fact that the scalar diagonal Hankel minor is
+not universally signed: the universal witness is the \(3\times3\) block
+Hankel minor (B.14), which reduces at the default point to
+\(-4099180041/200000000000000000000\), while the scalar \(H_{AA}\) minor gives
+the simpler separate certificate (B.9).
+
+## 5. First computational observations (v1.40.0-v1.44.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

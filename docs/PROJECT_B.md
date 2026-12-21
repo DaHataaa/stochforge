@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.43.0): research program opened. Infrastructure
+Status (2026-12-21, `sttools` v1.44.0): research program opened. Infrastructure
 for exact symmetric-tilt derivative/block-Hankel certificates is implemented
 in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`; a working manuscript draft v0.1
@@ -95,6 +95,12 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `d in [9/10,1]`, `rho in [1/10000,1/1000]`, proving `F1 >= 27597/50000 > 0`
   and `F2 <= -1/125 < 0`, hence uniform scalar Hankel obstruction throughout
   the box.
+* `examples/project_b_canonical_family_theorem.py` ->
+  `results/project_b/canonical_family_certificate.json`: symbolic proof that
+  the universal order-1 block-Hankel minor equals
+  `- b^2 c^2 d rho^2 (a^2+b^2)(rho-1)^2 / (4(a+b)^2) < 0` for all positive
+  `a,b,c,d` and `rho != 1`; this proves Theorem B7 for the entire canonical
+  family.
 * `tests/test_project_b_symmetric_tilt.py`.
 
 ## Roadmap
@@ -106,13 +112,19 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - explicit exact parameter-box theorem (`canonical_box_certificate.json`):
   `F1 >= 27597/50000 > 0`, `F2 <= -1/125 < 0` on
   `[4/5,1] x [1/10,1/5] x [1,3/2] x [9/10,1] x [10^-4,10^-3]`;
+- **Theorem B7 (entire canonical family):** universal symbolic order-1
+  block-Hankel minor
+  `-b^2 c^2 d rho^2 (a^2+b^2)(rho-1)^2/(4(a+b)^2) < 0` for all
+  `a,b,c,d>0, rho != 1`; upgrades A19 from default parameters to the whole
+  canonical family (`canonical_family_certificate.json`);
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
 
 ### Phase 1 - paper-level general theorem (draft v0.1 written)
-- general proof, scalar diagonal corollary, one-port sharpness proposition
-  and parameter-robustness theorem written in `paper/project_b.md`;
+- general proof, scalar diagonal corollary, one-port sharpness proposition,
+  parameter-robustness theorem, entire-canonical-family theorem B7 and explicit
+  scalar box B6 written in `paper/project_b.md`;
 - proof audit notes and open boundary cases in `paper/project_b_notes.md`;
 - remaining: rigorous boundary-support extension, referee-style proof audit,
   and conversion into the arXiv build pipeline.

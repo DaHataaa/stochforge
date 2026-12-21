@@ -56,6 +56,28 @@ def test_canonical_probe_artifact_and_scalar_hankel_simplification():
     assert "placeholder" not in draft.lower()
 
 
+def test_canonical_family_symbolic_certificate():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "canonical_family_certificate.json")
+        .read_text(encoding="utf-8")
+    )
+    assert data["equals_negative_form"] is True
+    assert "rho - 1" in data["determinant"]
+    assert "rho != 1" in data["strictly_negative_conditions"]
+    checks = data["sample_checks"]
+    assert len(checks) >= 4
+    assert {item["name"] for item in checks} >= {
+        "default", "rho_quarter", "rho_four", "generic"
+    }
+    for item in checks:
+        assert item["match"] is True
+        assert item["det_api"] == item["det_formula"]
+        assert Fraction(item["det_api"]) < 0
+    by_name = {item["name"]: item for item in checks}
+    assert by_name["rho_quarter"]["det_formula"] == "-9/1024"
+    assert by_name["rho_four"]["det_formula"] == "-45/2"
+
+
 def test_canonical_parameter_box_certificate():
     data = json.loads(
         (ROOT / "results" / "project_b" / "canonical_box_certificate.json")

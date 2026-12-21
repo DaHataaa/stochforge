@@ -1,0 +1,62 @@
+{
+  "description": "Symbolic principal-minor certificate for the entire canonical blind-cycle family; upgrades A19 from the default point to all a,b,c,d>0 and rho != 1.",
+  "matrix": "order-1 block Hankel principal submatrix on indices (0,A), (0,B), (1,A)",
+  "determinant": "-b**2*c**2*d*rho**2*(a**2 + b**2)*(rho - 1)**2/(4*(a + b)**2)",
+  "negative_form": "- b^2 c^2 d rho^2 (a^2 + b^2) (rho - 1)^2 / (4 (a+b)^2)",
+  "equals_negative_form": true,
+  "strictly_negative_conditions": "a>0, b>0, c>0, d>0, rho>0, rho != 1 (remaining canonical rates e,g,k>0 arbitrary)",
+  "sample_checks": [
+    {
+      "name": "default",
+      "parameters": {
+        "a": "9/10",
+        "b": "1/10",
+        "c": "1",
+        "d": "1",
+        "rho": "1/10000"
+      },
+      "det_api": "-4099180041/200000000000000000000",
+      "det_formula": "-4099180041/200000000000000000000",
+      "match": true
+    },
+    {
+      "name": "rho_quarter",
+      "parameters": {
+        "a": "1",
+        "b": "1",
+        "c": "1",
+        "d": "2",
+        "rho": "1/4"
+      },
+      "det_api": "-9/1024",
+      "det_formula": "-9/1024",
+      "match": true
+    },
+    {
+      "name": "rho_four",
+      "parameters": {
+        "a": "3",
+        "b": "1",
+        "c": "1",
+        "d": "1",
+        "rho": "4"
+      },
+      "det_api": "-45/2",
+      "det_formula": "-45/2",
+      "match": true
+    },
+    {
+      "name": "generic",
+      "parameters": {
+        "a": "1/7",
+        "b": "5/3",
+        "c": "2/5",
+        "d": "11/4",
+        "rho": "13/10"
+      },
+      "det_api": "-1147003/28880000",
+      "det_formula": "-1147003/28880000",
+      "match": true
+    }
+  ]
+}

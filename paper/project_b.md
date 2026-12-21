@@ -5,7 +5,7 @@ Ryazan State Radio Engineering University
 Email: `hata2019nc@gmail.com`
 
 **Working draft v0.1** — 21 December 2026  
-Not yet arXiv-ready. Code and certificates: `sttools` v1.43.0  
+Not yet arXiv-ready. Code and certificates: `sttools` v1.44.0  
 Repository: `https://github.com/DaHataaa/sttools`
 
 ---
@@ -32,8 +32,11 @@ negative principal minor of a derivative matrix \((-1)^kM^{(k)}(0)\) or of a
 block Hankel matrix of derivatives certifies a uniform positive gap above
 \(R_{\mathrm{obs}}\). The obstruction is stable under small perturbations of
 the observed kernels and is sharp in the one-port class. For the canonical
-blind-cycle model, the criterion yields a scalar Hankel obstruction already
-at order 1, while a concrete three-port example shows that diagonal
+blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
+for the default parameters and an explicit block-Hankel minor that is
+strictly negative for the entire canonical family \(a,b,c,d>0\),
+\(\rho\ne1\), upgrading Theorem A19 of [1] from one parameter point to the
+full family. A concrete three-port example shows that diagonal
 complete-monotonicity tests are not sufficient and that the full matrix
 criterion is genuinely stronger.
 
@@ -314,12 +317,8 @@ minor at \(\theta_*\). ∎
 
 ## 6. Application to the canonical blind-cycle block
 
-For the canonical blind-cycle \(D\)-block at the default parameters
-\[
-k=1,\ a=\tfrac{9}{10},\ b=\tfrac{1}{10},\ c=d=1,\ e=g=2\cdot10^{-4},\
-\rho=10^{-4},
-\]
-one has
+For general canonical parameters \(a,b,c,d>0\), \(\rho>0\), \(\rho\ne1\), the
+\(D\)-block has
 \[
 Q_D=\begin{pmatrix}-(c+\rho b)&c\\ \rho c&-(\rho c+\rho a+d)\end{pmatrix},\quad
 v_A=\frac{(b,a)}{a+b},\quad v_B=(0,1),
@@ -327,7 +326,45 @@ v_A=\frac{(b,a)}{a+b},\quad v_B=(0,1),
 \[
 r_A=(\rho b,\rho a),\qquad r_B=(0,d).
 \]
-Exact rational differentiation gives
+Let \(M_{AB}(t)=\sqrt{H_{AB}(t)H_{BA}(t)}\) and consider the principal
+submatrix of the order-1 block Hankel matrix on indices \((0,A),(0,B),(1,A)\).
+
+### Theorem B7 (Uniform gap for the entire canonical family)
+
+For every \(a,b,c,d>0\) and \(\rho>0\), \(\rho\ne1\), and for arbitrary
+positive remaining canonical rates \(e,g,k\), every finite Markov-renewal
+lift of the canonical observed law has a positive uniform gap:
+\[
+\inf_{W'}\bigl(\sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}}\bigr)>0.
+\tag{6.1}
+\]
+In particular, the default-parameter Theorem A19 of [1] is a special case.
+
+**Proof.** Direct differentiation of the displayed \(2\times2\) block gives
+\[
+\det\begin{pmatrix}
+H_{AA}(0)&M_{AB}(0)&-H_{AA}'(0)\\
+M_{AB}(0)&H_{BB}(0)&-M_{AB}'(0)\\
+-H_{AA}'(0)&-M_{AB}'(0)&H_{AA}''(0)
+\end{pmatrix}
+=-\frac{b^2c^2d\,\rho^2(a^2+b^2)(\rho-1)^2}{4(a+b)^2}.
+\tag{6.2}
+\]
+The right-hand side is strictly negative under the stated assumptions
+because all factors are positive except for \((\rho-1)^2>0\) and the overall
+minus sign. By Corollary B2, no sequence of finite lifts with
+\(\sigma_{\mathrm{cond}}\to0\) exists, proving (6.1). ∎
+
+The symbolic identity (6.2) and exact sample checks are recorded in
+`results/project_b/canonical_family_certificate.json`; this subsumes the
+original fourth-derivative determinant at the default point.
+
+For the default parameters
+\[
+k=1,\ a=\tfrac{9}{10},\ b=\tfrac{1}{10},\ c=d=1,\ e=g=2\cdot10^{-4},\
+\rho=10^{-4},
+\]
+one also has the simpler scalar certificate described next.
 \[
 H_{AA}(0)=\frac{41}{500000},\qquad
 H_{AA}'(0)=-\frac{146029}{2000000000},\qquad
@@ -337,7 +374,7 @@ Therefore the scalar diagonal Hankel minor is
 \[
 H_{AA}(0)H_{AA}''(0)-\bigl(H_{AA}'(0)\bigr)^2
 =-\frac{25066932883}{312500000000000000000}<0.
-\tag{6.1}
+\tag{6.3}
 \]
 By Corollary B3, the canonical observed law has a uniform positive gap for
 all finite lifts. This gives a simpler scalar certificate than the original
@@ -347,7 +384,7 @@ API:
 \det\bigl((-1)^4M^{(4)}(0)\bigr)
 =-\frac{19013141023389858065568655756875554259743}
 {45000000000000000000000000000000000000000000000}<0.
-\tag{6.2}
+\tag{6.4}
 \]
 
 ### Proposition B6 (Explicit canonical parameter box)
