@@ -1,12 +1,11 @@
 # A symmetric-tilt Loewner obstruction to tight Markovian coarse-grainings
 
-Danila Hatuncev  
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
 **Preprint v1.0** — 21 December 2026  
-Code and certificates: `sttools` v1.45.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.45.0`)
+Code and certificates: `sttools` v1.46.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.46.0`)
 
 ---
 
@@ -107,11 +106,12 @@ form that all \(H_{ac}(t)>0\) for \(t>0\) and \(H_{aa}(0)>0\),
 
 For a finite lift \(W'\) of the observed law, the conditional residual
 decomposes into nonnegative channel contributions. For fixed observed weights
-\(J_{a,D}>0\) (the stationary observed flux into \(D\) from \(a\)) and
-\(t>0\),
+\(J_{a,D}>0\) (the stationary observed flux into \(D\) from \(a\)) there is a
+constant \(C_D>0\), depending only on the observed law and the block \(D\),
+such that for all \(t>0\)
 \[
 \sigma_{\mathrm{cond}}(W')\ge
-\frac{1}{\text{normalization}}\sum_{a,c\in I_D}J_{a,D}
+C_D\sum_{a,c\in I_D}J_{a,D}
 \int_0^\infty H_{ac}(t)\,
 \mathrm{KL}\bigl(P_{ac,t}\,\|\,P_{ca,t}^{R}\bigr)\,dt ,
 \tag{2.2}
@@ -214,15 +214,22 @@ for a positive finite measure \(\nu_{n,z}\) with total mass
 \]
 uniformly bounded in \(n\) by Cauchy-Schwarz. Helly's selection theorem
 \cite{widder1941} provides a weakly convergent subsequence with limit measure
-\(\nu_z\). Its
-Laplace transform is continuous on \(t>0\) and equals \(z^TM(t)z\) by (3.10)
-for a.e. \(t>0\); hence it equals \(z^TM(t)z\) for all \(t>0\). Therefore
-\(z^TM(t)z\) is completely monotone for every \(z\), which is (3.3). Applying
-polarization to the finite scalar measures \(\nu_z\) and using uniqueness of
-Laplace transforms of finite signed measures yields a positive semidefinite
-matrix-valued measure \(\Sigma\) with \(M(t)=\int e^{-t\lambda}\,d\Sigma(\lambda)\).
-The derivative moments of \(\Sigma\) give the block Hankel positivity (3.4).
-Continuity of \(M\) at \(0\) extends the derivative inequalities to \(t=0\). ∎
+\(\nu_z\). Its Laplace transform is continuous on \(t>0\) and equals
+\(z^TM(t)z\) by (3.10) for a.e. \(t>0\); hence it equals \(z^TM(t)z\) for all
+\(t>0\). Therefore \(z^TM(t)z\) is completely monotone for every \(z\), which
+is (3.3). Applying polarization to the finite scalar measures \(\nu_z\) and
+using uniqueness of Laplace transforms of finite signed measures yields a
+positive semidefinite matrix-valued measure \(\Sigma\) with
+\(M(t)=\int e^{-t\lambda}\,d\Sigma(\lambda)\). The derivative moments of
+\(\Sigma\) give the block Hankel positivity (3.4). Continuity of \(M\) at
+\(0\) extends the derivative inequalities to \(t=0\). ∎
+
+*Remark (boundary support).* If \(H_{ac}(0)H_{ca}(0)=0\) for some pair, the
+same argument yields the analogue of (3.3)-(3.4) at any \(t_0>0\) at which all
+relevant kernels are positive, and finite tests may be applied at \(t_0\).
+The canonical and three-port examples below satisfy strict positivity at
+\(t=0\), so all displayed finite certificates are evaluated directly at
+\(t=0\).
 
 ### Corollary B2 (Uniform gap from a finite certificate)
 
@@ -292,8 +299,10 @@ additional compatibility constraints and no general converse is claimed.
 ## 5. Stability under perturbations
 
 Let \(\Theta\ni\theta_0\) be a parameter domain and \(H_\theta\) a family of
-observed block kernels whose entries and derivatives through the order used by
-a chosen principal minor depend continuously on \(\theta\).
+observed semi-Markov laws with block kernels whose entries and derivatives
+through the order used by a chosen principal minor depend continuously on
+\(\theta\), and whose observed flux weights \(J_{a,D}(\theta)\) are positive
+and continuous.
 
 ### Theorem B5 (Uniform gap on a parameter neighborhood)
 
@@ -311,10 +320,11 @@ Markov-renewal lift of every observed law with kernels \(H_\theta\),
 principal minor remains \(\le-\delta\) for some \(\delta>0\), by continuity.
 Assume for contradiction that there are \(\theta_n\in U\) and lifts \(W_n'\)
 with \(\sigma_{\mathrm{cond}}(W_n')\to0\). Passing to a subsequence,
-\(\theta_n\to\theta_*\in\bar U\). The residual weights and kernels vary
-continuously and stay positive on the compact set; the proof of Theorem B1
-applies uniformly along the sequence. In detail, (2.2) gives vanishing
-channel KLs for a.e. \(t>0\) along a further subsequence; Hellinger yields
+\(\theta_n\to\theta_*\in\bar U\). The residual weights \(J_{a,D}(\theta_n)\)
+and kernels stay positive and converge to their values at \(\theta_*\); the
+proof of Theorem B1 applies uniformly along the sequence. In detail, (2.2)
+gives vanishing channel KLs for a.e. \(t>0\) along a further subsequence;
+Hellinger yields
 \[
 S_n(t)_{ac}\longrightarrow M_{\theta_*,ac}(t)
 \qquad\text{for a.e. }t>0,
@@ -449,10 +459,10 @@ F_2=a^2b\rho+a^2c\rho-ab^2\rho+abc\rho-abc+abd-b^2c.
 \]
 At \((a,b,c,d,\rho)=(1,1,1,2,\tfrac14)\) this minor is positive
 (\(=1/64\)), and the second diagonal minor is
-\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\).  In fact all matrix
+\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\). In fact all matrix
 derivative PSD tests \((-1)^kM^{(k)}(0)\succeq0\) pass through \(k=6\), yet
 the block Hankel test at order 1 fails with exact principal minor
-\(-9/1024\).  Hence the full matrix block-Hankel criterion is essential and
+\(-9/1024\). Hence the full matrix block-Hankel criterion is essential and
 is strictly stronger than termwise derivative positivity.
 
 ---
@@ -524,7 +534,7 @@ steps.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.45.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.46.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

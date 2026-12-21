@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.45.0): Project B preprint v1.0 is
+Status (2026-12-21, `sttools` v1.46.0): Project B preprint v1.0 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 9 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
@@ -56,9 +56,9 @@ H_{AA}(0)H_{AA}''(0)-H_{AA}'(0)^2
 =-\frac{25066932883}{312500000000000000000}<0.
 \]
 Thus `H_AA` itself is not completely monotone, and the canonical uniform-gap
-conclusion already follows from the scalar diagonal corollary at Hankel
-order 1. This simplification must be audited in a paper-level proof; it is
-not yet a formalized theorem.
+conclusion already follows from the scalar diagonal corollary (Corollary B3)
+at Hankel order 1.  This scalar certificate and the original matrix
+certificate are both included in preprint v1.0.
 
 The scalar route is not universal: symbolic computation shows the diagonal
 Hankel minor has a sign-changing factor.  At
@@ -121,27 +121,29 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
 
-### Phase 1 - paper-level general theorem (draft v0.1 written)
+### Phase 1 - paper-level general theorem (done, preprint v1.0)
 - general proof, scalar diagonal corollary, one-port sharpness proposition,
   parameter-robustness theorem, entire-canonical-family theorem B7 and explicit
   scalar box B6 written in `paper/project_b.md`;
-- proof audit notes and open boundary cases in `paper/project_b_notes.md`;
-- remaining: rigorous boundary-support extension, referee-style proof audit,
-  and conversion into the arXiv build pipeline.
+- boundary-support remark added in Section 3; full boundary classification
+  remains an optional research extension;
+- proof audit notes in `paper/project_b_notes.md`.
 
-### Phase 2 - openness and parameter families
-- prove persistence of negative certificates under kernel perturbations;
-- symbolic or interval certification over parameter boxes;
-- decide whether the canonical family is globally covered by a finite set of
-  scalar/matrix certificates.
+### Phase 2 - openness and parameter families (done)
+- Theorem B5 proves persistence of a strict negative certificate on a
+  parameter neighborhood;
+- Proposition B6 gives an exact rational parameter box;
+- Theorem B7 gives a universal symbolic certificate for the whole canonical
+  family (`a,b,c,d>0, rho != 1`).
 
-### Phase 3 - genuinely new examples
-- construct at least one non-canonical observed law with certified uniform gap;
-- construct a multi-port example where all diagonal kernels pass simple tests
-  but an off-diagonal \(2\times2\) or block-Hankel witness fails;
-- compare with Wronskian/Theorem A15 and document what is genuinely new.
+### Phase 3 - genuinely new examples (done)
+- non-canonical three-port block with all diagonal kernels completely monotone
+  and negative `det M_{1,2}(0) = -1/512`;
+- embedded in a concrete five-state CTMC with verified numerical `R_obs`,
+  `sigma_hidden`, residual;
+- derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.45.0)
+### Phase 4 - paper B (done, v1.46.0)
 - preprint `paper/project_b.md` v1.0 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip` (9 pages);
 - remaining optional research extensions: boundary supports, partial converse

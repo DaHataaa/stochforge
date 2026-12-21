@@ -1,12 +1,13 @@
 # Project B - symmetric-tilt obstruction notes
 
-Status: research notes / proof skeleton for the second paper. Infrastructure
-is implemented in `sttools/symmetric_tilt.py`; exact probe artifact is
-`results/project_b/symmetric_tilt_probe.json`. Nothing below is a final
-manuscript claim until the proof audit is complete.
+Status: historical research notes and proof-development record for Project B.
+The final audited manuscript is preprint v1.0 in `paper/project_b.md`
+(arXiv-ready bundle in `paper/arxiv_b/`). Statements below document the
+derivations, examples, limitations, and open extensions; the boundary-support
+extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.45.0
+Package: `sttools` v1.46.0
 
 ---
 
@@ -284,7 +285,7 @@ Hankel minor (B.14), which reduces at the default point to
 \(-4099180041/200000000000000000000\), while the scalar \(H_{AA}\) minor gives
 the simpler separate certificate (B.9).
 
-## 5. First computational observations (v1.40.0-v1.45.0 probe)
+## 5. First computational observations (v1.40.0-v1.46.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

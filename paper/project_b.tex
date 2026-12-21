@@ -83,14 +83,13 @@ coarse-grainings}
 \begin{document}
 \maketitle
 
-Danila Hatuncev\\
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
 \textbf{Preprint v1.0} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.45.0\\
+Code and certificates: \texttt{sttools} v1.46.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.45.0})
+\texttt{v1.46.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -195,9 +194,10 @@ assume in the first form that all \(H_{ac}(t)>0\) for \(t>0\) and
 For a finite lift \(W'\) of the observed law, the conditional residual
 decomposes into nonnegative channel contributions. For fixed observed
 weights \(J_{a,D}>0\) (the stationary observed flux into \(D\) from
-\(a\)) and \(t>0\), \[
+\(a\)) there is a constant \(C_D>0\), depending only on the observed law
+and the block \(D\), such that for all \(t>0\) \[
 \sigma_{\mathrm{cond}}(W')\ge
-\frac{1}{\text{normalization}}\sum_{a,c\in I_D}J_{a,D}
+C_D\sum_{a,c\in I_D}J_{a,D}
 \int_0^\infty H_{ac}(t)\,
 \mathrm{KL}\bigl(P_{ac,t}\,\|\,P_{ca,t}^{R}\bigr)\,dt ,
 \tag{2.2}
@@ -289,6 +289,13 @@ matrix-valued measure \(\Sigma\) with
 \(\Sigma\) give the block Hankel positivity (3.4). Continuity of \(M\)
 at \(0\) extends the derivative inequalities to \(t=0\). \ensuremath{\blacksquare}
 
+\emph{Remark (boundary support).} If \(H_{ac}(0)H_{ca}(0)=0\) for some
+pair, the same argument yields the analogue of (3.3)-(3.4) at any
+\(t_0>0\) at which all relevant kernels are positive, and finite tests
+may be applied at \(t_0\). The canonical and three-port examples below
+satisfy strict positivity at \(t=0\), so all displayed finite
+certificates are evaluated directly at \(t=0\).
+
 \subsubsection{Corollary B2 (Uniform gap from a finite
 certificate)}\label{corollary-b2-uniform-gap-from-a-finite-certificate}
 
@@ -360,9 +367,10 @@ general converse is claimed.
 perturbations}\label{stability-under-perturbations}
 
 Let \(\Theta\ni\theta_0\) be a parameter domain and \(H_\theta\) a
-family of observed block kernels whose entries and derivatives through
-the order used by a chosen principal minor depend continuously on
-\(\theta\).
+family of observed semi-Markov laws with block kernels whose entries and
+derivatives through the order used by a chosen principal minor depend
+continuously on \(\theta\), and whose observed flux weights
+\(J_{a,D}(\theta)\) are positive and continuous.
 
 \subsubsection{Theorem B5 (Uniform gap on a parameter
 neighborhood)}\label{theorem-b5-uniform-gap-on-a-parameter-neighborhood}
@@ -381,10 +389,10 @@ same principal minor remains \(\le-\delta\) for some \(\delta>0\), by
 continuity. Assume for contradiction that there are \(\theta_n\in U\)
 and lifts \(W_n'\) with \(\sigma_{\mathrm{cond}}(W_n')\to0\). Passing to
 a subsequence, \(\theta_n\to\theta_*\in\bar U\). The residual weights
-and kernels vary continuously and stay positive on the compact set; the
-proof of Theorem B1 applies uniformly along the sequence. In detail,
-(2.2) gives vanishing channel KLs for a.e. \(t>0\) along a further
-subsequence; Hellinger yields \[
+\(J_{a,D}(\theta_n)\) and kernels stay positive and converge to their
+values at \(\theta_*\); the proof of Theorem B1 applies uniformly along
+the sequence. In detail, (2.2) gives vanishing channel KLs for a.e.
+\(t>0\) along a further subsequence; Hellinger yields \[
 S_n(t)_{ac}\longrightarrow M_{\theta_*,ac}(t)
 \qquad\text{for a.e. }t>0,
 \] and Helly selection with uniformly bounded masses gives Loewner
@@ -570,7 +578,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.45.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.46.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by
