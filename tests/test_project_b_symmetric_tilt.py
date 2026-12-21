@@ -50,6 +50,11 @@ def test_canonical_probe_artifact_and_scalar_hankel_simplification():
     assert m4["det"] == m4["A19_det"]
     assert Fraction(m4["det"]) < 0
 
+    draft = (ROOT / "paper" / "project_b.md").read_text(encoding="utf-8")
+    assert "Theorem B1" in draft and "Corollary B2" in draft
+    assert "Theorem B5" in draft and "Proposition B4" in draft
+    assert "placeholder" not in draft.lower()
+
 
 def test_certificate_accepts_completely_monotone_scalar_kernel():
     cert = build_symmetric_tilt_certificate(
@@ -114,3 +119,35 @@ def test_parameter_probe_has_exact_witnesses_in_multiple_regimes():
     ]
     assert any(w["kind"] == "derivative_psd" for w in all_witnesses)
     assert any(w["kind"] == "block_hankel_psd" for w in all_witnesses)
+
+    robust = data["robustness_grid"]
+    assert robust["n_cases"] == 15
+    assert robust["all_certified_exact"] is True
+    assert all(
+        item["certified_uniform_gap"] is True
+        and (item["witness"]["exact"] if "exact" in item["witness"] else True)
+        for item in robust["cases"]
+    )
+    for item in robust["cases"]:
+        assert Fraction(item["witness"]["minor"]) < 0
+
+    multi = data["multiport_example"]
+    mcert = multi["certificate"]
+    assert mcert["certified_uniform_gap"] is True
+    assert mcert["status"] == "exact_negative_witness"
+    assert mcert["witness"]["order"] == 0
+    assert mcert["witness"]["principal_indices"] == [1, 2]
+    assert mcert["witness"]["minor"] == "-1/512"
+    assert mcert["witness"]["exact"] is True
+    assert all(
+        item["completely_monotone"] is True
+        and Fraction(item["c_plus"]) > 0
+        and Fraction(item["c_minus"]) >= 0
+        for item in multi["diagonal_spectral_coefficients"]
+    )
+    for row in multi["concrete_hidden_generator"]:
+        assert sum(Fraction(x) for x in row) == 0
+    numeric = multi["observed_law_numeric"]
+    assert numeric["R_obs"] > 0.0
+    assert numeric["sigma_hidden"] > numeric["R_obs"]
+    assert numeric["residual"] > 0.0

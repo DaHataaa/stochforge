@@ -69,6 +69,7 @@ python scripts\verify_all.py
 
 ## Project B (вторая статья): общий symmetric-tilt критерий
 
-- `project_b_notes.md` — рабочий план доказательства и первые результаты: Loewner complete monotonicity для произвольного блока, производные и блочные ганкелевы препятствия, скалярное следствие для диагональных ядер.
+- `project_b.md` — рабочий черновик статьи v0.1: Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), канонический и трёхпортный примеры.
+- `project_b_notes.md` — исследовательские заметки и proof skeleton, включая обсуждение ограничений скалярного теста и открытых вопросов.
 - План и дорожная карта — `docs/PROJECT_B.md`.
 - Инструменты — `sttools/symmetric_tilt.py`; probe — `examples/project_b_symmetric_tilt_probe.py` → `results/project_b/symmetric_tilt_probe.json`.

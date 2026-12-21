@@ -1,0 +1,446 @@
+# A symmetric-tilt Loewner obstruction to tight Markovian coarse-grainings
+
+Danila Hatuncev  
+Ryazan State Radio Engineering University  
+Email: `hata2019nc@gmail.com`
+
+**Working draft v0.1** — 21 December 2026  
+Not yet arXiv-ready. Code and certificates: `sttools` v1.41.0  
+Repository: `https://github.com/DaHataaa/sttools`
+
+---
+
+## Abstract
+
+For a finite-state stationary continuous-time Markov chain observed through a
+deterministic block partition, the observed semi-Markov path relative entropy
+rate \(R_{\mathrm{obs}}\) is bounded above by the hidden entropy production
+\(\sigma_{\mathrm{hidden}}\), with nonnegative conditional residual
+\(\sigma_{\mathrm{cond}}=\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}\). We give
+a general algebraic obstruction to approaching the data-processing bound by
+finite Markov-renewal lifts of an arbitrary observed block. If
+\[
+H_{ac}(t)=v_a e^{tQ}r_c,\qquad a,c\in I_D,
+\]
+are the phase-type kernels of a finite hidden block \(D\) with incident
+observed blocks \(I_D\), define the symmetric limiting matrix
+\(M_{aa}(t)=H_{aa}(t)\) and
+\(M_{ac}(t)=\sqrt{H_{ac}(t)H_{ca}(t)}\) for \(a\ne c\). We prove that any
+sequence of finite lifts with \(\sigma_{\mathrm{cond}}\to0\) forces \(M(t)\) to
+be completely monotone in Loewner order. Consequently, a single strictly
+negative principal minor of a derivative matrix \((-1)^kM^{(k)}(0)\) or of a
+block Hankel matrix of derivatives certifies a uniform positive gap above
+\(R_{\mathrm{obs}}\). The obstruction is stable under small perturbations of
+the observed kernels and is sharp in the one-port class. For the canonical
+blind-cycle model, the criterion yields a scalar Hankel obstruction already
+at order 1, while a concrete three-port example shows that diagonal
+complete-monotonicity tests are not sufficient and that the full matrix
+criterion is genuinely stronger.
+
+**Keywords:** stochastic thermodynamics, coarse-graining, semi-Markov
+process, phase-type distribution, complete monotonicity, Loewner order,
+positive realization.
+
+---
+
+## 1. Introduction
+
+The data-processing inequality bounds the entropy production visible in a
+coarse-grained or partially observed Markov process by the full hidden
+entropy production. The deficit is the conditional hidden entropy production
+given the observed path. It is therefore natural to ask when this deficit can
+approach zero over the class of finite hidden lifts of a fixed observed law,
+and when a positive gap is unavoidable.
+
+For the canonical blind-cycle law, the companion Project A manuscript [1]
+proved that the gap is strictly positive for every finite hidden lift (with an
+explicit certified two-state lower bound) and, more recently, that the gap is
+uniform over all finite hidden dimensions via the symmetric tilt
+\(\theta=-1/2\) and an exact rational fourth-derivative determinant
+certificate.
+
+The present note isolates the mechanism behind that proof and turns it into a
+general obstruction for arbitrary finite observed blocks. The main objects are
+the phase-type block kernels \(H_{ac}(t)\) and the matrix \(M(t)\) whose
+diagonal agrees with \(H_{aa}(t)\) and whose off-diagonal entries are the
+geometric means \(\sqrt{H_{ac}H_{ca}}\). The main result is that any tight
+sequence of finite lifts forces \(M\) to be completely monotone in Loewner
+order. This gives finite exact tests: a negative principal minor of a
+derivative or block Hankel matrix proves a uniform gap without any dimension
+bound or rate bound on the hidden realizations.
+
+The paper is organized as follows. Section 2 recalls the semi-Markov setup and
+the residual weights. Section 3 proves the general obstruction. Section 4
+develops finite algebraic tests, the scalar diagonal corollary and a sharp
+one-port converse. Section 5 proves stability under parameter perturbations.
+Sections 6 and 7 present the canonical model and a new three-port example with
+completely monotone diagonal kernels but a negative two-port minor.
+
+---
+
+## 2. Setup and residual weights
+
+Consider a stationary hidden CTMC with finite state space and a deterministic
+partition into observed blocks satisfying Hypothesis R and the Markov-renewal
+reduction of [1]. Fix a block \(D\) and let \(I_D\) be the finite set of
+observed blocks incident to \(D\). For \(a,c\in I_D\), let
+\[
+H_{ac}(t)=v_a e^{tQ}r_c,\qquad t\ge 0,
+\tag{2.1}
+\]
+be the observed phase-type kernel from block \(a\) through \(D\) to block
+\(c\), where \(Q\) is the hidden sub-generator on \(D\) (including exits in
+its diagonal), \(v_a\) is the entry distribution into \(D\) from \(a\), and
+\(r_c\) is the exit-rate vector from \(D\) to \(c\). We assume in the first
+form that all \(H_{ac}(t)>0\) for \(t>0\) and \(H_{aa}(0)>0\),
+\(H_{ac}(0)H_{ca}(0)>0\) for \(a\ne c\).
+
+For a finite lift \(W'\) of the observed law, the conditional residual
+decomposes into nonnegative channel contributions. For fixed observed weights
+\(J_{a,D}>0\) (the stationary observed flux into \(D\) from \(a\)) and
+\(t>0\),
+\[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{1}{\text{normalization}}\sum_{a,c\in I_D}J_{a,D}
+\int_0^\infty H_{ac}(t)\,
+\mathrm{KL}\bigl(P_{ac,t}\,\|\,P_{ca,t}^{R}\bigr)\,dt ,
+\tag{2.2}
+\]
+where \(P_{ac,t}\) is the conditional law of a hidden bridge through \(D\)
+entering from \(a\), exiting to \(c\) and lasting time \(t\), and
+\(P_{ca,t}^{R}\) is the reversed bridge law for the reversed channel. This is
+the blockwise form of the residual identity of [1].
+
+---
+
+## 3. General symmetric-tilt obstruction
+
+Define the symmetric matrix \(M(t)\) of size \(|I_D|\times|I_D|\) by
+\[
+M_{aa}(t)=H_{aa}(t),\qquad
+M_{ac}(t)=\sqrt{H_{ac}(t)H_{ca}(t)}\quad(a\ne c).
+\tag{3.1}
+\]
+
+### Theorem B1 (General symmetric-tilt obstruction)
+
+Assume the setup of Section 2, with positive observed weights for all channels
+in \(I_D\). If there exists a sequence of finite Markov-renewal lifts
+\(W_n'\) of the same observed semi-Markov law such that
+\[
+\sigma_{\mathrm{cond}}(W_n')\longrightarrow0,
+\tag{3.2}
+\]
+then \(M(t)\) is completely monotone in Loewner order:
+\[
+(-1)^kM^{(k)}(t)\succeq0
+\qquad\forall k\ge0,\ t\ge0.
+\tag{3.3}
+\]
+In particular, every derivative matrix and every block Hankel matrix
+\[
+\mathcal H_N(M):=\bigl((-1)^{i+j}M^{(i+j)}(0)\bigr)_{i,j=0}^{N}
+\tag{3.4}
+\]
+is positive semidefinite.
+
+**Proof.** By (2.2), nonnegativity of every channel KL implies, after passing
+to a subsequence, that
+\[
+\mathrm{KL}\bigl(P_{ac,t}^{(n)}\,\|\,P_{ca,t}^{(n),R}\bigr)
+\longrightarrow0
+\qquad\text{for a.e. }t>0,\ \text{for all }a,c\in I_D.
+\tag{3.5}
+\]
+Let \(Q_n\) be the hidden sub-generator on \(D\) for \(W_n'\), and define the
+symmetric tilt
+\[
+Q_n(-1/2)_{ij}=\sqrt{Q_n(i,j)Q_n(j,i)}\quad(i\ne j),\qquad
+Q_n(-1/2)_{ii}=Q_n(i,i)=-q_{n,i}.
+\]
+Because \(q_{n,i}=\sum_{j\ne i}Q_n(i,j)+\sum_{c\in I_D}r_{n,c}(i)\), the same
+completion-of-squares identity as in [1] gives, for every \(x\),
+\[
+x^TQ_n(-1/2)x
+=-\sum_{i<j}\bigl(\sqrt{Q_n(i,j)}x_i-\sqrt{Q_n(j,i)}x_j\bigr)^2
+ -\sum_i\Bigl(\sum_{c\in I_D}r_{n,c}(i)\Bigr)x_i^2\le0.
+\tag{3.6}
+\]
+Put \(u_{n,a}(i)=\sqrt{v_{n,a}(i)r_{n,a}(i)}\) and
+\[
+S_n(t)_{ac}=u_{n,a}^Te^{tQ_n(-1/2)}u_{n,c}.
+\tag{3.7}
+\]
+Expanding the matrix exponential into hidden paths gives
+\[
+S_n(t)_{aa}=H_{aa}(t)\,
+\mathrm{BC}\bigl(P_{aa,t}^{(n)},P_{aa,t}^{(n),R}\bigr)
+\tag{3.8}
+\]
+and, for \(a\ne c\),
+\[
+S_n(t)_{ac}=\sqrt{H_{ac}(t)H_{ca}(t)}\,
+\mathrm{BC}\bigl(P_{ac,t}^{(n)},P_{ca,t}^{(n),R}\bigr),
+\tag{3.9}
+\]
+where \(\mathrm{BC}\) is the Bhattacharyya-Hellinger affinity. Using
+\(1-\mathrm{BC}\le\mathrm{KL}\) and (3.5), we obtain entrywise
+\[
+S_n(t)\longrightarrow M(t)\qquad\text{for a.e. }t>0.
+\tag{3.10}
+\]
+For fixed \(z\in\mathbb R^{|I_D|}\), set
+\(w_n=\sum_a z_au_{n,a}\). By (3.6) and the spectral theorem,
+\[
+z^TS_n(t)z
+=w_n^Te^{tQ_n(-1/2)}w_n
+=\int_{[0,\infty)}e^{-t\lambda}\,d\nu_{n,z}(\lambda)
+\tag{3.11}
+\]
+for a positive finite measure \(\nu_{n,z}\) with total mass
+\[
+\nu_{n,z}([0,\infty))=w_n^Tw_n
+\le \sum_{a,c}|z_az_c|\sqrt{H_{aa}(0)H_{cc}(0)},
+\]
+uniformly bounded in \(n\) by Cauchy-Schwarz. Helly's selection theorem
+provides a weakly convergent subsequence with limit measure \(\nu_z\). Its
+Laplace transform is continuous on \(t>0\) and equals \(z^TM(t)z\) by (3.10)
+for a.e. \(t>0\); hence it equals \(z^TM(t)z\) for all \(t>0\). Therefore
+\(z^TM(t)z\) is completely monotone for every \(z\), which is (3.3). Applying
+polarization to the finite scalar measures \(\nu_z\) and using uniqueness of
+Laplace transforms of finite signed measures yields a positive semidefinite
+matrix-valued measure \(\Sigma\) with \(M(t)=\int e^{-t\lambda}\,d\Sigma(\lambda)\).
+The derivative moments of \(\Sigma\) give the block Hankel positivity (3.4).
+Continuity of \(M\) at \(0\) extends the derivative inequalities to \(t=0\). ∎
+
+### Corollary B2 (Uniform gap from a finite certificate)
+
+If any matrix \((-1)^kM^{(k)}(0)\) or any block Hankel matrix
+\(\mathcal H_N(M)\) has a strictly negative principal minor, then
+\[
+\inf_{W'}\bigl(\sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}}\bigr)
+=\inf_{W'}\sigma_{\mathrm{cond}}(W')>0
+\tag{3.12}
+\]
+over all finite Markov-renewal lifts of the observed law.
+
+**Proof.** A negative principal minor contradicts (3.3)-(3.4). Hence no
+sequence with \(\sigma_{\mathrm{cond}}\to0\) exists. Since
+\(\sigma_{\mathrm{cond}}\ge0\), the infimum is strictly positive. ∎
+
+### Corollary B3 (Scalar diagonal test)
+
+For every port \(a\in I_D\), the diagonal kernel \(H_{aa}(t)\) must be
+completely monotone; in particular
+\[
+H_{aa}(0)H_{aa}''(0)-\bigl(H_{aa}'(0)\bigr)^2\ge0.
+\tag{3.13}
+\]
+If (3.13) fails for some \(a\), the uniform gap (3.12) holds.
+
+This is immediate from \(M_{aa}=H_{aa}\) in (3.3). We note that (3.13) is a
+convenient sufficient certificate but not a replacement for the full matrix
+criterion; Section 7 gives a three-port example with all diagonal kernels
+completely monotone and a negative two-port minor of \(M(0)\).
+
+---
+
+## 4. Finite algebraic certificates and one-port sharpness
+
+All tests in Theorem B1 are finite exact inequalities in the coefficients of
+\(Q,V,R\) when these are rational. Concretely, for a symmetric matrix over an
+ordered field, positive semidefiniteness is equivalent to nonnegativity of all
+principal minors. A negative principal minor is an exact rational
+certificate. The artifact `results/project_b/symmetric_tilt_probe.json`
+records such certificates for the canonical and non-canonical examples.
+
+### Proposition B4 (One-port sharpness)
+
+Suppose a block \(D\) has a single incident observed neighbour \(a\) and its
+observed kernel is a finite positive exponential mixture
+\[
+H_{aa}(t)=\sum_{k=1}^{m}c_ke^{-\lambda_kt},
+\qquad c_k>0,\ \lambda_k>0,\ \sum_{k=1}^{m}\frac{c_k}{\lambda_k}=1.
+\tag{4.1}
+\]
+Then \(H_{aa}\) admits a residual-free finite Markov-renewal realization:
+choose diagonal \(Q=\operatorname{diag}(-\lambda_k)\), entry distribution
+\(v_k=c_k/\lambda_k\), exit vector \(r_k=\lambda_k\), and
+\(\gamma_k=c_k/\lambda_k^2\). Then \(v_k=\gamma_kr_k\), detailed balance
+holds trivially, and Theorem A16 of [1] gives \(\sigma_{\mathrm{cond}}=0\).
+
+Thus in the one-port class complete monotonicity is both necessary (Corollary
+B3) and sufficient for a tight finite realization of a finite exponential
+mixture. For multi-port blocks simultaneous entry/exit factorizations impose
+additional compatibility constraints and no general converse is claimed.
+
+---
+
+## 5. Stability under perturbations
+
+Let \(\Theta\ni\theta_0\) be a parameter domain and \(H_\theta\) a family of
+observed block kernels whose entries and derivatives through the order used by
+a chosen principal minor depend continuously on \(\theta\).
+
+### Theorem B5 (Uniform gap on a parameter neighborhood)
+
+Suppose that at \(\theta_0\) a derivative or block-Hankel principal minor of
+\(M_{\theta_0}\) is strictly negative. Then there exist a neighborhood \(U\)
+of \(\theta_0\) and a constant \(\Delta(U)>0\) such that every finite
+Markov-renewal lift of every observed law with kernels \(H_\theta\),
+\(\theta\in U\), satisfies
+\[
+\sigma_{\mathrm{cond}}(W')\ge\Delta(U).
+\tag{5.1}
+\]
+
+**Proof.** Choose a compact neighbourhood \(\bar U\) on which the same
+principal minor remains \(\le-\delta\) for some \(\delta>0\), by continuity.
+Assume for contradiction that there are \(\theta_n\in U\) and lifts \(W_n'\)
+with \(\sigma_{\mathrm{cond}}(W_n')\to0\). Passing to a subsequence,
+\(\theta_n\to\theta_*\in\bar U\). The residual weights and kernels vary
+continuously and stay positive on the compact set; the proof of Theorem B1
+applies uniformly along the sequence. In detail, (2.2) gives vanishing
+channel KLs for a.e. \(t>0\) along a further subsequence; Hellinger yields
+\[
+S_n(t)_{ac}\longrightarrow M_{\theta_*,ac}(t)
+\qquad\text{for a.e. }t>0,
+\]
+and Helly selection with uniformly bounded masses gives Loewner complete
+monotonicity of \(M_{\theta_*}\). This contradicts the negative principal
+minor at \(\theta_*\). ∎
+
+---
+
+## 6. Application to the canonical blind-cycle block
+
+For the canonical blind-cycle \(D\)-block at the default parameters
+\[
+k=1,\ a=\tfrac{9}{10},\ b=\tfrac{1}{10},\ c=d=1,\ e=g=2\cdot10^{-4},\
+\rho=10^{-4},
+\]
+one has
+\[
+Q_D=\begin{pmatrix}-(c+\rho b)&c\\ \rho c&-(\rho c+\rho a+d)\end{pmatrix},\quad
+v_A=\frac{(b,a)}{a+b},\quad v_B=(0,1),
+\]
+\[
+r_A=(\rho b,\rho a),\qquad r_B=(0,d).
+\]
+Exact rational differentiation gives
+\[
+H_{AA}(0)=\frac{41}{500000},\qquad
+H_{AA}'(0)=-\frac{146029}{2000000000},\qquad
+H_{AA}''(0)=\frac{320177013721}{5000000000000000}.
+\]
+Therefore the scalar diagonal Hankel minor is
+\[
+H_{AA}(0)H_{AA}''(0)-\bigl(H_{AA}'(0)\bigr)^2
+=-\frac{25066932883}{312500000000000000000}<0.
+\tag{6.1}
+\]
+By Corollary B3, the canonical observed law has a uniform positive gap for
+all finite lifts. This gives a simpler scalar certificate than the original
+matrix determinant of [1], which is still reproduced by the general matrix
+API:
+\[
+\det\bigl((-1)^4M^{(4)}(0)\bigr)
+=-\frac{19013141023389858065568655756875554259743}
+{45000000000000000000000000000000000000000000000}<0.
+\tag{6.2}
+\]
+
+The scalar test is not universal. Symbolic differentiation gives
+\[
+H_{AA}(0)H_{AA}''(0)-\bigl(H_{AA}'(0)\bigr)^2
+=\frac{\rho^2F_1F_2}{(a+b)^2},
+\]
+with
+\[
+F_1=a^2b\rho+a^2c-ab^2\rho+abc\rho-abc+abd-b^2c\rho,
+\]
+\[
+F_2=a^2b\rho+a^2c\rho-ab^2\rho+abc\rho-abc+abd-b^2c.
+\]
+At \((a,b,c,d,\rho)=(1,1,1,2,\tfrac14)\) this minor is positive
+(\(=1/64\)), and the second diagonal minor is
+\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\), yet the full matrix
+block-Hankel test fails with exact minor \(-9/1024\). Hence the full matrix
+criterion is essential.
+
+---
+
+## 7. A three-port example beyond the blind cycle
+
+Take a hidden block with two states and three observed ports, with
+\[
+Q=\begin{pmatrix}-1&1/4\\ 1/4&-1\end{pmatrix},\quad
+V=\begin{pmatrix}1/2&1/2\\ 1/8&7/8\\ 1/4&3/4\end{pmatrix},\quad
+R=\begin{pmatrix}1/4&1/4&1/4\\ 1/16&5/16&3/8\end{pmatrix}.
+\tag{7.1}
+\]
+All entries of \(V,R\) are positive, \(V\mathbf 1=\mathbf 1\), and
+\(Q\mathbf 1+R\mathbf 1=0\). Since \(Q\) is symmetric with eigenvectors
+\((1,1)\) and \((1,-1)\), every diagonal kernel is a positive mixture of
+\(e^{-(1+1/4)t}\) and \(e^{-(1-1/4)t}\): for each port with entry
+\(v=(v_0,v_1)\) and exit \(r=(r_0,r_1)\), the spectral coefficients are
+\[
+c_+=\frac{r_0+r_1}{2}>0,\qquad
+c_-=\frac{(v_0-v_1)(r_0-r_1)}{2}\ge0.
+\]
+Thus all three diagonal kernels are completely monotone. Nevertheless the
+ports-(1,2) principal minor of \(M(0)\) equals
+\[
+\det M_{\{1,2\}}(0)=-\frac{1}{512}<0.
+\tag{7.2}
+\]
+By Corollary B2 the observed law has a uniform positive gap above
+\(R_{\mathrm{obs}}\).
+
+The block embeds in the concrete five-state hidden generator
+\[
+W=\begin{pmatrix}
+-3&1&1&1/2&1/2\\
+1&-3&1&1/8&7/8\\
+1&1&-3&1/4&3/4\\
+1/4&1/4&1/4&-1&1/4\\
+1/16&5/16&3/8&1/4&-1
+\end{pmatrix}
+\tag{7.3}
+\]
+with observed partition \(\{\{1\},\{2\},\{3\},\{4,5\}\}\). Numeric evaluation
+gives \(R_{\mathrm{obs}}\approx0.0480553\),
+\(\sigma_{\mathrm{hidden}}\approx0.1186565\), residual
+\(\approx0.0706012\). This example is not a perturbation of the canonical
+two-port block and shows that the obstruction genuinely applies to broader
+observed semi-Markov laws.
+
+---
+
+## 8. Discussion and limitations
+
+The obstruction theorem is necessary, not a full classification: passing all
+finite Hankel tests does not by itself guarantee the existence of a tight
+sequence, and positive-realization constraints may introduce further
+obstructions. The proof currently assumes strictly positive cross kernels at
+\(t=0\); boundary cases with zeros require a limiting or support-restricted
+version. The theorem proves strict positivity of the gap on certified
+compact parameter sets but does not provide an explicit numerical lower bound
+for the gap. Extending the criterion to boundary supports, finding a converse
+in multi-port classes, and connecting the Loewner/Hankel tests to positive
+realization theory are natural next steps.
+
+---
+
+## References
+
+1. D. Hatuncev, *Observed semi-Markov entropy production and hidden
+   dissipation in coarse-grained Markov chains*, preprint v1.8.2 (2026),
+   `https://github.com/DaHataaa/sttools`.
+2. U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
+   machines*, Rep. Prog. Phys. **75**, 126001 (2012).
+3. M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E
+   **85**, 041125 (2012).
+4. M. F. Neuts, *Matrix-Geometric Solutions in Stochastic Models* (Johns
+   Hopkins University Press, 1981).
+5. S. Asmussen, *Applied Probability and Queues*, 2nd ed. (Springer, 2003).

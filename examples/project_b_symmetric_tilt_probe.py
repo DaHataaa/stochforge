@@ -19,8 +19,10 @@ import json
 from fractions import Fraction
 from pathlib import Path
 
+import numpy as np
 import sympy as sp
 
+from sttools import entropy_production_rate, observed_kl_rate_semimarkov
 from sttools.symmetric_tilt import (
     build_symmetric_tilt_certificate,
     canonical_affinity_matrix_from_kernel,
@@ -136,10 +138,133 @@ def main() -> None:
         )
         assert cert["certified_uniform_gap"] is True
 
+    # Small exact rationality-preserving neighborhood around the canonical
+    # default: vary a (with b=1-a, so a+b=1), c, keep d=1 and rho=1e-4.
+    # Then H_AB(0)H_BA(0) = a^2/10000 is a rational square, so all
+    # certificates stay exact rational.
+    robustness_grid = []
+    for a_val in (
+        Fraction(4, 5),
+        Fraction(17, 20),
+        Fraction(9, 10),
+        Fraction(19, 20),
+        Fraction(24, 25),
+    ):
+        b_val = 1 - a_val
+        for c_val in (Fraction(1, 2), Fraction(1), Fraction(3, 2)):
+            Qg, Vg, Rg = canonical_block(
+                a_val, b_val, c_val, Fraction(1), Fraction(1, 10000)
+            )
+            cert = build_symmetric_tilt_certificate(
+                Qg, Vg, Rg, max_order=4, block_order=1
+            )
+            assert cert["certified_uniform_gap"] is True
+            assert cert["exact_arithmetic"] is True
+            robustness_grid.append(
+                {
+                    "a": frac_str(a_val),
+                    "b": frac_str(b_val),
+                    "c": frac_str(c_val),
+                    "d": "1",
+                    "rho": "1/10000",
+                    "certified_uniform_gap": True,
+                    "witness": cert["witness"],
+                }
+            )
+
+    # A genuinely non-canonical three-port block: all diagonal kernels are
+    # completely monotone (verified exactly via the symmetric-Q spectral
+    # coefficients), but M(0) itself is not PSD.
+    Q3 = [[Fraction(-1), Fraction(1, 4)], [Fraction(1, 4), Fraction(-1)]]
+    V3 = [
+        [Fraction(1, 2), Fraction(1, 2)],
+        [Fraction(1, 8), Fraction(7, 8)],
+        [Fraction(1, 4), Fraction(3, 4)],
+    ]
+    R3_cols = [
+        (Fraction(1, 4), Fraction(1, 16)),
+        (Fraction(1, 4), Fraction(5, 16)),
+        (Fraction(1, 4), Fraction(3, 8)),
+    ]
+    R3 = [
+        [col[0] for col in R3_cols],
+        [col[1] for col in R3_cols],
+    ]
+    assert all(
+        sum(v) == 1 and all(x > 0 for x in v) for v in V3
+    )
+    assert all(
+        all(x > 0 for x in col) for col in R3_cols
+    )
+    assert sum(Q3[0]) + sum(R3[0]) == 0
+    assert sum(Q3[1]) + sum(R3[1]) == 0
+    multiport_cert = build_symmetric_tilt_certificate(
+        Q3, V3, R3, max_order=4, block_order=1, include_derivatives=True
+    )
+    assert multiport_cert["certified_uniform_gap"] is True
+    assert multiport_cert["status"] == "exact_negative_witness"
+    assert multiport_cert["witness"]["exact"] is True
+    assert multiport_cert["witness"]["order"] == 0
+    assert multiport_cert["witness"]["minor"] == "-1/512"
+
+    # Q3 is symmetric with eigenvalues -1 +/- 1/4.  For a port with entry
+    # v=(v0,v1) and exit r=(r0,r1), the two spectral coefficients are
+    # c_+ = (r0+r1)/2 > 0 and c_- = (v0-v1)(r0-r1)/2.  Thus c_- >= 0 for
+    # all three ports proves that every diagonal H_ii is completely monotone.
+    diag_spectral = []
+    for idx, col in enumerate(R3_cols):
+        v0, v1 = V3[idx]
+        r0, r1 = col
+        c_plus = (r0 + r1) / 2
+        c_minus = (v0 - v1) * (r0 - r1) / 2
+        assert c_plus > 0 and c_minus >= 0
+        diag_spectral.append(
+            {
+                "port": idx,
+                "c_plus": frac_str(c_plus),
+                "c_minus": frac_str(c_minus),
+                "completely_monotone": True,
+            }
+        )
+
+    # Embed the block in a concrete five-state hidden CTMC with three
+    # singleton ports; verify R_obs > 0 and finite residuals numerically.
+    W = [[Fraction(0) for _ in range(5)] for _ in range(5)]
+    for a in range(3):
+        for b in range(3):
+            if a != b:
+                W[a][b] = Fraction(1)
+        for j in range(2):
+            W[a][3 + j] = V3[a][j]
+        W[a][a] = -sum(
+            W[a][b] for b in range(5) if b != a
+        )
+    for i in range(2):
+        for j in range(2):
+            if i != j:
+                W[3 + i][3 + j] = Q3[i][j]
+        for a in range(3):
+            W[3 + i][a] = R3[i][a]
+        W[3 + i][3 + i] = -sum(
+            W[3 + i][b] for b in range(5) if b != 3 + i
+        )
+    assert all(sum(row) == 0 for row in W)
+    W_float = np.array(
+        [[float(x) for x in row] for row in W], dtype=float
+    )
+    observed = observed_kl_rate_semimarkov(
+        W_float, np.array([0, 1, 2, 3, 3])
+    )
+    sigma_hidden = entropy_production_rate(W_float)
+    assert observed["rate"] > 0.0
+    assert sigma_hidden > observed["rate"]
+    assert observed["residual"] > 0.0
+
     result = {
         "description": (
             "General symmetric-tilt Loewner/Hankel certificates for canonical "
-            "D-block kernels; the diagonal H_AA Hankel witness simplifies A19."
+            "D-block kernels, parameter probes, and a three-port example whose "
+            "diagonal kernels are completely monotone but M(0) is not PSD."
         ),
         "canonical_default": {
             "parameters": {k: frac_str(v) for k, v in default_params.items()},
@@ -160,6 +285,40 @@ def main() -> None:
             },
         },
         "parameter_probe": probe,
+        "robustness_grid": {
+            "description": (
+                "15 exact rational parameter points around the canonical "
+                "default with a in {4/5,17/20,9/10,19/20,24/25}, b=1-a, "
+                "c in {1/2,1,3/2}, d=1, rho=1/10000."
+            ),
+            "cases": robustness_grid,
+            "n_cases": len(robustness_grid),
+            "all_certified_exact": all(
+                item["certified_uniform_gap"] for item in robustness_grid
+            ),
+        },
+        "multiport_example": {
+            "description": (
+                "Three-port block with symmetric Q, positive V/R, all diagonal "
+                "kernels completely monotone, but det of ports (1,2) of M(0) "
+                "equals -1/512 < 0."
+            ),
+            "Q": [[frac_str(x) for x in row] for row in Q3],
+            "V": [[frac_str(x) for x in row] for row in V3],
+            "R": [[frac_str(x) for x in row] for row in R3],
+            "diagonal_spectral_coefficients": diag_spectral,
+            "certificate": multiport_cert,
+            "concrete_hidden_generator": [
+                [frac_str(x) for x in row] for row in W
+            ],
+            "observed_law_numeric": {
+                "R_obs": float(observed["rate"]),
+                "sigma_hidden": float(sigma_hidden),
+                "residual": float(observed["residual"]),
+                "edge_kl_rate": float(observed["edge_kl_rate"]),
+                "timing_kl_rate": float(observed["timing_kl_rate"]),
+            },
+        },
         "summary": {
             "n_cases": len(probe),
             "n_certified": sum(
@@ -168,6 +327,7 @@ def main() -> None:
             "all_certified": all(
                 item["certified_uniform_gap"] for item in probe
             ),
+            "multiport_certified": multiport_cert["certified_uniform_gap"],
         },
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -179,6 +339,7 @@ def main() -> None:
             "scalar_H_AA_hankel_det": str(scalar_det),
             "matches_A19": matches_a19,
             "summary": result["summary"],
+            "robustness_grid_cases": len(robustness_grid),
         },
         indent=2,
     ))

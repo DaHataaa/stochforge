@@ -6,7 +6,7 @@ is implemented in `sttools/symmetric_tilt.py`; exact probe artifact is
 manuscript claim until the proof audit is complete.
 
 Date: 2026-12-21
-Package: `sttools` v1.40.0
+Package: `sttools` v1.41.0
 
 ---
 
@@ -141,9 +141,30 @@ matrix witness remains a valid independent certificate:
 \tag{B.10}
 \]
 
-**Audit item:** verify the exact derivative values above and write the scalar
-proof so that no assumption specific to the two-port canonical model is used
-beyond the residual decomposition and positivity of the channel weights.
+**Important limitation (found in the parameter probe).**  The scalar diagonal
+test is not universal.  Symbolic computation gives
+\[
+H_{AA}(0)H_{AA}''(0)-H_{AA}'(0)^2
+=\frac{\rho^2 F_1 F_2}{(a+b)^2},
+\]
+where
+\[
+\begin{aligned}
+F_1&=a^2b\rho+a^2c-ab^2\rho+abc\rho-abc+abd-b^2c\rho,\\
+F_2&=a^2b\rho+a^2c\rho-ab^2\rho+abc\rho-abc+abd-b^2c.
+\end{aligned}
+\]
+For the probe point \((a,b,c,d,\rho)=(1,1,1,2,1/4)\), this minor is positive
+(\(=1/64\)), and the second diagonal minor is
+\(H_{BB}(0)H_{BB}''(0)-(H_{BB}'(0))^2=c^2d^2\rho=1>0\).  Nevertheless the full
+matrix block-Hankel test fails with exact minor \(-9/1024\).  Hence the
+off-diagonal/matrix part of the criterion is genuinely needed; the scalar
+corollary is only a convenient shortcut in favorable cases.
+
+**Audit item (done algebraically, still to be written into paper proof):**
+the exact derivative values above and the factorized formula for the scalar
+Hankel minor should be derived directly from \(Q_D,v_A,r_A\) in the paper and
+checked to match the script artifact.
 
 ## 4. Finite algebraic tests
 
@@ -159,7 +180,56 @@ all principal minors.  A strictly negative principal minor is therefore an
 exact certificate of failure.  This is what
 `sttools.symmetric_tilt.build_symmetric_tilt_certificate` checks.
 
-## 5. First computational observations (v1.40.0 probe)
+## 4.1 Openness and parameter robustness (draft)
+
+Let \(\Theta\ni\theta_0\) be a parameter domain and \(H_\theta\) a family of
+observed block kernels whose entries and derivatives through the order used by
+a chosen principal minor depend continuously on \(\theta\).  Suppose at
+\(\theta_0\) a finite derivative or block-Hankel principal minor of
+\(M_\theta\) is strictly negative.  Then there is a neighborhood \(U\) of
+\(\theta_0\) and \(\delta>0\) such that the same principal minor is
+\(\le-\delta\) on \(U\), and there exists \(\Delta(U)>0\) such that every
+finite Markov-renewal lift of every \(H_\theta\) with \(\theta\in U\) obeys
+\[
+\sigma_{\mathrm{cond}}(W')\ge\Delta(U)>0.
+\tag{B.11}
+\]
+Proof sketch by contradiction: if \(W_n'\) are lifts over \(\theta_n\in U\)
+with \(\sigma_{\mathrm{cond}}(W_n')\to0\), pass to \(\theta_n\to\theta_*\)
+in the compact closure of \(U\).  The same residual/KL and Hellinger
+arguments give \(S_n(t)\to M_{\theta_*}(t)\) for a.e. \(t>0\); Helly selection
+shows \(M_{\theta_*}\) is Loewner completely monotone.  But the chosen
+principal minor at \(\theta_*\) is still strictly negative, contradiction.
+
+This statement is stronger than pointwise openness: it gives a single
+positive constant on a whole parameter box.  It needs a careful choice of
+kernel topology and support assumptions; write it in the manuscript only
+after the finite-dimensional derivative convergence is stated explicitly.
+
+### 4.2 Sharpness in the one-port case (draft)
+
+Suppose a block \(D\) has a single incident observed neighbour \(a\) and its
+observed kernel is a finite positive exponential mixture
+\[
+H_{aa}(t)=\sum_{k=1}^{m} c_k e^{-\lambda_k t},
+\qquad c_k>0,\ \lambda_k>0,\ \sum_{k=1}^{m}\frac{c_k}{\lambda_k}=1.
+\tag{B.12}
+\]
+Then \(H_{aa}\) is completely monotone.  Conversely, (B.12) admits a tight
+Markov-renewal realization: take diagonal \(Q=\operatorname{diag}(-\lambda_k)\),
+entry distribution \(v_k=c_k/\lambda_k\) (which sums to one), exit vector
+\(r_k=\lambda_k\), and \(\gamma_k=v_k/r_k=c_k/\lambda_k^2>0\).  Detailed
+balance holds trivially and
+\[
+v_k=\gamma_k r_k,
+\]
+so the residual-free criterion of Theorem A16 applies.  In this one-port
+class complete monotonicity is therefore also sufficient for a residual-free
+finite realization.  For multi-port blocks this converse is expected to fail
+in general because simultaneous entry/exit factorizations impose additional
+rank-one compatibility constraints.
+
+## 5. First computational observations (v1.40.0-v1.41.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
@@ -174,6 +244,32 @@ exact certificate of failure.  This is what
     to an exact rational negative number.
 * For the default case the witness list contains both the original
   fourth-derivative matrix witness and the earlier block-Hankel witness.
+* The 15-point rational neighborhood grid around the default is certified
+  exactly in the artifact (`robustness_grid`), giving computational evidence
+  for the openness statement (B.11).
+* **New genuinely non-canonical three-port example.**  Take
+  \[
+  Q=\begin{pmatrix}-1&1/4\\1/4&-1\end{pmatrix},\quad
+  V=\begin{pmatrix}1/2&1/2\\1/8&7/8\\1/4&3/4\end{pmatrix},\quad
+  R=\begin{pmatrix}1/4&1/4&1/4\\1/16&5/16&3/8\end{pmatrix}.
+  \]
+  All entries of \(V,R\) are positive, row sums of \(V\) are one, and
+  \(Q\mathbf 1+R\mathbf 1=0\).  Since \(Q\) is symmetric with eigenbasis
+  \((1,1),(1,-1)\), each diagonal kernel \(H_{aa}\) is a positive mixture of
+  \(e^{-(1+1/4)t}\) and \(e^{-(1-1/4)t}\): the relevant spectral coefficients
+  are \(c_+=(r_0+r_1)/2>0\) and \(c_-=(v_0-v_1)(r_0-r_1)/2\ge0\) for all
+  three ports.  Thus every diagonal kernel is completely monotone.  However
+  \[
+  \det M_{\{1,2\}}(0)
+  =\det\begin{pmatrix}H_{11}(0)&\sqrt{H_{12}(0)H_{21}(0)}\\
+  \sqrt{H_{21}(0)H_{12}(0)}&H_{22}(0)\end{pmatrix}
+  =-\frac{1}{512}<0.
+  \]
+  Hence \(M(0)\) is not PSD and the observed law has a uniform gap even though
+  all diagonal kernels pass complete-monotonicity tests.  The block embeds in
+  the concrete five-state hidden CTMC recorded in the probe artifact; numeric
+  evaluation gives \(R_{\mathrm{obs}}\approx0.04806\),
+  \(\sigma_{\mathrm{hidden}}\approx0.11866\), residual \(\approx0.07060\).
 
 ## 6. Open issues / pitfalls
 

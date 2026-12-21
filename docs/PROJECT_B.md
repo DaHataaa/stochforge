@@ -1,10 +1,11 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.40.0): research program opened. Infrastructure
+Status (2026-12-21, `sttools` v1.41.0): research program opened. Infrastructure
 for exact symmetric-tilt derivative/block-Hankel certificates is implemented
-in `sttools/symmetric_tilt.py`; first probe artifact is
-`results/project_b/symmetric_tilt_probe.json`. Project B is intended as a
-second paper, separate from Project A.
+in `sttools/symmetric_tilt.py`; probe artifact is
+`results/project_b/symmetric_tilt_probe.json`; a working manuscript draft v0.1
+is in `paper/project_b.md`. Project B is intended as a second paper, separate
+from Project A.
 
 ## Goal
 
@@ -59,9 +60,23 @@ conclusion already follows from the scalar diagonal corollary at Hankel
 order 1. This simplification must be audited in a paper-level proof; it is
 not yet a formalized theorem.
 
-The rational probe also certifies six additional points of the canonical
-parameter family (including \(\rho=1/4\), \(\rho=1/8\), \(\rho=4\), and a
-non-square initial radical case) with exact negative principal minors.
+The scalar route is not universal: symbolic computation shows the diagonal
+Hankel minor has a sign-changing factor.  At
+\((a,b,c,d,\rho)=(1,1,1,2,1/4)\) both diagonal order-1 Hankel minors are
+positive, yet the full matrix block-Hankel test fails with exact minor
+\(-9/1024\).  Thus the off-diagonal/matrix criterion is genuinely needed.
+
+The rational probe certifies six additional points of the canonical parameter
+family (including \(\rho=1/4\), \(\rho=1/8\), \(\rho=4\), and a non-square
+initial radical case) with exact negative principal minors, and a 15-point
+rational neighborhood of the default (`a in {4/5,17/20,9/10,19/20,24/25}`,
+`b=1-a`, `c in {1/2,1,3/2}`, `d=1`, `rho=1/10000`) is also certified exactly.
+
+A genuinely non-canonical three-port example is certified as well: all three
+diagonal kernels are completely monotone, but the ports-(1,2) minor of
+\(M(0)\) equals \(-1/512<0\).  The block embeds in a concrete five-state hidden
+CTMC with `R_obs ~ 0.04806`, `sigma_hidden ~ 0.11866`, residual `~ 0.07060`.
+This confirms that the matrix test is strictly stronger than diagonal tests.
 
 ## Tools implemented
 
@@ -80,13 +95,17 @@ non-square initial radical case) with exact negative principal minors.
 ### Phase 0 - infrastructure (done, v1.40.0)
 - exact derivative/Hankel certificate module;
 - canonical reproduction and rational parameter probe;
-- tests and this plan.
+- 15-point exact rational neighborhood grid;
+- three-port non-canonical example with diagonal-complete-monotone kernels and
+  a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
+- proof skeleton, tests and this plan.
 
-### Phase 1 - paper-level general theorem
-- write the full proof for arbitrary finite block and arbitrary incident ports;
-- check measure-theoretic details (conditional residual weights, Hellinger
-  convergence, Helly selection);
-- formulate scalar diagonal corollary and audit the canonical simplification.
+### Phase 1 - paper-level general theorem (draft v0.1 written)
+- general proof, scalar diagonal corollary, one-port sharpness proposition
+  and parameter-robustness theorem written in `paper/project_b.md`;
+- proof audit notes and open boundary cases in `paper/project_b_notes.md`;
+- remaining: rigorous boundary-support extension, referee-style proof audit,
+  and conversion into the arXiv build pipeline.
 
 ### Phase 2 - openness and parameter families
 - prove persistence of negative certificates under kernel perturbations;
@@ -101,9 +120,9 @@ non-square initial radical case) with exact negative principal minors.
 - compare with Wronskian/Theorem A15 and document what is genuinely new.
 
 ### Phase 4 - paper B
-- draft `paper/project_b.md` around: general obstruction theorem, finite
-  certificates, openness, examples, and relation to A19;
-- build separate arXiv-ready manuscript and reproducibility bundle.
+- working draft `paper/project_b.md` v0.1 exists (not yet arXiv-ready);
+- build separate arXiv-ready manuscript and reproducibility bundle after the
+  proof audit and additional examples.
 
 ## Risk register
 
