@@ -784,6 +784,46 @@ fixed by the observed law.  The open problem is to lower-bound
 \(\Phi'(0)\) uniformly over finite lifts from the two fixed functions
 \(F(t,0)\) and \(F(t,-1)\), i.e. from \(H_{AB}\) and \(H_{BA}\).
 
+### Sign audit of the discounted Laplace-Jensen proposal
+
+A tempting proposed Laplace argument starts from
+\[
+L_s(\theta)=\int_0^\infty e^{-st}F(t,\theta)\,dt,\qquad
+L_s(0)=\widehat H_{AB}(s),\quad L_s(-1)=\widehat H_{BA}(s),
+\]
+uses log-convexity of \(L_s\) to get
+\[
+(\log L_s)'(0)\ge \log\frac{L_s(0)}{L_s(-1)},
+\]
+and then claims a positive lower bound
+\[
+\Delta_{\mathrm{Laplace}}(s)
+:=\widehat H_{AB}(s)\log\frac{\widehat H_{AB}(s)}{\widehat H_{BA}(s)}
+-\int_0^\infty e^{-st}H_{AB}(t)\log\frac{H_{AB}(t)}{H_{BA}(t)}\,dt>0.
+\]
+This sign is **wrong**.  Let
+\[
+p_s(t)=\frac{e^{-st}H_{AB}(t)}{\widehat H_{AB}(s)},\qquad
+q_s(t)=\frac{e^{-st}H_{BA}(t)}{\widehat H_{BA}(s)}.
+\]
+Then \(H_{AB}/H_{BA}=(\widehat H_{AB}/\widehat H_{BA})(p_s/q_s)\), so
+\[
+\Delta_{\mathrm{Laplace}}(s)
+=-\widehat H_{AB}(s)\,D(p_s\|q_s)\le0,
+\]
+with equality iff \(H_{AB}(t)/H_{BA}(t)\) is constant in \(t\).  Thus strict
+non-constancy of the ratio gives a strictly **negative** quantity, not a
+positive lower bound.  Numerically for the canonical model:
+\[
+\Delta_{\mathrm{Laplace}}(1)\approx-6.370\times10^{-4},\qquad
+\Delta_{\mathrm{Laplace}}(0.1)\approx-3.596\times10^{-3}.
+\]
+The positive quantity \(\widehat H_{AB}D(p_s\|q_s)\) is the *negative* of the
+proposed right-hand side.  The convexity inequality bounds \(L_s'(0)\) from
+below by the chord, while the actual integrand compares \(L_s'(0)\) with
+\(L_s(0)\int p_s\log(H_{AB}/H_{BA})\), which is larger than the chord by
+\(L_s(0)D(p_s\|q_s)\); the resulting lower bound is negative and trivial.
+
 ### Current status
 
 The uniform-gap question remains open.  The complete two-dimensional
