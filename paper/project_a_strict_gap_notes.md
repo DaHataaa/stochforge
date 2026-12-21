@@ -350,12 +350,60 @@ returned no exact solution (cost \(>10^{-6}\)) or only lumpable refinements.
 This is negative evidence only, not a proof: the parameterization does not
 cover all four-state positive realizations.
 
+### Exact feasible geometry of the two-state similarity class
+
+For the default canonical parameters, the similarity matrix
+\[
+T=\begin{pmatrix}u&1-u\\ v&1-v\end{pmatrix}
+\]
+has two feasible components, exchanged by swapping the two hidden states of
+\(D\). In the positive-determinant component \(u>v\):
+- \(v\in[0,1]\), \(u\ge1\);
+- nonnegativity of \(v_A'=v_A T\) gives \(u+9v\le10\);
+- nonnegativity of \(Q'_{10}\) (numerator over \(u-v\)) is
+  \[
+  5u^2-9uv-50000v^2\ge0;
+  \]
+- the other \(v_A',v_B',r_A',r_B',Q'_{01}\) constraints are redundant or
+  further restrict the lower-dimensional boundary.
+In particular the feasible region of the positive branch is contained in
+\(u\in[1,10]\), \(v\in[0,1]\), and the negative branch is its mirror image.
+
+An interval (`mpmath.iv`) evaluator for \(\sigma_{\mathrm{hidden}}(u,v)\)
+was written and tested: at the numerical minimizer
+\((u,v)=(1.20530726,0.00199221)\) it gives the rigorous box
+\[
+\sigma_{\mathrm{hidden}}\in[6.956897245670728,\;6.956897245670744].
+\]
+A branch-and-bound run over the feasible boxes certified 58k interior boxes
+with \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.18\) before stalling
+on the degenerate boundary \(u=0,v=1\) (and its mirror), where the interval
+constraints touch zero and naive subdivision keeps looping. The bottleneck
+is therefore geometric boundary handling, not the size of the gap:
+inside the strict feasible region the interval enclosure is tight.
+
+### Tight-component mixture probe
+
+A 4-state \(D\)-block modeled as a direct sum of two tight two-state
+components (A16: detailed balance + entry/exit factorization) with
+independent source mixing weights was fitted to the canonical channels with
+30 multi-start nonlinear least-squares runs. No exact fit was found
+(cost \(>10^{-6}\)), which is consistent with the rank-one structure of the
+canonical spectral coefficient matrices and supports the reduction
+hypothesis; it is not an exhaustive search over four-state realizations.
+
 ### Current status
 
-The uniform-gap question remains open. The most promising next step is still
-a positive-realization reduction theorem (or a quantitative stability lemma
-for the A16 factorization), combined with a certified lower bound in the
-two-state similarity class.
+The uniform-gap question remains open. Two concrete technical steps are now
+clearly identified:
+
+1. prove the positive-realization reduction (start with \(m=3\), where the
+   \(BC=0\) block-triangular structure is already proved);
+2. handle the exact feasible boundary curves of the two-state similarity
+   class to turn the interval branch-and-bound into a full certificate.
+
+The A16 factorization criterion and the exact Wronskian obstruction remain
+the structural backbone of both steps.
 
 ---
 
