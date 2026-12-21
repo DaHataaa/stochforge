@@ -5,7 +5,7 @@ Ryazan State Radio Engineering University
 Email: `hata2019nc@gmail.com`
 
 **Working draft v0.1** — 21 December 2026  
-Not yet arXiv-ready. Code and certificates: `sttools` v1.41.0  
+Not yet arXiv-ready. Code and certificates: `sttools` v1.42.0  
 Repository: `https://github.com/DaHataaa/sttools`
 
 ---
@@ -349,6 +349,44 @@ API:
 {45000000000000000000000000000000000000000000000}<0.
 \tag{6.2}
 \]
+
+### Proposition B6 (Explicit canonical parameter box)
+
+Let
+\[
+a\in[4/5,1],\quad b\in[1/10,1/5],\quad c\in[1,3/2],\quad
+d\in[9/10,1],\quad \rho\in[10^{-4},10^{-3}],
+\]
+with arbitrary positive remaining canonical rates \(e,g,k\). Then
+\(H_{AA}(0)H_{AA}''(0)-(H_{AA}'(0))^2<0\) everywhere on this box, and every
+finite Markov-renewal lift of the corresponding canonical observed law has a
+uniform positive gap above \(R_{\mathrm{obs}}\).
+
+**Proof.** Write
+\[
+F_1=ac(a-b)+abd+\rho\bigl(ab(a-b+c)-b^2c\bigr),
+\]
+\[
+F_2=ab(d-c)+\rho\bigl(a^2c+ab(a-b+c)\bigr)-b^2c.
+\]
+On the box, \(a-b\ge 3/5\), \(d-c\le0\), and
+\[
+F_1\ge \frac45\cdot1\cdot\frac35
++\frac45\cdot\frac1{10}\cdot\frac9{10}
+-\frac1{1000}\Bigl(\frac15\Bigr)^2\frac32
+=\frac{27597}{50000}>0,
+\]
+\[
+F_2\le 0+\frac1{1000}\left(1^2\cdot\frac32
++1\cdot\frac15\left(1+\frac32\right)\right)
+-\Bigl(\frac1{10}\Bigr)^2\cdot1
+=-\frac1{125}<0.
+\]
+Since \(\rho^2/(a+b)^2>0\) and the scalar Hankel minor equals
+\(\rho^2F_1F_2/(a+b)^2\), it is strictly negative. Corollary B3 applies. ∎
+
+The exact bounds are reproduced in
+`results/project_b/canonical_box_certificate.json`.
 
 The scalar test is not universal. Symbolic differentiation gives
 \[

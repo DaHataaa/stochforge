@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.41.0): research program opened. Infrastructure
+Status (2026-12-21, `sttools` v1.42.0): research program opened. Infrastructure
 for exact symmetric-tilt derivative/block-Hankel certificates is implemented
 in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`; a working manuscript draft v0.1
@@ -88,6 +88,12 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   - `build_symmetric_tilt_certificate`: JSON-serializable certificate.
 * `examples/project_b_symmetric_tilt_probe.py` ->
   `results/project_b/symmetric_tilt_probe.json`.
+* `examples/project_b_canonical_box_certificate.py` ->
+  `results/project_b/canonical_box_certificate.json`: exact rational box
+  certificate `a in [4/5,1]`, `b in [1/10,1/5]`, `c in [1,3/2]`,
+  `d in [9/10,1]`, `rho in [1/10000,1/1000]`, proving `F1 >= 27597/50000 > 0`
+  and `F2 <= -1/125 < 0`, hence uniform scalar Hankel obstruction throughout
+  the box.
 * `tests/test_project_b_symmetric_tilt.py`.
 
 ## Roadmap
@@ -96,6 +102,9 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - exact derivative/Hankel certificate module;
 - canonical reproduction and rational parameter probe;
 - 15-point exact rational neighborhood grid;
+- explicit exact parameter-box theorem (`canonical_box_certificate.json`):
+  `F1 >= 27597/50000 > 0`, `F2 <= -1/125 < 0` on
+  `[4/5,1] x [1/10,1/5] x [1,3/2] x [9/10,1] x [10^-4,10^-3]`;
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.

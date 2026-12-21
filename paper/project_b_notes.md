@@ -6,7 +6,7 @@ is implemented in `sttools/symmetric_tilt.py`; exact probe artifact is
 manuscript claim until the proof audit is complete.
 
 Date: 2026-12-21
-Package: `sttools` v1.41.0
+Package: `sttools` v1.42.0
 
 ---
 
@@ -229,7 +229,33 @@ finite realization.  For multi-port blocks this converse is expected to fail
 in general because simultaneous entry/exit factorizations impose additional
 rank-one compatibility constraints.
 
-## 5. First computational observations (v1.40.0-v1.41.0 probe)
+### 4.3 Explicit canonical parameter box (draft)
+
+The factorized scalar minor of Section 3 also yields an explicit compact box
+where the scalar certificate is uniform.  For
+\[
+a\in[4/5,1],\quad b\in[1/10,1/5],\quad c\in[1,3/2],\quad
+d\in[9/10,1],\quad \rho\in[10^{-4},10^{-3}],
+\]
+one has the exact bounds
+\[
+F_1\ge\frac{27597}{50000}>0,\qquad
+F_2\le-\frac1{125}<0,
+\]
+using the regroupings
+\[
+F_1=ac(a-b)+abd+\rho\bigl(ab(a-b+c)-b^2c\bigr),
+\]
+\[
+F_2=ab(d-c)+\rho\bigl(a^2c+ab(a-b+c)\bigr)-b^2c.
+\]
+Since \(H_{AA}(0)H_{AA}''(0)-(H_{AA}'(0))^2=\rho^2F_1F_2/(a+b)^2\), the diagonal
+Hankel minor is strictly negative throughout the box.  By Corollary B3 every
+finite lift of every canonical observed law with these \(D\)-block parameters
+(and arbitrary positive \(e,g,k\)) has a uniform positive gap.  The exact
+arithmetic certificate is `canonical_box_certificate.json`.
+
+## 5. First computational observations (v1.40.0-v1.42.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

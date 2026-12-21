@@ -56,6 +56,25 @@ def test_canonical_probe_artifact_and_scalar_hankel_simplification():
     assert "placeholder" not in draft.lower()
 
 
+def test_canonical_parameter_box_certificate():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "canonical_box_certificate.json")
+        .read_text(encoding="utf-8")
+    )
+    bounds = data["bounds"]
+    assert Fraction(bounds["F1_lower"]) == Fraction(27597, 50000) > 0
+    assert Fraction(bounds["F2_upper"]) == Fraction(-1, 125) < 0
+    assert data["proved_F1_positive"] is True
+    assert data["proved_F2_negative"] is True
+    assert data["proved_scalar_hankel_negative"] is True
+    box = data["box"]
+    assert box["a"] == ["4/5", "1/1"]
+    assert box["b"] == ["1/10", "1/5"]
+    assert box["c"] == ["1/1", "3/2"]
+    assert box["d"] == ["9/10", "1/1"]
+    assert box["rho"] == ["1/10000", "1/1000"]
+
+
 def test_certificate_accepts_completely_monotone_scalar_kernel():
     cert = build_symmetric_tilt_certificate(
         [[-2]], [[1]], [[3]], max_order=6, block_order=2
