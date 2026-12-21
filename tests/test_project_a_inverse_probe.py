@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = ROOT / "results" / "project_a" / "inverse_probe.json"
 
@@ -26,3 +28,10 @@ def test_inverse_probe_artifact_records_strict_gap_evidence():
         assert item["R_obs"] > 0.0
         assert item["gap_min_D2"] > 0.0
         assert abs(item["observed_rate_diff"]) < 1e-5
+    tight = data["results"]["tight_non_markov_example"]
+    assert tight["R_obs"] > 0.0
+    assert abs(tight["residual"]) < 1e-12
+    assert tight["visibility_kappa"] == pytest.approx(1.0, abs=1e-9)
+    assert tight["non_exponential_D_waiting"] is True
+    assert tight["detailed_balance_gamma"] is True
+    assert tight["entry_exit_factorization"] is True

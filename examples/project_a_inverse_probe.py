@@ -362,11 +362,67 @@ def derivative_certificate(model: BlindCycleModel):
     }
 
 
+def tight_non_markov_example():
+    """Residual-free non-Markov observed law via Theorem A16 (reversible block D).
+
+    Three blocks A={0}, B={1}, D={2,3}; Q_D is detailed-balanced wrt
+    gamma=(0.4,0.6), and entry/exit vectors satisfy v_a(i) ∝ gamma_i r_a(i).
+    """
+    gamma = np.array([0.4, 0.6])
+    q01, q10 = 1.2, 0.8
+    rA = np.array([0.6, 0.2])
+    rB = np.array([0.1, 0.5])
+    vA = gamma * rA
+    vA = vA / vA.sum()
+    vB = gamma * rB
+    vB = vB / vB.sum()
+    p, q = 0.7, 1.1
+    kA, kB = 1.3, 0.9
+    W = np.zeros((4, 4))
+    W[0, 1], W[1, 0] = p, q
+    W[0, 2:4] = kA * vA
+    W[1, 2:4] = kB * vB
+    W[2, 0], W[2, 1] = rA[0], rB[0]
+    W[3, 0], W[3, 1] = rA[1], rB[1]
+    W[2, 3], W[3, 2] = q01, q10
+    W = W - np.diag(W.sum(axis=1))
+    mapping = np.array([0, 1, 2, 2])
+    rep = observed_dissipation_report(W, mapping)
+    QD = W[np.ix_([2, 3], [2, 3])]
+    eigenvalues = sorted(np.linalg.eigvals(QD).real.tolist())
+    return {
+        "W": W.tolist(),
+        "mapping": mapping.tolist(),
+        "rates": {"p": p, "q": q, "kA": kA, "kB": kB, "q01": q01, "q10": q10},
+        "gamma": gamma.tolist(),
+        "rA": rA.tolist(),
+        "rB": rB.tolist(),
+        "vA": vA.tolist(),
+        "vB": vB.tolist(),
+        "R_obs": rep["rate"],
+        "sigma_hidden": rep["sigma_hidden"],
+        "residual": rep["residual"],
+        "visibility_kappa": rep["visibility_kappa"],
+        "edge_kl_rate": rep["edge_kl_rate"],
+        "timing_kl_rate": rep["timing_kl_rate"],
+        "QD_eigenvalues": eigenvalues,
+        "non_exponential_D_waiting": abs(eigenvalues[0] - eigenvalues[1]) > 1e-3,
+        "detailed_balance_gamma": bool(
+            abs(gamma[0] * q01 - gamma[1] * q10) < 1e-14
+        ),
+        "entry_exit_factorization": bool(
+            np.allclose(vA, gamma * rA / np.sum(gamma * rA), atol=1e-12)
+            and np.allclose(vB, gamma * rB / np.sum(gamma * rB), atol=1e-12)
+        ),
+    }
+
+
 def main():
     results = {}
     # 1. Main canonical default.
     model0 = BlindCycleModel()
     results["derivative_certificate"] = derivative_certificate(model0)
+    results["tight_non_markov_example"] = tight_non_markov_example()
     base_default = optimize_D_similarity(model0)
     results["canonical_default"] = base_default
     results["canonical_default"]["combined_transparent_extensions"] = optimize_combined_extensions(
@@ -416,6 +472,11 @@ def main():
         "A14_gap": results["A14_reference"]["gap_at_alpha_star"],
         "wronskian_AB_BA": results["derivative_certificate"]["wronskian"],
         "wronskian_exact": results["derivative_certificate"]["exact_formula"],
+        "tight_non_markov_residual": results["tight_non_markov_example"]["residual"],
+        "tight_non_markov_R_obs": results["tight_non_markov_example"]["R_obs"],
+        "tight_non_markov_is_non_exponential": results["tight_non_markov_example"][
+            "non_exponential_D_waiting"
+        ],
     }
     payload = {"summary": summary, "results": results}
     OUT.parent.mkdir(parents=True, exist_ok=True)

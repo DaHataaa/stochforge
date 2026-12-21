@@ -142,6 +142,40 @@ necessary condition. Hence \(\sigma_{\mathrm{cond}}>0\), and therefore
    A14 attains the bound. The canonical D block is the opposite regime:
    non-exponential, channel-dependent decay, nonzero Wronskian, strict gap.
 
+### Theorem A16 (Characterisation of residual-free Markov-renewal lifts)
+
+For a finite Markov-renewal lift with positive block support,
+\(\sigma_{\mathrm{cond}}=0\) iff for every block \(b\) there exist
+\(\gamma_b:I_b\to(0,\infty)\) and constants \(c_{a,b}>0\) such that
+\[
+\gamma_b(i)Q_b(i,j)=\gamma_b(j)Q_b(j,i),\qquad
+v_{a,b}(i)=c_{a,b}\gamma_b(i)r_{b,a}(i)
+\]
+on the communication support. Proof: residual zero makes every block bridge
+time-reversal invariant; comparing zero-jump and one-jump hidden paths gives
+the two identities; conversely the identities make every path-weight ratio
+constant (telescoping \(\gamma\)-factors) and hence every bridge reversible.
+Finite-path algebra is Lean-verified in
+`LeanL2/ProjectATightness.lean` (`path_weight_ratio_of_detailed_balance`).
+
+**Non-Markov tight example.** Blocks \(A=\{0\}, B=\{1\}, D=\{2,3\}\) with
+\[
+Q_D=\begin{pmatrix}-1.9&1.2\\0.8&-1.5\end{pmatrix},\quad
+r_{D,A}=(0.6,0.2),\quad r_{D,B}=(0.1,0.5),\quad
+\gamma=(0.4,0.6),
+\]
+entries \(v_{a,D}\propto\gamma\odot r_{D,a}\), inter-block rates
+\(A\leftrightarrow B=(0.7,1.1)\), total entries \(A\to D=1.3\),
+\(B\to D=0.9\). Then \(\gamma_1 Q_{12}=\gamma_2 Q_{21}=0.48\), the
+factorisation holds, \(Q_D\) has distinct eigenvalues \(-0.7,-2.7\) (so the
+observed \(D\)-waiting is non-exponential), yet
+\[
+R_{\mathrm{obs}}=\sigma_{\mathrm{hidden}}\approx0.0356410502,\qquad
+\text{residual}\approx -6.9\times10^{-18}.
+\]
+The canonical block fails precisely the entry/exit factorisation for
+\(\rho\ne1\), the structural origin of A15.
+
 ---
 
 ## 3. Quantitative probes (numerical, not yet a uniform theorem)
@@ -237,6 +271,12 @@ obstruction:
 The measure-theoretic passage from \(\sigma_{\mathrm{cond}}=0\) to path-weight
 constancy is currently paper-level; the finite-dimensional arithmetic
 certificate is Lean-verified and audited in `LeanL2.Axioms`.
+The sufficiency direction of Theorem A16 (detailed balance + factorisation
+implies constant path-weight ratio; holding-time exponentials cancel) is
+Lean-verified in `LeanL2/ProjectATightness.lean`:
+`pathRateProduct`, `revPathRateProduct`, `prod_shift_mul`,
+`gamma_terminal_mul_revRateProduct`,
+`path_weight_ratio_of_detailed_balance`.
 The assertion is stated for Markov-renewal (Hypothesis R) hidden lifts; a
 general lift without Hypothesis R would require a separate argument about
 conditional hidden memory in the source blocks.

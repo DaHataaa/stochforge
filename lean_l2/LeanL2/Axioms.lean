@@ -19,6 +19,7 @@ public import LeanL2.ProjectAReversible
 public import LeanL2.ProjectATiming
 public import LeanL2.ProjectATransparent
 public import LeanL2.ProjectAStrictGap
+public import LeanL2.ProjectATightness
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -182,3 +183,7 @@ set_option linter.style.header false
 #print axioms BlindL3.strictGapHBA1_eq
 #print axioms BlindL3.strictGap_wronskian_ne_zero
 #print axioms BlindL3.strictGap_wronskian_pos
+
+#print axioms BlindL3.prod_shift_mul
+#print axioms BlindL3.gamma_terminal_mul_revRateProduct
+#print axioms BlindL3.path_weight_ratio_of_detailed_balance

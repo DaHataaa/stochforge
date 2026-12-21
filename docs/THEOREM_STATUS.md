@@ -388,3 +388,8 @@ Theorem A15: для любого конечного hidden lift канониче
 ## Project A manuscript v1.4 (v1.35.0): Theorem A15 в основной статье
 
 Theorem A15 (строгий зазор / недостижимость data-processing bound для канонического наблюдаемого закона) добавлена в `paper/project_a.md` с полным доказательством, Wronskian-сертификатом, Lean-разделом и численным обсуждением. Статья пересобрана в `project_a.tex`, `.html`, `.docx`, `.pdf` (24 страницы), провалидирована. Обновлены README/paper README; равномерный gap остаётся открытой проблемой. Проверка: 213 тестов, 145 аксиом-аудитов.
+
+
+## Project A A16 (v1.36.0): характеризация residual-free Markov-renewal lift-ов
+
+Theorem A16: при положительном носителе блоков `sigma_cond=0` <=> для каждого блока существуют `γ_b>0`, `c_{a,b}>0`: `γ_b(i)Q_b(i,j)=γ_b(j)Q_b(j,i)` и `v_{a,b}(i)=c_{a,b}γ_b(i)r_{b,a}(i)`. Получен явный не-марковский tight-пример (различные собственные значения Q_D, но `R_obs=sigma_hidden`, residual ~7e-18). Lean `ProjectATightness.lean`: `path_weight_ratio_of_detailed_balance` и др. Статья обновлена до manuscript v1.5 и пересобрана во всех форматах.

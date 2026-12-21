@@ -19,3 +19,4 @@ public import LeanL2.ProjectAReversible
 public import LeanL2.ProjectATiming
 public import LeanL2.ProjectATransparent
 public import LeanL2.ProjectAStrictGap
+public import LeanL2.ProjectATightness

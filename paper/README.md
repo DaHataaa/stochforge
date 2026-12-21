@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Полноценная рукопись Project A (`manuscript draft v1.4`) в нескольких форматах.
+Полноценная рукопись Project A (`manuscript draft v1.5`) в нескольких форматах.
 
 ## Основные файлы статьи
 
@@ -30,6 +30,7 @@
 - **Theorem A12** — точные характеризации концов \(\kappa=0,1\).
 - **Theorem A14** — полный спектр видимости \((0,1]\) при фиксированном необратимом наблюдаемом законе.
 - **Theorem A15** - ??????? ????? / ?????????????? data-processing bound ??? ????????????? ??????: ??? ?????? ????????? Markov-renewal lift-? \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\) ??? \(a,b,c,d,\rho>0\), \(\rho\ne1\); Lean-?????????? Wronskian `ProjectAStrictGap.lean`.
+- **Theorem A16** - характеризация residual-free Markov-renewal lift-ов: детальный баланс подгенератора блока и факторизация вход/выход; пример не-марковского наблюдаемого закона с точной границей; Lean `ProjectATightness.lean`.
 - Canonical blind-cycle (Theorem B1), численные сканы, Lean-верификация, обсуждение, приложения, references.
 
 ## Пересборка

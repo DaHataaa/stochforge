@@ -1,8 +1,8 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-**Project A - manuscript draft v1.4**  
+**Project A - manuscript draft v1.5**  
 Date: 2026-12-21  
-Code and Lean artefact: `sttools` v1.35.0, `lean_l2/LeanL2/`
+Code and Lean artefact: `sttools` v1.36.0, `lean_l2/LeanL2/`
 
 ---
 
@@ -51,7 +51,10 @@ fills the entire interval \([R_{\mathrm{obs}},+\infty)\), so the visibility
 functional attains every value in \((0,1]\) (Theorem A14). For the canonical
 blind-cycle law we further prove a strict non-attainment theorem: every finite
 Markov-renewal hidden lift satisfies \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\)
-strictly when \(a,b,c,d,\rho>0\) and \(\rho\ne1\) (Theorem A15). An audited Lean
+strictly when \(a,b,c,d,\rho>0\) and \(\rho\ne1\) (Theorem A15). We also
+characterise residual-free Markov-renewal lifts: detailed balance of each block
+sub-generator combined with entry/exit factorization (Theorem A16), and give an
+explicit non-Markov semi-Markov law that attains the bound. An audited Lean
 build and reproducible numerical scans accompany the paper.
 
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
@@ -131,6 +134,13 @@ R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
   \(a,b,c,d,\rho>0\) and \(\rho\ne1\), \(\sigma_{\mathrm{cond}}>0\) and
   \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\) strictly; the bound
   \(R_{\mathrm{obs}}\) is never attained.
+- **Characterisation of tight lifts (Theorem A16).** A finite Markov-renewal
+  lift with positive block support has \(\sigma_{\mathrm{cond}}=0\) iff every
+  block sub-generator is detailed-balanced with respect to positive weights
+  \(\gamma_b\) and every entry/exit pair factorises as
+  \(v_{a,b}(i)=c_{a,b}\gamma_b(i)r_{b,a}(i)\). This yields explicit
+  non-Markov observed laws that attain the data-processing bound, and shows
+  that the canonical obstruction is the failure of this factorization.
 - **Endpoint characterizations (Theorem A12).** Exact equivalences for
   \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
   (conditional hidden reversibility), with both endpoints attainable for
@@ -1112,6 +1122,102 @@ under the stated positivity and \(\rho\ne1\) (or \(0<\rho<1\)). The passage
 from \(\sigma_{\mathrm{cond}}=0\) to path-weight constancy is proved in the
 paper at the measure-theoretic level.
 
+### Theorem A16 (Characterisation of residual-free Markov-renewal lifts)
+
+Consider a finite hidden Markov-renewal lift satisfying Hypothesis R. For a
+block \(b\), let \(I_b\) be its hidden state set, \(Q_b\) the sub-generator,
+\(v_{a,b}(i)\) the entry distribution into \(D\) from an incident block \(a\),
+and \(r_{b,a}(i)\) the exit rate from \(i\) to \(a\). Assume that all entries,
+exits and off-diagonal transitions under consideration are strictly positive
+on the communicating support of each block. Then \(\sigma_{\mathrm{cond}}=0\)
+if and only if for every block \(b\) there exist positive weights
+\(\gamma_b:I_b\to(0,\infty)\) and constants \(c_{a,b}>0\) (one per incident
+block \(a\)) such that
+\[
+\gamma_b(i)Q_b(i,j)=\gamma_b(j)Q_b(j,i)
+\qquad\forall i,j\in I_b,
+\]
+and
+\[
+v_{a,b}(i)=c_{a,b}\,\gamma_b(i)\,r_{b,a}(i)
+\qquad\forall i\in I_b,\ \forall a\sim b .
+\]
+In that case every conditional hidden bridge inside a block is invariant under
+time reversal and \(\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}\). Conversely,
+\(\sigma_{\mathrm{cond}}=0\) forces these identities.
+
+**Proof.** Under Hypothesis R, conditional hidden paths in different block
+sojourns are conditionally independent given the observed block path, so
+\(\sigma_{\mathrm{cond}}=0\) iff for every block \(b\) and almost every
+observed transition \(a\to b\to c\) and duration \(t\) the hidden bridge law
+is time-reversal invariant. Fix \(b,a,c\) and write \(Q=Q_b\). Comparing a
+zero-jump hidden path that stays in hidden state \(i\in I_b\) with its
+reversed observed transition \(c\to b\to a\) gives
+\[
+v_{a,b}(i)r_{b,c}(i)=\lambda_{ac}v_{c,b}(i)r_{b,a}(i)
+\]
+for a constant \(\lambda_{ac}\) depending only on the channel pair. Comparing
+a one-jump path \(i\to j\) with \(Q_{ij}>0\) and its reverse gives
+\[
+v_{a,b}(i)Q_{ij}r_{b,c}(j)
+ =\lambda_{ac}v_{c,b}(j)Q_{ji}r_{b,a}(i).
+\]
+For positive support, the zero-jump equations imply that, for each \(i\),
+the ratios \(v_{a,b}(i)/r_{b,a}(i)\) over incident blocks \(a\) differ only
+by constants independent of \(i\); hence there are \(\gamma_b(i)>0\) and
+\(c_{a,b}>0\) with \(v_{a,b}(i)=c_{a,b}\gamma_b(i)r_{b,a}(i)\). Substituting
+into the one-jump equation and cancelling the positive boundary factors gives
+\[
+\gamma_b(i)Q_b(i,j)=\gamma_b(j)Q_b(j,i).
+\]
+Conversely, assume the two displayed identities. For a hidden path
+\(x_0,\dots,x_n\) inside \(b\), the forward weight
+\(v_{a,b}(x_0)\prod_k Q_b(x_k,x_{k+1})r_{b,c}(x_n)\) and the reverse-channel
+weight \(v_{c,b}(x_n)\prod_k Q_b(x_{k+1},x_k)r_{b,a}(x_0)\) satisfy
+\[
+c_{c,b}\,W_{a\to c}(x)
+ =c_{a,b}\,W_{c\to a}(x^R),
+\]
+because the product of \(\gamma_b\)-factors telescopes using detailed balance
+(the finite-product identity is formalised in
+`LeanL2/ProjectATightness.lean`, `path_weight_ratio_of_detailed_balance`).
+The proportionality constant depends only on \(a,c\), not on the path or
+duration, so every conditional hidden bridge is time-reversal invariant. If
+this holds in every block, summing the block contributions gives
+\(\sigma_{\mathrm{cond}}=0\). ∎
+
+*Non-Markov tight example.* The criterion is not restricted to Markov
+observed processes. Take blocks \(A=\{0\}\), \(B=\{1\}\), \(D=\{2,3\}\) and
+hidden rates
+\[
+Q_D=\begin{pmatrix}-1.9&1.2\\0.8&-1.5\end{pmatrix}
+\]
+(including exits in the diagonal; row sums equal \(-0.7\)), exits from \(D\)
+\[
+r_{D,A}=(0.6,0.2),\qquad r_{D,B}=(0.1,0.5),
+\]
+weights \(\gamma=(0.4,0.6)\), and entry distributions
+\[
+v_{A,D}=\frac{\gamma\odot r_{D,A}}{\sum_i\gamma_i r_{D,A}(i)},
+\qquad
+v_{B,D}=\frac{\gamma\odot r_{D,B}}{\sum_i\gamma_i r_{D,B}(i)},
+\]
+with inter-block rates \(A\leftrightarrow B\) equal to \(0.7,1.1\) and total
+entry rates \(A\to D\), \(B\to D\) equal to \(1.3,0.9\). Here
+\(\gamma_1(1.2)=\gamma_2(0.8)=0.48\), and the entry/exit factorization holds
+by construction. The observed \(D\)-waiting law is a genuine two-exponential
+non-Markov kernel (\(Q_D\) has distinct eigenvalues), yet numerical evaluation
+gives
+\[
+R_{\mathrm{obs}}=\sigma_{\mathrm{hidden}}\approx0.0356410502,\qquad
+\mathrm{residual}\approx7\times10^{-18},\qquad \kappa=1.
+\]
+Thus Theorem A16 describes a strictly larger tight class than Markov observed
+laws; the canonical blind-cycle block violates precisely the entry/exit
+factorization (for \(\rho\ne1\)), which is the structural origin of
+Theorem A15. The example is recorded in
+`results/project_a/inverse_probe.json` (`tight_non_markov_example`).
+
 ---
 
 ## 4. Canonical blind-cycle model
@@ -1277,6 +1383,14 @@ realizations found no lower exact fit (all fits found were lumpable
 refinements or had larger \(\sigma\)). Three further canonical parameter
 sets also gave positive two-state gaps. These are numerical probes of the
 uniform-gap conjecture, not a proof for arbitrary hidden dimensions.
+The same artefact also records the non-Markov tight example of Theorem A16,
+with
+\[
+R_{\mathrm{obs}}=0.0356410502,\qquad
+\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}\approx7\times10^{-18},
+\]
+while the hidden \(D\)-block has distinct eigenvalues \(-0.7,-2.7\), so its
+observed waiting law is non-exponential.
 
 ![](figures/project_a_visibility_scan.png)
 
@@ -1367,6 +1481,10 @@ no `sorry`/`admit` in the source.
   `strictGapRA`, `strictGapRB`, `strictGapHAB0_eq`, `strictGapHBA0_eq`,
   `strictGapHAB1_eq`, `strictGapHBA1_eq`, `strictGap_wronskian_ne_zero`,
   `strictGap_wronskian_pos`).
+- `ProjectATightness.lean` - finite-path algebraic core of Theorem A16
+  (`pathRateProduct`, `revPathRateProduct`, `prod_shift_mul`,
+  `gamma_terminal_mul_revRateProduct`,
+  `path_weight_ratio_of_detailed_balance`).
 
 ### 6.3 Reproducibility
 
@@ -1378,7 +1496,7 @@ python scripts\verify_all.py
 ```
 
 At the time of writing `verify_all.py` reports 213 passing Python tests,
-successful Lean L1/L2/L3 build, 145 audited declarations with standard axioms
+successful Lean L1/L2/L3 build, 148 audited declarations with standard axioms
 only, and no `sorry`/`admit`.
 
 ---
@@ -1418,7 +1536,11 @@ every \(k\ge2\); Theorem A14 establishes the other extreme for a fixed
 irreversible observed law, with full range \([R_{\mathrm{obs}},\infty)\) and
 visibility spectrum \((0,1]\). Theorem A15 shows that the canonical observed
 law is not in that tight class: every finite Markov-renewal lift satisfies
-\(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\). It remains open whether the
+\(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\). Theorem A16 identifies the
+tight class structurally: detailed balance of each block sub-generator plus
+entry/exit factorization; this class contains genuinely non-Markov observed
+semi-Markov laws, but not the canonical block for \(\rho\ne1\). It remains open
+whether the
 strict gap is uniform, \(\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})>0\)
 over all lifts; the numerical probes of Section 5 give about \(0.1906\) in
 the two-state similarity class. More generally, it remains an open inverse

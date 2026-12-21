@@ -221,3 +221,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   (abstract, contributions, proof, numerical probe paragraph, Lean section,
   discussion/open uniform-gap statement); article rebuilt in MD/LaTeX/HTML/DOCX/PDF
   (24-page PDF), validated; counts 213 tests / 145 audited axioms.
+- A16 (v1.36.0): characterization of residual-free Markov-renewal lifts: block
+  detailed balance + entry/exit factorization; non-Markov tight example with
+  residual ~7e-18; Lean ProjectATightness.lean; article v1.5 rebuilt.

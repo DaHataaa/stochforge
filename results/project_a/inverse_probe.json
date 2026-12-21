@@ -10,7 +10,10 @@
     "all_scan_gaps_positive": true,
     "A14_gap": 1.1102230246251565e-16,
     "wronskian_AB_BA": 8.999099999999993e-06,
-    "wronskian_exact": 8.999100000000002e-06
+    "wronskian_exact": 8.999100000000002e-06,
+    "tight_non_markov_residual": -6.938893903907228e-18,
+    "tight_non_markov_R_obs": 0.03564105022439674,
+    "tight_non_markov_is_non_exponential": true
   },
   "results": {
     "derivative_certificate": {
@@ -23,6 +26,81 @@
       "abs_error": 8.470329472543003e-21,
       "ratio_at_0": 10000.0,
       "derivative_of_ratio_at_0_times_denom": 8.999099999999993e-06
+    },
+    "tight_non_markov_example": {
+      "W": [
+        [
+          -2.0,
+          0.7,
+          0.8666666666666667,
+          0.43333333333333335
+        ],
+        [
+          1.1,
+          -2.0,
+          0.10588235294117651,
+          0.7941176470588236
+        ],
+        [
+          0.6,
+          0.1,
+          -1.9,
+          1.2
+        ],
+        [
+          0.2,
+          0.5,
+          0.8,
+          -1.5
+        ]
+      ],
+      "mapping": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "rates": {
+        "p": 0.7,
+        "q": 1.1,
+        "kA": 1.3,
+        "kB": 0.9,
+        "q01": 1.2,
+        "q10": 0.8
+      },
+      "gamma": [
+        0.4,
+        0.6
+      ],
+      "rA": [
+        0.6,
+        0.2
+      ],
+      "rB": [
+        0.1,
+        0.5
+      ],
+      "vA": [
+        0.6666666666666666,
+        0.3333333333333333
+      ],
+      "vB": [
+        0.11764705882352945,
+        0.8823529411764707
+      ],
+      "R_obs": 0.03564105022439674,
+      "sigma_hidden": 0.03564105022439673,
+      "residual": -6.938893903907228e-18,
+      "visibility_kappa": 1.0000000000000002,
+      "edge_kl_rate": 0.035641050224396724,
+      "timing_kl_rate": 1.3877787807814457e-17,
+      "QD_eigenvalues": [
+        -2.7,
+        -0.7
+      ],
+      "non_exponential_D_waiting": true,
+      "detailed_balance_gamma": true,
+      "entry_exit_factorization": true
     },
     "canonical_default": {
       "params": [
