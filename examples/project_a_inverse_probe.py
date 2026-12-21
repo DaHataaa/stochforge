@@ -339,10 +339,34 @@ def optimize_combined_extensions(model: BlindCycleModel, base: dict):
     }
 
 
+def derivative_certificate(model: BlindCycleModel):
+    """Exact algebraic obstruction: H_AB'/H_AB != H_BA'/H_BA at t=0."""
+    params, QD, vA, vB, rA, rB = canonical_parts(model)
+    k, a, b, c, d, e, g, rho = params
+    HAB0 = float(vA @ rB)
+    HBA0 = float(vB @ rA)
+    HAB1 = float(vA @ QD @ rB)
+    HBA1 = float(vB @ QD @ rA)
+    wronskian = HAB1 * HBA0 - HAB0 * HBA1
+    exact = a * b * c * d * rho * (1.0 - rho) / (a + b)
+    return {
+        "H_AB_0": HAB0,
+        "H_BA_0": HBA0,
+        "H_AB_1": HAB1,
+        "H_BA_1": HBA1,
+        "wronskian": wronskian,
+        "exact_formula": exact,
+        "abs_error": abs(wronskian - exact),
+        "ratio_at_0": HAB0 / HBA0,
+        "derivative_of_ratio_at_0_times_denom": wronskian,
+    }
+
+
 def main():
     results = {}
     # 1. Main canonical default.
     model0 = BlindCycleModel()
+    results["derivative_certificate"] = derivative_certificate(model0)
     base_default = optimize_D_similarity(model0)
     results["canonical_default"] = base_default
     results["canonical_default"]["combined_transparent_extensions"] = optimize_combined_extensions(
@@ -390,6 +414,8 @@ def main():
             for item in results["parameter_scan"]
         ),
         "A14_gap": results["A14_reference"]["gap_at_alpha_star"],
+        "wronskian_AB_BA": results["derivative_certificate"]["wronskian"],
+        "wronskian_exact": results["derivative_certificate"]["exact_formula"],
     }
     payload = {"summary": summary, "results": results}
     OUT.parent.mkdir(parents=True, exist_ok=True)

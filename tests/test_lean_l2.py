@@ -32,6 +32,7 @@ def test_lean_l2_sources_present_and_no_sorry():
     assert (PROJECT / "LeanL2" / "ProjectAReversible.lean").exists()
     assert (PROJECT / "LeanL2" / "ProjectATiming.lean").exists()
     assert (PROJECT / "LeanL2" / "ProjectATransparent.lean").exists()
+    assert (PROJECT / "LeanL2" / "ProjectAStrictGap.lean").exists()
     assert (PROJECT / "LeanL2" / "ObservedAsymptotics.lean").exists()
     assert (PROJECT / "LeanL2" / "DBlockBounds.lean").exists()
     assert (PROJECT / "LeanL2" / "ObservedLimit.lean").exists()
@@ -57,6 +58,7 @@ def test_lean_l2_sources_present_and_no_sorry():
         PROJECT / "LeanL2" / "ProjectAReversible.lean",
         PROJECT / "LeanL2" / "ProjectATiming.lean",
         PROJECT / "LeanL2" / "ProjectATransparent.lean",
+        PROJECT / "LeanL2" / "ProjectAStrictGap.lean",
         PROJECT / "LeanL2" / "ObservedAsymptotics.lean",
         PROJECT / "LeanL2" / "DBlockBounds.lean",
         PROJECT / "LeanL2" / "ObservedLimit.lean",

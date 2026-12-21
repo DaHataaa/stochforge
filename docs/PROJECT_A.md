@@ -211,3 +211,9 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   deterministic figures; article built in MD/LaTeX/HTML/DOCX/PDF via Pandoc +
   Word (`paper/build_article.py`); article artefact test added.
 - Inverse-probe (v1.33.0): `examples/project_a_inverse_probe.py` -> `results/project_a/inverse_probe.json`. Canonical default: R_obs=6.766329, sigma_orig=6.964110, min in 2-state D similarity family=6.956897 (gap=0.190568); transparent 2-state extensions do not lower below this; scan gaps positive; A14 gap ~1e-16. Artifact test added.
+- A15 (v1.34.0): strict gap / non-attainment theorem for canonical observed law:
+  for any finite hidden lift with a,b,c,d,rho>0 and rho != 1, sigma_cond > 0 and
+  sigma_hidden > R_obs. Conditionally reversible hidden paths would force
+  H_AB(t)/H_BA(t) constant; the Wronskian at t=0 equals a*b*c*d*rho*(1-rho)/(a+b)
+  != 0. Lean `ProjectAStrictGap.lean` audited; quantitative uniform gap remains open;
+  notes in `paper/project_a_strict_gap_notes.md`.

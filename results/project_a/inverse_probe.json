@@ -8,9 +8,22 @@
     "canonical_sigma_min_combined": 6.957302907532598,
     "canonical_gap_min_combined": 0.19097382745393876,
     "all_scan_gaps_positive": true,
-    "A14_gap": 1.1102230246251565e-16
+    "A14_gap": 1.1102230246251565e-16,
+    "wronskian_AB_BA": 8.999099999999993e-06,
+    "wronskian_exact": 8.999100000000002e-06
   },
   "results": {
+    "derivative_certificate": {
+      "H_AB_0": 0.9,
+      "H_BA_0": 9e-05,
+      "H_AB_1": -0.800171,
+      "H_BA_1": -9.00161e-05,
+      "wronskian": 8.999099999999993e-06,
+      "exact_formula": 8.999100000000002e-06,
+      "abs_error": 8.470329472543003e-21,
+      "ratio_at_0": 10000.0,
+      "derivative_of_ratio_at_0_times_denom": 8.999099999999993e-06
+    },
     "canonical_default": {
       "params": [
         1.0,

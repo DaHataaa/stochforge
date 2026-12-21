@@ -55,3 +55,7 @@ python scripts\verify_all.py
 
 - `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md` — более ранние материалы по канонической blind-cycle модели (L3).
 - `figures/phase_diagram.png` — фазовая диаграмма канонической модели.
+
+## Заметки по строгому зазору
+
+- `project_a_strict_gap_notes.md` — Theorem A15 (non-attainment of data-processing bound for any finite hidden lift of the canonical observed law), доказательство через постоянство отношения ядер, Lean-сертификат `ProjectAStrictGap.lean`, численные пробы и открытая задача равномерного количественного зазора.

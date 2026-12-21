@@ -18,6 +18,7 @@ public import LeanL2.ProjectAResolvent
 public import LeanL2.ProjectAReversible
 public import LeanL2.ProjectATiming
 public import LeanL2.ProjectATransparent
+public import LeanL2.ProjectAStrictGap
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -174,3 +175,10 @@ set_option linter.style.header false
 #print axioms BlindL3.sum_row_exp_eq_exp_of_row_sum
 #print axioms BlindL3.sum_row_exp_eq_exp_of_row_sum_neg
 #print axioms BlindL3.phaseKernelGen_transparent
+
+#print axioms BlindL3.strictGapHAB0_eq
+#print axioms BlindL3.strictGapHBA0_eq
+#print axioms BlindL3.strictGapHAB1_eq
+#print axioms BlindL3.strictGapHBA1_eq
+#print axioms BlindL3.strictGap_wronskian_ne_zero
+#print axioms BlindL3.strictGap_wronskian_pos

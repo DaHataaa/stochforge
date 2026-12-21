@@ -17,6 +17,8 @@ def test_inverse_probe_artifact_records_strict_gap_evidence():
     assert summary["canonical_gap_min_combined"] > 0.19
     assert summary["all_scan_gaps_positive"] is True
     assert abs(summary["A14_gap"]) < 1e-12
+    assert summary["wronskian_AB_BA"] != 0.0
+    assert abs(summary["wronskian_AB_BA"] - summary["wronskian_exact"]) < 1e-12
     default = data["results"]["canonical_default"]
     assert abs(default["observed_rate_diff"]) < 1e-7
     assert abs(default["combined_transparent_extensions"]["observed_rate_diff"]) < 1e-7
