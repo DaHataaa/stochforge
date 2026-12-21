@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.49.0
+Package: `sttools` v1.50.0
 
 ---
 
@@ -332,7 +332,19 @@ for every finite lift. The certificate uses \(\phi_0=\mathbf 1_{[0,1/2]}\),
 \(J_{\min}\approx0.16834593\), and exact Taylor enclosures at order 50
 (`examples/project_b_multiport_explicit_certificate.py`).
 
-## 5. First computational observations (v1.40.0-v1.49.0 probe)
+### 4.7 Boundary-support version (Theorem B1b)
+
+The strict positivity assumption at \(t=0\) can be dropped: assume only
+\(H_{ac}(t)>0\) for all \(t>0\). If a tight sequence exists, then the Helly
+argument yields Loewner complete monotonicity of \(M\) on \((0,\infty)\);
+derivatives and block Hankel matrices at any \(t_0>0\) are PSD, and a
+negative principal minor there implies a uniform gap. If some \(H_{aa}(0)=0\),
+the mass bound gives \(S_{n,aa}\equiv0\), already contradicting
+\(H_{aa}(t)>0\); otherwise the proof is the same as Theorem B1 without taking
+the limit \(t\downarrow0\). The remaining open boundary cases are
+identically zero cross channels or reducible hidden support.
+
+## 5. First computational observations (v1.40.0-v1.50.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

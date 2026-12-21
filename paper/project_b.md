@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.3** — 21 December 2026  
-Code and certificates: `sttools` v1.49.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.49.0`)
+**Preprint v1.4** — 21 December 2026  
+Code and certificates: `sttools` v1.50.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.50.0`)
 
 ---
 
@@ -32,7 +32,9 @@ block Hankel matrix of derivatives certifies a uniform positive gap above
 \(R_{\mathrm{obs}}\). A quantitative moment version turns a negative
 eigenvalue of a positive-time moment matrix into an explicit lower bound on
 \(\sigma_{\mathrm{cond}}\). The obstruction is stable under small perturbations of
-the observed kernels and is sharp in the one-port class. For the canonical
+the observed kernels, extends to boundary-support kernels with zeros at the
+initial time via positive-time tests (Theorem B1b), and is sharp in the
+one-port class. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
@@ -232,17 +234,52 @@ positive semidefinite matrix-valued measure \(\Sigma\) with
 \(\Sigma\) give the block Hankel positivity (3.4). Continuity of \(M\) at
 \(0\) extends the derivative inequalities to \(t=0\). ∎
 
-*Remark (boundary support).* If \(H_{ac}(0)H_{ca}(0)=0\) for some pair, the
-same argument yields the analogue of (3.3)-(3.4) at any \(t_0>0\) at which all
-relevant kernels are positive, and finite tests may be applied at \(t_0\).
+### Theorem B1b (Boundary-support version)
+
+Assume only that \(H_{ac}(t)>0\) for all \(t>0\) and all \(a,c\in I_D\), with
+no positivity assumption at \(t=0\). If there exists a sequence of finite
+Markov-renewal lifts with \(\sigma_{\mathrm{cond}}(W_n')\to0\), then \(M(t)\)
+is completely monotone in Loewner order on \((0,\infty)\): for every
+\(t_0>0\) and \(k\ge0\),
+\[
+(-1)^kM^{(k)}(t_0)\succeq0
+\]
+and every block Hankel matrix of derivatives at \(t_0\) is positive
+semidefinite. Consequently, a strictly negative principal minor of any such
+matrix at any \(t_0>0\) implies the uniform gap (3.12). In particular, every
+diagonal kernel \(H_{aa}\) is completely monotone on \((0,\infty)\), so
+\[
+H_{aa}(t_0)H_{aa}''(t_0)-\bigl(H_{aa}'(t_0)\bigr)^2\ge0
+\qquad\forall t_0>0.
+\]
+
+**Proof.** The proof of Theorem B1 up to the construction of the measures
+\(\nu_{n,z}\) uses only \(t>0\). Its total-mass bound
+\[
+\nu_{n,z}([0,\infty))
+\le\Bigl(\sum_a|z_a|\sqrt{H_{aa}(0)}\Bigr)^2
+\]
+immediately settles the case \(H_{aa}(0)=0\): then for \(z=e_a\) the mass
+vanishes, so \(S_{n,aa}\equiv0\), contradicting (3.10) and
+\(H_{aa}(t)>0\). Thus any hypothetical tight sequence has \(H_{aa}(0)>0\),
+and Helly selection yields a positive measure \(\nu_z\) for every \(z\) as in
+Theorem B1. Its Laplace transform is continuous on \((0,\infty)\) and equals
+\(z^TM(t)z\) for all \(t>0\), so \(z^TM(t)z\) is completely monotone on
+\((0,\infty)\). Since every \(H_{ac}\) is analytic and positive on
+\((0,\infty)\), the same holds for \(M\), and taking derivatives at
+\(t_0>0\) gives (3.5) and the block Hankel positivity. ∎
+
 The canonical and three-port examples below satisfy strict positivity at
-\(t=0\), so all displayed finite certificates are evaluated directly at
-\(t=0\).
+\(t=0\), so their displayed finite certificates are evaluated directly at
+\(t=0\); Theorem B1b covers boundary phase-type kernels with zeros at the
+initial time.
 
 ### Corollary B2 (Uniform gap from a finite certificate)
 
-If any matrix \((-1)^kM^{(k)}(0)\) or any block Hankel matrix
-\(\mathcal H_N(M)\) has a strictly negative principal minor, then
+If for some \(t_0>0\) (or \(t_0=0\) under the positivity assumptions of
+Theorem B1) a matrix \((-1)^kM^{(k)}(t_0)\) or a block Hankel matrix
+\(\mathcal H_N(M)\) evaluated at \(t_0\) has a strictly negative principal
+minor, then
 \[
 \inf_{W'}\bigl(\sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}}\bigr)
 =\inf_{W'}\sigma_{\mathrm{cond}}(W')>0
@@ -250,19 +287,26 @@ If any matrix \((-1)^kM^{(k)}(0)\) or any block Hankel matrix
 \]
 over all finite Markov-renewal lifts of the observed law.
 
-**Proof.** A negative principal minor contradicts (3.3)-(3.4). Hence no
-sequence with \(\sigma_{\mathrm{cond}}\to0\) exists. Since
-\(\sigma_{\mathrm{cond}}\ge0\), the infimum is strictly positive. ∎
+**Proof.** A negative principal minor contradicts (3.3)-(3.4) under the
+assumptions of Theorem B1, or the positive-time version of Theorem B1b when
+only positivity on \((0,\infty)\) is assumed. Hence no sequence with
+\(\sigma_{\mathrm{cond}}\to0\) exists. Since \(\sigma_{\mathrm{cond}}\ge0\),
+the infimum is strictly positive. ∎
 
 ### Corollary B3 (Scalar diagonal test)
 
 For every port \(a\in I_D\), the diagonal kernel \(H_{aa}(t)\) must be
-completely monotone; in particular
+completely monotone; in particular, under the assumptions of Theorem B1,
 \[
 H_{aa}(0)H_{aa}''(0)-\bigl(H_{aa}'(0)\bigr)^2\ge0.
 \tag{3.13}
 \]
-If (3.13) fails for some \(a\), the uniform gap (3.12) holds.
+If (3.13) fails for some \(a\), the uniform gap (3.12) holds. In the
+boundary-support case of Theorem B1b, the same test applies at any
+\(t_0>0\):
+\[
+H_{aa}(t_0)H_{aa}''(t_0)-\bigl(H_{aa}'(t_0)\bigr)^2\ge0.
+\]
 
 This is immediate from \(M_{aa}=H_{aa}\) in (3.3). We note that (3.13) is a
 convenient sufficient certificate but not a replacement for the full matrix
@@ -741,10 +785,11 @@ observed semi-Markov laws.
 The obstruction theorem is necessary, not a full classification: passing all
 finite Hankel tests does not by itself guarantee the existence of a tight
 sequence, and positive-realization constraints may introduce further
-obstructions \cite{benvenuti2004}. The proof currently assumes strictly
-positive cross kernels at \(t=0\); boundary cases with zeros require a
-limiting or support-restricted version. The theorem proves strict positivity of the gap on certified compact
-parameter sets. For the default canonical model, the convolution-moment
+obstructions \cite{benvenuti2004}. Zeros of the observed kernels at the
+initial time are covered by Theorem B1b through positive-time derivatives;
+the remaining boundary case of identically zero cross channels or reducible
+support requires a support-restricted formulation. The theorem proves strict
+positivity of the gap on certified compact parameter sets. For the default canonical model, the convolution-moment
 argument of Theorem B9 yields the explicit dimension-free bound
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\); it is much smaller than the
 two-state bound \(0.1799\) of the companion Project A manuscript, but unlike
@@ -752,9 +797,9 @@ that bound it applies to all finite hidden dimensions. The matrix-valued
 bound of Theorem B11 gives \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at the
 non-default two-port point \((a,b,c,d,\rho)=(1,1,1,2,1/4)\), where both
 diagonal kernels are completely monotone to first order and the full matrix
-criterion is indispensable. Extending the criterion to boundary supports,
-finding a converse in multi-port classes, and connecting the
-Loewner/Hankel tests to positive realization theory are natural next steps.
+criterion is indispensable. Finding a converse in multi-port classes and
+connecting the Loewner/Hankel tests to positive realization theory are
+natural next steps.
 
 ---
 
@@ -762,7 +807,7 @@ Loewner/Hankel tests to positive realization theory are natural next steps.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.49.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.50.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.49.0): Project B preprint v1.3 is
+Status (2026-12-21, `sttools` v1.50.0): Project B preprint v1.4 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 13 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
@@ -35,7 +35,8 @@ a uniform positive gap above \(R_{\mathrm{obs}}\).
 1. **General block obstruction.** Prove the necessary Loewner complete
    monotonicity of \(M\) for an arbitrary finite observed block with arbitrary
    finite incident port set, under Hypothesis R and the residual decomposition
-   of Project A.
+   of Project A. This includes the boundary-support version (Theorem B1b) for
+   kernels that vanish at \(t=0\) but are positive on \((0,\infty)\).
 2. **Finite certificates.** Derive the derivative and block-Hankel tests as
    explicit finite algebraic obstructions; formulate the scalar diagonal
    corollary: if any observed diagonal kernel \(H_{aa}(t)\) is not completely
@@ -141,6 +142,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_cond >= 8.7243e-5 > 8e-5` for every finite lift
   (`multiport_explicit_certificate.json`), although diagonal scalar tests
   pass;
+- **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
+  (zeros allowed at `t=0`), tight sequences still force Loewner complete
+  monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
+  obstructions give a uniform gap;
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
@@ -167,8 +172,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.49.0)
-- preprint `paper/project_b.md` v1.3 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.50.0)
+- preprint `paper/project_b.md` v1.4 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
