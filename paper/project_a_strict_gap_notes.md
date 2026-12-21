@@ -609,21 +609,82 @@ reduction must bound below; for the canonical two-state lift the defect sum
 is \(\approx0.201627\), while the certified two-state minimum corresponds to
 defect sum \(\approx0.194414\).
 
+### Reduction to the \(D\)-block: singleton source blocks
+
+Hypothesis R makes conditional hidden paths in different observed blocks
+conditionally independent given the observed block path.  Therefore the
+conditional residual decomposes as a sum over blocks,
+\[
+\sigma_{\mathrm{cond}}=\sum_b \sigma_{\mathrm{cond}}^{(b)},\qquad
+\sigma_{\mathrm{cond}}^{(b)}\ge0.
+\]
+If an observed block \(B\neq D\) is a singleton in the canonical observed law,
+its observed sojourn distribution is a single exponential and its exit
+channel densities are proportional.  Any finite hidden lift of such a block
+can be contracted to a single state with the same observed exponential rate
+and the same observed exit branching probabilities; this removes the hidden
+conditional paths inside \(B\) and leaves every observed kernel unchanged.
+Since \(\sigma_{\mathrm{cond}}^{(B)}\ge0\), contraction cannot increase
+\(\sigma_{\mathrm{cond}}\).  Hence
+\[
+\inf_{\text{all finite lifts}}\sigma_{\mathrm{cond}}
+=
+\inf_{\substack{\text{finite lifts}\\A,B,C\ \text{singletons}}}\sigma_{\mathrm{cond}},
+\]
+so it remains to understand only the hidden state space of \(D\).
+
+### Attempted spectral/PSD lower-bound route
+
+For a tight block (A16) one has
+\(H_{ac}(t)/c_a=(H_{ca}(t)/c_c)\), and after scaling the matrix-valued
+function \(t\mapsto (H_{ac}(t)/c_a)\) is a completely monotone PSD matrix
+measure:
+\[
+\frac{H_{ac}(t)}{c_a}
+ =\int_0^\infty e^{-\mu t}\,d\Sigma_{ac}(\mu),
+ \qquad d\Sigma(\mu)\succeq0 .
+\]
+In particular its diagonal entries are completely monotone and its residues
+are PSD.  The canonical diagonal kernel \(H_{AA}(t)\) has residues
+\(+4.9067\cdot10^{-4}\) and \(-4.0867\cdot10^{-4}\) (at \(\lambda_+\),
+\(\lambda_-\)), so it cannot be completely monotone.  Matching the dominant
+entries \(H_{AB},H_{BB}\) by a tight component while respecting the constraint
+\(H_{BA}^{\mathrm{tight}}\le H_{BA}^{\mathrm{obs}}\) yields a PSD-residue
+lower bound on the required diagonal:
+\[
+\min_{\substack{b_1,b_2\ge0\\ b_1+b_2\le H_{BB}(0)}}
+\alpha\left(\frac{|A_1|^2}{b_1}+\frac{|A_2|^2}{b_2}\right)
+\ge \alpha\,\frac{(|A_1|+|A_2|)^2}{H_{BB}(0)},
+\]
+where \(A_1,A_2\) are the two residues of \(H_{AB}\) and
+\(\alpha=H_{BA}^{\mathrm{tight}}/H_{AB}\) must be at most
+\(\min_t H_{BA}(t)/H_{AB}(t)\approx8.2\cdot10^{-6}\).  This lower bound
+(about \(8.2\cdot10^{-4}\)) exceeds \(H_{AA}(0)=8.2\cdot10^{-5}\) by an order
+of magnitude, so an exact positive decomposition into a tight component plus
+a ``bad'' component cannot fit the canonical dominant channels.  The same
+estimate is the key quantitative obstruction that a future proof must turn
+into an inequality for arbitrary (not necessarily tight-plus-positive
+decomposable) realizations.  The remaining technical problem is that a
+non-tight hidden block can generate the negative diagonal residue through
+internally reversible but boundary-mismatched modes, for which a positive
+tight part is not explicitly available.
+
 ### Current status
 
 The uniform-gap question remains open.  The complete two-dimensional
-certificate is proved, and the remaining gap is exactly the
-positive-realization reduction for arbitrary finite lifts:
+certificate is proved, the source blocks \(A,B,C\) reduce to singletons, and
+the remaining gap is exactly the positive-realization reduction/entropy
+lower bound for arbitrary finite realizations of the \(D\)-block:
 \[
-\inf_{\text{all finite lifts}}
+\inf_{\text{all finite }D\text{-lifts}}
 \sigma_{\mathrm{cond}}\ge\Delta_0>0.
 \]
 The A16 factorization criterion, the Wronskian obstruction, the convexity
-defect decomposition, and the certified two-state bound \(\Delta_0=0.1799\)
-are the structural ingredients available for that reduction.  The naive
-weak-lumping monotonicity route is ruled out by an explicit counterexample,
-and general lifts already require the full \(B D^p C=0\) block analysis
-rather than the \(3\)-state \(BC=0\) dichotomy.
+defect decomposition, the spectral PSD obstruction above, and the certified
+two-state bound \(\Delta_0=0.1799\) are the structural ingredients available
+for that reduction.  The naive weak-lumping monotonicity route is ruled out
+by an explicit counterexample, and general lifts already require the full
+\(B D^p C=0\) block analysis rather than the \(3\)-state \(BC=0\) dichotomy.
 
 ---
 
