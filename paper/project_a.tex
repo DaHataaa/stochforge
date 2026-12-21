@@ -146,9 +146,9 @@ coarse-grained Markov chains}
 \begin{document}
 \maketitle
 
-\textbf{Project A - manuscript draft v1.6}\\
+\textbf{Project A - manuscript draft v1.7}\\
 Date: 2026-12-21\\
-Code and Lean artefact: \texttt{sttools} v1.37.0,
+Code and Lean artefact: \texttt{sttools} v1.38.0,
 \texttt{lean\_l2/LeanL2/}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -214,10 +214,15 @@ an exact convexity-defect identity for the conditional residual
 interval proof that every two-state realization of the canonical
 \(D\)-block satisfies
 \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\) (Theorem A18).
-Whether this quantitative bound extends to all finite hidden dimensions
-is stated precisely as Open Problem A19. An audited Lean build and
-reproducible numerical and interval-arithmetic scans accompany the
-paper.
+Finally, we prove that the strict gap is uniform over all finite hidden
+dimensions: there exists \(\Delta_0>0\) such that every finite
+Markov-renewal lift of the canonical observed law satisfies
+\(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+\Delta_0\) (Theorem A19).
+The proof passes to the symmetric tilt \(\theta=-1/2\), where the tilted
+generator is symmetric negative semidefinite, and uses a matrix-valued
+complete-monotonicity obstruction; the final sign check is an exact
+rational certificate. An audited Lean build and reproducible numerical
+and interval-arithmetic scans accompany the paper.
 
 \textbf{Keywords:} stochastic thermodynamics, entropy production, hidden
 Markov process, semi-Markov process, coarse-graining, phase-type
@@ -355,12 +360,15 @@ R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
   rigorous statement about the full two-state class, not merely a
   numerical minimum.
 \item
-  \textbf{Open problem: uniform gap for all finite lifts (Open Problem
-  A19).} The remaining step is to prove that the certified two-state
-  lower bound (or some positive constant) extends to arbitrary finite
-  hidden dimension; pointwise strictness is already proved by Theorem
-  A15, but the uniform positive realization reduction is not yet
-  established.
+  \textbf{Uniform gap for all finite lifts (Theorem A19).} There exists
+  \(\Delta_0>0\) such that every finite Markov-renewal lift of the
+  canonical observed law satisfies \(\sigma_{\mathrm{hidden}}\ge
+  R_{\mathrm{obs}}+\Delta_0\). The proof uses the symmetric tilt
+  \(\theta=-1/2\), where \(Q(-1/2)\) is symmetric negative semidefinite
+  and the resulting \(2\times2\) affinity matrix must be completely
+  monotone in Loewner order, and refutes the limiting kernel by an exact
+  rational fourth-derivative determinant check. Together with Theorem
+  A18 this closes the uniform-gap program for the canonical law.
 \item
   \textbf{Endpoint characterizations (Theorem A12).} Exact equivalences
   for \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
@@ -1335,9 +1343,9 @@ Theorem A14's transparent block has this property (all channels decay as
 \(e^{-st}\)), whereas the canonical block has a nonzero Wronskian. (iii)
 The theorem establishes pointwise strict inequality for every finite
 lift; the stronger uniform statement
-\(\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})>0\) over all lifts
-remains open; it is stated precisely as Open Problem A19 and discussed
-in Section 7.
+\(\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})>0\) over all lifts is
+proved in Theorem A19 below (with a non-explicit positive constant; the
+explicit two-state constant \(0.1799\) is Theorem A18).
 
 \emph{Lean status.} The exact algebraic obstruction is formalized in
 \texttt{LeanL2/ProjectAStrictGap.lean}:
@@ -1571,28 +1579,114 @@ class is \(\sigma_{\min,D_2}\approx6.9568972457\), with
 certificate proves the slightly weaker explicit bound \(0.1799\), with a
 comfortable box margin.
 
-\subsubsection{Open Problem A19 (Uniform gap for arbitrary finite
-lifts)}\label{open-problem-a19-uniform-gap-for-arbitrary-finite-lifts}
+\subsubsection{Theorem A19 (Uniform strict gap for all finite
+Markov-renewal
+lifts)}\label{theorem-a19-uniform-strict-gap-for-all-finite-markov-renewal-lifts}
 
-Theorem A15 proves pointwise strictness
-\(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\) for every finite
-Markov-renewal lift of the canonical observed law, and Theorem A18
-proves the uniform lower bound \(R_{\mathrm{obs}}+0.1799\) over the
-entire two-state class. What remains unproved is the uniform statement
-over all finite hidden dimensions: \[
-\exists\,\Delta_0>0\qquad
-\sigma_{\mathrm{hidden}}(W')\ge R_{\mathrm{obs}}+\Delta_0
-\quad\text{for every finite Markov-renewal lift }W'.
-\] A sufficient positive-realization reduction would be a lemma
-assigning to every finite lift a two-state positive realization with
-conditional residual no larger than that of the lift, or equivalently a
-lower bound of at least \(T_{\mathrm{blk}}+\Delta_0\) on the
-convexity-defect sum of Proposition A17. The naive weak-lumping
-reduction does not suffice (the stochastic lumping constructed in
-Proposition A17 can increase entropy production), and general lifts with
-\(B,C\ne0\) are not covered by the \(3\)-state \(BC=0\) analysis. A
-direct lower bound on the convexity-defect sum from the observed kernels
-\(H(t)\), or a different uniform argument, is the missing step.
+Let the canonical blind-cycle model have default positive parameters
+\(k=1,a=9/10,b=1/10,c=d=1,e=g=2\cdot10^{-4},\rho=10^{-4}\). Then there
+exists a constant \(\Delta_0>0\) such that every finite Markov-renewal
+hidden lift \(W'\) of the canonical observed law satisfies \[
+\sigma_{\mathrm{hidden}}(W')\ge R_{\mathrm{obs}}+\Delta_0.
+\] Together with Theorem A15 (strict inequality for each lift) and
+Theorem A18 (explicit lower bound \(0.1799\) in the two-state class),
+this proves that
+\(\inf_{W'}(\sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}})>0\) over all
+finite hidden dimensions.
+
+\textbf{Proof.} Assume for contradiction that there is a sequence of
+finite lifts \(W^{(n)}\) with \(\sigma_{\mathrm{cond}}(W^{(n)})\to0\).
+Let \(Q_n\) be the \(D\)-block sub-generator of \(W^{(n)}\), and let
+\(v_{n,a}\) and \(r_{n,a}\) (\(a\in\{A,B\}\)) be its entry distributions
+into \(D\) and exit-rate vectors from \(D\). The four observed
+\(D\)-kernels \[
+H_{ac}(t)=v_{n,a}e^{tQ_n}r_{n,c}\qquad(a,c\in\{A,B\})
+\] are fixed and strictly positive for \(t>0\) (at \(t=0\) all four are
+nonnegative and \(H_{AB}(0),H_{BB}(0)>0\)).
+
+By the conditional residual decomposition of Theorem A4, the \(D\)-block
+contributes to \(\sigma_{\mathrm{cond}}\) a positive weighted sum of the
+conditional relative entropies of hidden bridges, \[
+\mathrm{KL}\bigl(P^{(n)}_{ac,t}\,\|\,P^{(n),R}_{ca,t}\bigr)\ge0,
+\qquad a,c\in\{A,B\},\ t>0,
+\] with weights \(J_{a,D}H_{ac}(t)\) where the stationary flux weights
+\(J_{A,D},J_{B,D}>0\) are fixed by the observed law (all other blocks
+contribute nonnegative terms). Hence, after passing to a subsequence, \[
+\mathrm{KL}\bigl(P^{(n)}_{ac,t}\,\|\,P^{(n),R}_{ca,t}\bigr)\longrightarrow0
+\quad\text{for a.e. }t>0,\quad\text{for all }a,c\in\{A,B\}.
+\tag{A19.1}
+\]
+
+Introduce the symmetric tilt at \(\theta=-1/2\): \[
+Q_n(-1/2)_{ij}=\sqrt{Q_n(i,j)Q_n(j,i)}\quad(i\ne j),\qquad
+Q_n(-1/2)_{ii}=Q_n(i,i)=-q_{n,i},
+\] and \(u_{n,a}(i)=\sqrt{v_{n,a}(i)r_{n,a}(i)}\ge0\). For every
+\(x\in\mathbb R^{I_n}\), using
+\(q_{n,i}=\sum_{j\ne i}Q_n(i,j)+r_{n,A}(i)+r_{n,B}(i)\), \[
+x^TQ_n(-1/2)x
+=-\sum_{i<j}\bigl(\sqrt{Q_n(i,j)}x_i-\sqrt{Q_n(j,i)}x_j\bigr)^2
+ -\sum_i\bigl(r_{n,A}(i)+r_{n,B}(i)\bigr)x_i^2\le0.
+\tag{A19.2}
+\] Thus \(A_n:=-Q_n(-1/2)\) is symmetric positive semidefinite. Define
+the \(2\times2\) matrix \[
+S_n(t)_{ac}
+ :=u_{n,a}^Te^{tQ_n(-1/2)}u_{n,c}
+ =\sum_\gamma\sqrt{w_{ac}^{(n)}(\gamma,t)\,
+ w_{ca}^{(n)}(\gamma^R,t)}
+\qquad(a,c\in\{A,B\}),
+\tag{A19.3}
+\] where the last equality follows by expanding the matrix exponential
+into hidden paths (the factors \((\sqrt{Q_{ij}Q_{ji}})^2\) and
+\(\sqrt{v_ar_a\,v_cr_c}\) reproduce the geometric mean of the forward
+and reversed path weights). By Cauchy-Schwarz and the Hellinger bound
+\(1-\mathrm{BC}\le\mathrm{KL}\), \[
+\frac{S_n(t)_{ac}}{\sqrt{H_{ac}(t)H_{ca}(t)}}
+=\mathrm{BC}\bigl(P^{(n)}_{ac,t},P^{(n),R}_{ca,t}\bigr)
+\ge1-\mathrm{KL}\bigl(P^{(n)}_{ac,t}\,\|\,P^{(n),R}_{ca,t}\bigr).
+\] Together with (A19.1), this gives entrywise convergence for a.e.
+\(t>0\) to \[
+S^*(t)=\begin{pmatrix}
+H_{AA}(t) & \sqrt{H_{AB}(t)H_{BA}(t)}\\
+\sqrt{H_{AB}(t)H_{BA}(t)} & H_{BB}(t)
+\end{pmatrix}.
+\tag{A19.4}
+\]
+
+For every fixed \(z\in\mathbb R^2\), put \(w_n=\sum_a z_a u_{n,a}\). By
+(A19.2) and the spectral theorem, \[
+z^TS_n(t)z=w_n^Te^{tQ_n(-1/2)}w_n
+ =\int_{[0,\infty)}e^{-t\mu}\,d\nu_{n,z}(\mu)
+\] is completely monotone in \(t\); its total mass
+\(z^TS_n(0)z\le\sum_{a,c}|z_a z_c|\sqrt{H_{aa}(0)H_{cc}(0)}\) is
+uniformly bounded in \(n\). Passing to a weakly convergent subsequence
+of the positive measures \(\nu_{n,z}\) (Helly's selection theorem) shows
+that the a.e. limit \(t\mapsto z^TS^*(t)z\) is continuous and equals a
+Laplace transform of a positive measure for all \(t>0\). Hence
+\(z^TS^*(t)z\) is completely monotone for every \(z\in\mathbb R^2\),
+i.e.~\(S^*(t)\) is completely monotone in Loewner order: \[
+(-1)^k S^{*(k)}(t)\succeq0
+\qquad\forall k\ge0,\ t>0,
+\tag{A19.5}
+\] and by continuity of \(S^*\) at \(t=0\) the same holds at \(t=0\).
+
+At \(k=4,t=0\), however, the exact rational computation (Appendix C and
+\texttt{examples/project\_a\_uniform\_gap\_certificate.py}) gives \[
+\det\bigl(S^{*(4)}(0)\bigr)
+=-\frac{19013141023389858065568655756875554259743}
+        {45000000000000000000000000000000000000000000000}
+\approx-4.22514\cdot10^{-7}<0,
+\] contradicting (A19.5). Therefore no sequence of finite lifts with
+\(\sigma_{\mathrm{cond}}\to0\) exists. Since
+\(\sigma_{\mathrm{cond}}\ge0\) for every lift, this is equivalent to
+\(\inf_{W'}\sigma_{\mathrm{cond}}(W')>0\). \ensuremath{\blacksquare}
+
+\emph{Remark.} The proof is dimension-free and does not require a
+positive realization reduction or a rate bound on hidden states. The
+constant \(\Delta_0>0\) above is non-explicit (it is positive by
+contradiction); the explicit two-state lower bound \(0.1799\) is
+supplied by Theorem A18. The rational determinant certificate is exact
+and requires no floating-point arithmetic; it is formalizable as a
+finite rational inequality.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1784,10 +1878,16 @@ discarded, \(29\) iterations, zero unresolved boxes, and \[
 =6.946229080078659
 \] for every feasible \((u,v)\), including the boundary. This is not
 merely a numerical minimum; it is a computer-assisted interval proof
-over the two-dimensional positive-realization class. It still does not
-cover lifts with three or more hidden states inside \(D\), which is
-precisely the scope of Open Problem A19. The same artefact also records
-the non-Markov tight example of Theorem A16, with \[
+over the two-dimensional positive-realization class. Lifts with three or
+more hidden states inside \(D\) are covered by the dimension-free
+complete-monotonicity argument of Theorem A19; the latter proves
+existence of a positive uniform constant without making it explicit,
+while Theorem A18 supplies the explicit two-state value \(0.1799\). The
+exact rational fourth-derivative determinant certificate for Theorem A19
+is in \texttt{examples/project\_a\_uniform\_gap\_certificate.py} and
+\texttt{results/project\_a/uniform\_gap\_certificate.json}. The same
+artefact also records the non-Markov tight example of Theorem A16, with
+\[
 R_{\mathrm{obs}}=0.0356410502,\qquad
 \sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}\approx7\times10^{-18},
 \] while the hidden \(D\)-block has distinct eigenvalues \(-0.7,-2.7\),
@@ -1948,14 +2048,17 @@ declarations, with no \texttt{sorry}/\texttt{admit} in the source.
 \end{Highlighting}
 \end{Shaded}
 
-At the time of writing \texttt{verify\_all.py} reports 214 passing
+At the time of writing \texttt{verify\_all.py} reports 215 passing
 Python tests, successful Lean L1/L2/L3 build, 148 audited declarations
 with standard axioms only, and no \texttt{sorry}/\texttt{admit}. The new
-results A17 and A18 are paper-level and computer-assisted
-interval-arithmetic statements, respectively; A17 is not yet formalized
-in Lean, and the A18 certificate is a Python outward-rounded interval
-proof rather than a Lean proof. The existing Lean status A1--A16 is
-unchanged.
+results A17--A19 are paper-level and computer-assisted exact/interval
+statements: A17 is paper-level, A18 uses a Python outward-rounded
+interval proof, and A19 combines the matrix-valued
+complete-monotonicity/Helly argument with an exact rational determinant
+certificate
+(\texttt{examples/project\_a\_uniform\_gap\_certificate.py}). The
+existing Lean status A1--A16 is unchanged; formalizing the A19 analytic
+layer is left as future work.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -2015,16 +2118,18 @@ it also shows why the natural stochastic weak lumping cannot be used for
 an entropy-monotonicity argument. Theorem A18 proves rigorously, by
 outward-rounded interval arithmetic, that every two-state realization
 satisfies \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\), with
-\(\sigma_{\min,D_2}\approx6.956897\). The remaining uniform question is
-Open Problem A19: extend this bound (or any positive constant) to
-arbitrary finite hidden dimensions. In the defect formulation this
-amounts to proving a positive lower bound on the convexity-defect sum of
-Proposition A17 from the fixed observed kernels \(H(t)\). More
-generally, it remains an open inverse problem to classify the range of
-\(\sigma_{\mathrm{hidden}}\) over all lifts for an arbitrary observed
-semi-Markov law with \(R_{\mathrm{obs}}>0\), and to relate the width of
-this interval to the observed timing asymmetry \(R_{\mathrm{time}}\).
-Second, the exact split
+\(\sigma_{\min,D_2}\approx6.956897\). Theorem A19 now proves the uniform
+gap for all finite hidden dimensions: passing to the symmetric tilt
+\(\theta=-1/2\) yields a Loewner completely monotone \(2\times2\)
+affinity matrix, whose required limiting kernel fails at the fourth
+derivative at \(t=0\) by an exact rational determinant. Thus the
+canonical uniform-gap program is closed (with a non-explicit positive
+constant in arbitrary dimension and the explicit two-state constant
+\(0.1799\)). More generally, it remains an open inverse problem to
+classify the range of \(\sigma_{\mathrm{hidden}}\) over all lifts for an
+arbitrary observed semi-Markov law with \(R_{\mathrm{obs}}>0\), and to
+relate the width of this interval to the observed timing asymmetry
+\(R_{\mathrm{time}}\). Second, the exact split
 \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\) invites a
 classification of purely timing-driven observed irreversibility and
 sharp thermodynamic uncertainty relations using observed waiting-time
@@ -2070,6 +2175,34 @@ A_{\mathrm{hidden}}-A_{\mathrm{obs}}=\pi_3^0 c.
 \(R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}=
 0.9716000275452624\) exactly as a Markov-renewal quadrature value, while
 the unidirectional limit is \(\kappa=0.9677481777720441\).
+
+\subsection{Appendix C: Exact rational certificate for Theorem
+A19}\label{appendix-c-exact-rational-certificate-for-theorem-a19}
+
+At default canonical parameters, the matrix \(M_4=S^{*(4)}(0)\) of
+Theorem A19 is the exact rational matrix \[
+M_4=
+\begin{pmatrix}
+\dfrac{2304641395824846952201}{50000000000000000000000000} &
+\dfrac{127965207429434275637}{18750000000000000000000}\\
+\dfrac{127965207429434275637}{18750000000000000000000} &
+\dfrac{100136038263865730321}{100000000000000000000}
+\end{pmatrix},
+\] and \[
+\det M_4
+=-\frac{19013141023389858065568655756875554259743}
+        {45000000000000000000000000000000000000000000000}
+<0.
+\] The entries are computed in exact rational arithmetic from \[
+H_{XY}^{(k)}(0)=v_XQ_D^k r_Y,\qquad
+g_k=(H_{AB}H_{BA})^{(k)}(0),
+\] followed by the formal square-root recurrence
+\(2s_0s_k=g_k-\sum_{j=1}^{k-1}\binom{k}{j}s_js_{k-j}\) for
+\(s(t)=\sqrt{H_{AB}(t)H_{BA}(t)}\) with
+\(s_0=\sqrt{H_{AB}(0)H_{BA}(0)}=9/1000\). The script
+\texttt{examples/project\_a\_uniform\_gap\_certificate.py} reproduces
+the exact certificate and writes
+\texttt{results/project\_a/uniform\_gap\_certificate.json}.
 
 \subsection{References (selected)}\label{references-selected}
 

@@ -22,6 +22,18 @@ def test_two_state_interval_certificate_artifact():
     )
 
 
+def test_uniform_gap_rational_certificate_artifact():
+    cert_path = ROOT / "results" / "project_a" / "uniform_gap_certificate.json"
+    data = json.loads(cert_path.read_text(encoding="utf-8"))
+    assert data["proved_negative"] is True
+    from fractions import Fraction
+
+    det = Fraction(data["det_M4"])
+    assert det < 0
+    assert data["M4"]["m00"].endswith("/50000000000000000000000000")
+    assert data["M4"]["m11"].endswith("/100000000000000000000")
+
+
 def test_inverse_probe_artifact_records_strict_gap_evidence():
     data = json.loads(PROBE.read_text(encoding="utf-8"))
     summary = data["summary"]

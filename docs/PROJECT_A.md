@@ -1,10 +1,12 @@
 # Project A — observed semi-Markov entropy production for general hidden CTMCs
 
-Status (2026-12-21, `sttools` v1.37.0): Project A manuscript v1.6; Theorems
-A1–A16 and Proposition A17 / Theorem A18 proved; Open Problem A19 (uniform
-gap over all finite lifts) precisely stated and remaining. Lean core covers
-A1–A16 (148 audited declarations); the A18 two-state certificate is a Python
-outward-rounded interval proof, and A17 is paper-level.
+Status (2026-12-21, `sttools` v1.38.0): Project A manuscript v1.7; Theorems
+A1–A16, Proposition A17, Theorem A18 and Theorem A19 are proved. The uniform
+strict gap over all finite lifts (A19) is closed via the symmetric tilt
+\(\theta=-1/2\), Loewner complete monotonicity of the affinity matrix, and an
+exact rational determinant certificate. Lean core covers A1–A16 (148 audited
+declarations); A18/A19 are paper-level/computer-assisted exact rational
+statements.
 
 ## Goal
 
@@ -237,3 +239,11 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   certified boxes, 0 unresolved); Open Problem A19 states precisely the missing
   uniform positive-realization reduction for arbitrary finite hidden dimension;
   manuscript v1.6 rebuilt in five formats and validated.
+- Theorem A19 (v1.38.0): uniform strict gap for all finite Markov-renewal
+  lifts proved. Symmetric tilt \(\theta=-1/2\) gives PSD \(Q(-1/2)\); the
+  \(2\times2\) affinity matrix \(S(t)\) is Loewner completely monotone; the
+  hypothetical limit \(S^*(t)\) with off-diagonal \(\sqrt{H_{AB}H_{BA}}\)
+  fails at \(k=4,t=0\) by the exact rational determinant
+  \(-19013141023389858065568655756875554259743/45000000000000000000000000000000000000000000000<0\).
+  Certificate `examples/project_a_uniform_gap_certificate.py`; manuscript
+  v1.7 updated and rebuilt.

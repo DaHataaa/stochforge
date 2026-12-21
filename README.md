@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.37.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
+Версия **1.38.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -46,7 +46,8 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
   Theorem A15 (v1.34.0): строгий зазор / недостижимость data-processing bound для канонического закона: любой конечный Markov-renewal lift при `a,b,c,d,rho>0, rho!=1` имеет `sigma_cond>0`, `sigma_hidden>R_obs`; Wronskian-сертификат в Lean `ProjectAStrictGap.lean`.
   Theorem A16 (v1.36.0): характеризация residual-free lift-ов (детальный баланс блока + факторизация вход/выход); не-марковский tight-пример; Lean `ProjectATightness.lean`.
   Theorem A18 / v1.37.0: сертифицированная нижняя оценка для всего двухсостояниевого класса канонического D-блока: `sigma_hidden >= R_obs + 0.1799 = 6.946229080078659` (vectorized outward-rounded interval branch-and-bound: 3 983 838 сертифицированных боксов, 178 076 отброшенных, 29 итераций, 0 неразрешённых; артефакт `results/project_a/two_state_certificate.json`, скрипт `examples/project_a_two_state_certificate.py`).
-  Proposition A17 / v1.37.0: общая блочная нормальная форма `Q'=[[A0,B],[C,D]]`, `B D^p C=0`; явное слабое огрубление в случае `C=0`; контрпример к энтропийной монотонности слабого огрубления; точная convexity-defect формула для `sigma_cond`. Открытая задача A19: доказать положительную редукцию/равномерный зазор для всех конечных скрытых размерностей (точечная строгость A15 уже доказана; оценка A18 пока только для двух состояний).
+  Proposition A17 / v1.37.0: общая блочная нормальная форма `Q'=[[A0,B],[C,D]]`, `B D^p C=0`; явное слабое огрубление в случае `C=0`; контрпример к энтропийной монотонности слабого огрубления; точная convexity-defect формула для `sigma_cond`.
+  Theorem A19 / v1.38.0: равномерный строгий зазор для **всех** конечных Markov-renewal lift'ов канонического закона: существует `Delta_0 > 0` такое, что `sigma_hidden(W') >= R_obs + Delta_0` для любого конечного lift'а. Доказательство: при `theta=-1/2` тилтованный генератор симметричен и отрицательно полуопределён, поэтому матрица аффинностей `S(t)_{ac} = u_a^T exp(t Q(-1/2)) u_c` полностью монотонна в порядке Лёвнера; предельное условие `S*(t)_{AB} = sqrt(H_AB(t) H_BA(t))` даёт отрицательный точный рациональный определитель `det S*^(4)(0) = -19013141023389858065568655756875554259743 / 45000000000000000000000000000000000000000000000 < 0`. Сертификат: `examples/project_a_uniform_gap_certificate.py`, `results/project_a/uniform_gap_certificate.json`. Задача A19 закрыта; открытыми остаются более общие вопросы для произвольных наблюдаемых законов, явная константа в произвольной размерности и Lean-формализация нового аргумента.
   В `ProjectAResolvent.lean` доказаны общая нормализация и стационарность
   полумарковских ядер в резольвентной форме: `sum_obsEmbeddedP_eq_one`
   (строки вложенной матрицы переходов равны 1), `obsEdgeWeight_stationary`
@@ -389,12 +390,12 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.37.0`; статья Project A — `paper/project_a.md` (manuscript v1.6)
+Версия `1.38.0`; статья Project A — `paper/project_a.md` (manuscript v1.7)
 и производные форматы `paper/project_a.tex`, `paper/project_a.html`,
 `paper/project_a.docx`, `paper/project_a.pdf`; Lean L1, L2 и L3 проверены
 локально (`LeanL2.Axioms`: 148 аудированных деклараций, только стандартные
 аксиомы; без `sorry`/`admit`). Тесты:
-`214 passed` (Lean-часть — при установленном toolchain; не запускать
+`215 passed` (Lean-часть — при установленном toolchain; не запускать
 Lean-тесты параллельно с `lake build`; для сборки статьи используется
 `paper/build_article.py`). История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
@@ -403,4 +404,4 @@ Lean-тесты параллельно с `lake build`; для сборки ст
 **L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.36.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
 
 
-**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.6 включает Theorems A15–A16, Proposition A17, Theorem A18 (сертифицированная нижняя оценка для двухсостояниевого класса) и Open Problem A19; `paper/project_a.md` (v1.6), а также `project_a.tex`, `project_a.html`, `project_a.docx`, `project_a.pdf`.
+**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.7 закрывает A19 (равномерный строгий зазор для всех конечных lift'ов) и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 для двухсостояниевого класса и точный рациональный сертификат A19; `paper/project_a.md` (v1.7), а также `project_a.tex`, `project_a.html`, `project_a.docx`, `project_a.pdf`.

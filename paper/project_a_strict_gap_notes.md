@@ -1,14 +1,16 @@
 # Project A — strict gap notes
 
 Status: research notes for the strict-gap theorem. The final paper is now
-updated as manuscript v1.6 (`paper/project_a.md`): it contains Proposition A17
-(block normal form, weak lumping and convexity defects), Theorem A18 (certified
-two-state interval bound \(R_{\mathrm{obs}}+0.1799\)) and Open Problem A19
-(uniform gap for all finite lifts). This file records the proofs, numerical
-probes, failed routes, and the remaining positive-realization reduction.
+manuscript v1.7 (`paper/project_a.md`): it contains Proposition A17 (block
+normal form, weak lumping and convexity defects), Theorem A18 (certified
+two-state interval bound \(R_{\mathrm{obs}}+0.1799\)) and Theorem A19
+(uniform gap for all finite lifts, now proved via the symmetric tilt
+\(\theta=-1/2\) and the Loewner complete-monotonicity obstruction). This file
+records the proofs, numerical probes, failed routes, and the closed
+uniform-gap program.
 
 Date: 2026-12-21
-Code/Lean: `sttools` v1.37.0, `lean_l2/LeanL2/ProjectAStrictGap.lean`
+Code/Lean: `sttools` v1.38.0, `lean_l2/LeanL2/ProjectAStrictGap.lean`
 
 ---
 
@@ -934,23 +936,68 @@ larger \(\sigma_{\mathrm{hidden}}\) (e.g. \(m=6\): \(7.18\), \(m=10\): \(7.30\),
 \(m=20\): \(7.80\), \(m=50\): \(9.60\) in random trials), but this is not a
 proof for arbitrary \(m\) or non-nearest-neighbor generators.
 
-### Current status
+### Theorem A19: closure of the uniform-gap problem
 
-The uniform-gap question remains open.  The complete two-dimensional
-certificate is proved, the source blocks \(A,B,C\) reduce to singletons, and
-the remaining gap is exactly the positive-realization reduction/entropy
-lower bound for arbitrary finite realizations of the \(D\)-block:
+The missing observation is that the **matrix-valued** family
 \[
-\inf_{\text{all finite }D\text{-lifts}}
-\sigma_{\mathrm{cond}}\ge\Delta_0>0.
+S(t)_{ac}:=F_{ac}(t,-1/2),\qquad a,c\in\{A,B\},
 \]
-The A16 factorization criterion, the Wronskian obstruction, the
-one-dimensional ratio reduction, the convexity-defect decomposition, the
-spectral PSD obstruction above, and the certified two-state bound
-\(\Delta_0=0.1799\) are the structural ingredients available for that
-reduction.  The naive weak-lumping monotonicity route is ruled out by an
-explicit counterexample, and general lifts already require the full
-\(B D^p C=0\) block analysis rather than the \(3\)-state \(BC=0\) dichotomy.
+is Loewner completely monotone for every finite lift, even though individual
+entries such as \(S_{AB}(t)\) need not be completely monotone.  Indeed, with
+\[
+u_a(i)=\sqrt{v_a(i)r_a(i)},\qquad
+Q(-1/2)_{ij}=\sqrt{Q_{ij}Q_{ji}}\ (i\ne j),\quad Q(-1/2)_{ii}=Q_{ii},
+\]
+one has \(S_{ac}(t)=u_a^Te^{tQ(-1/2)}u_c\), and for every \(x\),
+\[
+x^TQ(-1/2)x
+=-\sum_{i<j}\bigl(\sqrt{Q_{ij}}x_i-\sqrt{Q_{ji}}x_j\bigr)^2
+ -\sum_i(r_A(i)+r_B(i))x_i^2\le0.
+\]
+Thus \(-Q(-1/2)\succeq0\) and for every \(z\in\mathbb R^2\),
+\(z^TS(t)z=w^Te^{tQ(-1/2)}w\) (with \(w=\sum_a z_au_a\)) is completely
+monotone.
+
+If lifts \(W^{(n)}\) had \(\sigma_{\mathrm{cond}}(W^{(n)})\to0\), the chain
+rule gives (after a subsequence) vanishing conditional KL on all four
+\(D\)-channels for a.e. \(t>0\).  The Hellinger bound implies
+\[
+S^{(n)}(t)\longrightarrow
+S^*(t):=\begin{pmatrix}
+H_{AA}(t)&\sqrt{H_{AB}(t)H_{BA}(t)}\\
+\sqrt{H_{AB}(t)H_{BA}(t)}&H_{BB}(t)
+\end{pmatrix}.
+\]
+For each fixed \(z\), \(z^TS^{(n)}(t)z\) is completely monotone with uniformly
+bounded mass, so Helly's selection theorem for its representing positive
+measure shows that its a.e. limit \(z^TS^*(t)z\) is completely monotone for
+all \(t>0\).  Hence \((-1)^kS^{*(k)}(t)\succeq0\) for all \(k,t\), including
+\(t=0\) by continuity.  At \(k=4,t=0\), exact rational arithmetic gives
+\[
+\det S^{*(4)}(0)
+=-\frac{19013141023389858065568655756875554259743}
+        {45000000000000000000000000000000000000000000000}
+\approx-4.22514\cdot10^{-7}<0,
+\]
+a contradiction.  Therefore
+\[
+\inf_{W'}\sigma_{\mathrm{cond}}(W')=\inf_{W'}\bigl(\sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}}\bigr)>0.
+\]
+The exact certificate is reproduced by
+`examples/project_a_uniform_gap_certificate.py` and stored in
+`results/project_a/uniform_gap_certificate.json`.  The proof is
+dimension-free, does not use a rate bound, and does not require positive
+realization reduction.  The constant is non-explicit in arbitrary dimension;
+the explicit two-state bound \(0.1799\) remains Theorem A18.
+
+### Final status
+
+The uniform-gap problem for the canonical observed law is **closed**.  The
+canonical manuscript v1.7 integrates Proposition A17, Theorem A18, Theorem
+A19 and the exact rational certificate.  Remaining broader directions are
+outside the canonical uniform-gap question (general observed laws, explicit
+uniform constants, Lean formalization of the new matrix-monotonicity/Helly
+argument).
 
 ---
 

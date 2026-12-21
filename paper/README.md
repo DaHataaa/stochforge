@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Полноценная рукопись Project A (`manuscript draft v1.6`) в нескольких форматах.
+Полноценная рукопись Project A (`manuscript draft v1.7`) в нескольких форматах.
 
 ## Основные файлы статьи
 
@@ -33,7 +33,7 @@
 - **Theorem A16** — характеризация residual-free Markov-renewal lift-ов: детальный баланс подгенератора блока и факторизация вход/выход; пример не-марковского наблюдаемого закона с точной границей; Lean `ProjectATightness.lean`.
 - **Proposition A17** — общая блочная нормальная форма \(Q'=\begin{pmatrix}A_0&B\\C&D\end{pmatrix}\), \(BD^pC=0\); структура случая \(C=0\) и явное слабое огрубление; контрпример к энтропийной монотонности слабого огрубления; точная convexity-defect формула.
 - **Theorem A18** — компьютерно-сертифицированная нижняя оценка \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\) для всех двухсостояниевых реализаций \(D\)-блока (outward-rounded interval branch-and-bound, `results/project_a/two_state_certificate.json`).
-- **Open Problem A19** — равномерный положительный зазор для всех конечных lift'ов: что именно осталось доказать (положительная редукция / нижняя оценка convexity-defect суммы).
+- **Theorem A19** — равномерный положительный зазор для всех конечных lift'ов канонического закона доказан: \(\exists\Delta_0>0\), \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+\Delta_0\). Доказательство через симметричный тилт \(\theta=-1/2\), Loewner-полную монотонность матрицы аффинностей и точный рациональный определитель \(\det S^{*(4)}(0)<0\) (`examples/project_a_uniform_gap_certificate.py`).
 - Canonical blind-cycle (Theorem B1), численные сканы, Lean-верификация, обсуждение, приложения, references.
 
 ## Пересборка
@@ -54,7 +54,7 @@ cd D:\Prog\Science
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.37.0, 214 Python-тестов).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.38.0).
 
 ## Другие материалы в `paper/`
 

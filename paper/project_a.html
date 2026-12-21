@@ -219,9 +219,9 @@ figure, table, pre { break-inside: avoid; }
 <h1 class="title">Observed semi-Markov entropy production and hidden
 dissipation in coarse-grained Markov chains</h1>
 </header>
-<p><strong>Project A - manuscript draft v1.6</strong><br />
+<p><strong>Project A - manuscript draft v1.7</strong><br />
 Date: 2026-12-21<br />
-Code and Lean artefact: <code>sttools</code> v1.37.0,
+Code and Lean artefact: <code>sttools</code> v1.38.0,
 <code>lean_l2/LeanL2/</code></p>
 <hr />
 <h2 id="abstract">Abstract</h2>
@@ -306,10 +306,18 @@ canonical
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-block
 satisfies
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mn>0.1799</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799</annotation></semantics></math>
-(Theorem A18). Whether this quantitative bound extends to all finite
-hidden dimensions is stated precisely as Open Problem A19. An audited
-Lean build and reproducible numerical and interval-arithmetic scans
-accompany the paper.</p>
+(Theorem A18). Finally, we prove that the strict gap is uniform over all
+finite hidden dimensions: there exists
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta_0&gt;0</annotation></semantics></math>
+such that every finite Markov-renewal lift of the canonical observed law
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+\Delta_0</annotation></semantics></math>
+(Theorem A19). The proof passes to the symmetric tilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta=-1/2</annotation></semantics></math>,
+where the tilted generator is symmetric negative semidefinite, and uses
+a matrix-valued complete-monotonicity obstruction; the final sign check
+is an exact rational certificate. An audited Lean build and reproducible
+numerical and interval-arithmetic scans accompany the paper.</p>
 <p><strong>Keywords:</strong> stochastic thermodynamics, entropy
 production, hidden Markov process, semi-Markov process, coarse-graining,
 phase-type distribution, formal verification, Lean 4.</p>
@@ -459,12 +467,23 @@ certified boxes and zero unresolved boxes; the artefact is
 <code>results/project_a/two_state_certificate.json</code>. This is a
 rigorous statement about the full two-state class, not merely a
 numerical minimum.</li>
-<li><strong>Open problem: uniform gap for all finite lifts (Open Problem
-A19).</strong> The remaining step is to prove that the certified
-two-state lower bound (or some positive constant) extends to arbitrary
-finite hidden dimension; pointwise strictness is already proved by
-Theorem A15, but the uniform positive realization reduction is not yet
-established.</li>
+<li><strong>Uniform gap for all finite lifts (Theorem A19).</strong>
+There exists
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta_0&gt;0</annotation></semantics></math>
+such that every finite Markov-renewal lift of the canonical observed law
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge
+R_{\mathrm{obs}}+\Delta_0</annotation></semantics></math>. The proof
+uses the symmetric tilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta=-1/2</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q(-1/2)</annotation></semantics></math>
+is symmetric negative semidefinite and the resulting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+affinity matrix must be completely monotone in Loewner order, and
+refutes the limiting kernel by an exact rational fourth-derivative
+determinant check. Together with Theorem A18 this closes the uniform-gap
+program for the canonical law.</li>
 <li><strong>Endpoint characterizations (Theorem A12).</strong> Exact
 equivalences for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math>
@@ -2060,8 +2079,10 @@ whereas the canonical block has a nonzero Wronskian. (iii) The theorem
 establishes pointwise strict inequality for every finite lift; the
 stronger uniform statement
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">inf</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\inf(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})&gt;0</annotation></semantics></math>
-over all lifts remains open; it is stated precisely as Open Problem A19
-and discussed in Section 7.</p>
+over all lifts is proved in Theorem A19 below (with a non-explicit
+positive constant; the explicit two-state constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>
+is Theorem A18).</p>
 <p><em>Lean status.</em> The exact algebraic obstruction is formalized
 in <code>LeanL2/ProjectAStrictGap.lean</code>:
 <code>strictGap_wronskian_ne_zero</code> and
@@ -2533,35 +2554,188 @@ with
 the interval certificate proves the slightly weaker explicit bound
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>,
 with a comfortable box margin.</p>
-<h3 id="open-problem-a19-uniform-gap-for-arbitrary-finite-lifts">Open
-Problem A19 (Uniform gap for arbitrary finite lifts)</h3>
-<p>Theorem A15 proves pointwise strictness
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&gt;</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}&gt;R_{\mathrm{obs}}</annotation></semantics></math>
-for every finite Markov-renewal lift of the canonical observed law, and
-Theorem A18 proves the uniform lower bound
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mn>0.1799</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}+0.1799</annotation></semantics></math>
-over the entire two-state class. What remains unproved is the uniform
-statement over all finite hidden dimensions:
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn><mspace width="2.0em"></mspace><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for every finite Markov-renewal lift </mtext><mspace width="0.333em"></mspace></mrow><msup><mi>W</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\exists\,\Delta_0&gt;0\qquad
-\sigma_{\mathrm{hidden}}(W&#39;)\ge R_{\mathrm{obs}}+\Delta_0
-\quad\text{for every finite Markov-renewal lift }W&#39;.
-</annotation></semantics></math> A sufficient positive-realization
-reduction would be a lemma assigning to every finite lift a two-state
-positive realization with conditional residual no larger than that of
-the lift, or equivalently a lower bound of at least
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_{\mathrm{blk}}+\Delta_0</annotation></semantics></math>
-on the convexity-defect sum of Proposition A17. The naive weak-lumping
-reduction does not suffice (the stochastic lumping constructed in
-Proposition A17 can increase entropy production), and general lifts with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo><mi>C</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B,C\ne0</annotation></semantics></math>
-are not covered by the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-state
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">BC=0</annotation></semantics></math>
-analysis. A direct lower bound on the convexity-defect sum from the
-observed kernels
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(t)</annotation></semantics></math>,
-or a different uniform argument, is the missing step.</p>
+<h3 id="theorem-a19-uniform-strict-gap-for-all-finite-markov-renewal-lifts">Theorem
+A19 (Uniform strict gap for all finite Markov-renewal lifts)</h3>
+<p>Let the canonical blind-cycle model have default positive parameters
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>a</mi><mo>=</mo><mn>9</mn><mi>/</mi><mn>10</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>10</mn><mo>,</mo><mi>c</mi><mo>=</mo><mi>d</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>e</mi><mo>=</mo><mi>g</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo>,</mo><mi>ρ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">k=1,a=9/10,b=1/10,c=d=1,e=g=2\cdot10^{-4},\rho=10^{-4}</annotation></semantics></math>.
+Then there exists a constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta_0&gt;0</annotation></semantics></math>
+such that every finite Markov-renewal hidden lift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mo>′</mo></msup><annotation encoding="application/x-tex">W&#39;</annotation></semantics></math>
+of the canonical observed law satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{hidden}}(W&#39;)\ge R_{\mathrm{obs}}+\Delta_0.
+</annotation></semantics></math> Together with Theorem A15 (strict
+inequality for each lift) and Theorem A18 (explicit lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>
+in the two-state class), this proves that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">inf</mi><mo>⁡</mo></mrow><msup><mi>W</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\inf_{W&#39;}(\sigma_{\mathrm{hidden}}(W&#39;)-R_{\mathrm{obs}})&gt;0</annotation></semantics></math>
+over all finite hidden dimensions.</p>
+<p><strong>Proof.</strong> Assume for contradiction that there is a
+sequence of finite lifts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(n)}</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}(W^{(n)})\to0</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>n</mi></msub><annotation encoding="application/x-tex">Q_n</annotation></semantics></math>
+be the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-block
+sub-generator of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">W^{(n)}</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><annotation encoding="application/x-tex">v_{n,a}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><annotation encoding="application/x-tex">r_{n,a}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a\in\{A,B\}</annotation></semantics></math>)
+be its entry distributions into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and exit-rate vectors from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+The four observed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-kernels
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>v</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><msup><mi>e</mi><mrow><mi>t</mi><msub><mi>Q</mi><mi>n</mi></msub></mrow></msup><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>c</mi></mrow></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_{ac}(t)=v_{n,a}e^{tQ_n}r_{n,c}\qquad(a,c\in\{A,B\})
+</annotation></semantics></math> are fixed and strictly positive for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>
+(at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
+all four are nonnegative and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>H</mi><mrow><mi>B</mi><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{AB}(0),H_{BB}(0)&gt;0</annotation></semantics></math>).</p>
+<p>By the conditional residual decomposition of Theorem A4, the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-block
+contributes to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}</annotation></semantics></math>
+a positive weighted sum of the conditional relative entropies of hidden
+bridges,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msubsup><mi>P</mi><mrow><mi>a</mi><mi>c</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><msubsup><mi>P</mi><mrow><mi>c</mi><mi>a</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>R</mi></mrow></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>t</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\mathrm{KL}\bigl(P^{(n)}_{ac,t}\,\|\,P^{(n),R}_{ca,t}\bigr)\ge0,
+\qquad a,c\in\{A,B\},\ t&gt;0,
+</annotation></semantics></math> with weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J_{a,D}H_{ac}(t)</annotation></semantics></math>
+where the stationary flux weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mrow><mi>A</mi><mo>,</mo><mi>D</mi></mrow></msub><mo>,</mo><msub><mi>J</mi><mrow><mi>B</mi><mo>,</mo><mi>D</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J_{A,D},J_{B,D}&gt;0</annotation></semantics></math>
+are fixed by the observed law (all other blocks contribute nonnegative
+terms). Hence, after passing to a subsequence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msubsup><mi>P</mi><mrow><mi>a</mi><mi>c</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><msubsup><mi>P</mi><mrow><mi>c</mi><mi>a</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>R</mi></mrow></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>→</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for a.e. </mtext><mspace width="0.333em"></mspace></mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for all </mtext><mspace width="0.333em"></mspace></mrow><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{KL}\bigl(P^{(n)}_{ac,t}\,\|\,P^{(n),R}_{ca,t}\bigr)\longrightarrow0
+\quad\text{for a.e. }t&gt;0,\quad\text{for all }a,c\in\{A,B\}.
+\tag{A19.1}
+</annotation></semantics></math></p>
+<p>Introduce the symmetric tilt at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta=-1/2</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msqrt><mrow><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>≠</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+Q_n(-1/2)_{ij}=\sqrt{Q_n(i,j)Q_n(j,i)}\quad(i\ne j),\qquad
+Q_n(-1/2)_{ii}=Q_n(i,i)=-q_{n,i},
+</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><msub><mi>v</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_{n,a}(i)=\sqrt{v_{n,a}(i)r_{n,a}(i)}\ge0</annotation></semantics></math>.
+For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><msub><mi>I</mi><mi>n</mi></msub></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb R^{I_n}</annotation></semantics></math>,
+using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q_{n,i}=\sum_{j\ne i}Q_n(i,j)+r_{n,A}(i)+r_{n,B}(i)</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>T</mi></msup><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msqrt><mrow><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msqrt><mrow><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><msub><mi>x</mi><mi>j</mi></msub><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x^TQ_n(-1/2)x
+=-\sum_{i&lt;j}\bigl(\sqrt{Q_n(i,j)}x_i-\sqrt{Q_n(j,i)}x_j\bigr)^2
+ -\sum_i\bigl(r_{n,A}(i)+r_{n,B}(i)\bigr)x_i^2\le0.
+\tag{A19.2}
+</annotation></semantics></math> Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>:=</mo><mi>−</mi><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_n:=-Q_n(-1/2)</annotation></semantics></math>
+is symmetric positive semidefinite. Define the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+matrix
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo>:=</mo><msubsup><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow><mi>T</mi></msubsup><msup><mi>e</mi><mrow><mi>t</mi><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>γ</mi></munder><msqrt><mrow><msubsup><mi>w</mi><mrow><mi>a</mi><mi>c</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msubsup><mi>w</mi><mrow><mi>c</mi><mi>a</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi>γ</mi><mi>R</mi></msup><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+S_n(t)_{ac}
+ :=u_{n,a}^Te^{tQ_n(-1/2)}u_{n,c}
+ =\sum_\gamma\sqrt{w_{ac}^{(n)}(\gamma,t)\,
+ w_{ca}^{(n)}(\gamma^R,t)}
+\qquad(a,c\in\{A,B\}),
+\tag{A19.3}
+</annotation></semantics></math> where the last equality follows by
+expanding the matrix exponential into hidden paths (the factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msqrt><mrow><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub></mrow></msqrt><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(\sqrt{Q_{ij}Q_{ji}})^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msub><mi>v</mi><mi>a</mi></msub><msub><mi>r</mi><mi>a</mi></msub><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>c</mi></msub><msub><mi>r</mi><mi>c</mi></msub></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{v_ar_a\,v_cr_c}</annotation></semantics></math>
+reproduce the geometric mean of the forward and reversed path weights).
+By Cauchy-Schwarz and the Hellinger bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">C</mi></mrow><mo>≤</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></mrow><annotation encoding="application/x-tex">1-\mathrm{BC}\le\mathrm{KL}</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>c</mi></mrow></msub></mrow><msqrt><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>c</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac><mo>=</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">C</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msubsup><mi>P</mi><mrow><mi>a</mi><mi>c</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>P</mi><mrow><mi>c</mi><mi>a</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>R</mi></mrow></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msubsup><mi>P</mi><mrow><mi>a</mi><mi>c</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><msubsup><mi>P</mi><mrow><mi>c</mi><mi>a</mi><mo>,</mo><mi>t</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>R</mi></mrow></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{S_n(t)_{ac}}{\sqrt{H_{ac}(t)H_{ca}(t)}}
+=\mathrm{BC}\bigl(P^{(n)}_{ac,t},P^{(n),R}_{ca,t}\bigr)
+\ge1-\mathrm{KL}\bigl(P^{(n)}_{ac,t}\,\|\,P^{(n),R}_{ca,t}\bigr).
+</annotation></semantics></math> Together with (A19.1), this gives
+entrywise convergence for a.e.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>
+to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>H</mi><mrow><mi>A</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="center" style="text-align: center"><msqrt><mrow><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msqrt><mrow><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>H</mi><mrow><mi>B</mi><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S^*(t)=\begin{pmatrix}
+H_{AA}(t) &amp; \sqrt{H_{AB}(t)H_{BA}(t)}\\
+\sqrt{H_{AB}(t)H_{BA}(t)} &amp; H_{BB}(t)
+\end{pmatrix}.
+\tag{A19.4}
+</annotation></semantics></math></p>
+<p>For every fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z\in\mathbb R^2</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>z</mi><mi>a</mi></msub><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w_n=\sum_a z_a u_{n,a}</annotation></semantics></math>.
+By (A19.2) and the spectral theorem,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mo>=</mo><msubsup><mi>w</mi><mi>n</mi><mi>T</mi></msubsup><msup><mi>e</mi><mrow><mi>t</mi><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><msub><mi>w</mi><mi>n</mi></msub><mo>=</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><mi>μ</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><mi>z</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+z^TS_n(t)z=w_n^Te^{tQ_n(-1/2)}w_n
+ =\int_{[0,\infty)}e^{-t\mu}\,d\nu_{n,z}(\mu)
+</annotation></semantics></math> is completely monotone in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>;
+its total mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mo>≤</mo><msub><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>a</mi></msub><msub><mi>z</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">|</mo><msqrt><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>c</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">z^TS_n(0)z\le\sum_{a,c}|z_a z_c|\sqrt{H_{aa}(0)H_{cc}(0)}</annotation></semantics></math>
+is uniformly bounded in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Passing to a weakly convergent subsequence of the positive measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">\nu_{n,z}</annotation></semantics></math>
+(Helly’s selection theorem) shows that the a.e. limit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>↦</mo><msup><mi>z</mi><mi>T</mi></msup><msup><mi>S</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">t\mapsto z^TS^*(t)z</annotation></semantics></math>
+is continuous and equals a Laplace transform of a positive measure for
+all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><msup><mi>S</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">z^TS^*(t)z</annotation></semantics></math>
+is completely monotone for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z\in\mathbb R^2</annotation></semantics></math>,
+i.e. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S^*(t)</annotation></semantics></math>
+is completely monotone in Loewner order:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><msup><mi>S</mi><mrow><mi>*</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn><mspace width="2.0em"></mspace><mo>∀</mo><mi>k</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>t</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+(-1)^k S^{*(k)}(t)\succeq0
+\qquad\forall k\ge0,\ t&gt;0,
+\tag{A19.5}
+</annotation></semantics></math> and by continuity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mo>*</mo></msup><annotation encoding="application/x-tex">S^*</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
+the same holds at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>.</p>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>4</mn><mo>,</mo><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=4,t=0</annotation></semantics></math>,
+however, the exact rational computation (Appendix C and
+<code>examples/project_a_uniform_gap_certificate.py</code>) gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>S</mi><mrow><mi>*</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mi>−</mi><mfrac><mn>19013141023389858065568655756875554259743</mn><mn>45000000000000000000000000000000000000000000000</mn></mfrac><mo>≈</mo><mi>−</mi><mn>4.22514</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><mo>&lt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\det\bigl(S^{*(4)}(0)\bigr)
+=-\frac{19013141023389858065568655756875554259743}
+        {45000000000000000000000000000000000000000000000}
+\approx-4.22514\cdot10^{-7}&lt;0,
+</annotation></semantics></math> contradicting (A19.5). Therefore no
+sequence of finite lifts with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\to0</annotation></semantics></math>
+exists. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\ge0</annotation></semantics></math>
+for every lift, this is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">inf</mi><mo>⁡</mo></mrow><msup><mi>W</mi><mo>′</mo></msup></msub><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\inf_{W&#39;}\sigma_{\mathrm{cond}}(W&#39;)&gt;0</annotation></semantics></math>.
+∎</p>
+<p><em>Remark.</em> The proof is dimension-free and does not require a
+positive realization reduction or a rate bound on hidden states. The
+constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta_0&gt;0</annotation></semantics></math>
+above is non-explicit (it is positive by contradiction); the explicit
+two-state lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>
+is supplied by Theorem A18. The rational determinant certificate is
+exact and requires no floating-point arithmetic; it is formalizable as a
+finite rational inequality.</p>
 <hr />
 <h2 id="canonical-blind-cycle-model">4. Canonical blind-cycle model</h2>
 <h3 id="exact-finite-rho-reduction">4.1 Exact
@@ -2857,11 +3031,18 @@ iterations, zero unresolved boxes, and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math>,
 including the boundary. This is not merely a numerical minimum; it is a
 computer-assisted interval proof over the two-dimensional
-positive-realization class. It still does not cover lifts with three or
-more hidden states inside
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
-which is precisely the scope of Open Problem A19. The same artefact also
-records the non-Markov tight example of Theorem A16, with
+positive-realization class. Lifts with three or more hidden states
+inside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+are covered by the dimension-free complete-monotonicity argument of
+Theorem A19; the latter proves existence of a positive uniform constant
+without making it explicit, while Theorem A18 supplies the explicit
+two-state value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>.
+The exact rational fourth-derivative determinant certificate for Theorem
+A19 is in <code>examples/project_a_uniform_gap_certificate.py</code> and
+<code>results/project_a/uniform_gap_certificate.json</code>. The same
+artefact also records the non-Markov tight example of Theorem A16, with
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0.0356410502</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≈</mo><mn>7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>18</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
 R_{\mathrm{obs}}=0.0356410502,\qquad
 \sigma_{\mathrm{hidden}}-R_{\mathrm{obs}}\approx7\times10^{-18},
@@ -3013,14 +3194,17 @@ Theorem A16 (<code>pathRateProduct</code>,
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">-</span>e <span class="op">.</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pytest <span class="op">-</span>q</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>python scripts\verify_all<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
-<p>At the time of writing <code>verify_all.py</code> reports 214 passing
+<p>At the time of writing <code>verify_all.py</code> reports 215 passing
 Python tests, successful Lean L1/L2/L3 build, 148 audited declarations
 with standard axioms only, and no <code>sorry</code>/<code>admit</code>.
-The new results A17 and A18 are paper-level and computer-assisted
-interval-arithmetic statements, respectively; A17 is not yet formalized
-in Lean, and the A18 certificate is a Python outward-rounded interval
-proof rather than a Lean proof. The existing Lean status A1–A16 is
-unchanged.</p>
+The new results A17–A19 are paper-level and computer-assisted
+exact/interval statements: A17 is paper-level, A18 uses a Python
+outward-rounded interval proof, and A19 combines the matrix-valued
+complete-monotonicity/Helly argument with an exact rational determinant
+certificate
+(<code>examples/project_a_uniform_gap_certificate.py</code>). The
+existing Lean status A1–A16 is unchanged; formalizing the A19 analytic
+layer is left as future work.</p>
 <hr />
 <h2 id="discussion-limitations-and-outlook">7. Discussion, limitations
 and outlook</h2>
@@ -3087,11 +3271,18 @@ satisfies
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mn>0.1799</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799</annotation></semantics></math>,
 with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo>,</mo><msub><mi>D</mi><mn>2</mn></msub></mrow></msub><mo>≈</mo><mn>6.956897</mn></mrow><annotation encoding="application/x-tex">\sigma_{\min,D_2}\approx6.956897</annotation></semantics></math>.
-The remaining uniform question is Open Problem A19: extend this bound
-(or any positive constant) to arbitrary finite hidden dimensions. In the
-defect formulation this amounts to proving a positive lower bound on the
-convexity-defect sum of Proposition A17 from the fixed observed kernels
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(t)</annotation></semantics></math>.
+Theorem A19 now proves the uniform gap for all finite hidden dimensions:
+passing to the symmetric tilt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta=-1/2</annotation></semantics></math>
+yields a Loewner completely monotone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+affinity matrix, whose required limiting kernel fails at the fourth
+derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
+by an exact rational determinant. Thus the canonical uniform-gap program
+is closed (with a non-explicit positive constant in arbitrary dimension
+and the explicit two-state constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>).
 More generally, it remains an open inverse problem to classify the range
 of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}</annotation></semantics></math>
@@ -3160,6 +3351,40 @@ A_{\mathrm{hidden}}-A_{\mathrm{obs}}=\pi_3^0 c.
 0.9716000275452624</annotation></semantics></math> exactly as a
 Markov-renewal quadrature value, while the unidirectional limit is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0.9677481777720441</mn></mrow><annotation encoding="application/x-tex">\kappa=0.9677481777720441</annotation></semantics></math>.</p>
+<h2 id="appendix-c-exact-rational-certificate-for-theorem-a19">Appendix
+C: Exact rational certificate for Theorem A19</h2>
+<p>At default canonical parameters, the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>4</mn></msub><mo>=</mo><msup><mi>S</mi><mrow><mi>*</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_4=S^{*(4)}(0)</annotation></semantics></math>
+of Theorem A19 is the exact rational matrix
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>4</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>2304641395824846952201</mn><mn>50000000000000000000000000</mn></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>127965207429434275637</mn><mn>18750000000000000000000</mn></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>127965207429434275637</mn><mn>18750000000000000000000</mn></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="true"><mfrac><mn>100136038263865730321</mn><mn>100000000000000000000</mn></mfrac></mstyle></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+M_4=
+\begin{pmatrix}
+\dfrac{2304641395824846952201}{50000000000000000000000000} &amp;
+\dfrac{127965207429434275637}{18750000000000000000000}\\
+\dfrac{127965207429434275637}{18750000000000000000000} &amp;
+\dfrac{100136038263865730321}{100000000000000000000}
+\end{pmatrix},
+</annotation></semantics></math> and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><msub><mi>M</mi><mn>4</mn></msub><mo>=</mo><mi>−</mi><mfrac><mn>19013141023389858065568655756875554259743</mn><mn>45000000000000000000000000000000000000000000000</mn></mfrac><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\det M_4
+=-\frac{19013141023389858065568655756875554259743}
+        {45000000000000000000000000000000000000000000000}
+&lt;0.
+</annotation></semantics></math> The entries are computed in exact
+rational arithmetic from
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mrow><mi>X</mi><mi>Y</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>v</mi><mi>X</mi></msub><msubsup><mi>Q</mi><mi>D</mi><mi>k</mi></msubsup><msub><mi>r</mi><mi>Y</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><msub><mi>H</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+H_{XY}^{(k)}(0)=v_XQ_D^k r_Y,\qquad
+g_k=(H_{AB}H_{BA})^{(k)}(0),
+</annotation></semantics></math> followed by the formal square-root
+recurrence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>s</mi><mn>0</mn></msub><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><msub><mi>g</mi><mi>k</mi></msub><mo>−</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mi>j</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>s</mi><mi>j</mi></msub><msub><mi>s</mi><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2s_0s_k=g_k-\sum_{j=1}^{k-1}\binom{k}{j}s_js_{k-j}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">s(t)=\sqrt{H_{AB}(t)H_{BA}(t)}</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><msub><mi>H</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo>=</mo><mn>9</mn><mi>/</mi><mn>1000</mn></mrow><annotation encoding="application/x-tex">s_0=\sqrt{H_{AB}(0)H_{BA}(0)}=9/1000</annotation></semantics></math>.
+The script <code>examples/project_a_uniform_gap_certificate.py</code>
+reproduces the exact certificate and writes
+<code>results/project_a/uniform_gap_certificate.json</code>.</p>
 <h2 id="references-selected">References (selected)</h2>
 <ul>
 <li>U. Seifert, <em>Stochastic thermodynamics, fluctuation theorems and
