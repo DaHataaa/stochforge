@@ -223,10 +223,10 @@ dissipation in coarse-grained Markov chains</h1>
 </header>
 <p>Independent researcher<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.8</strong> — 21 December 2026<br />
-Code, data and Lean artefacts: <code>sttools</code> v1.39.0<br />
+<p><strong>Preprint v1.8.1</strong> — 21 December 2026<br />
+Code, data and Lean artefacts: <code>sttools</code> v1.39.1<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.39.0</code>)</p>
+<code>v1.39.1</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>We study dissipation visible through a deterministic coarse-graining
@@ -328,27 +328,28 @@ phase-type distribution, formal verification, Lean 4.</p>
 <hr />
 <h2 id="introduction">1. Introduction</h2>
 <p>Entropy production is defined unambiguously for a fully observed
-Markov process, but realistic measurements resolve only a coarse or
-partially hidden state. A central question is how much of the hidden
-dissipation remains observable in the statistics of the coarse path.
-Data processing implies that the relative entropy between the observed
-forward and time-reversed path laws cannot exceed the hidden entropy
-production. The deficit is the information lost by conditioning on the
-observed path. Quantifying this deficit, and identifying when it
-vanishes or saturates, is important for thermodynamic inference from
-partial observations.</p>
+Markov process and underlies the fluctuation theorems of nonequilibrium
+statistical mechanics [1, 2, 3], but realistic measurements resolve only
+a coarse or partially hidden state. A central question is how much of
+the hidden dissipation remains observable in the statistics of the
+coarse path. The data-processing inequality for coarse-grained dynamics
+[4] implies that the relative entropy between the observed forward and
+time-reversed path laws cannot exceed the hidden entropy production. The
+deficit is the information lost by conditioning on the observed path.
+Quantifying this deficit, and identifying when it vanishes or saturates,
+is important for thermodynamic inference from partial observations.</p>
 <p>Existing coarse-graining approaches include lower bounds on hidden
-entropy production from observed currents and waiting times, fluctuation
-relations for partially observed systems, and semi-Markov descriptions
-of renewal observables. The present work combines three ingredients in a
-single exact framework:</p>
+entropy production from observed currents and waiting times [5, 7],
+fluctuation relations for partially observed systems [6], and
+semi-Markov descriptions of renewal observables [8, 9]. The present work
+combines three ingredients in a single exact framework:</p>
 <ol type="1">
 <li>a sharp structural condition (the renewal / conditional-entry
 hypothesis) under which the observed block process is <em>exactly</em> a
 semi-Markov process on directed edges;</li>
-<li>the phase-type/resolvent algebra of the block kernels, proved
-formally in Lean, including row normalisation and stationarity of hidden
-flux weights;</li>
+<li>the phase-type/resolvent algebra [10, 11] of the block kernels,
+proved formally in Lean, including row normalisation and stationarity of
+hidden flux weights;</li>
 <li>a finite-horizon chain-rule decomposition of hidden KL into observed
 KL and a nonnegative conditional residual, which gives the rate
 inequality and the visibility functional
@@ -356,7 +357,7 @@ inequality and the visibility functional
 </ol>
 <p>A distinctive feature is that the core algebraic, positive-kernel and
 finite-horizon residual statements are formalised in Lean 4 + Mathlib
-and audited to depend only on the standard axioms
+[12] and audited to depend only on the standard axioms
 <code>[propext, Classical.choice, Quot.sound]</code>. The canonical
 blind-cycle model serves as an exactly solvable example with a
 nontrivial
@@ -1264,8 +1265,8 @@ verifies the identical observed reduction and the growth of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}</annotation></semantics></math>
 with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>.</p>
-<h3 id="proposition-a13-exact-logarithmic-divergence-in-the-a9-family">Proposition
-A13 (Exact logarithmic divergence in the A9 family)</h3>
+<h3 id="corollary-a9.1-exact-logarithmic-divergence-in-the-a9-family">Corollary
+A9.1 (Exact logarithmic divergence in the A9 family)</h3>
 <p>In the three-block unbounded family of Theorem A9 with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>,</mo><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo>,</mo><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo>,</mo><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>,</mo><mi>β</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14,\beta=1</annotation></semantics></math>,
 the hidden entropy production satisfies
@@ -3194,11 +3195,12 @@ Theorem A16 (<code>pathRateProduct</code>,
 <code>path_weight_ratio_of_detailed_balance</code>).</li>
 </ul>
 <h3 id="reproducibility">6.3 Reproducibility</h3>
-<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> D<span class="op">:</span>\Prog\Science</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">-</span>e <span class="op">.</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pytest <span class="op">-</span>q</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>python scripts\verify_all<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
-<p>At the time of writing <code>verify_all.py</code> reports 216 passing
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>git clone https<span class="op">://</span>github<span class="op">.</span><span class="fu">com</span><span class="op">/</span>DaHataaa<span class="op">/</span>sttools<span class="op">.</span><span class="fu">git</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> sttools</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">-</span>e <span class="op">.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pytest <span class="op">-</span>q</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>python scripts\verify_all<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
+<p>At the time of writing <code>verify_all.py</code> reports 217 passing
 Python tests, successful Lean L1/L2/L3 build, 148 audited declarations
 with standard axioms only, and no <code>sorry</code>/<code>admit</code>.
 The new results A17–A19 are paper-level and computer-assisted
@@ -3311,7 +3313,7 @@ is a natural next step.</p>
 <p>All numerical and exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the Lean 4 development are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.39.0</code>. The exact rational certificate for Theorem A19 is
+<code>v1.39.1</code>. The exact rational certificate for Theorem A19 is
 produced by <code>examples/project_a_uniform_gap_certificate.py</code>;
 the two-state interval certificate by
 <code>examples/project_a_two_state_certificate.py</code>; their outputs
@@ -3401,7 +3403,7 @@ The script <code>examples/project_a_uniform_gap_certificate.py</code>
 reproduces the exact certificate and writes
 <code>results/project_a/uniform_gap_certificate.json</code>.</p>
 <h2 id="references">References</h2>
-<ul>
+<ol type="1">
 <li>G. Gallavotti, E. G. D. Cohen, <em>Dynamical ensembles in stationary
 states</em>, J. Stat. Phys. <strong>80</strong>, 931 (1995).</li>
 <li>T. Hatano, S.-i. Sasa, <em>Steady-state thermodynamics of Langevin
@@ -3430,6 +3432,6 @@ ed. (Springer, 2003).</li>
 <li>The Mathlib Community, <em>The Lean Mathematical Library</em>, CPP
 2020; Lean 4 theorem prover, version used: <code>v4.37.1</code> with
 Mathlib <code>v4.37.1</code>.</li>
-</ul>
+</ol>
 </body>
 </html>

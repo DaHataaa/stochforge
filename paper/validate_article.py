@@ -7,7 +7,7 @@ from pathlib import Path
 import fitz
 from docx import Document
 
-ROOT = Path(r'D:\Prog\Science')
+ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / 'paper'
 md = (PAPER / 'project_a.md').read_text(encoding='utf-8')
 

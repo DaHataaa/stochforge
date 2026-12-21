@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Препринт Project A (`v1.8`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
+Препринт Project A (`v1.8.1`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
 
 ## Основные файлы статьи
 
@@ -24,7 +24,7 @@
 - **Theorem A3** — точная observed KL rate и flux-формула.
 - **Theorem A4** — residual decomposition и data processing \(0\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
 - **Theorems A5–A7, Proposition A8** — видимость, two-block shielding, three-block complete hiding, обратимые законы и injective equality case.
-- **Theorem A9, Proposition A13** — одно наблюдаемое ядро: \(\sigma_{\mathrm{hidden}}\in[0,\infty]\), точная логарифмическая асимптотика.
+- **Theorem A9, Corollary A9.1** — одно наблюдаемое ядро: \(\sigma_{\mathrm{hidden}}\in[0,\infty]\), точная логарифмическая асимптотика (ранее Proposition A13).
 - **Theorem A10** — иерархия \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\).
 - **Theorem A11** — полное сокрытие при любом числе блоков \(k\ge2\).
 - **Theorem A12** — точные характеризации концов \(\kappa=0,1\).
@@ -38,10 +38,12 @@
 
 ## Пересборка
 
+Из корня репозитория:
+
 ```powershell
-cd D:\Prog\Science
 python paper\make_project_a_figures.py
 python paper\build_article.py
+python paper\build_arxiv.py
 python paper\validate_article.py
 ```
 
@@ -50,11 +52,10 @@ python paper\validate_article.py
 ## Проверка
 
 ```powershell
-cd D:\Prog\Science
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.38.0).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.39.1).
 
 ## Другие материалы в `paper/`
 

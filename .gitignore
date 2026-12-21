@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
-paper/_project_a_body.md
+paper/_project_a_body*.md
 paper/_header.tex
 .venv/
 

@@ -3,9 +3,9 @@
 Independent researcher  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.8** — 21 December 2026  
-Code, data and Lean artefacts: `sttools` v1.39.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.39.0`)
+**Preprint v1.8.1** — 21 December 2026  
+Code, data and Lean artefacts: `sttools` v1.39.1  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.39.1`)
 
 ---
 
@@ -83,35 +83,41 @@ formal verification, Lean 4.
 ## 1. Introduction
 
 Entropy production is defined unambiguously for a fully observed Markov
-process, but realistic measurements resolve only a coarse or partially hidden
-state. A central question is how much of the hidden dissipation remains
-observable in the statistics of the coarse path. Data processing implies that
-the relative entropy between the observed forward and time-reversed path laws
-cannot exceed the hidden entropy production. The deficit is the information
-lost by conditioning on the observed path. Quantifying this deficit, and
-identifying when it vanishes or saturates, is important for thermodynamic
-inference from partial observations.
+process and underlies the fluctuation theorems of nonequilibrium statistical
+mechanics \cite{gallavotti1995,hatano2001,seifert2012}, but realistic
+measurements resolve only a coarse or partially hidden state. A central
+question is how much of the hidden dissipation remains observable in the
+statistics of the coarse path. The data-processing inequality for
+coarse-grained dynamics \cite{esposito2012} implies that the relative entropy
+between the observed forward and time-reversed path laws cannot exceed the
+hidden entropy production. The deficit is the information lost by conditioning
+on the observed path. Quantifying this deficit, and identifying when it
+vanishes or saturates, is important for thermodynamic inference from partial
+observations.
 
 Existing coarse-graining approaches include lower bounds on hidden entropy
-production from observed currents and waiting times, fluctuation relations for
-partially observed systems, and semi-Markov descriptions of renewal
-observables. The present work combines three ingredients in a single exact
-framework:
+production from observed currents and waiting times
+\cite{gomez2008,hartich2021}, fluctuation relations for partially observed
+systems \cite{rahav2007}, and semi-Markov descriptions of renewal observables
+\cite{vankampen2007,cox1962}. The present work combines three ingredients in a
+single exact framework:
 
 1. a sharp structural condition (the renewal / conditional-entry hypothesis)
    under which the observed block process is *exactly* a semi-Markov process
    on directed edges;
-2. the phase-type/resolvent algebra of the block kernels, proved formally in
-   Lean, including row normalisation and stationarity of hidden flux weights;
+2. the phase-type/resolvent algebra \cite{neuts1981,asmussen2003} of the block
+   kernels, proved formally in Lean, including row normalisation and
+   stationarity of hidden flux weights;
 3. a finite-horizon chain-rule decomposition of hidden KL into observed KL and
    a nonnegative conditional residual, which gives the rate inequality and the
    visibility functional \(\kappa\).
 
 A distinctive feature is that the core algebraic, positive-kernel and
-finite-horizon residual statements are formalised in Lean 4 + Mathlib and
-audited to depend only on the standard axioms `[propext, Classical.choice,
-Quot.sound]`. The canonical blind-cycle model serves as an exactly solvable
-example with a nontrivial \(\rho\to0\) asymptotic theorem. Beyond the basic
+finite-horizon residual statements are formalised in Lean 4 + Mathlib
+\cite{mathlib2020} and audited to depend only on the standard axioms
+`[propext, Classical.choice, Quot.sound]`. The canonical blind-cycle model
+serves as an exactly solvable example with a nontrivial \(\rho\to0\)
+asymptotic theorem. Beyond the basic
 inequality, we establish a sharp picture of complete shielding: for every
 number \(k\ge2\) of observed blocks there are hidden CTMCs whose observed
 semi-Markov law is reversible (\(R_{\mathrm{obs}}=0\)) while the hidden entropy
@@ -692,7 +698,7 @@ The numerical test `test_same_observed_law_admits_zero_and_unbounded_hidden_sigm
 verifies the identical observed reduction and the growth of
 \(\sigma_{\mathrm{hidden}}\) with \(\alpha\).
 
-### Proposition A13 (Exact logarithmic divergence in the A9 family)
+### Corollary A9.1 (Exact logarithmic divergence in the A9 family)
 
 In the three-block unbounded family of Theorem A9 with
 \(k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14,\beta=1\), the hidden
@@ -1821,13 +1827,14 @@ no `sorry`/`admit` in the source.
 ### 6.3 Reproducibility
 
 ```powershell
-cd D:\Prog\Science
+git clone https://github.com/DaHataaa/sttools.git
+cd sttools
 python -m pip install -e .
 python -m pytest -q
 python scripts\verify_all.py
 ```
 
-At the time of writing `verify_all.py` reports 216 passing Python tests,
+At the time of writing `verify_all.py` reports 217 passing Python tests,
 successful Lean L1/L2/L3 build, 148 audited declarations with standard axioms
 only, and no `sorry`/`admit`. The new results A17–A19 are paper-level and
 computer-assisted exact/interval statements: A17 is paper-level, A18 uses a
@@ -1908,7 +1915,7 @@ enforce such positive lower bounds on \(\kappa\) is a natural next step.
 
 All numerical and exact-arithmetic certificates, the Python package
 `sttools`, and the Lean 4 development are available at
-`https://github.com/DaHataaa/sttools` under tag `v1.39.0`. The exact rational
+`https://github.com/DaHataaa/sttools` under tag `v1.39.1`. The exact rational
 certificate for Theorem A19 is produced by
 `examples/project_a_uniform_gap_certificate.py`; the two-state interval
 certificate by `examples/project_a_two_state_certificate.py`; their outputs
@@ -1989,25 +1996,25 @@ certificate and writes
 
 ## References
 
-- G. Gallavotti, E. G. D. Cohen, *Dynamical ensembles in stationary states*,
-  J. Stat. Phys. **80**, 931 (1995).
-- T. Hatano, S.-i. Sasa, *Steady-state thermodynamics of Langevin systems*,
-  Phys. Rev. Lett. **86**, 3463 (2001).
-- U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
-  machines*, Rep. Prog. Phys. **75**, 126001 (2012).
-- M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E
-  **85**, 041125 (2012).
-- A. Gomez-Marin, J. M. R. Parrondo, C. Van den Broeck, *Lower bounds on
-  dissipation upon coarse graining*, Phys. Rev. E **78**, 011107 (2008).
-- S. Rahav, C. Jarzynski, *Fluctuation relations and coarse-graining*, Phys.
-  Rev. E **76**, 021112 (2007).
-- D. Hartich, A. Godec, *Thermodynamic inference in partially observable
-  Markov networks*, PRX **11**, 041047 (2021).
-- N. G. van Kampen, *Stochastic Processes in Physics and Chemistry*
-  (North-Holland, 2007).
-- D. R. Cox, *Renewal Theory* (Methuen, 1962).
-- M. F. Neuts, *Matrix-Geometric Solutions in Stochastic Models* (Johns
-  Hopkins University Press, 1981).
-- S. Asmussen, *Applied Probability and Queues*, 2nd ed. (Springer, 2003).
-- The Mathlib Community, *The Lean Mathematical Library*, CPP 2020;
-  Lean 4 theorem prover, version used: `v4.37.1` with Mathlib `v4.37.1`.
+1. <!-- ref:gallavotti1995 --> G. Gallavotti, E. G. D. Cohen, *Dynamical ensembles in stationary states*,
+   J. Stat. Phys. **80**, 931 (1995).
+2. <!-- ref:hatano2001 --> T. Hatano, S.-i. Sasa, *Steady-state thermodynamics of Langevin systems*,
+   Phys. Rev. Lett. **86**, 3463 (2001).
+3. <!-- ref:seifert2012 --> U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
+   machines*, Rep. Prog. Phys. **75**, 126001 (2012).
+4. <!-- ref:esposito2012 --> M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E
+   **85**, 041125 (2012).
+5. <!-- ref:gomez2008 --> A. Gomez-Marin, J. M. R. Parrondo, C. Van den Broeck, *Lower bounds on
+   dissipation upon coarse graining*, Phys. Rev. E **78**, 011107 (2008).
+6. <!-- ref:rahav2007 --> S. Rahav, C. Jarzynski, *Fluctuation relations and coarse-graining*, Phys.
+   Rev. E **76**, 021112 (2007).
+7. <!-- ref:hartich2021 --> D. Hartich, A. Godec, *Thermodynamic inference in partially observable
+   Markov networks*, PRX **11**, 041047 (2021).
+8. <!-- ref:vankampen2007 --> N. G. van Kampen, *Stochastic Processes in Physics and Chemistry*
+   (North-Holland, 2007).
+9. <!-- ref:cox1962 --> D. R. Cox, *Renewal Theory* (Methuen, 1962).
+10. <!-- ref:neuts1981 --> M. F. Neuts, *Matrix-Geometric Solutions in Stochastic Models* (Johns
+    Hopkins University Press, 1981).
+11. <!-- ref:asmussen2003 --> S. Asmussen, *Applied Probability and Queues*, 2nd ed. (Springer, 2003).
+12. <!-- ref:mathlib2020 --> The Mathlib Community, *The Lean Mathematical Library*, CPP 2020;
+    Lean 4 theorem prover, version used: `v4.37.1` with Mathlib `v4.37.1`.

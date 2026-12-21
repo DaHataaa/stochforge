@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.39.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; статья Project A v1.8 подготовлена к arXiv):
+Версия **1.39.1** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; статья Project A v1.8.1 подготовлена к arXiv):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -40,7 +40,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
   Theorem A10: точное разложение `R_obs = R_edge + R_time` на вложенную jump-chain и waiting-time части; иерархия `0 <= R_edge <= R_obs <= sigma_hidden`; чисто timing-driven наблюдаемая необратимость. Lean: `ProjectATiming.lean` (`edgeChainKL_nonneg`, `edgeChainRate_nonneg`, `edgeChainKL_eq_zero_of_detailed_balance`).
   Theorem A11 + Lean: полное сокрытие при любом числе блоков `k >= 2` (одно наблюдаемое обратимое ядро, `sigma_hidden` от 0 до бесконечности); общий transparent-block результат `phaseKernelGen_transparent` в `ProjectATransparent.lean` доказывает, что ядро блока с независимыми от состояния выходами является одной экспонентой.
   Theorem A12: точные характеризации концов видимости: `R_obs=0` <=> наблюдаемая обратимость (`phi^R = phi` п.в.), `kappa=1` <=> обратимость условного скрытого закона; оба конца достижимы при любом `k>=2`. Артефакт: `examples/project_a_hidden_dissipation_scan.py` -> `results/project_a/hidden_dissipation_scan.json` (20 моделей для k=2..5, одинаковое наблюдаемое ядро, `sigma_hidden` от 0 до 2.68, `R_obs=0`).
-  Proposition A13: точная логарифмическая асимптотика `sigma_hidden(alpha) = (13/36) log alpha + (9 log 3 - 4 log 2)/36 + o(1)` в трёхблочном семействе A9; Python-тест `test_three_block_unbounded_hidden_sigma_asymptotic`.
+  Corollary A9.1 (ранее Proposition A13): точная логарифмическая асимптотика `sigma_hidden(alpha) = (13/36) log alpha + (9 log 3 - 4 log 2)/36 + o(1)` в трёхблочном семействе A9; Python-тест `test_three_block_unbounded_hidden_sigma_asymptotic`.
   Theorem A14 (финальный результат A): полный спектр видимости при фиксированном необратимом наблюдаемом законе. Для `R_obs = (p-q) log(p/q) > 0` скрытые lifts реализуют все `sigma_hidden in [R_obs, +infinity)` и все `kappa in (0, 1]`; нижняя граница `R_obs` достигается (`kappa=1`), а при `alpha -> infinity` `sigma_hidden = ((p+q)v_1/4) log alpha + O(1)`, `kappa -> 0+`. Python-тест `test_full_visibility_spectrum_fixed_irreversible_observed_law`; обновлён `results/project_a/hidden_dissipation_scan.json`.
   Inverse-probe (v1.33.0): `examples/project_a_inverse_probe.py` -> `results/project_a/inverse_probe.json`. Для канонической blind-cycle модели в классе двухсостояниевых реализаций D (similarity-семейство) минимум `sigma_hidden=6.956897` (ниже исходного `6.964110`, но строго выше `R_obs=6.766329`; зазор `0.190568`); прозрачные 2-состояниевые расширения A/B/C ниже не опускают; в трёх других точках канонического семейства зазор также положителен; A14-семейство даёт зазор `~1e-16`.
   Theorem A15 (v1.34.0): строгий зазор / недостижимость data-processing bound для канонического закона: любой конечный Markov-renewal lift при `a,b,c,d,rho>0, rho!=1` имеет `sigma_cond>0`, `sigma_hidden>R_obs`; Wronskian-сертификат в Lean `ProjectAStrictGap.lean`.
@@ -109,7 +109,8 @@ TUR и inference-неравенства, задача о минимальной 
 ## Быстрый старт
 
 ```powershell
-cd D:\Prog\Science
+git clone https://github.com/DaHataaa/sttools.git
+cd sttools
 python -m pip install -e .
 python -m pytest -q
 python scripts\verify_all.py
@@ -137,9 +138,9 @@ print(detail["rate"], detail["sigma_hidden"], detail["residual"])
 Lean (L2/L3):
 
 ```powershell
-cd D:\Prog\Science\lean_l2
-$env:ELAN_HOME = 'D:\Prog\Science\.tools\elan\home'
-& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build LeanL2.Axioms
+cd lean_l2
+$env:ELAN_HOME = (Resolve-Path '..\.tools\elan\home')
+& "$env:ELAN_HOME\bin\lake.exe" build LeanL2.Axioms
 ```
 
 ---
@@ -331,7 +332,8 @@ sttools/simulation.py, hidden.py, benchmarks.py, native.py, visualize.py
 ## Быстрый старт
 
 ```powershell
-cd D:\Prog\Science
+git clone https://github.com/DaHataaa/sttools.git
+cd sttools
 python -m pip install -r requirements.txt
 python -m pip install -e .
 python -m pytest -q
@@ -355,14 +357,15 @@ python scripts/analytical_blind_model.py --out results\analytical_blind_model
 python scripts/generate_lean_certificate.py
 
 # Lean L1 (без Mathlib)
-$env:ELAN_HOME = 'D:\Prog\Science\.tools\elan\home'
-& 'D:\Prog\Science\.tools\elan\home\bin\lean.exe' lean\BlindCertificate.lean
+$env:ELAN_HOME = (Resolve-Path '.tools\elan\home')
+& "$env:ELAN_HOME\bin\lean.exe" lean\BlindCertificate.lean
 
 # Lean L2 + Mathlib
 cd lean_l2
-& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' exe cache get
-& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build
-& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build LeanL2.Axioms
+$env:ELAN_HOME = (Resolve-Path '..\.tools\elan\home')
+& "$env:ELAN_HOME\bin\lake.exe" exe cache get
+& "$env:ELAN_HOME\bin\lake.exe" build
+& "$env:ELAN_HOME\bin\lake.exe" build LeanL2.Axioms
 ```
 
 Lean устанавливается локально в `.tools/elan/home` (gitignored). Без Lean
@@ -390,12 +393,12 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.39.0`; статья Project A — `paper/project_a.md` (preprint v1.8, arXiv-ready bundle in `paper/arxiv/`)
+Версия `1.39.1`; статья Project A — `paper/project_a.md` (preprint v1.8.1, arXiv-ready bundle in `paper/arxiv/`)
 и производные форматы `paper/project_a.tex`, `paper/project_a.html`,
 `paper/project_a.docx`, `paper/project_a.pdf`; Lean L1, L2 и L3 проверены
 локально (`LeanL2.Axioms`: 148 аудированных деклараций, только стандартные
 аксиомы; без `sorry`/`admit`). Тесты:
-`216 passed` (Lean-часть — при установленном toolchain; не запускать
+`217 passed` (Lean-часть — при установленном toolchain; не запускать
 Lean-тесты параллельно с `lake build`; для сборки статьи используется
 `paper/build_article.py`). История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
@@ -404,4 +407,4 @@ Lean-тесты параллельно с `lake build`; для сборки ст
 **L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.36.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
 
 
-**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.8 (preprint) закрывает A19 и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 и точный рациональный сертификат A19; `paper/project_a.md` (v1.8), `project_a.tex/.html/.docx/.pdf`, arXiv-bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`.
+**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.8.1 (preprint) закрывает A19 и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 и точный рациональный сертификат A19; `paper/project_a.md` (v1.8.1), `project_a.tex/.html/.docx/.pdf`, arXiv-bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`.

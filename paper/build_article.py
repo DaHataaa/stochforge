@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -11,6 +12,12 @@ import pypandoc
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 SRC = PAPER / "project_a.md"
+REF_HEADING = "## References"
+REF_ENTRY_RE = re.compile(
+    r"^(\d+)\.\s+<!--\s*ref:([A-Za-z0-9_-]+)\s*-->\s*(.*)$"
+)
+REF_TAG_RE = re.compile(r"<!--\s*ref:[A-Za-z0-9_-]+\s*-->\s*")
+CITE_RE = re.compile(r"\\cite\{([^}]+)\}")
 FORMAT = "markdown+tex_math_single_backslash+pipe_tables"
 PANDOC = pypandoc.get_pandoc_path()
 TITLE = (
@@ -49,16 +56,105 @@ def run(cmd, cwd=PAPER):
     return proc.stdout
 
 
-def prepare_source():
-    """Copy the Markdown source without its H1 so metadata title is not duplicated."""
+def parse_references(lines):
+    """Return the start of the reference section and its keyed entries."""
+    try:
+        start = next(
+            i for i, line in enumerate(lines) if line.strip() == REF_HEADING
+        )
+    except StopIteration as exc:
+        raise SystemExit(f"missing {REF_HEADING!r} section in {SRC}") from exc
+    entries = []
+    current = None
+    for raw in lines[start + 1 :]:
+        match = REF_ENTRY_RE.match(raw)
+        if match:
+            if current is not None:
+                entries.append(current)
+            current = {
+                "number": int(match.group(1)),
+                "key": match.group(2),
+                "text": match.group(3).strip(),
+            }
+        elif raw.startswith(" ") and raw.strip() and current is not None:
+            current["text"] += " " + raw.strip()
+        elif raw.strip() and current is not None:
+            raise SystemExit(f"unexpected line in References: {raw!r}")
+    if current is not None:
+        entries.append(current)
+    if not entries:
+        raise SystemExit("References section has no keyed entries")
+    keys = [entry["key"] for entry in entries]
+    numbers = [entry["number"] for entry in entries]
+    if len(set(keys)) != len(keys):
+        raise SystemExit("duplicate citation key in References")
+    if numbers != list(range(1, len(entries) + 1)):
+        raise SystemExit("References must be numbered consecutively from 1")
+    return start, entries
+
+
+def citation_numbers(citation_body, key_to_number):
+    keys = [key.strip() for key in citation_body.split(",") if key.strip()]
+    if not keys:
+        raise SystemExit("empty \\cite{}")
+    missing = [key for key in keys if key not in key_to_number]
+    if missing:
+        raise SystemExit(f"undefined citation key(s): {', '.join(missing)}")
+    return sorted(dict.fromkeys(key_to_number[key] for key in keys))
+
+
+def render_text_citations(text, key_to_number):
+    def replacement(match):
+        numbers = citation_numbers(match.group(1), key_to_number)
+        return "[" + ", ".join(str(n) for n in numbers) + "]"
+
+    return CITE_RE.sub(replacement, text)
+
+
+def latex_bibliography(entries):
+    lines = [r"\begin{thebibliography}{99}", ""]
+    for entry in entries:
+        tex = pypandoc.convert_text(
+            entry["text"], "latex", format="markdown+pipe_tables"
+        ).strip()
+        lines.append(r"\bibitem{" + entry["key"] + "}")
+        lines.append(tex)
+        lines.append("")
+    lines.append(r"\end{thebibliography}")
+    return "\n".join(lines)
+
+
+def prepare_source(target):
+    """Write a Pandoc body with resolved citations for the target format."""
     text = SRC.read_text(encoding="utf-8")
     lines = text.splitlines()
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
         while lines and not lines[0].strip():
             lines = lines[1:]
-    stripped = PAPER / "_project_a_body.md"
-    stripped.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ref_start, entries = parse_references(lines)
+    key_to_number = {
+        entry["key"]: entry["number"] for entry in entries
+    }
+    body = "\n".join(lines[:ref_start]).rstrip()
+    used = {
+        key.strip()
+        for match in CITE_RE.finditer(body)
+        for key in match.group(1).split(",")
+        if key.strip()
+    }
+    unknown = sorted(used - set(key_to_number))
+    if unknown:
+        raise SystemExit(f"citation key(s) absent from References: {', '.join(unknown)}")
+    if target == "latex":
+        body += "\n\n" + latex_bibliography(entries) + "\n"
+    else:
+        body = render_text_citations(body, key_to_number)
+        references = "\n".join(lines[ref_start:])
+        references = REF_TAG_RE.sub("", references)
+        body += "\n\n" + references + "\n"
+    stripped = PAPER / f"_project_a_body.{target}.md"
+    stripped.write_text(body, encoding="utf-8")
     return stripped
 
 
@@ -200,13 +296,16 @@ try {{
 
 
 if __name__ == "__main__":
-    body = prepare_source()
+    bodies = {}
     try:
-        out_html = build_html(body)
-        out_tex = build_latex(body)
-        out_docx = build_docx(body)
+        for target in ("html", "latex", "docx"):
+            bodies[target] = prepare_source(target)
+        out_html = build_html(bodies["html"])
+        out_tex = build_latex(bodies["latex"])
+        out_docx = build_docx(bodies["docx"])
         out_pdf = build_pdf()
     finally:
-        body.unlink(missing_ok=True)
+        for body in bodies.values():
+            body.unlink(missing_ok=True)
     for p in (out_html, out_tex, out_docx, out_pdf):
         print(p.name, p.stat().st_size)

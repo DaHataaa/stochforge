@@ -45,11 +45,11 @@ No `sorry`/`admit`; `LeanL2/Axioms.lean` prints only the standard axioms
 ## Reproduce
 
 ```powershell
-cd D:\Prog\Science\lean_l2
-$env:ELAN_HOME = 'D:\Prog\Science\.tools\elan\home'
-& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' exe cache get
-& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build
-& 'D:\Prog\Science\.tools\elan\home\bin\lake.exe' build LeanL2.Axioms
+cd lean_l2
+$env:ELAN_HOME = (Resolve-Path '..\.tools\elan\home')
+& "$env:ELAN_HOME\bin\lake.exe" exe cache get
+& "$env:ELAN_HOME\bin\lake.exe" build
+& "$env:ELAN_HOME\bin\lake.exe" build LeanL2.Axioms
 ```
 
 `lake build` takes about 4 seconds once the Mathlib cache is present.

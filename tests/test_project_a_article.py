@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import zipfile
 from pathlib import Path
 
@@ -53,6 +54,49 @@ def test_project_a_article_formats_present_and_consistent():
     else:
         with pymupdf.open(pdf_path) as pdf:
             assert pdf.page_count >= 15
+
+
+def test_project_a_citations_order_and_portable_instructions():
+    md = (PAPER / "project_a.md").read_text(encoding="utf-8")
+    tex = (PAPER / "project_a.tex").read_text(encoding="utf-8")
+    html = (PAPER / "project_a.html").read_text(encoding="utf-8")
+    with zipfile.ZipFile(PAPER / "project_a.docx") as zf:
+        docx_xml = zf.read("word/document.xml").decode("utf-8")
+
+    assert "\\cite{gallavotti1995,hatano2001,seifert2012}" in md
+    assert "\\cite{neuts1981,asmussen2003}" in md
+    assert "D:\\Prog\\Science" not in md
+    assert "git clone https://github.com/DaHataaa/sttools.git" in md
+    assert "cd sttools" in md
+
+    assert "Proposition A13" not in md
+    assert "Corollary A9.1" in md
+    assert (
+        md.index("### Theorem A9")
+        < md.index("### Corollary A9.1")
+        < md.index("### Theorem A10")
+    )
+
+    refs = re.findall(
+        r"^\d+\.\s+<!--\s*ref:([A-Za-z0-9_-]+)\s*-->", md, re.M
+    )
+    assert len(refs) == 12 and len(set(refs)) == 12
+    cited_groups = re.findall(r"\\cite\{([^}]+)\}", md)
+    cited = {
+        key.strip()
+        for group in cited_groups
+        for key in group.split(",")
+        if key.strip()
+    }
+    assert cited == set(refs)
+
+    assert "\\cite{gallavotti1995,hatano2001,seifert2012}" in tex
+    assert "\\begin{thebibliography}{99}" in tex
+    assert "\\bibliography{" not in tex
+    assert all(f"\\bibitem{{{key}}}" in tex for key in refs)
+    assert "Proposition A13" not in tex and "Corollary A9.1" in tex
+    assert "\\cite{" not in html and "[1, 2, 3]" in html
+    assert "\\cite{" not in docx_xml and "[1, 2, 3]" in docx_xml
 
 
 def test_arxiv_bundle_present_and_consistent():
