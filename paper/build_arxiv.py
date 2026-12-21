@@ -19,14 +19,16 @@ TITLE = (
     "Observed semi-Markov entropy production and hidden dissipation "
     "in coarse-grained Markov chains"
 )
-AUTHOR = "Daniil"
+AUTHOR = "Danila Hatuncev"
+AFFILIATION = "Ryazan State Radio Engineering University"
 EMAIL = "hata2019nc@gmail.com"
-VERSION = "v1.39.1"
+VERSION = "v1.39.2"
 
 ABSTRACT = """We study dissipation visible through a deterministic coarse-graining of a finite-state stationary continuous-time Markov chain. For a block partition satisfying a checkable renewal/conditional-entry hypothesis, the observed block process is a finite-state semi-Markov process on directed observed edges with phase-type kernels. We develop the finite-state theory of this reduction, give an exact flux formula for the observed relative-entropy rate, and prove the conditional residual decomposition yielding the data-processing inequality. We characterise residual-free lifts and prove strict non-attainment for the canonical blind-cycle law. For the canonical model we give a certified two-state lower bound and prove that the strict gap is uniform over all finite hidden dimensions via a symmetric-tilt Loewner complete-monotonicity obstruction and an exact rational determinant certificate. An audited Lean 4 build and reproducible numerical/interval artefacts accompany the paper."""
 
 METADATA = f"""Title: {TITLE}
 Author: {AUTHOR}
+Affiliation: {AFFILIATION}
 Contact: {EMAIL}
 Primary category: cond-mat.stat-mech
 Cross-list: math.PR, math-ph
@@ -43,7 +45,7 @@ Compile locally with:
     pdflatex main.tex
 
 Metadata for the arXiv form is in metadata.txt.
-Source repository: https://github.com/DaHataaa/sttools (tag v1.39.1).
+Source repository: https://github.com/DaHataaa/sttools (tag v1.39.2).
 """
 
 

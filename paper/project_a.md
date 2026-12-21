@@ -1,11 +1,11 @@
 # Observed semi-Markov entropy production and hidden dissipation in coarse-grained Markov chains
 
-Independent researcher  
+Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.8.1** — 21 December 2026  
-Code, data and Lean artefacts: `sttools` v1.39.1  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.39.1`)
+**Preprint v1.8.2** — 21 December 2026  
+Code, data and Lean artefacts: `sttools` v1.39.2  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.39.2`)
 
 ---
 
@@ -1915,7 +1915,7 @@ enforce such positive lower bounds on \(\kappa\) is a natural next step.
 
 All numerical and exact-arithmetic certificates, the Python package
 `sttools`, and the Lean 4 development are available at
-`https://github.com/DaHataaa/sttools` under tag `v1.39.1`. The exact rational
+`https://github.com/DaHataaa/sttools` under tag `v1.39.2`. The exact rational
 certificate for Theorem A19 is produced by
 `examples/project_a_uniform_gap_certificate.py`; the two-state interval
 certificate by `examples/project_a_two_state_certificate.py`; their outputs

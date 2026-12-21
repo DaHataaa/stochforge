@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Препринт Project A (`v1.8.1`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
+Препринт Project A (`v1.8.2`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
 
 ## Основные файлы статьи
 
@@ -55,7 +55,7 @@ python paper\validate_article.py
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.39.1).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.39.2).
 
 ## Другие материалы в `paper/`
 

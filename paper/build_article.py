@@ -24,7 +24,7 @@ TITLE = (
     "Observed semi-Markov entropy production and hidden dissipation "
     "in coarse-grained Markov chains"
 )
-AUTHOR = "Daniil"
+AUTHOR = "Danila Hatuncev"
 
 HEADER_TEX = r"""
 \usepackage{geometry}

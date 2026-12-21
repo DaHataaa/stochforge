@@ -23,6 +23,7 @@ def test_project_a_article_formats_present_and_consistent():
     assert md.count("\\[") == md.count("\\]")
     assert "\\rm" not in md
     assert "Theorem A14" in md
+    assert "Ryazan State Radio Engineering University" in md
     for figure in ("project_a_visibility_scan.png", "project_a_full_spectrum.png"):
         assert (PAPER / "figures" / figure).exists()
 
@@ -31,17 +32,23 @@ def test_project_a_article_formats_present_and_consistent():
     assert "\\begin{document}" in tex and "\\end{document}" in tex
     assert tex.count("\\includegraphics") == 2
     assert all(ord(ch) < 128 for ch in tex)
+    assert "\\author{Danila Hatuncev}" in tex
+    assert "Ryazan State Radio Engineering University" in tex
 
     html = html_path.read_text(encoding="utf-8")
     assert html.count("<math") == html.count("</math>") > 500
     assert html.count("data:image/png;base64") == 2
     assert "\\(" not in html
+    assert "Danila Hatuncev" in html
+    assert "Ryazan State Radio Engineering University" in html
 
     with zipfile.ZipFile(docx_path) as zf:
         names = zf.namelist()
         document_xml = zf.read("word/document.xml").decode("utf-8")
     assert document_xml.count("<m:oMath") > 500
     assert len([n for n in names if n.startswith("word/media/")]) == 2
+    assert "Danila Hatuncev" in document_xml
+    assert "Ryazan State Radio Engineering University" in document_xml
 
     pdf_bytes = pdf_path.read_bytes()
     assert pdf_bytes[:4] == b"%PDF"
@@ -109,6 +116,10 @@ def test_arxiv_bundle_present_and_consistent():
     meta = metadata.read_text(encoding="utf-8")
     assert "Observed semi-Markov entropy production" in meta
     assert "cond-mat.stat-mech" in meta
+    assert "Author: Danila Hatuncev" in meta
+    assert "Affiliation: Ryazan State Radio Engineering University" in meta
+    assert "\\author{Danila Hatuncev}" in main_tex.read_text(encoding="utf-8")
+    assert "Ryazan State Radio Engineering University" in main_tex.read_text(encoding="utf-8")
     assert zip_path.exists() and zip_path.stat().st_size > 100_000
     with zipfile.ZipFile(zip_path) as zf:
         names = set(zf.namelist())

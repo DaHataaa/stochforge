@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.39.1** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; статья Project A v1.8.1 подготовлена к arXiv):
+Версия **1.39.2** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; статья Project A v1.8.2 подготовлена к arXiv):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -393,7 +393,7 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.39.1`; статья Project A — `paper/project_a.md` (preprint v1.8.1, arXiv-ready bundle in `paper/arxiv/`)
+Версия `1.39.2`; статья Project A — `paper/project_a.md` (preprint v1.8.2, arXiv-ready bundle in `paper/arxiv/`)
 и производные форматы `paper/project_a.tex`, `paper/project_a.html`,
 `paper/project_a.docx`, `paper/project_a.pdf`; Lean L1, L2 и L3 проверены
 локально (`LeanL2.Axioms`: 148 аудированных деклараций, только стандартные
@@ -407,4 +407,4 @@ Lean-тесты параллельно с `lake build`; для сборки ст
 **L3 ПОЛНОСТЬЮ ЗАКРЫТ (v1.36.0).** Точка 3 теоремы 2 формализована: `canonicalStationary_tendsto_pi0`, `sigmaCTMC_canonical_asymptotic`, `canonicalRObs_div_log_tendsto` и итоговая `canonicalRObs_div_sigma_tendsto : R_obs/sigma -> bcKappa = 3(a+b+e)/(3a+4b+3e)` без `sorry`/`admit`; аудит аксиом — только стандартные `[propext, Classical.choice, Quot.sound]`.
 
 
-**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.8.1 (preprint) закрывает A19 и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 и точный рациональный сертификат A19; `paper/project_a.md` (v1.8.1), `project_a.tex/.html/.docx/.pdf`, arXiv-bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`.
+**Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.8.2 (preprint) закрывает A19 и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 и точный рациональный сертификат A19; `paper/project_a.md` (v1.8.2), `project_a.tex/.html/.docx/.pdf`, arXiv-bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`. Автор — Danila Hatuncev, Ryazan State Radio Engineering University.

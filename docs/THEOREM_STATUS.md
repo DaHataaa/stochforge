@@ -1,7 +1,7 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-> **Актуальный статус Project A (2026-12-21, `sttools` v1.39.1):** препринт
-> `paper/project_a.md` v1.8.1 (arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
+> **Актуальный статус Project A (2026-12-21, `sttools` v1.39.2):** препринт
+> `paper/project_a.md` v1.8.2 (arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
 > Theorem A18 (сертифицированная нижняя оценка `sigma_hidden >= R_obs + 0.1799`
 > для всего двухсостояниевого класса) и Theorem A19 — равномерный
 > положительный зазор для всех конечных Markov-renewal lift'ов канонического
