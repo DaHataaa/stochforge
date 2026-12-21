@@ -878,6 +878,62 @@ Two further analytic points in that proposal:
   at \(t=0\): poles at \(-q_{\max}\to-\infty\) can produce a boundary layer at
   \(t=0\) while being invisible in the fixed right half-plane.
 
+### Synthesis of the attacks on Open Problem A19
+
+The following routes have now been checked and the precise obstruction in
+each is understood:
+
+1. **Two-state reduction via weak lumping.**  The \(C=0\) class admits an
+   explicit stochastic weak lumping to two states, but entropy production is
+   not monotone under weak lumping (explicit counterexample).
+2. **Scale/Laplace Jensen bounds.**  The proposed discounted Jensen lower bound
+   has the wrong sign: its right-hand side equals \(-L_s(0)D(p_s\|q_s)\le0\).
+   Per-\(t\) Jensen only gives \(I_t\ge0\); using it after integrating over \(t\)
+   is strictly weaker and loses the positive conditional term.
+3. **Complete monotonicity of the symmetric tilt \(\theta=-1/2\).**  Although
+   \(Q(-1/2)\) is symmetric, \(F(t,-1/2)=v_A^{(-1/2)}e^{tQ(-1/2)}r_B^{(-1/2)}\)
+   is not necessarily completely monotone: the spectral coefficients
+   \((u\cdot\phi_k)(v\cdot\phi_k)\) may have either sign.  An explicit
+   four-state canonical realization has a negative 34-th moment, so the
+   Bernstein/CM-cone argument does not apply.
+4. **Montel analytic continuation.**  The limit \(H_{AB}^{1+\theta}H_{BA}^{-\theta}\)
+   has Laplace branch points at \(s=\lambda_+-k\Delta\lambda\), which lie on or
+   to the left of the boundary \(s=\lambda_+\) of the natural half-plane of
+   uniform integrability; poles of finite-dimensional resolvents can approach
+   that boundary.  Convergence on compact subsets of \(\operatorname{Re}s>0\)
+   also does not control \(F^{(k)}(0)\), so Hankel-moment/Pade arguments are
+   not uniform in the fast boundary layer.
+5. **Wronskian/flux coercion.**  The exact Wronskian formula in terms of
+   \(K_{Ai},E_{iA},J_{ij}\) vanishes under \(K_{Ai}=c_AE_{iA}\),
+   \(K_{Bi}=c_BE_{iB}\) and symmetry of \(J_{ij}=\pi_iQ_{ij}\).  These
+   vanishing conditions are stronger than A16 tightness (which uses an
+   auxiliary \(\gamma_i\ne\pi_i\)), so a quantitative bound must be on the
+   excess over \(T_{\mathrm{blk}}\), and the factors \(1/\pi_i\) for fast
+   states remain uncontrolled by first-moment estimates.
+6. **Tilted generator.**  The exact identity
+   \[
+   F(t,\theta)=v_A^{(\theta)}e^{tQ(\theta)}r_B^{(\theta)},\qquad
+   Q_{ii}(\theta)=Q_{ii},\quad
+   Q_{ij}(\theta)=Q_{ij}(Q_{ij}/Q_{ji})^\theta,
+   \]
+   is valid and gives
+   \[
+   I_{AB}(t)=\partial_\theta\log F(t,0)+\log\frac{H_{BA}(t)}{H_{AB}(t)}.
+   \]
+   It reduces A19 to excluding a high-dimensional spectral mixture with
+   \(F(t,\theta)\approx H_{AB}(t)^{1+\theta}H_{BA}(t)^{-\theta}\) for a.e.
+   \(t\) while keeping the two endpoint functions \(F(t,0)=H_{AB}\) and
+   \(F(t,-1)=H_{BA}\) fixed.  No dimension-free inequality excluding this
+   mixture has been proved; the fast boundary-layer construction in the
+   general \(BD^pC=0\) block normal form is precisely the remaining
+   obstruction.
+
+Numerical exploration of large-dimensional nearest-neighbor \(C=0\) lifts
+(birth-death chains with the required affine drift \(Qx\)) produced only
+larger \(\sigma_{\mathrm{hidden}}\) (e.g. \(m=6\): \(7.18\), \(m=10\): \(7.30\),
+\(m=20\): \(7.80\), \(m=50\): \(9.60\) in random trials), but this is not a
+proof for arbitrary \(m\) or non-nearest-neighbor generators.
+
 ### Current status
 
 The uniform-gap question remains open.  The complete two-dimensional
