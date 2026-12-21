@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.48.0
+Package: `sttools` v1.49.0
 
 ---
 
@@ -309,7 +309,30 @@ and stored in `results/project_b/explicit_gap_certificate.json`. This is much
 smaller than the two-state bound \(0.1799\) of Project A, but it is
 dimension-free.
 
-## 5. First computational observations (v1.40.0-v1.48.0 probe)
+### 4.6 Matrix-valued quantitative theorem and non-default bound
+
+Theorem B10 in the manuscript gives the matrix-valued version: for test
+functions \(\phi_i\), form the block moment matrix
+\(\mathcal G_{(i,a),(j,b)}=\int\int\phi_i(s)\phi_j(t)M_{ab}(s+t)\); if its
+smallest eigenvalue is \(-\mu\), then
+\[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{J_{\min}\mu}{(m+1)c_{\max}\max(1,\sqrt2 K_{\max})}.
+\]
+At the non-default canonical point
+\((a,b,c,d,\rho,k,e,g)=(1,1,1,2,1/4,1,1,1)\), both diagonal scalar kernels
+pass the order-1 Hankel test and all derivative PSD tests through order 6
+pass, but the matrix moment criterion yields (Theorem B11)
+\[
+\sigma_{\mathrm{cond}}(W')\ge 8.7242995\cdot10^{-5}>8\cdot10^{-5}
+\]
+for every finite lift. The certificate uses \(\phi_0=\mathbf 1_{[0,1/2]}\),
+\(\phi_1=\mathbf 1_{[1/2,1]}\), rational vector
+\(v=(543,119,-326,-765)/1000\), \(\mu\ge0.0005182364\), \(K_{AB}<0.5038\),
+\(J_{\min}\approx0.16834593\), and exact Taylor enclosures at order 50
+(`examples/project_b_multiport_explicit_certificate.py`).
+
+## 5. First computational observations (v1.40.0-v1.49.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

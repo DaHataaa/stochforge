@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.2} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.48.0\\
+\textbf{Preprint v1.3} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.49.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.48.0})
+\texttt{v1.49.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -121,10 +121,12 @@ class. For the canonical blind-cycle model the criterion yields a scalar
 Hankel obstruction at order 1 for the default parameters and an explicit
 block-Hankel minor that is strictly negative for the entire canonical
 family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem A19 of
-\cite{project_a} from one parameter point to the full family. We also
-derive an explicit dimension-free lower bound
-\(\sigma_{\mathrm{cond}}\ge 1.4\cdot10^{-8}\) for all finite lifts of
-the default canonical model. A concrete three-port example shows that
+\cite{project_a} from one parameter point to the full family.
+Positive-time moment matrices yield explicit dimension-free bounds:
+\(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\) at the default parameters
+and \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at a non-default two-port
+point where both scalar diagonal tests pass and only the matrix
+criterion detects the gap. A concrete three-port example shows that
 diagonal complete-monotonicity tests are not sufficient and that the
 full matrix criterion is genuinely stronger.
 
@@ -625,6 +627,88 @@ block \(A\) into \(D\). Hence
 The exact rational bounds and all intermediate intervals are recorded in
 \texttt{results/project\_b/explicit\_gap\_certificate.json}.
 
+\subsubsection{Theorem B10 (Matrix-valued quantitative moment
+obstruction)}\label{theorem-b10-matrix-valued-quantitative-moment-obstruction}
+
+Let \(\phi_0,\dots,\phi_m\) be real compactly supported functions in
+\(L^1(0,\infty)\), and form the block matrix \(\mathcal G\) of size
+\((m+1)|I_D|\) with entries \[
+\mathcal G_{(i,a),(j,b)}
+=\int_0^\infty\!\!\int_0^\infty
+\phi_i(s)\phi_j(t)M_{ab}(s+t)\,ds\,dt .
+\] Let \[
+c_{ij}=\sup_{u\ge0}\int_0^u|\phi_i(s)\phi_j(u-s)|\,ds,\qquad
+c_{\max}=\max_{i,j}c_{ij}.
+\] For each unordered port pair \(\{a,b\}\) choose an orientation
+\(a<b\) and let \(K_{ab}\) be an upper bound for \(M_{ab}(t)/H_{ab}(t)\)
+on the time support of the test functions; put
+\(K_{\max}=\max_{a<b}K_{ab}\) (with \(K_{\max}=0\) for one port) and
+\(J_{\min}=\min_{a\in I_D}J_{a,D}\). If \(\mathcal G\) has a negative
+eigenvalue \(-\mu<0\), then every finite Markov-renewal lift \(W'\)
+satisfies \[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{J_{\min}\,\mu}
+{(m+1)c_{\max}\max(1,\sqrt2\,K_{\max})}.
+\tag{6.12}
+\]
+
+\textbf{Proof.} Let \(\mathcal G^{(n)}\) be obtained from \(\mathcal G\)
+by replacing \(M\) by \(S_n\). Since
+\(S_n(t)=\int e^{-t\lambda}\,d\Sigma_n(\lambda)\) for a positive
+semidefinite matrix measure \(\Sigma_n\), the block matrix
+\(\mathcal G^{(n)}\) is positive semidefinite. Set
+\(E=\mathcal G-\mathcal G^{(n)}\). For diagonal ports \(a=a\),
+\(|E_{(i,a),(j,a)}|\le c_{ij}R_{aa}\) with
+\(R_{aa}=\int_0^\infty H_{aa}\mathrm{KL}_{aa}\,dt\). For an unordered
+pair \(a<b\), both ordered big-matrix entries are bounded by
+\(c_{ij}K_{ab}R_{ab}\) with
+\(R_{ab}=\int_0^\infty H_{ab}\mathrm{KL}_{ab}\,dt\), because
+\(M_{ab}-S_{n,ab}\le M_{ab}\mathrm{KL}_{ab}\). Hence \[
+\|E\|_F^2\le
+\sum_{i,j}c_{ij}^2
+\Bigl(\sum_a R_{aa}^2+2\sum_{a<b}K_{ab}^2R_{ab}^2\Bigr).
+\] Using \(c_{ij}\le c_{\max}\) and
+\(\bigl(\sum_a R_{aa}^2+2\sum_{a<b}K_{ab}^2R_{ab}^2\bigr)^{1/2}
+\le\max(1,\sqrt2 K_{\max})\sum_{a\le b}R_{ab}\), we get \[
+\|E\|_2\le\|E\|_F\le
+(m+1)c_{\max}\max(1,\sqrt2 K_{\max})\sum_{a\le b}R_{ab}.
+\] The residual decomposition (2.2) gives
+\(\sigma_{\mathrm{cond}}(W')\ge J_{\min}\sum_{a\le b}R_{ab}\) because
+all remaining channels contribute nonnegatively. If
+\(\mathcal G^{(n)}\succeq0\), then
+\(0\le\lambda_{\min}(\mathcal G^{(n)})\le-\mu+\|E\|_2\), which yields
+(6.12). \ensuremath{\blacksquare}
+
+\subsubsection{Theorem B11 (Explicit non-default two-port bound via the
+matrix
+criterion)}\label{theorem-b11-explicit-non-default-two-port-bound-via-the-matrix-criterion}
+
+Consider the canonical parameters \[
+(a,b,c,d,\rho,k,e,g)=\left(1,1,1,2,\tfrac14,1,1,1\right).
+\tag{6.13}
+\] At this point both diagonal scalar kernels pass the order-1 Hankel
+test and all matrix derivative PSD tests through order \(6\) pass, but
+the matrix moment criterion detects a gap: \[
+\sigma_{\mathrm{cond}}(W')\ge 8.72429\cdot10^{-5}>8\cdot10^{-5}
+\tag{6.14}
+\] for every finite Markov-renewal lift \(W'\).
+
+\textbf{Proof.} Apply Theorem B10 with \(m=1\),
+\(\phi_0=\mathbf 1_{[0,1/2]}\), \(\phi_1=\mathbf 1_{[1/2,1]}\), so
+\(c_{\max}=1/2\). Exact rational Taylor enclosures at order \(N=50\)
+give \(K_{AB}\le0.50377542<1\) (hence \(\max(1,\sqrt2K)=1\)), a negative
+Rayleigh quotient for the rational test vector \[
+v=(543,119,-326,-765)/1000
+\] with \(\mu\ge0.0005182364\), and positive observed fluxes
+\(J_{A,D},J_{B,D}\) with \(J_{\min}\approx0.16834593\). Substituting
+these bounds into (6.12) gives
+\(\sigma_{\mathrm{cond}}(W')\ge 8.7242995\cdot10^{-5}\). \ensuremath{\blacksquare}
+
+The exact rational certificate is produced by
+\texttt{examples/project\_b\_multiport\_explicit\_certificate.py} and
+stored in
+\texttt{results/project\_b/multiport\_explicit\_certificate.json}.
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{7. A three-port example beyond the blind
@@ -682,10 +766,14 @@ the default canonical model, the convolution-moment argument of Theorem
 B9 yields the explicit dimension-free bound
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\); it is much smaller than
 the two-state bound \(0.1799\) of the companion Project A manuscript,
-but unlike that bound it applies to all finite hidden dimensions.
-Extending the criterion to boundary supports, finding a converse in
-multi-port classes, and connecting the Loewner/Hankel tests to positive
-realization theory are natural next steps.
+but unlike that bound it applies to all finite hidden dimensions. The
+matrix-valued bound of Theorem B11 gives
+\(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at the non-default two-port
+point \((a,b,c,d,\rho)=(1,1,1,2,1/4)\), where both diagonal kernels are
+completely monotone to first order and the full matrix criterion is
+indispensable. Extending the criterion to boundary supports, finding a
+converse in multi-port classes, and connecting the Loewner/Hankel tests
+to positive realization theory are natural next steps.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -694,7 +782,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.48.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.49.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by
@@ -702,9 +790,11 @@ parameter probe is produced by
 scalar parameter-box certificate by
 \texttt{examples/project\_b\_canonical\_box\_certificate.py}; the
 universal canonical-family symbolic certificate by
-\texttt{examples/project\_b\_canonical\_family\_theorem.py}; and the
+\texttt{examples/project\_b\_canonical\_family\_theorem.py}; the
 explicit dimension-free gap certificate of Theorem B9 by
-\texttt{examples/project\_b\_explicit\_gap\_certificate.py}. Their
+\texttt{examples/project\_b\_explicit\_gap\_certificate.py}; and the
+matrix-valued non-default bound of Theorem B11 by
+\texttt{examples/project\_b\_multiport\_explicit\_certificate.py}. Their
 outputs are stored in \texttt{results/project\_b/}. The manuscript
 source and arXiv LaTeX bundle (\texttt{paper/arxiv\_b/main.tex}) are
 included in the same repository.

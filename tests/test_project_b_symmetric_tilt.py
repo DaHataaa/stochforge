@@ -224,3 +224,22 @@ def test_explicit_dimension_free_lower_bound_certificate():
     assert Fraction(data["taylor_certificate"]["remainder_bound_eps"]) > 0
     assert Fraction(data["residual_weight"]["J_AD"]) > 0
     assert Fraction(data["residual_weight"]["A_obs"]) > 0
+
+
+def test_multiport_explicit_lower_bound_certificate():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "multiport_explicit_certificate.json")
+        .read_text(encoding="utf-8")
+    )
+    assert data["proved_positive"] is True
+    clean = Fraction(data["clean_lower_bound"])
+    exact = Fraction(data["sigma_cond_lower_bound_exact"])
+    assert clean == Fraction(8, 100_000)
+    assert exact > clean > 0
+    assert data["rayleigh"]["q_interval"][1].startswith("-")
+    assert Fraction(data["rayleigh"]["q_interval"][1]) < 0
+    assert Fraction(data["rayleigh"]["mu0"]) > 0
+    assert Fraction(data["taylor"]["K_AB_upper"]) < 1
+    assert Fraction(data["taylor"]["C_F"]) == 2
+    assert Fraction(data["fluxes"]["J_min"]) > 0
+    assert data["taylor"]["order"] == 50

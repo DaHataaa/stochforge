@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.48.0): Project B preprint v1.2 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 11 pages).
+Status (2026-12-21, `sttools` v1.49.0): Project B preprint v1.3 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 13 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -106,6 +106,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   moment certificate proving the explicit dimension-free bound
   `sigma_cond >= 1.4621356741e-8 > 1.4e-8` for every finite lift of the
   default canonical model.
+* `examples/project_b_multiport_explicit_certificate.py` ->
+  `results/project_b/multiport_explicit_certificate.json`: matrix-valued
+  moment certificate proving `sigma_cond >= 8.7243e-5 > 8e-5` at the
+  non-default two-port point `(1,1,1,2,1/4,1,1,1)`.
 * `tests/test_project_b_symmetric_tilt.py`.
 
 ## Roadmap
@@ -130,6 +134,13 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   moment certificate for the default canonical model gives
   `sigma_cond >= 1.4621356741e-8 > 1.4e-8` for every finite lift
   (`explicit_gap_certificate.json`);
+- **Theorem B10 (matrix-valued quantitative moment obstruction):**
+  block-matrix version for multi-port blocks;
+- **Theorem B11 (explicit non-default two-port bound):** at
+  `(a,b,c,d,rho,k,e,g)=(1,1,1,2,1/4,1,1,1)` the matrix criterion gives
+  `sigma_cond >= 8.7243e-5 > 8e-5` for every finite lift
+  (`multiport_explicit_certificate.json`), although diagonal scalar tests
+  pass;
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
@@ -156,8 +167,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.48.0)
-- preprint `paper/project_b.md` v1.2 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.49.0)
+- preprint `paper/project_b.md` v1.3 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
