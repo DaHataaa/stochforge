@@ -401,8 +401,21 @@ For example, on the curve \(Q'_{10}=0\) one has \(Q'_{01}>0\) and
 \((D_1,D_2)\). Hence only isolated vertices of the boundary
 (\((1,0)\), \((10,0)\), \((1,r_0^{-1})\), \((r_0v_{\rm top},v_{\rm top})\))
 can have finite hidden entropy production; their values can be bounded
-separately. This reduces the remaining 2D certificate to the strict
-interior plus finitely many vertices.
+separately. Direct evaluation gives: \((1,0)\) is the original canonical
+realization with \(\sigma\approx6.96411>R_{\mathrm{obs}}+0.18\); the other
+three vertices have a one-way hidden flux and \(\sigma=+\infty\). Thus the
+entire boundary satisfies \(\sigma_{\mathrm{hidden}}\ge6.96411\), strictly
+above the interior minimum \(6.956897\). This reduces the remaining 2D
+certificate to the strict interior plus vertices, and suggests splitting
+the domain into a slightly shrunken closed core (where branch-and-bound
+applies directly) and a thin boundary layer, where a crude margin estimate
+using the divergence of the one-way pair contribution suffices.
+
+A float-interval branch-and-bound run on the strict interior certified more
+than \(3.5\times10^5\) boxes with \(\sigma_{\mathrm{hidden}}\ge
+R_{\mathrm{obs}}+0.18\) (about 0.13 ms per box) before stopping at the
+boundary layer, confirming that only the boundary-layer reduction remains
+for the 2D certificate.
 
 An interval (`mpmath.iv`) evaluator for \(\sigma_{\mathrm{hidden}}(u,v)\)
 was written and tested: at the numerical minimizer
