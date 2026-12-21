@@ -417,6 +417,22 @@ R_{\mathrm{obs}}+0.18\) (about 0.13 ms per box) before stopping at the
 boundary layer, confirming that only the boundary-layer reduction remains
 for the 2D certificate.
 
+A random boundary-layer diagnostic (\(5\times10^5\) feasible points in the
+positive component) showed a clear divergence of \(\sigma_{\mathrm{hidden}}\)
+as the minimum nonnegativity constraint \(\delta\) tends to zero:
+\[
+\begin{array}{c|ccccc}
+\delta & 10^{-4} & 10^{-5} & 10^{-6} & 10^{-8}\\
+\hline
+\min \sigma_{\mathrm{hidden}} & 6.9569 & 6.9759 & 7.0925 & 7.4004
+\end{array}
+\]
+including the interior optimum in the \(10^{-4}\) bin. This is numerical
+evidence that a thin boundary strip has a comfortable margin above
+\(R_{\mathrm{obs}}+0.18\), so the remaining 2D task is
+quantitative one-way-flux estimates on the strip plus the already-checked
+vertices.
+
 An interval (`mpmath.iv`) evaluator for \(\sigma_{\mathrm{hidden}}(u,v)\)
 was written and tested: at the numerical minimizer
 \((u,v)=(1.20530726,0.00199221)\) it gives the rigorous box
