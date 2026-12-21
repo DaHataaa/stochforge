@@ -1,0 +1,26 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROBE = ROOT / "results" / "project_a" / "inverse_probe.json"
+
+
+def test_inverse_probe_artifact_records_strict_gap_evidence():
+    data = json.loads(PROBE.read_text(encoding="utf-8"))
+    summary = data["summary"]
+    assert summary["canonical_R_obs"] > 0.0
+    assert summary["canonical_sigma_original"] > summary["canonical_R_obs"]
+    assert summary["canonical_sigma_min_D2"] < summary["canonical_sigma_original"]
+    assert summary["canonical_gap_min_D2"] > 0.19
+    assert summary["canonical_gap_min_combined"] > 0.19
+    assert summary["all_scan_gaps_positive"] is True
+    assert abs(summary["A14_gap"]) < 1e-12
+    default = data["results"]["canonical_default"]
+    assert abs(default["observed_rate_diff"]) < 1e-7
+    assert abs(default["combined_transparent_extensions"]["observed_rate_diff"]) < 1e-7
+    for item in data["results"]["parameter_scan"]:
+        assert item["R_obs"] > 0.0
+        assert item["gap_min_D2"] > 0.0
+        assert abs(item["observed_rate_diff"]) < 1e-5
