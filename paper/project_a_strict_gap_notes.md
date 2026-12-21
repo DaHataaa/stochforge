@@ -49,9 +49,9 @@ constant \(\Delta>0\) uniformly over hidden lifts.
 
 Assume that the canonical parameters satisfy \(a,b,c,d>0\), \(\rho>0\),
 \(\rho\ne1\). Let \(W'\) be any finite-state hidden CTMC with a deterministic
-block partition producing the *same* observed semi-Markov law as the canonical
-model, and assume the hidden lift has finite \(\sigma_{\mathrm{hidden}}\).
-Then
+block partition that satisfies Hypothesis R (a Markov-renewal lift) and
+produces the *same* observed semi-Markov law as the canonical model, and
+assume the hidden lift has finite \(\sigma_{\mathrm{hidden}}\). Then
 \[
 \sigma_{\mathrm{cond}}>0,\qquad
 \sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}.
@@ -136,6 +136,11 @@ necessary condition. Hence \(\sigma_{\mathrm{cond}}>0\), and therefore
    necessary criterion for attaining the data-processing bound.
 3. At \(\rho=1\) the hidden canonical chain is reversible, \(R_{\mathrm{obs}}=0\)
    and \(\sigma_{\mathrm{hidden}}=0\), so the excluded case is genuine.
+4. The A14 transparent-block family has exponential D kernels proportional to
+   the same \(e^{-st}\) in all four channels, so its ratios
+   \(H_{AB}(t)/H_{BA}(t)\) are constant and the obstruction vanishes — indeed
+   A14 attains the bound. The canonical D block is the opposite regime:
+   non-exponential, channel-dependent decay, nonzero Wronskian, strict gap.
 
 ---
 
@@ -232,6 +237,9 @@ obstruction:
 The measure-theoretic passage from \(\sigma_{\mathrm{cond}}=0\) to path-weight
 constancy is currently paper-level; the finite-dimensional arithmetic
 certificate is Lean-verified and audited in `LeanL2.Axioms`.
+The assertion is stated for Markov-renewal (Hypothesis R) hidden lifts; a
+general lift without Hypothesis R would require a separate argument about
+conditional hidden memory in the source blocks.
 
 ---
 
