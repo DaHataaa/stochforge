@@ -824,6 +824,60 @@ below by the chord, while the actual integrand compares \(L_s'(0)\) with
 \(L_s(0)\int p_s\log(H_{AB}/H_{BA})\), which is larger than the chord by
 \(L_s(0)D(p_s\|q_s)\); the resulting lower bound is negative and trivial.
 
+### Audit of the \(\theta=-1/2\) complete-monotonicity proposal
+
+For \(\theta=-1/2\),
+\[
+Q_{ij}(-1/2)=\sqrt{Q_{ij}Q_{ji}}\quad(i\ne j),\qquad
+Q_{ii}(-1/2)=Q_{ii}=-q_i,
+\]
+so \(Q(-1/2)\) is symmetric.  However symmetry of \(Q(-1/2)\) does **not**
+imply that
+\[
+F(t,-1/2)=v_A^{(-1/2)}e^{tQ(-1/2)}r_B^{(-1/2)}
+\]
+is completely monotone.  Its spectral expansion is
+\[
+F(t,-1/2)=\sum_k c_k e^{\lambda_k t},\qquad
+c_k=(u\cdot\phi_k)(v\cdot\phi_k),
+\]
+with \(u_i=\sqrt{v_A(i)r_A(i)}\), \(v_i=\sqrt{v_B(i)r_B(i)}\), and the
+coefficients \(c_k\) can have either sign because the eigenvectors
+\(\phi_k\) of the symmetric matrix have mixed signs.
+
+An explicit counterexample is the general four-state positive realization
+of the canonical \(H(t)\) recorded above (rows of \(R\) with
+\(x=(2,5,7,9.001)\cdot10^{-5}\) and \(V\) solving \(VR=H(0)\)): its
+\(\theta=-1/2\) eigenvalues and coefficients are approximately
+\[
+\lambda_k=(-1.17235,\,-1.05570,\,-0.999994,\,-0.998972),
+\]
+\[
+c_k=(-4.358\times10^{-5},\,1.255\times10^{-5},\,
+8.357\times10^{-4},\,7.791\times10^{-3}).
+\]
+Consequently
+\[
+(-1)^{34}F^{(34)}(0)
+=\sum_k c_k(-\lambda_k)^{34}\approx-1.274\times10^{-3}<0,
+\]
+so \(F(t,-1/2)\) is not completely monotone (and its moment sequence does not
+give PSD Hankel matrices).  Thus the Bernstein/completely-monotone cone
+argument (Path 1/2) and the Hankel-moment argument (Path 3) fail already on
+valid canonical lifts.
+
+Two further analytic points in that proposal:
+- Montel compactness on \(\operatorname{Re}s>\lambda_+\) gives a limit analytic
+  in that half-plane, but the branch points of the Laplace transform of
+  \(H_{AB}^{1+\theta}H_{BA}^{-\theta}\) at \(s=\lambda_+-k\Delta\lambda\)
+  lie on/left of the boundary \(s=\lambda_+\); poles of finite-dimensional
+  rational resolvents may approach that boundary, so this is not a
+  contradiction.
+- Convergence of Laplace transforms on compact subsets of
+  \(\operatorname{Re}s>0\) does not control the derivatives of \(F(t,-1/2)\)
+  at \(t=0\): poles at \(-q_{\max}\to-\infty\) can produce a boundary layer at
+  \(t=0\) while being invisible in the fixed right half-plane.
+
 ### Current status
 
 The uniform-gap question remains open.  The complete two-dimensional
