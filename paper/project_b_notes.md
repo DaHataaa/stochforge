@@ -6,7 +6,7 @@ is implemented in `sttools/symmetric_tilt.py`; exact probe artifact is
 manuscript claim until the proof audit is complete.
 
 Date: 2026-12-21
-Package: `sttools` v1.44.0
+Package: `sttools` v1.45.0
 
 ---
 
@@ -284,7 +284,7 @@ Hankel minor (B.14), which reduces at the default point to
 \(-4099180041/200000000000000000000\), while the scalar \(H_{AA}\) minor gives
 the simpler separate certificate (B.9).
 
-## 5. First computational observations (v1.40.0-v1.44.0 probe)
+## 5. First computational observations (v1.40.0-v1.45.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

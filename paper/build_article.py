@@ -1,17 +1,23 @@
-"""Build the Project A article in HTML, LaTeX, DOCX and PDF formats."""
+"""Build Project A or Project B article in HTML, LaTeX, DOCX and PDF formats.
+
+Usage:
+    python paper/build_article.py            # Project A (default)
+    python paper/build_article.py --project b
+"""
 
 from __future__ import annotations
 
+import argparse
 import re
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import pypandoc
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
-SRC = PAPER / "project_a.md"
 REF_HEADING = "## References"
 REF_ENTRY_RE = re.compile(
     r"^(\d+)\.\s+<!--\s*ref:([A-Za-z0-9_-]+)\s*-->\s*(.*)$"
@@ -20,11 +26,43 @@ REF_TAG_RE = re.compile(r"<!--\s*ref:[A-Za-z0-9_-]+\s*-->\s*")
 CITE_RE = re.compile(r"\\cite\{([^}]+)\}")
 FORMAT = "markdown+tex_math_single_backslash+pipe_tables"
 PANDOC = pypandoc.get_pandoc_path()
-TITLE = (
+AUTHOR = "Danila Hatuncev"
+
+TITLE_A = (
     "Observed semi-Markov entropy production and hidden dissipation "
     "in coarse-grained Markov chains"
 )
-AUTHOR = "Danila Hatuncev"
+TITLE_B = "A symmetric-tilt Loewner obstruction to tight Markovian coarse-grainings"
+
+
+@dataclass(frozen=True)
+class ArticleSpec:
+    key: str
+    stem: str
+    source: Path
+    title: str
+    author: str
+    css: Path
+
+
+ARTICLES = {
+    "a": ArticleSpec(
+        key="a",
+        stem="project_a",
+        source=PAPER / "project_a.md",
+        title=TITLE_A,
+        author=AUTHOR,
+        css=PAPER / "project_a.css",
+    ),
+    "b": ArticleSpec(
+        key="b",
+        stem="project_b",
+        source=PAPER / "project_b.md",
+        title=TITLE_B,
+        author=AUTHOR,
+        css=PAPER / "project_b.css",
+    ),
+}
 
 HEADER_TEX = r"""
 \usepackage{geometry}
@@ -56,14 +94,14 @@ def run(cmd, cwd=PAPER):
     return proc.stdout
 
 
-def parse_references(lines):
+def parse_references(lines, source: Path):
     """Return the start of the reference section and its keyed entries."""
     try:
         start = next(
             i for i, line in enumerate(lines) if line.strip() == REF_HEADING
         )
     except StopIteration as exc:
-        raise SystemExit(f"missing {REF_HEADING!r} section in {SRC}") from exc
+        raise SystemExit(f"missing {REF_HEADING!r} section in {source}") from exc
     entries = []
     current = None
     for raw in lines[start + 1 :]:
@@ -124,15 +162,15 @@ def latex_bibliography(entries):
     return "\n".join(lines)
 
 
-def prepare_source(target):
+def prepare_source(spec: ArticleSpec, target):
     """Write a Pandoc body with resolved citations for the target format."""
-    text = SRC.read_text(encoding="utf-8")
+    text = spec.source.read_text(encoding="utf-8")
     lines = text.splitlines()
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
         while lines and not lines[0].strip():
             lines = lines[1:]
-    ref_start, entries = parse_references(lines)
+    ref_start, entries = parse_references(lines, spec.source)
     key_to_number = {
         entry["key"]: entry["number"] for entry in entries
     }
@@ -153,13 +191,13 @@ def prepare_source(target):
         references = "\n".join(lines[ref_start:])
         references = REF_TAG_RE.sub("", references)
         body += "\n\n" + references + "\n"
-    stripped = PAPER / f"_project_a_body.{target}.md"
+    stripped = PAPER / f"_{spec.stem}_body.{target}.md"
     stripped.write_text(body, encoding="utf-8")
     return stripped
 
 
-def build_html(body):
-    out = PAPER / "project_a.html"
+def build_html(spec: ArticleSpec, body):
+    out = PAPER / f"{spec.stem}.html"
     run(
         [
             PANDOC,
@@ -171,9 +209,9 @@ def build_html(body):
             "--standalone",
             "--embed-resources",
             "--mathml",
-            f"--css={PAPER / 'project_a.css'}",
-            f"--metadata=title:{TITLE}",
-            f"--metadata=author:{AUTHOR}",
+            f"--css={spec.css}",
+            f"--metadata=title:{spec.title}",
+            f"--metadata=author:{spec.author}",
             "--metadata=lang:en",
             "-o",
             str(out),
@@ -182,9 +220,9 @@ def build_html(body):
     return out
 
 
-def build_latex(body):
-    out = PAPER / "project_a.tex"
-    header = PAPER / "_header.tex"
+def build_latex(spec: ArticleSpec, body):
+    out = PAPER / f"{spec.stem}.tex"
+    header = PAPER / f"_{spec.stem}_header.tex"
     header.write_text(HEADER_TEX, encoding="utf-8")
     run(
         [
@@ -198,8 +236,8 @@ def build_latex(body):
             f"--include-in-header={header}",
             "--variable=documentclass:article",
             "--variable=fontsize:11pt",
-            f"--metadata=title:{TITLE}",
-            f"--metadata=author:{AUTHOR}",
+            f"--metadata=title:{spec.title}",
+            f"--metadata=author:{spec.author}",
             "--metadata=lang:en",
             "-o",
             str(out),
@@ -213,8 +251,8 @@ def build_latex(body):
     return out
 
 
-def build_docx(body):
-    out = PAPER / "project_a.docx"
+def build_docx(spec: ArticleSpec, body):
+    out = PAPER / f"{spec.stem}.docx"
     run(
         [
             PANDOC,
@@ -223,8 +261,8 @@ def build_docx(body):
             FORMAT,
             "-t",
             "docx",
-            f"--metadata=title:{TITLE}",
-            f"--metadata=author:{AUTHOR}",
+            f"--metadata=title:{spec.title}",
+            f"--metadata=author:{spec.author}",
             "--metadata=lang:en",
             "--resource-path",
             str(PAPER),
@@ -274,9 +312,9 @@ def build_docx(body):
     return out
 
 
-def build_pdf():
-    docx = PAPER / "project_a.docx"
-    pdf = PAPER / "project_a.pdf"
+def build_pdf(spec: ArticleSpec):
+    docx = PAPER / f"{spec.stem}.docx"
+    pdf = PAPER / f"{spec.stem}.pdf"
     ps = f"""
 $ErrorActionPreference = 'Stop'
 $word = New-Object -ComObject Word.Application
@@ -295,17 +333,28 @@ try {{
     return pdf
 
 
-if __name__ == "__main__":
+def build_project(spec: ArticleSpec):
     bodies = {}
     try:
         for target in ("html", "latex", "docx"):
-            bodies[target] = prepare_source(target)
-        out_html = build_html(bodies["html"])
-        out_tex = build_latex(bodies["latex"])
-        out_docx = build_docx(bodies["docx"])
-        out_pdf = build_pdf()
+            bodies[target] = prepare_source(spec, target)
+        out_html = build_html(spec, bodies["html"])
+        out_tex = build_latex(spec, bodies["latex"])
+        out_docx = build_docx(spec, bodies["docx"])
+        out_pdf = build_pdf(spec)
     finally:
         for body in bodies.values():
             body.unlink(missing_ok=True)
-    for p in (out_html, out_tex, out_docx, out_pdf):
+    return out_html, out_tex, out_docx, out_pdf
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--project", choices=sorted(ARTICLES), default="a",
+        help="which manuscript to build (default: a)",
+    )
+    args = parser.parse_args()
+    spec = ARTICLES[args.project]
+    for p in build_project(spec):
         print(p.name, p.stat().st_size)

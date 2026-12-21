@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.44.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; статья Project A v1.8.2 подготовлена к arXiv; Project B — общий symmetric-tilt критерий, draft v0.1):
+Версия **1.45.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; Project A v1.8.2 и Project B preprint v1.0 подготовлены к arXiv):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -386,7 +386,7 @@ toolchain недоступен.
 | `docs/ANALYTICAL_BLIND_MODEL.md` | полный вывод аналитической blind-модели |
 | `docs/PROJECT_B.md` | план и инфраструктура второй статьи (Project B: общий symmetric-tilt критерий) |
 | `docs/RESEARCH_LOG.md` | журнал исследований, решения, тайминги, ограничения |
-| `paper/` | материалы статей: `project_a.md/.tex/.html/.docx/.pdf`, `project_b.md`, `project_b_notes.md`, `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md`, `README.md`, `figures/` |
+| `paper/` | материалы статей: `project_a.*`, `project_b.*`, `project_a_strict_gap_notes.md`, `project_b_notes.md`, `blind_cycle.md`, `blind_cycle.tex`, `one_pager.md`, `README.md`, `figures/` |
 | `lean/` | Lean L1 сертификат (без Mathlib) |
 | `lean_l2/` | Lean L2 + Mathlib и L3 (CTMC/uniformization/integrals/semi-Markov/phase-type/CanonicalPhase), `README.md` |
 
@@ -394,17 +394,15 @@ toolchain недоступен.
 
 ## Статус
 
-Версия `1.44.0`; статья Project A — `paper/project_a.md` (preprint v1.8.2, tag v1.39.2, arXiv-ready bundle in `paper/arxiv/`)
-и производные форматы `paper/project_a.tex`, `paper/project_a.html`,
-`paper/project_a.docx`, `paper/project_a.pdf`; Lean L1, L2 и L3 проверены
+Версия `1.45.0`; Project A — `paper/project_a.md` (preprint v1.8.2, tag v1.39.2, arXiv-ready bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`) и форматы `project_a.tex/.html/.docx/.pdf`; Project B — `paper/project_b.md` (preprint v1.0, tag v1.45.0, arXiv-ready bundle `paper/arxiv_b/` и `paper/project_b_arxiv.zip`, 9 pages) и форматы `project_b.tex/.html/.docx/.pdf`. Lean L1, L2 и L3 проверены
 локально (`LeanL2.Axioms`: 148 аудированных деклараций, только стандартные
 аксиомы; без `sorry`/`admit`). Тесты:
-`223 passed` (Lean-часть — при установленном toolchain; не запускать
-Lean-тесты параллельно с `lake build`; для сборки статьи используется
-`paper/build_article.py`). Project B: черновик статьи v0.1 — `paper/project_b.md`,
-план — `docs/PROJECT_B.md`, заметки —
+`225 passed` (Lean-часть — при установленном toolchain; не запускать
+Lean-тесты параллельно с `lake build`; для сборки статей используется
+`paper/build_article.py` и `paper/build_article.py --project b`). Project B:
+черновик/препринт — `paper/project_b.md`, план — `docs/PROJECT_B.md`, заметки —
 `paper/project_b_notes.md`, инструменты — `sttools/symmetric_tilt.py`,
-артефакт — `results/project_b/symmetric_tilt_probe.json`. История решений и тайминги — в
+артефакты — `results/project_b/`. История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
 
 
@@ -413,4 +411,4 @@ Lean-тесты параллельно с `lake build`; для сборки ст
 
 **Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.8.2 (preprint) закрывает A19 и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 и точный рациональный сертификат A19; `paper/project_a.md` (v1.8.2), `project_a.tex/.html/.docx/.pdf`, arXiv-bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`. Автор — Danila Hatuncev, Ryazan State Radio Engineering University.
 
-**Project B (старт, v1.44.0):** общий критерий симметричного тилта для произвольных наблюдаемых semi-Markov законов. Рабочий черновик статьи v0.1 — `paper/project_b.md`; доказаны/сформулированы Theorem B1 (общий Loewner obstruction), Corollary B2 (равномерный зазор по конечному минору), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость на окрестности параметров), Proposition B6 (явный рациональный параметрический бокс канонического семейства) и **Theorem B7**: универсальный символьный минор блочного Hankel порядка 1 равен `- b^2 c^2 d rho^2 (a^2+b^2)(rho-1)^2 / (4(a+b)^2) < 0` для всех `a,b,c,d>0, rho != 1`, что доказывает равномерный зазор для **всего канонического семейства** (обобщение A19 с одной точки на все параметры). Реализован точный модуль `sttools/symmetric_tilt.py` (производные ядер, Loewner PSD-проверка, скалярные и блочные ганкелевы матрицы, JSON-сертификаты), скрипт `examples/project_b_symmetric_tilt_probe.py`, артефакт `results/project_b/symmetric_tilt_probe.json` (7 рациональных случаев + 15-точечная рациональная окрестность default + трёхпортный пример). Первые результаты: (i) для канонического default-блока скалярный ганкелев минор `H_AA(0) H_AA''(0) - (H_AA'(0))^2 = -25066932883/312500000000000000000 < 0` уже даёт более простое препятствие, чем матричный детерминант A19 порядка 4; (ii) скалярный тест не универсален — при `(a,b,c,d,rho)=(1,1,1,2,1/4)` оба диагональных минора положительны и все матричные derivative-PSD тесты до порядка 6 проходят, но блочный Hankel-тест порядка 1 падает (`-9/1024`); (iii) построен трёхпортный неканонический пример, где все диагональные ядра completely monotone, но `det M_{1,2}(0) = -1/512 < 0`, встроенный в конкретный пятисостояниевый CTMC; (iv) доказан явный параметрический бокс `[4/5,1] x [1/10,1/5] x [1,3/2] x [9/10,1] x [10^-4,10^-3]` с равномерным скалярным Hankel-препятствием (`results/project_b/canonical_box_certificate.json`); (v) **Theorem B7** — символьный сертификат для всего канонического семейства (`results/project_b/canonical_family_certificate.json`). План — `docs/PROJECT_B.md`, заметки — `paper/project_b_notes.md`.
+**Project B (v1.45.0, preprint v1.0):** общий критерий симметричного тилта для произвольных наблюдаемых semi-Markov законов. Препринт — `paper/project_b.md` (9 pages, arXiv-ready bundle `paper/arxiv_b/` и `paper/project_b_arxiv.zip`, форматы `project_b.tex/.html/.docx/.pdf`); доказаны/сформулированы Theorem B1 (общий Loewner obstruction), Corollary B2 (равномерный зазор по конечному минору), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость на окрестности параметров), Proposition B6 (явный рациональный параметрический бокс канонического семейства) и **Theorem B7**: универсальный символьный минор блочного Hankel порядка 1 равен `- b^2 c^2 d rho^2 (a^2+b^2)(rho-1)^2 / (4(a+b)^2) < 0` для всех `a,b,c,d>0, rho != 1`, что доказывает равномерный зазор для **всего канонического семейства** (обобщение A19 с одной точки на все параметры). Реализован точный модуль `sttools/symmetric_tilt.py` (производные ядер, Loewner PSD-проверка, скалярные и блочные ганкелевы матрицы, JSON-сертификаты), скрипт `examples/project_b_symmetric_tilt_probe.py`, артефакт `results/project_b/symmetric_tilt_probe.json` (7 рациональных случаев + 15-точечная рациональная окрестность default + трёхпортный пример). Первые результаты: (i) для канонического default-блока скалярный ганкелев минор `H_AA(0) H_AA''(0) - (H_AA'(0))^2 = -25066932883/312500000000000000000 < 0` уже даёт более простое препятствие, чем матричный детерминант A19 порядка 4; (ii) скалярный тест не универсален — при `(a,b,c,d,rho)=(1,1,1,2,1/4)` оба диагональных минора положительны и все матричные derivative-PSD тесты до порядка 6 проходят, но блочный Hankel-тест порядка 1 падает (`-9/1024`); (iii) построен трёхпортный неканонический пример, где все диагональные ядра completely monotone, но `det M_{1,2}(0) = -1/512 < 0`, встроенный в конкретный пятисостояниевый CTMC; (iv) доказан явный параметрический бокс `[4/5,1] x [1/10,1/5] x [1,3/2] x [9/10,1] x [10^-4,10^-3]` с равномерным скалярным Hankel-препятствием (`results/project_b/canonical_box_certificate.json`); (v) **Theorem B7** — символьный сертификат для всего канонического семейства (`results/project_b/canonical_family_certificate.json`). План — `docs/PROJECT_B.md`, заметки — `paper/project_b_notes.md`.

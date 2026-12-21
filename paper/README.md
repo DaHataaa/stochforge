@@ -8,7 +8,7 @@
 |---|---|
 | `project_a.md` | исходный Markdown-текст статьи (LaTeX-математика, таблицы, рисунки) |
 | `project_a.tex` | standalone LaTeX-версия (ASCII-safe, `pdflatex`/`xelatex`-совместимая структура) |
-| `project_a.pdf` | PDF-версия (22 страницы, A4, OMML-формулы через Word) |
+| `project_a.pdf` | PDF-версия (32 страницы, A4, OMML-формулы через Word) |
 | `project_a.docx` | Word-версия с нативными формулами OMML и встроенными рисунками |
 | `project_a.html` | автономная HTML-версия (MathML, встроенные CSS и PNG) |
 | `project_a.css` | CSS для HTML-версии |
@@ -55,7 +55,7 @@ python paper\validate_article.py
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.39.2).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py` и `tests/test_project_b_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.45.0).
 
 ## Другие материалы в `paper/`
 
@@ -69,7 +69,16 @@ python scripts\verify_all.py
 
 ## Project B (вторая статья): общий symmetric-tilt критерий
 
-- `project_b.md` — рабочий черновик статьи v0.1: Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), канонический и трёхпортный примеры.
-- `project_b_notes.md` — исследовательские заметки и proof skeleton, включая обсуждение ограничений скалярного теста и открытых вопросов.
+Препринт Project B (`v1.0`, 9 страниц, arXiv-ready) и производные форматы:
+
+- `project_b.md/.tex/.html/.docx/.pdf` — Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), Proposition B6 (явный параметрический бокс), Theorem B7 (равномерный зазор для всего канонического семейства), канонический и трёхпортный примеры.
+- `arxiv_b/` и `project_b_arxiv.zip` — готовый arXiv-бандл (`main.tex`, `metadata.txt`, `README.txt`).
+- Пересборка:
+  ```powershell
+  python paper\build_article.py --project b
+  python paper\build_arxiv.py --project b
+  python paper\validate_project_b.py
+  ```
+- `project_b_notes.md` — исследовательские заметки и proof skeleton.
 - План и дорожная карта — `docs/PROJECT_B.md`.
-- Инструменты — `sttools/symmetric_tilt.py`; probe — `examples/project_b_symmetric_tilt_probe.py` → `results/project_b/symmetric_tilt_probe.json`.
+- Инструменты — `sttools/symmetric_tilt.py`; probe — `examples/project_b_symmetric_tilt_probe.py` → `results/project_b/symmetric_tilt_probe.json`; сертификаты — `examples/project_b_canonical_box_certificate.py`, `examples/project_b_canonical_family_theorem.py`.

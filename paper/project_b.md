@@ -4,9 +4,9 @@ Danila Hatuncev
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Working draft v0.1** — 21 December 2026  
-Not yet arXiv-ready. Code and certificates: `sttools` v1.44.0  
-Repository: `https://github.com/DaHataaa/sttools`
+**Preprint v1.0** — 21 December 2026  
+Code and certificates: `sttools` v1.45.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.45.0`)
 
 ---
 
@@ -35,7 +35,7 @@ the observed kernels and is sharp in the one-port class. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
-\(\rho\ne1\), upgrading Theorem A19 of [1] from one parameter point to the
+\(\rho\ne1\), upgrading Theorem A19 of \cite{project_a} from one parameter point to the
 full family. A concrete three-port example shows that diagonal
 complete-monotonicity tests are not sufficient and that the full matrix
 criterion is genuinely stronger.
@@ -48,14 +48,19 @@ positive realization.
 
 ## 1. Introduction
 
-The data-processing inequality bounds the entropy production visible in a
-coarse-grained or partially observed Markov process by the full hidden
-entropy production. The deficit is the conditional hidden entropy production
-given the observed path. It is therefore natural to ask when this deficit can
-approach zero over the class of finite hidden lifts of a fixed observed law,
-and when a positive gap is unavoidable.
+The data-processing inequality for coarse-grained Markov dynamics
+\cite{esposito2012} bounds the entropy production visible in a coarse-grained
+or partially observed Markov process \cite{seifert2012,gallavotti1995,hatano2001}
+by the full hidden entropy production. The deficit is the conditional hidden
+entropy production given the observed path. Lower bounds from observed
+currents and waiting times, fluctuation relations for partially observed
+systems, and semi-Markov descriptions of renewal observables have been studied
+in \cite{gomez2008,rahav2007,hartich2021,vankampen2007,cox1962}. It is
+therefore natural to ask when this deficit can approach zero over the class of
+finite hidden lifts of a fixed observed law, and when a positive gap is
+unavoidable.
 
-For the canonical blind-cycle law, the companion Project A manuscript [1]
+For the canonical blind-cycle law, the companion Project A manuscript \cite{project_a}
 proved that the gap is strictly positive for every finite hidden lift (with an
 explicit certified two-state lower bound) and, more recently, that the gap is
 uniform over all finite hidden dimensions via the symmetric tilt
@@ -85,7 +90,9 @@ completely monotone diagonal kernels but a negative two-port minor.
 
 Consider a stationary hidden CTMC with finite state space and a deterministic
 partition into observed blocks satisfying Hypothesis R and the Markov-renewal
-reduction of [1]. Fix a block \(D\) and let \(I_D\) be the finite set of
+reduction of \cite{project_a}, with semi-Markov renewal descriptions as in
+\cite{vankampen2007,cox1962} and phase-type kernels \cite{neuts1981,asmussen2003}.
+Fix a block \(D\) and let \(I_D\) be the finite set of
 observed blocks incident to \(D\). For \(a,c\in I_D\), let
 \[
 H_{ac}(t)=v_a e^{tQ}r_c,\qquad t\ge 0,
@@ -112,7 +119,7 @@ decomposes into nonnegative channel contributions. For fixed observed weights
 where \(P_{ac,t}\) is the conditional law of a hidden bridge through \(D\)
 entering from \(a\), exiting to \(c\) and lasting time \(t\), and
 \(P_{ca,t}^{R}\) is the reversed bridge law for the reversed channel. This is
-the blockwise form of the residual identity of [1].
+the blockwise form of the residual identity of \cite{project_a}.
 
 ---
 
@@ -162,7 +169,7 @@ Q_n(-1/2)_{ij}=\sqrt{Q_n(i,j)Q_n(j,i)}\quad(i\ne j),\qquad
 Q_n(-1/2)_{ii}=Q_n(i,i)=-q_{n,i}.
 \]
 Because \(q_{n,i}=\sum_{j\ne i}Q_n(i,j)+\sum_{c\in I_D}r_{n,c}(i)\), the same
-completion-of-squares identity as in [1] gives, for every \(x\),
+completion-of-squares identity as in \cite{project_a} gives, for every \(x\),
 \[
 x^TQ_n(-1/2)x
 =-\sum_{i<j}\bigl(\sqrt{Q_n(i,j)}x_i-\sqrt{Q_n(j,i)}x_j\bigr)^2
@@ -206,7 +213,8 @@ for a positive finite measure \(\nu_{n,z}\) with total mass
 \le \sum_{a,c}|z_az_c|\sqrt{H_{aa}(0)H_{cc}(0)},
 \]
 uniformly bounded in \(n\) by Cauchy-Schwarz. Helly's selection theorem
-provides a weakly convergent subsequence with limit measure \(\nu_z\). Its
+\cite{widder1941} provides a weakly convergent subsequence with limit measure
+\(\nu_z\). Its
 Laplace transform is continuous on \(t>0\) and equals \(z^TM(t)z\) by (3.10)
 for a.e. \(t>0\); hence it equals \(z^TM(t)z\) for all \(t>0\). Therefore
 \(z^TM(t)z\) is completely monotone for every \(z\), which is (3.3). Applying
@@ -253,9 +261,11 @@ completely monotone and a negative two-port minor of \(M(0)\).
 All tests in Theorem B1 are finite exact inequalities in the coefficients of
 \(Q,V,R\) when these are rational. Concretely, for a symmetric matrix over an
 ordered field, positive semidefiniteness is equivalent to nonnegativity of all
-principal minors. A negative principal minor is an exact rational
-certificate. The artifact `results/project_b/symmetric_tilt_probe.json`
-records such certificates for the canonical and non-canonical examples.
+principal minors \cite{bhatia2007}. A negative principal minor is an exact
+rational certificate; positive-realization constraints in the converse
+direction are discussed in \cite{benvenuti2004}. The artifact
+`results/project_b/symmetric_tilt_probe.json` records such certificates for
+the canonical and non-canonical examples.
 
 ### Proposition B4 (One-port sharpness)
 
@@ -270,7 +280,7 @@ Then \(H_{aa}\) admits a residual-free finite Markov-renewal realization:
 choose diagonal \(Q=\operatorname{diag}(-\lambda_k)\), entry distribution
 \(v_k=c_k/\lambda_k\), exit vector \(r_k=\lambda_k\), and
 \(\gamma_k=c_k/\lambda_k^2\). Then \(v_k=\gamma_kr_k\), detailed balance
-holds trivially, and Theorem A16 of [1] gives \(\sigma_{\mathrm{cond}}=0\).
+holds trivially, and Theorem A16 of \cite{project_a} gives \(\sigma_{\mathrm{cond}}=0\).
 
 Thus in the one-port class complete monotonicity is both necessary (Corollary
 B3) and sufficient for a tight finite realization of a finite exponential
@@ -338,7 +348,7 @@ lift of the canonical observed law has a positive uniform gap:
 \inf_{W'}\bigl(\sigma_{\mathrm{hidden}}(W')-R_{\mathrm{obs}}\bigr)>0.
 \tag{6.1}
 \]
-In particular, the default-parameter Theorem A19 of [1] is a special case.
+In particular, the default-parameter Theorem A19 of \cite{project_a} is a special case.
 
 **Proof.** Direct differentiation of the displayed \(2\times2\) block gives
 \[
@@ -378,7 +388,7 @@ H_{AA}(0)H_{AA}''(0)-\bigl(H_{AA}'(0)\bigr)^2
 \]
 By Corollary B3, the canonical observed law has a uniform positive gap for
 all finite lifts. This gives a simpler scalar certificate than the original
-matrix determinant of [1], which is still reproduced by the general matrix
+matrix determinant of \cite{project_a}, which is still reproduced by the general matrix
 API:
 \[
 \det\bigl((-1)^4M^{(4)}(0)\bigr)
@@ -499,25 +509,59 @@ observed semi-Markov laws.
 The obstruction theorem is necessary, not a full classification: passing all
 finite Hankel tests does not by itself guarantee the existence of a tight
 sequence, and positive-realization constraints may introduce further
-obstructions. The proof currently assumes strictly positive cross kernels at
-\(t=0\); boundary cases with zeros require a limiting or support-restricted
-version. The theorem proves strict positivity of the gap on certified
-compact parameter sets but does not provide an explicit numerical lower bound
-for the gap. Extending the criterion to boundary supports, finding a converse
-in multi-port classes, and connecting the Loewner/Hankel tests to positive
-realization theory are natural next steps.
+obstructions \cite{benvenuti2004}. The proof currently assumes strictly
+positive cross kernels at \(t=0\); boundary cases with zeros require a
+limiting or support-restricted version. The theorem proves strict positivity
+of the gap on certified compact parameter sets but does not provide an
+explicit numerical lower bound for the gap. Extending the criterion to
+boundary supports, finding a converse in multi-port classes, and connecting
+the Loewner/Hankel tests to positive realization theory are natural next
+steps.
+
+---
+
+## Data and code availability
+
+All exact-arithmetic certificates, the Python package `sttools`, and the
+manuscript sources are available at `https://github.com/DaHataaa/sttools`
+under tag `v1.45.0`. The exact symmetric-tilt derivative and block-Hankel
+certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
+parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
+the explicit scalar parameter-box certificate by
+`examples/project_b_canonical_box_certificate.py`; and the universal
+canonical-family symbolic certificate by
+`examples/project_b_canonical_family_theorem.py`. Their outputs are stored in
+`results/project_b/`. The manuscript source and arXiv LaTeX bundle
+(`paper/arxiv_b/main.tex`) are included in the same repository.
 
 ---
 
 ## References
 
-1. D. Hatuncev, *Observed semi-Markov entropy production and hidden
+1. <!-- ref:project_a --> D. Hatuncev, *Observed semi-Markov entropy production and hidden
    dissipation in coarse-grained Markov chains*, preprint v1.8.2 (2026),
    `https://github.com/DaHataaa/sttools`.
-2. U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
+2. <!-- ref:seifert2012 --> U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
    machines*, Rep. Prog. Phys. **75**, 126001 (2012).
-3. M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E
+3. <!-- ref:esposito2012 --> M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E
    **85**, 041125 (2012).
-4. M. F. Neuts, *Matrix-Geometric Solutions in Stochastic Models* (Johns
-   Hopkins University Press, 1981).
-5. S. Asmussen, *Applied Probability and Queues*, 2nd ed. (Springer, 2003).
+4. <!-- ref:gallavotti1995 --> G. Gallavotti, E. G. D. Cohen, *Dynamical ensembles in stationary states*,
+   J. Stat. Phys. **80**, 931 (1995).
+5. <!-- ref:hatano2001 --> T. Hatano, S.-i. Sasa, *Steady-state thermodynamics of Langevin systems*,
+   Phys. Rev. Lett. **86**, 3463 (2001).
+6. <!-- ref:gomez2008 --> A. Gomez-Marin, J. M. R. Parrondo, C. Van den Broeck, *Lower bounds on
+   dissipation upon coarse graining*, Phys. Rev. E **78**, 011107 (2008).
+7. <!-- ref:rahav2007 --> S. Rahav, C. Jarzynski, *Fluctuation relations and coarse-graining*, Phys.
+   Rev. E **76**, 021112 (2007).
+8. <!-- ref:hartich2021 --> D. Hartich, A. Godec, *Thermodynamic inference in partially observable
+   Markov networks*, PRX **11**, 041047 (2021).
+9. <!-- ref:vankampen2007 --> N. G. van Kampen, *Stochastic Processes in Physics and Chemistry*
+   (North-Holland, 2007).
+10. <!-- ref:cox1962 --> D. R. Cox, *Renewal Theory* (Methuen, 1962).
+11. <!-- ref:neuts1981 --> M. F. Neuts, *Matrix-Geometric Solutions in Stochastic Models* (Johns
+    Hopkins University Press, 1981).
+12. <!-- ref:asmussen2003 --> S. Asmussen, *Applied Probability and Queues*, 2nd ed. (Springer, 2003).
+13. <!-- ref:benvenuti2004 --> L. Benvenuti, L. Farina, *A tutorial on the positive realization problem*,
+    IEEE Trans. Autom. Control **49**, 651-664 (2004).
+14. <!-- ref:widder1941 --> D. V. Widder, *The Laplace Transform* (Princeton University Press, 1941).
+15. <!-- ref:bhatia2007 --> R. Bhatia, *Positive Definite Matrices* (Princeton University Press, 2007).
