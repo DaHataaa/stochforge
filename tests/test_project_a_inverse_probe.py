@@ -9,6 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 PROBE = ROOT / "results" / "project_a" / "inverse_probe.json"
 
 
+def test_two_state_interval_certificate_artifact():
+    cert_path = ROOT / "results" / "project_a" / "two_state_certificate.json"
+    data = json.loads(cert_path.read_text(encoding="utf-8"))
+    summary = data["summary"]
+    assert summary["proved"] is True
+    assert summary["delta_proved"] == pytest.approx(0.1799, abs=1e-12)
+    assert summary["unresolved_boxes"] == 0
+    assert summary["certified_boxes"] > 1_000_000
+    assert summary["target_lower_bound"] == pytest.approx(
+        summary["R_obs"] + summary["delta_proved"], rel=1e-12
+    )
+
+
 def test_inverse_probe_artifact_records_strict_gap_evidence():
     data = json.loads(PROBE.read_text(encoding="utf-8"))
     summary = data["summary"]

@@ -470,6 +470,25 @@ independent source mixing weights was fitted to the canonical channels with
 canonical spectral coefficient matrices and supports the reduction
 hypothesis; it is not an exhaustive search over four-state realizations.
 
+### Certified two-state lower bound
+
+The interval certificate for the two-state similarity class is now complete.
+`examples/project_a_two_state_certificate.py` performs a vectorized
+outward-rounded branch-and-bound over both feasible components (including
+the boundary, using a rigorous lower bound for the pair function
+\(\phi(x,y)=(x-y)\log(x/y)\)) and proves
+\[
+\sigma_{\mathrm{hidden}}(u,v)\ge R_{\mathrm{obs}}+0.1799
+=6.946229080078659
+\]
+for every feasible \((u,v)\). The run certified \(3{,}983{,}838\) boxes,
+discarded \(178{,}076\) infeasible boxes, required 29 iterations with zero
+unresolved boxes, and is recorded in
+`results/project_a/two_state_certificate.json` (runtime about 55 s).
+This closes the two-dimensional certificate part of the uniform-gap
+program; what remains for the full theorem is the positive-realization
+reduction from arbitrary finite lifts to the two-state class.
+
 ### Current status
 
 The uniform-gap question remains open. Two concrete technical steps are now

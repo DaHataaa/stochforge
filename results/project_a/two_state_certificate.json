@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "R_obs": 6.766329080078659,
+    "delta_proved": 0.1799,
+    "target_lower_bound": 6.946229080078659,
+    "iterations": 29,
+    "certified_boxes": 3983838,
+    "infeasible_boxes": 178076,
+    "unresolved_boxes": 0,
+    "proved": true,
+    "elapsed_s": 54.23969429999943,
+    "history_tail": [
+      {
+        "iteration": 25,
+        "boxes": 956944,
+        "certified_total": 1113278,
+        "infeasible_total": 178076,
+        "remaining": 393915
+      },
+      {
+        "iteration": 26,
+        "boxes": 787830,
+        "certified_total": 1168452,
+        "infeasible_total": 178076,
+        "remaining": 732656
+      },
+      {
+        "iteration": 27,
+        "boxes": 1465312,
+        "certified_total": 2155966,
+        "infeasible_total": 178076,
+        "remaining": 477798
+      },
+      {
+        "iteration": 28,
+        "boxes": 955596,
+        "certified_total": 2239286,
+        "infeasible_total": 178076,
+        "remaining": 872276
+      },
+      {
+        "iteration": 29,
+        "boxes": 1744552,
+        "certified_total": 3983838,
+        "infeasible_total": 178076,
+        "remaining": 0
+      }
+    ]
+  },
+  "unresolved": []
+}
