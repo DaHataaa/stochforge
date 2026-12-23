@@ -75,12 +75,16 @@ def test_lean_l2_builds_and_axioms_clean_if_toolchain_available():
     env_bin = os.environ.get("LAKE_BIN")
     if env_bin:
         candidates.append(Path(env_bin))
+    env_home = os.environ.get("ELAN_HOME")
+    if env_home:
+        candidates.append(Path(env_home) / "bin" / "lake.exe")
     which = shutil.which("lake")
     if which:
         candidates.append(Path(which))
-    local = ROOT / ".tools" / "elan" / "home" / "bin" / "lake.exe"
-    if local.exists():
-        candidates.append(local)
+    for legacy in (Path.home() / ".elan", ROOT / ".tools" / "elan" / "home"):
+        local = legacy / "bin" / "lake.exe"
+        if local.exists():
+            candidates.append(local)
     lake = next((p for p in candidates if p.exists()), None)
     if lake is None:
         pytest.skip("Lake/Lean toolchain is not installed in this environment.")

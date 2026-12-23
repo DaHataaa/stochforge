@@ -46,11 +46,13 @@ No `sorry`/`admit`; `LeanL2/Axioms.lean` prints only the standard axioms
 
 ```powershell
 cd lean_l2
-$env:ELAN_HOME = (Resolve-Path '..\.tools\elan\home')
-& "$env:ELAN_HOME\bin\lake.exe" exe cache get
-& "$env:ELAN_HOME\bin\lake.exe" build
-& "$env:ELAN_HOME\bin\lake.exe" build LeanL2.Axioms
+lake exe cache get
+lake build
+lake build LeanL2.Axioms
 ```
+
+Lean is provided by the shared elan installation (`ELAN_HOME`, on this machine
+`D:\Program Files\elan`, with `%ELAN_HOME%\bin` in `PATH`).
 
 `lake build` takes about 4 seconds once the Mathlib cache is present.
 

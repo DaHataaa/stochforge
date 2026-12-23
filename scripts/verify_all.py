@@ -113,17 +113,27 @@ def _lean_tools():
     lean = None
     lake = None
     elan_home = None
-    for base in [ROOT / ".tools" / "elan" / "home"]:
-        cand_lean = base / "bin" / "lean.exe"
-        cand_lake = base / "bin" / "lake.exe"
-        if cand_lean.exists() and cand_lake.exists():
-            lean, lake, elan_home = cand_lean, cand_lake, base
-            break
+    bases = []
+    env_home = os.environ.get("ELAN_HOME")
+    if env_home:
+        bases.append(Path(env_home))
+    which_lean = shutil.which("lean")
+    which_lake = shutil.which("lake")
+    if which_lean and which_lake:
+        lean, lake = Path(which_lean), Path(which_lake)
     if lean is None:
-        which_lean = shutil.which("lean")
-        which_lake = shutil.which("lake")
-        if which_lean and which_lake:
-            lean, lake = Path(which_lean), Path(which_lake)
+        bases.extend([ROOT / ".tools" / "elan" / "home", Path.home() / ".elan"])
+        for base in bases:
+            cand_lean = base / "bin" / "lean.exe"
+            cand_lake = base / "bin" / "lake.exe"
+            if cand_lean.exists() and cand_lake.exists():
+                lean, lake, elan_home = cand_lean, cand_lake, base
+                break
+    if lean is not None and elan_home is None:
+        for base in bases + [lean.parent.parent]:
+            if (base / "toolchains").exists():
+                elan_home = base
+                break
     return lean, lake, elan_home
 
 

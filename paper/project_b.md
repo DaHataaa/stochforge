@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.10** — 21 December 2026  
-Code and certificates: `sttools` v1.56.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.56.0`)
+**Preprint v1.11** — 21 December 2026  
+Code and certificates: `sttools` v1.57.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.57.0`)
 
 ---
 
@@ -1216,13 +1216,20 @@ monotonicity with complete-positivity and positive-realization constraints;
 this remains the natural open classification problem beyond the
 counterexample.
 
+The minimal port count at which the full converse fails is also open.
+Theorem B4d shows that five ports suffice, while for two ports and at most two
+test functions the complete-positivity constraint of Theorem B1e is automatic
+(the moment matrix has size at most \(4\times4\) and is doubly nonnegative).
+Whether the multi-time obstruction can fail for two, three, or four ports
+remains an explicit open problem.
+
 ---
 
 ## Data and code availability
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.56.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.57.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.56.0
+Package: `sttools` v1.57.0
 
 ---
 
@@ -378,7 +378,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
 `(1-e^{-1})^2 > 289/729`, hence
 `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` (Theorem B4e).
 
-## 5. First computational observations (v1.40.0-v1.56.0 probe)
+## 5. First computational observations (v1.40.0-v1.57.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
@@ -420,7 +420,35 @@ full converse. Evaluating the Horn functional on that moment matrix gives
   evaluation gives \(R_{\mathrm{obs}}\approx0.04806\),
   \(\sigma_{\mathrm{hidden}}\approx0.11866\), residual \(\approx0.07060\).
 
-## 6. Open issues / pitfalls
+## 6. Low-port threshold investigation (v1.57.0)
+
+Several strategies were tried to lower the five-port counterexample of
+Theorem B4d:
+
+* Random search over 2-port phase-type blocks (`Q` 2x2, random `V,R`): no
+  Loewner completely monotone `M` that failed the tightness Wronskian test was
+  found in 20,000 trials.
+* Random PSD-valued spectral measures with realizable Laplace test functions:
+  direct nonlinear CP-factorization residuals occasionally suggested non-CP
+  matrices, but the apparent violations were local-minimum artifacts. After
+  solving the associated 4x4 doubly nonnegative feasibility problem
+  `R S R^T = diag(|w|)` (CP = DNN in size 4) the tested moment matrices were
+  completely positive.
+* An explicit rational 2-port matrix-exponential candidate
+  `M(t) = V exp(tQ) R` with symmetric PSD Loewner completely monotone `M` was
+  constructed, but (i) all tested multi-time moment matrices were CP, and
+  (ii) the realization did not satisfy the sub-generator diagonal
+  compatibility `-Q_ii = sum_{j!=i} Q_ij + sum_c r_c(i)`. It is therefore not
+  a valid phase-type counterexample and is recorded only as a pitfall.
+* A valid two-port tight lift with a non-diagonal symmetric hidden generator
+  already exists in Proposition B4c.
+
+Conclusion: the minimal port threshold remains open between four and five;
+five ports remain the first proven failure. Any lower-port counterexample must
+use a multi-time CP obstruction or a positive-realization obstruction not
+visible in the single-time matrix `M(0)`.
+
+## 7. Open issues / pitfalls
 
 1. **Boundary zeros.**  `sqrt(H_{ac}(t)H_{ca}(t))` at \(t=0\) may be zero or
    non-differentiable.  The first module version raises on zero initial

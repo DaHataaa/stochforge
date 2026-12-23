@@ -28,10 +28,11 @@ integral.
 
 ```powershell
 python scripts/generate_lean_certificate.py
-$env:ELAN_HOME = (Resolve-Path .tools\elan\home).Path
-.\.tools\elan\home\bin\lean.exe lean\BlindCertificate.lean
+lean lean\BlindCertificate.lean
 ```
 
-Lean 4.37.1 was installed locally under `.tools/elan/home` (ignored by git).
+Lean 4.37.1 is provided by the shared elan installation (`ELAN_HOME`,
+`%ELAN_HOME%\bin` in `PATH`; on this machine `D:\Program Files\elan`).
+The project no longer keeps a local copy under `.tools/elan`.
 The pytest test `tests/test_lean_certificate.py` compiles the certificate when
 a Lean executable is available and skips otherwise.

@@ -12,7 +12,7 @@ rational identities by kernel/native evaluation:
 
 Run:
   python scripts/generate_lean_certificate.py
-  .tools/elan/home/bin/lean.exe lean/BlindCertificate.lean  (with ELAN_HOME set)
+  lean lean/BlindCertificate.lean  (with elan's bin in PATH and ELAN_HOME set)
 """
 
 from __future__ import annotations

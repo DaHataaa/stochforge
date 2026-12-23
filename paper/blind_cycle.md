@@ -1103,12 +1103,13 @@ R_obs(rho)/sigma(rho) = A_obs/A_hidden + O(1/ln(1/rho)) -> kappa.  square
 
 ```powershell
 python scripts/generate_lean_certificate.py
-$env:ELAN_HOME = (Resolve-Path .tools\elan\home).Path
-.\.tools\elan\home\bin\lean.exe lean\BlindCertificate.lean
+lean lean\BlindCertificate.lean
 ```
 
-(Lean 4.37.1 установлен локально в `.tools/elan/home`, gitignored; тест
-`tests/test_lean_certificate.py` компилирует файл, если toolchain доступен.)
+(Lean 4.37.1 установлен через общий elan: `ELAN_HOME`, на этой машине
+`D:\Program Files\elan`, `%ELAN_HOME%\bin` добавлен в `PATH`; локальная копия в
+`.tools/elan` больше не используется. Тест `tests/test_lean_certificate.py`
+компилирует файл, если toolchain доступен.)
 
 ---
 

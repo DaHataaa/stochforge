@@ -22,12 +22,16 @@ def test_lean_certificate_compiles_if_toolchain_available():
     candidates = []
     if os.environ.get("LEAN_BIN"):
         candidates.append(Path(os.environ["LEAN_BIN"]))
+    env_home = os.environ.get("ELAN_HOME")
+    if env_home:
+        candidates.append(Path(env_home) / "bin" / "lean.exe")
     which = shutil.which("lean")
     if which:
         candidates.append(Path(which))
-    local = ROOT / ".tools" / "elan" / "home" / "bin" / "lean.exe"
-    if local.exists():
-        candidates.append(local)
+    for legacy in (Path.home() / ".elan", ROOT / ".tools" / "elan" / "home"):
+        local = legacy / "bin" / "lean.exe"
+        if local.exists():
+            candidates.append(local)
     lean = next((p for p in candidates if p.exists()), None)
     if lean is None:
         pytest.skip("Lean toolchain is not installed in this environment.")
