@@ -55,7 +55,7 @@ python paper\validate_article.py
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py` и `tests/test_project_b_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.57.0).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py` и `tests/test_project_b_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.58.0).
 
 ## Другие материалы в `paper/`
 
@@ -69,9 +69,9 @@ python scripts\verify_all.py
 
 ## Project B (вторая статья): общий symmetric-tilt критерий
 
-Препринт Project B (`v1.11`, arXiv-ready) и производные форматы:
+Препринт Project B (`v1.12`, arXiv-ready) и производные форматы:
 
-- `project_b.md/.tex/.html/.docx/.pdf` — Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), Proposition B6 (явный параметрический бокс), Theorem B7 (равномерный зазор для всего канонического семейства), Theorem B8 (общий количественный моментный obstruction), Theorem B9 (явная размерно-независимая оценка `sigma_cond >= 1.4e-8`), Theorem B10 (матричный количественный obstruction), Theorem B11 (явная оценка `sigma_cond >= 8e-5` для не-default двухпортовой точки), Theorem B4b (multi-port sharpness для диагональных hidden-блоков), Proposition B4c (недиагональный tight-пример), Theorem B1d (complete-positivity obstruction), Theorem B1e (CP multi-time moment obstruction), Theorem B4d (контрпример к полному converse), Theorem B4e (явная оценка 0.0019 для пятипортового контрпримера), канонический и трёхпортный примеры.
+- `project_b.md/.tex/.html/.docx/.pdf` — Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), Proposition B6 (явный параметрический бокс), Theorem B7 (равномерный зазор для всего канонического семейства), Theorem B8 (общий количественный моментный obstruction), Theorem B9 (явная размерно-независимая оценка `sigma_cond >= 1.4e-8`), Theorem B10 (матричный количественный obstruction), Theorem B11 (явная оценка `sigma_cond >= 8e-5` для не-default двухпортовой точки), Theorem B4b (multi-port sharpness для диагональных hidden-блоков), Proposition B4c (недиагональный tight-пример), Theorem B1d (complete-positivity obstruction), Theorem B1e (CP multi-time moment obstruction), Corollary B1f (полная позитивность `M(t)` при всех временах), Theorem B4d (контрпример к полному converse), Theorem B4e (явная оценка 0.0019 для пятипортового контрпримера), Theorem B4f (контрпример с completely positive `M(0)`), Theorem B4g (явная оценка `sigma_cond >= 2e-6`), канонический и трёхпортный примеры.
 - `arxiv_b/` и `project_b_arxiv.zip` — готовый arXiv-бандл (`main.tex`, `metadata.txt`, `README.txt`).
 - Пересборка:
   ```powershell

@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.57.0
+Package: `sttools` v1.58.0
 
 ---
 
@@ -378,7 +378,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
 `(1-e^{-1})^2 > 289/729`, hence
 `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` (Theorem B4e).
 
-## 5. First computational observations (v1.40.0-v1.57.0 probe)
+## 5. First computational observations (v1.40.0-v1.58.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
@@ -420,7 +420,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
   evaluation gives \(R_{\mathrm{obs}}\approx0.04806\),
   \(\sigma_{\mathrm{hidden}}\approx0.11866\), residual \(\approx0.07060\).
 
-## 6. Low-port threshold investigation (v1.57.0)
+## 6. Low-port threshold investigation (v1.58.0)
 
 Several strategies were tried to lower the five-port counterexample of
 Theorem B4d:
@@ -442,6 +442,35 @@ Theorem B4d:
   a valid phase-type counterexample and is recorded only as a pitfall.
 * A valid two-port tight lift with a non-diagonal symmetric hidden generator
   already exists in Proposition B4c.
+
+### 6.1 All-time complete positivity and the all-time counterexample (v1.58.0)
+
+Corollary B1f upgrades Theorem B1d from `M(0)` to `M(t)` for every time: the
+finite-lift matrices `S_n(t)=X_n(t)^T X_n(t)` with `X_n(t)>=0` are completely
+positive at every `t>=0`, and the CP cone is closed. For `r<=4` this is
+automatic because every doubly nonnegative matrix of size at most four is CP;
+for `r>=5` it is genuinely stronger.
+
+Theorem B4f gives a ten-hidden-state five-port lift with
+
+```
+A' = A + J/100,  r'_a = r_a + 1/20,  beta_a = 1 - r'_a/100,
+H_ac(t) = (A'_ac/100) e^{-t} + 2 beta_a delta_ac e^{-2t},
+M(t) = (A'/100) e^{-t} + diag(2 beta_a) e^{-2t}.
+```
+
+Here `M(0)` is strictly diagonally dominant, hence CP, and `M` is Loewner
+completely monotone; but
+
+```
+<Horn, M(t)> = exp(-t) (-59/2000 + (1659/200) exp(-t)) < 0
+```
+
+for `t > log(16590/59)`. Thus no tight sequence exists by Corollary B1f,
+even though the time-zero test B1d passes and all derivatives/Hankel tests
+pass. Theorem B4g uses the test function `1_[3,4]` and the stationary flux
+`J_{a,D}=800/6341` to obtain the explicit bound `sigma_cond >= 2e-6`
+(exact rational interval certificate: about `2.4784e-6`).
 
 Conclusion: the minimal port threshold remains open between four and five;
 five ports remain the first proven failure. Any lower-port counterexample must

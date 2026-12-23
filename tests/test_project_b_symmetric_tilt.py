@@ -264,3 +264,27 @@ def test_multiport_explicit_lower_bound_certificate():
     assert Fraction(data["taylor"]["C_F"]) == 2
     assert Fraction(data["fluxes"]["J_min"]) > 0
     assert data["taylor"]["order"] == 50
+
+
+def test_alltime_complete_positivity_counterexample_certificate():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "alltime_counterexample.json")
+        .read_text(encoding="utf-8")
+    )
+    assert data["hidden_dimension"] == 10
+    assert data["row_sums_A"] == [18, 16, 7, 22, 22]
+    assert data["Q_diagonal"] == [-1] * 5 + [-2] * 5
+    assert data["V_row_sums"] == ["1"] * 5
+    assert data["R_row_sums"] == ["1"] * 5 + ["2"] * 5
+    assert data["horn_inner_product_A"] == -3
+    assert data["horn_inner_product_A_prime"] == "-59/20"
+    assert data["M0_completely_positive"] is True
+    assert all(Fraction(x) > 0 for x in data["M0_diagonal_remainders"])
+    assert all(Fraction(x) >= 0 for x in data["M0_cp_offdiag_coefficients"])
+    gap = data["explicit_gap_certificate"]
+    assert gap["test_function"] == "1_{[3,4]}"
+    assert Fraction(gap["a_lower"]) < Fraction(gap["a_upper"])
+    assert Fraction(gap["delta_lower"]) > 0
+    assert Fraction(gap["gap_exact_lower_bound"]) > Fraction(gap["clean_lower_bound"])
+    assert Fraction(gap["clean_lower_bound"]) == Fraction(2, 10**6)
+    assert Fraction(gap["flux_lower"]) == Fraction(800, 6341)

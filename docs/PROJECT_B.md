@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.57.0): Project B preprint v1.11 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 20 pages).
+Status (2026-12-21, `sttools` v1.58.0): Project B preprint v1.12 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 22 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -162,6 +162,14 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   single-test-function moment matrix yields the explicit bound
   `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` for every finite lift
   of the five-port observed law;
+- **Theorem B4f (all-time complete-positivity counterexample):** explicit
+  ten-hidden-state five-port lift with `M(0)` completely positive (indeed
+  strictly diagonally dominant) and `M(t)` Loewner completely monotone, yet
+  `M(t)` fails complete positivity for `t > log(16590/59)`; Corollary B1f
+  rules out any tight sequence;
+- **Theorem B4g (explicit all-time gap):** single test function `1_[3,4]`
+  yields the explicit bound `sigma_cond >= 2e-6` (exact interval certificate
+  gives about `2.4784e-6`) for every finite lift of the B4f observed law;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -177,6 +185,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   compactly supported test functions the multi-time block moment matrix
   `K_{(i,a),(j,b)} = int int phi_i(s) phi_j(t) M_ab(s+t)` must be completely
   positive, strengthening the PSD moment criterion to complete positivity;
+- **Corollary B1f (pointwise complete positivity at all times):** any tight
+  sequence forces `M(t)` to be completely positive for every `t>0` (and at
+  `t=0` when continuous); automatic for `r<=4`, genuinely stronger than
+  Theorem B1d for `r>=5`;
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
@@ -203,8 +215,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.57.0)
-- preprint `paper/project_b.md` v1.11 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.58.0)
+- preprint `paper/project_b.md` v1.12 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
