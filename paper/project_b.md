@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.7** — 21 December 2026  
-Code and certificates: `sttools` v1.53.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.53.0`)
+**Preprint v1.8** — 21 December 2026  
+Code and certificates: `sttools` v1.54.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.54.0`)
 
 ---
 
@@ -37,7 +37,11 @@ initial time via positive-time tests (Theorem B1b) and to arbitrary
 nonnegative supports with symmetric observed channel support (Theorem B1c),
 and is sharp in the one-port class and for arbitrary-port blocks with diagonal
 hidden rates; a non-diagonal symmetric two-state example shows that the
-diagonal-rate class is strictly smaller than the exact tight class. For the canonical
+diagonal-rate class is strictly smaller than the exact tight class. The full
+converse is false: a five-port example with Loewner completely monotone
+\(M(t)\) but non-completely-positive \(M(0)\) admits no tight sequence,
+revealing a complete-positivity obstruction beyond derivative and Hankel
+tests. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
@@ -91,11 +95,14 @@ the obstruction into an explicit dimension-free bound
 \(\sigma_{\mathrm{cond}}\ge 1.4\cdot10^{-8}\) for every finite lift.
 
 The paper is organized as follows. Section 2 recalls the semi-Markov setup and
-the residual weights. Section 3 proves the general obstruction. Section 4
-develops finite algebraic tests, the scalar diagonal corollary and a sharp
-one-port converse. Section 5 proves stability under parameter perturbations.
-Sections 6 and 7 present the canonical model and a new three-port example with
-completely monotone diagonal kernels but a negative two-port minor.
+the residual weights. Section 3 proves the general obstruction, its boundary
+and support-general versions, and the complete-positivity obstruction at
+\(t=0\). Section 4 develops finite algebraic tests, sharpness in the one-port
+and diagonal-rate classes, a non-diagonal tight example, and a five-port
+counterexample to the full converse. Section 5 proves stability under
+parameter perturbations. Sections 6 and 7 present the canonical model and a
+new three-port example with completely monotone diagonal kernels but a
+negative two-port minor.
 
 ---
 
@@ -328,6 +335,51 @@ The canonical and three-port examples below satisfy strict positivity at
 \(t=0\); Theorems B1b and B1c cover boundary zeros and identically zero cross
 channels respectively.
 
+### Theorem B1d (Complete-positivity obstruction at \(t=0\))
+
+Under the assumptions of Theorem B1c, if a tight sequence
+\(\sigma_{\mathrm{cond}}(W_n')\to0\) exists, then the active matrix \(M^\circ(0)\)
+is **completely positive**:
+\[
+M^\circ(0)=BB^T
+\qquad\text{for some entrywise nonnegative matrix }B\ge0.
+\tag{3.14}
+\]
+For at most four active ports every symmetric entrywise nonnegative positive
+semidefinite matrix is completely positive, so this adds no condition beyond
+Loewner positivity. For five or more active ports it is a strictly stronger
+obstruction to the existence of a tight sequence.
+
+**Proof.** For every active port \(a\), the scalar measures
+\(\nu_{n,e_a}\) have fixed total mass
+\[
+\nu_{n,e_a}([0,\infty))=S_{n,aa}(0)=u_{n,a}^Tu_{n,a}=H_{aa}(0)>0
+\]
+and their Laplace transforms converge to \(H_{aa}(t)\) for all \(t>0\); since
+\(H_{aa}\) is continuous at \(0\) with value \(H_{aa}(0)\), the limit measure
+has the same total mass and the sequence \(\nu_{n,e_a}\) is uniformly tight.
+For \(z=e_a\pm e_b\), positivity of the measures and the polarization
+identity
+\[
+\nu_{n,e_a+e_b}+\nu_{n,e_a-e_b}
+=2\nu_{n,e_a}+2\nu_{n,e_b}
+\]
+imply that both \(\nu_{n,e_a\pm e_b}\) are uniformly tight. Their weak
+limits have Laplace transforms \(z^TM^\circ(t)z\), continuous at \(0\) with
+value \(z^TM^\circ(0)z\); hence their masses converge to
+\(z^TM^\circ(0)z\). Therefore
+\[
+z^TS_n(0)z\longrightarrow z^TM^\circ(0)z
+\qquad\forall z,
+\]
+so \(S_n(0)\to M^\circ(0)\) entrywise. But
+\[
+S_n(0)_{ab}=u_{n,a}^Tu_{n,b}
+\]
+is the Gram matrix of the entrywise nonnegative vectors \(u_{n,a}\ge0\);
+each \(S_n(0)\) is completely positive. The completely positive cone is
+closed \cite{berman2003}, so the limit \(M^\circ(0)\) is completely positive. ∎
+
 ### Corollary B2 (Uniform gap from a finite certificate)
 
 If for some \(t_0>0\) (or \(t_0=0\) under the positivity assumptions of
@@ -507,6 +559,80 @@ but \(H'_{AB}(0)=\frac12(-1+3)=1>0\). Contradiction. ∎
 Thus diagonal hidden rates do not exhaust even the exact tight lifts with
 non-diagonal symmetric generators; a general converse must genuinely involve
 positive realization theory.
+
+### Theorem B4d (Failure of the full converse for five ports)
+
+Let
+\[
+A=\begin{pmatrix}
+8&6&0&0&4\\
+6&6&2&0&2\\
+0&2&3&2&0\\
+0&0&2&12&8\\
+4&2&0&8&8
+\end{pmatrix},
+\qquad
+c=\left(\frac1{18},\frac1{16},\frac17,\frac1{22},\frac1{22}\right).
+\tag{4.6}
+\]
+Consider the five-port observed block kernels
+\[
+H_{ac}(t)=c_aA_{ac}e^{-t},\qquad a,c\in\{1,\dots,5\}.
+\tag{4.7}
+\]
+Then:
+
+1. these kernels are generated by a valid finite block lift with
+   \(Q=-I_5\), \(v_a(k)=c_aA_{ak}\), \(r_c(k)=\delta_{ck}\);
+2. \(M(t)=D_c^{1/2}AD_c^{1/2}e^{-t}\) is Loewner completely monotone for
+   all \(t\ge0\), so every derivative and block-Hankel test passes;
+3. nevertheless no tight sequence of finite lifts exists: the infimum of
+   \(\sigma_{\mathrm{cond}}\) is strictly positive.
+
+Consequently, the converse of Theorem B1c is false in general, already for
+five ports.
+
+**Proof.** The row sums of \(A\) are \((18,16,7,22,22)\), so each row of
+\(v_a(k)=c_aA_{ak}\) sums to one, and
+\(\sum_c r_c(k)=1=-Q_{kk}\). Thus the displayed block data define a valid
+lift and (4.7) follows directly.
+
+For (2), \(A=VV^T\) with
+\[
+V=\begin{pmatrix}
+-2&2&0\\-2&1&-1\\-1&-1&-1\\-2&-2&2\\-2&0&2
+\end{pmatrix},
+\]
+so \(A\succeq0\) and \(A\) is entrywise nonnegative. Hence
+\(M_0:=D_c^{1/2}AD_c^{1/2}\succeq0\) and \(M(t)=M_0e^{-t}\) is the Laplace
+transform of the positive matrix measure \(M_0\delta_1\), i.e. Loewner
+completely monotone.
+
+For (3), let \(C_{\mathrm{Horn}}\) be the standard Horn copositive matrix
+\[
+C_{\mathrm{Horn}}=\begin{pmatrix}
+1&-1&1&1&-1\\
+-1&1&-1&1&1\\
+1&-1&1&-1&1\\
+1&1&-1&1&-1\\
+-1&1&1&-1&1
+\end{pmatrix}.
+\]
+It is copositive \cite{berman2003}, so
+\(\langle C_{\mathrm{Horn}},BB^T\rangle\ge0\) for every entrywise
+nonnegative \(B\ge0\). On the other hand,
+\[
+\langle C_{\mathrm{Horn}},A\rangle
+=\sum_{i,j}(C_{\mathrm{Horn}})_{ij}A_{ij}=-3<0.
+\]
+Therefore \(A\) is not completely positive. Since positive diagonal
+congruence preserves complete positivity, \(M_0\) is not completely
+positive either. By Theorem B1d any tight sequence would force \(M_0\)
+to be completely positive, contradiction. Hence a uniform positive gap
+persists even though all Loewner/Hankel obstructions vanish. ∎
+
+Thus the obstruction of Theorems B1-B1d is sharp in several classes, but
+Loewner/Hankel positivity alone is not sufficient for a tight sequence.
 
 ---
 
@@ -964,16 +1090,15 @@ characterized by Theorem B4b, showing that the obstruction tests are sharp
 there. The non-diagonal tight example of Proposition B4c shows that diagonal
 rates do not exhaust even the exact tight lifts.
 
-**Open problem (converse).** For a general non-diagonal phase-type block,
-does Loewner complete monotonicity of \(M(t)\) imply the existence of a tight
-sequence of finite lifts? The diagonal class is settled by Theorem B4b and
-the exact non-diagonal class is strictly larger by Proposition B4c, but the
-general converse remains open and is tied to the positive-realization
-problem.
-
-Finding a converse for non-diagonal multi-port blocks and connecting the
-Loewner/Hankel tests to general positive realization theory are natural next
-steps.
+The full converse is false: Theorem B4d gives an explicit five-port phase-type
+block for which \(M(t)\) is Loewner completely monotone for all \(t\ge0\)
+and every derivative/block-Hankel test passes, yet no tight sequence exists.
+The additional obstruction is complete positivity of \(M(0)\) (Theorem
+B1d): the matrix \(M(0)\) in the counterexample is positive semidefinite and
+entrywise nonnegative but not completely positive. Thus an observable
+characterization of tight sequences must combine Loewner complete
+monotonicity with complete-positivity and positive-realization constraints;
+this remains the natural open classification problem beyond the counterexample.
 
 ---
 
@@ -981,7 +1106,7 @@ steps.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.53.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.54.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -991,8 +1116,10 @@ canonical-family symbolic certificate by
 dimension-free gap certificate of Theorem B9 by
 `examples/project_b_explicit_gap_certificate.py`; and the matrix-valued
 non-default bound of Theorem B11 by
-`examples/project_b_multiport_explicit_certificate.py`. Their outputs are
-stored in `results/project_b/`. The manuscript source and arXiv LaTeX bundle
+`examples/project_b_multiport_explicit_certificate.py`; and the five-port
+converse counterexample of Theorem B4d by
+`examples/project_b_converse_counterexample.py`. Their outputs are stored in
+`results/project_b/`. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
 
 ---
@@ -1026,3 +1153,4 @@ stored in `results/project_b/`. The manuscript source and arXiv LaTeX bundle
     IEEE Trans. Autom. Control **49**, 651-664 (2004).
 14. <!-- ref:widder1941 --> D. V. Widder, *The Laplace Transform* (Princeton University Press, 1941).
 15. <!-- ref:bhatia2007 --> R. Bhatia, *Positive Definite Matrices* (Princeton University Press, 2007).
+16. <!-- ref:berman2003 --> A. Berman, N. Shaked-Monderer, *Completely Positive Matrices* (World Scientific, 2003).

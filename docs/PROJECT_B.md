@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.53.0): Project B preprint v1.7 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 16 pages).
+Status (2026-12-21, `sttools` v1.54.0): Project B preprint v1.8 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 18 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -111,6 +111,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `results/project_b/multiport_explicit_certificate.json`: matrix-valued
   moment certificate proving `sigma_cond >= 8.7243e-5 > 8e-5` at the
   non-default two-port point `(1,1,1,2,1/4,1,1,1)`.
+* `examples/project_b_converse_counterexample.py` ->
+  `results/project_b/converse_counterexample.json`: exact five-port
+  counterexample to the full converse; verifies `A=VV^T >= 0`, row sums,
+  Horn inner product `-3`, and the block realization `Q=-I_5`.
 * `tests/test_project_b_symmetric_tilt.py`.
 
 ## Roadmap
@@ -149,6 +153,11 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - **Proposition B4c (non-diagonal tight example):** explicit tight lift with
   symmetric non-diagonal `Q=[[-2,1],[1,-2]]` and `H_AB'(0)=1>0`, proving the
   diagonal-rate class is strictly smaller than the exact tight class;
+- **Theorem B4d (failure of the full converse for five ports):** explicit
+  five-port kernels `H_ac(t)=c_a A_ac exp(-t)` with Loewner completely
+  monotone `M(t)=D_c^{1/2}A D_c^{1/2}exp(-t)` but no tight sequence, because
+  `A` is PSD entrywise nonnegative and not completely positive
+  (`<Horn, A> = -3 < 0`);
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -157,6 +166,9 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   with symmetric observed channel support (`H_ac == 0` iff `H_ca == 0`) also
   force Loewner complete monotonicity of the active submatrix on `(0,infty)`;
   this covers identically zero cross channels and reducible hidden support;
+- **Theorem B1d (complete-positivity obstruction):** under the tight-sequence
+  hypothesis the active matrix `M(0)` must be completely positive; this is
+  automatic for at most 4 ports and a new obstruction for 5 or more ports;
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
@@ -183,8 +195,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.53.0)
-- preprint `paper/project_b.md` v1.7 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.54.0)
+- preprint `paper/project_b.md` v1.8 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.

@@ -205,6 +205,21 @@ def test_parameter_probe_has_exact_witnesses_in_multiple_regimes():
     assert numeric["residual"] > 0.0
 
 
+def test_converse_counterexample_certificate_for_five_ports():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "converse_counterexample.json")
+        .read_text(encoding="utf-8")
+    )
+    assert data["A_is_symmetric_psd_rank_3"] is True
+    assert data["horn_inner_product"] == -3
+    assert data["row_sums_A"] == [18, 16, 7, 22, 22]
+    assert data["c"] == ["1/18", "1/16", "1/7", "1/22", "1/22"]
+    assert data["M0_entrywise_nonnegative_psd"] is True
+    assert "converse" in data["conclusion"].lower()
+    A = data["A"]
+    assert all(A[i][j] == A[j][i] >= 0 for i in range(5) for j in range(5))
+
+
 def test_explicit_dimension_free_lower_bound_certificate():
     data = json.loads(
         (ROOT / "results" / "project_b" / "explicit_gap_certificate.json")

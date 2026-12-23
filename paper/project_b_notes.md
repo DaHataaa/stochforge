@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.53.0
+Package: `sttools` v1.54.0
 
 ---
 
@@ -358,7 +358,18 @@ channel support, \(H_{ac}\equiv0\iff H_{ca}\equiv0\), every active port has
 monotone on \((0,\infty)\). This covers identically zero cross channels and
 reducible hidden support.
 
-## 5. First computational observations (v1.40.0-v1.53.0 probe)
+### 4.8 Complete-positivity obstruction and converse counterexample
+
+Theorem B1d shows that a tight sequence forces \(M(0)\) to be completely
+positive. For \(|I_D|\le4\) this is equivalent to PSD plus entrywise
+nonnegativity, but at five ports it is strictly stronger. Theorem B4d uses
+the doubly nonnegative non-CP matrix \(A=VV^T\) above with
+Horn inner product \(-3\), `c=(1/18,1/16,1/7,1/22,1/22)`, and the block lift
+`Q=-I_5`, `v_a(k)=c_a A_ak`, `r_c(k)=delta_ck`; the limit
+`M(t)=M0 exp(-t)` is completely monotone while `M0` is not completely
+positive, so no tight sequence exists. This disproves the full converse.
+
+## 5. First computational observations (v1.40.0-v1.54.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

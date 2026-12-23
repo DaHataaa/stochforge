@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.7</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.53.0<br />
+<p><strong>Preprint v1.8</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.54.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.53.0</code>)</p>
+<code>v1.54.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -207,11 +207,17 @@ time via positive-time tests (Theorem B1b) and to arbitrary nonnegative
 supports with symmetric observed channel support (Theorem B1c), and is
 sharp in the one-port class and for arbitrary-port blocks with diagonal
 hidden rates; a non-diagonal symmetric two-state example shows that the
-diagonal-rate class is strictly smaller than the exact tight class. For
-the canonical blind-cycle model the criterion yields a scalar Hankel
-obstruction at order 1 for the default parameters and an explicit
-block-Hankel minor that is strictly negative for the entire canonical
-family
+diagonal-rate class is strictly smaller than the exact tight class. The
+full converse is false: a five-port example with Loewner completely
+monotone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+but non-completely-positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+admits no tight sequence, revealing a complete-positivity obstruction
+beyond derivative and Hankel tests. For the canonical blind-cycle model
+the criterion yields a scalar Hankel obstruction at order 1 for the
+default parameters and an explicit block-Hankel minor that is strictly
+negative for the entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -269,11 +275,15 @@ turn the obstruction into an explicit dimension-free bound
 for every finite lift.</p>
 <p>The paper is organized as follows. Section 2 recalls the semi-Markov
 setup and the residual weights. Section 3 proves the general
-obstruction. Section 4 develops finite algebraic tests, the scalar
-diagonal corollary and a sharp one-port converse. Section 5 proves
-stability under parameter perturbations. Sections 6 and 7 present the
-canonical model and a new three-port example with completely monotone
-diagonal kernels but a negative two-port minor.</p>
+obstruction, its boundary and support-general versions, and the
+complete-positivity obstruction at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>.
+Section 4 develops finite algebraic tests, sharpness in the one-port and
+diagonal-rate classes, a non-diagonal tight example, and a five-port
+counterexample to the full converse. Section 5 proves stability under
+parameter perturbations. Sections 6 and 7 present the canonical model
+and a new three-port example with completely monotone diagonal kernels
+but a negative two-port minor.</p>
 <hr />
 <h2 id="setup-and-residual-weights">2. Setup and residual weights</h2>
 <p>Consider a stationary hidden CTMC with finite state space and a
@@ -690,6 +700,77 @@ so their displayed finite certificates are evaluated directly at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>;
 Theorems B1b and B1c cover boundary zeros and identically zero cross
 channels respectively.</p>
+<h3 id="theorem-b1d-complete-positivity-obstruction-at-t0">Theorem B1d
+(Complete-positivity obstruction at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>)</h3>
+<p>Under the assumptions of Theorem B1c, if a tight sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>W</mi><mi>n</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}(W_n&#39;)\to0</annotation></semantics></math>
+exists, then the active matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M^\circ(0)</annotation></semantics></math>
+is <strong>completely positive</strong>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>B</mi><msup><mi>B</mi><mi>T</mi></msup><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">for some entrywise nonnegative matrix </mtext><mspace width="0.333em"></mspace></mrow><mi>B</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M^\circ(0)=BB^T
+\qquad\text{for some entrywise nonnegative matrix }B\ge0.
+\tag{3.14}
+</annotation></semantics></math> For at most four active ports every
+symmetric entrywise nonnegative positive semidefinite matrix is
+completely positive, so this adds no condition beyond Loewner
+positivity. For five or more active ports it is a strictly stronger
+obstruction to the existence of a tight sequence.</p>
+<p><strong>Proof.</strong> For every active port
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+the scalar measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>a</mi></msub></mrow></msub><annotation encoding="application/x-tex">\nu_{n,e_a}</annotation></semantics></math>
+have fixed total mass
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>a</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow><mi>T</mi></msubsup><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+\nu_{n,e_a}([0,\infty))=S_{n,aa}(0)=u_{n,a}^Tu_{n,a}=H_{aa}(0)&gt;0
+</annotation></semantics></math> and their Laplace transforms converge
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{aa}(t)</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>;
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><annotation encoding="application/x-tex">H_{aa}</annotation></semantics></math>
+is continuous at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+with value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{aa}(0)</annotation></semantics></math>,
+the limit measure has the same total mass and the sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>a</mi></msub></mrow></msub><annotation encoding="application/x-tex">\nu_{n,e_a}</annotation></semantics></math>
+is uniformly tight. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>e</mi><mi>a</mi></msub><mo>±</mo><msub><mi>e</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">z=e_a\pm e_b</annotation></semantics></math>,
+positivity of the measures and the polarization identity
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>a</mi></msub><mo>+</mo><msub><mi>e</mi><mi>b</mi></msub></mrow></msub><mo>+</mo><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>a</mi></msub><mo>−</mo><msub><mi>e</mi><mi>b</mi></msub></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>a</mi></msub></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>b</mi></msub></mrow></msub></mrow><annotation encoding="application/x-tex">
+\nu_{n,e_a+e_b}+\nu_{n,e_a-e_b}
+=2\nu_{n,e_a}+2\nu_{n,e_b}
+</annotation></semantics></math> imply that both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>e</mi><mi>a</mi></msub><mo>±</mo><msub><mi>e</mi><mi>b</mi></msub></mrow></msub><annotation encoding="application/x-tex">\nu_{n,e_a\pm e_b}</annotation></semantics></math>
+are uniformly tight. Their weak limits have Laplace transforms
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">z^TM^\circ(t)z</annotation></semantics></math>,
+continuous at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+with value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">z^TM^\circ(0)z</annotation></semantics></math>;
+hence their masses converge to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">z^TM^\circ(0)z</annotation></semantics></math>.
+Therefore
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mo>→</mo><msup><mi>z</mi><mi>T</mi></msup><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mspace width="2.0em"></mspace><mo>∀</mo><mi>z</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+z^TS_n(0)z\longrightarrow z^TM^\circ(0)z
+\qquad\forall z,
+</annotation></semantics></math> so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>→</mo><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_n(0)\to M^\circ(0)</annotation></semantics></math>
+entrywise. But
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msubsup><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow><mi>T</mi></msubsup><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
+S_n(0)_{ab}=u_{n,a}^Tu_{n,b}
+</annotation></semantics></math> is the Gram matrix of the entrywise
+nonnegative vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_{n,a}\ge0</annotation></semantics></math>;
+each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_n(0)</annotation></semantics></math>
+is completely positive. The completely positive cone is closed [16], so
+the limit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M^\circ(0)</annotation></semantics></math>
+is completely positive. ∎</p>
 <h3 id="corollary-b2-uniform-gap-from-a-finite-certificate">Corollary B2
 (Uniform gap from a finite certificate)</h3>
 <p>If for some
@@ -935,6 +1016,102 @@ Contradiction. ∎</p>
 <p>Thus diagonal hidden rates do not exhaust even the exact tight lifts
 with non-diagonal symmetric generators; a general converse must
 genuinely involve positive realization theory.</p>
+<h3 id="theorem-b4d-failure-of-the-full-converse-for-five-ports">Theorem
+B4d (Failure of the full converse for five ports)</h3>
+<p>Let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>18</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>7</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>22</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>22</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}
+8&amp;6&amp;0&amp;0&amp;4\\
+6&amp;6&amp;2&amp;0&amp;2\\
+0&amp;2&amp;3&amp;2&amp;0\\
+0&amp;0&amp;2&amp;12&amp;8\\
+4&amp;2&amp;0&amp;8&amp;8
+\end{pmatrix},
+\qquad
+c=\left(\frac1{18},\frac1{16},\frac17,\frac1{22},\frac1{22}\right).
+\tag{4.6}
+</annotation></semantics></math> Consider the five-port observed block
+kernels
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><msub><mi>A</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_{ac}(t)=c_aA_{ac}e^{-t},\qquad a,c\in\{1,\dots,5\}.
+\tag{4.7}
+</annotation></semantics></math> Then:</p>
+<ol type="1">
+<li>these kernels are generated by a valid finite block lift with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>−</mi><msub><mi>I</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">Q=-I_5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><msub><mi>A</mi><mrow><mi>a</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">v_a(k)=c_aA_{ak}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>δ</mi><mrow><mi>c</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_c(k)=\delta_{ck}</annotation></semantics></math>;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>D</mi><mi>c</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mi>A</mi><msubsup><mi>D</mi><mi>c</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">M(t)=D_c^{1/2}AD_c^{1/2}e^{-t}</annotation></semantics></math>
+is Loewner completely monotone for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+so every derivative and block-Hankel test passes;</li>
+<li>nevertheless no tight sequence of finite lifts exists: the infimum
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}</annotation></semantics></math>
+is strictly positive.</li>
+</ol>
+<p>Consequently, the converse of Theorem B1c is false in general,
+already for five ports.</p>
+<p><strong>Proof.</strong> The row sums of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>18</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>22</mn><mo>,</mo><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(18,16,7,22,22)</annotation></semantics></math>,
+so each row of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><msub><mi>A</mi><mrow><mi>a</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">v_a(k)=c_aA_{ak}</annotation></semantics></math>
+sums to one, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>c</mi></msub><msub><mi>r</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>=</mo><mi>−</mi><msub><mi>Q</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_c r_c(k)=1=-Q_{kk}</annotation></semantics></math>.
+Thus the displayed block data define a valid lift and (4.7) follows
+directly.</p>
+<p>For (2),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>V</mi><msup><mi>V</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">A=VV^T</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+V=\begin{pmatrix}
+-2&amp;2&amp;0\\-2&amp;1&amp;-1\\-1&amp;-1&amp;-1\\-2&amp;-2&amp;2\\-2&amp;0&amp;2
+\end{pmatrix},
+</annotation></semantics></math> so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\succeq0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is entrywise nonnegative. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>:=</mo><msubsup><mi>D</mi><mi>c</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mi>A</mi><msubsup><mi>D</mi><mi>c</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M_0:=D_c^{1/2}AD_c^{1/2}\succeq0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>M</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">M(t)=M_0e^{-t}</annotation></semantics></math>
+is the Laplace transform of the positive matrix measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><msub><mi>δ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">M_0\delta_1</annotation></semantics></math>,
+i.e. Loewner completely monotone.</p>
+<p>For (3), let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">C_{\mathrm{Horn}}</annotation></semantics></math>
+be the standard Horn copositive matrix
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{Horn}}=\begin{pmatrix}
+1&amp;-1&amp;1&amp;1&amp;-1\\
+-1&amp;1&amp;-1&amp;1&amp;1\\
+1&amp;-1&amp;1&amp;-1&amp;1\\
+1&amp;1&amp;-1&amp;1&amp;-1\\
+-1&amp;1&amp;1&amp;-1&amp;1
+\end{pmatrix}.
+</annotation></semantics></math> It is copositive [16], so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mi>B</mi><msup><mi>B</mi><mi>T</mi></msup><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C_{\mathrm{Horn}},BB^T\rangle\ge0</annotation></semantics></math>
+for every entrywise nonnegative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B\ge0</annotation></semantics></math>.
+On the other hand,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>3</mn><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\langle C_{\mathrm{Horn}},A\rangle
+=\sum_{i,j}(C_{\mathrm{Horn}})_{ij}A_{ij}=-3&lt;0.
+</annotation></semantics></math> Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is not completely positive. Since positive diagonal congruence preserves
+complete positivity,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>
+is not completely positive either. By Theorem B1d any tight sequence
+would force
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>
+to be completely positive, contradiction. Hence a uniform positive gap
+persists even though all Loewner/Hankel obstructions vanish. ∎</p>
+<p>Thus the obstruction of Theorems B1-B1d is sharp in several classes,
+but Loewner/Hankel positivity alone is not sufficient for a tight
+sequence.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -1564,22 +1741,27 @@ class is completely characterized by Theorem B4b, showing that the
 obstruction tests are sharp there. The non-diagonal tight example of
 Proposition B4c shows that diagonal rates do not exhaust even the exact
 tight lifts.</p>
-<p><strong>Open problem (converse).</strong> For a general non-diagonal
-phase-type block, does Loewner complete monotonicity of
+<p>The full converse is false: Theorem B4d gives an explicit five-port
+phase-type block for which
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
-imply the existence of a tight sequence of finite lifts? The diagonal
-class is settled by Theorem B4b and the exact non-diagonal class is
-strictly larger by Proposition B4c, but the general converse remains
-open and is tied to the positive-realization problem.</p>
-<p>Finding a converse for non-diagonal multi-port blocks and connecting
-the Loewner/Hankel tests to general positive realization theory are
-natural next steps.</p>
+is Loewner completely monotone for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>
+and every derivative/block-Hankel test passes, yet no tight sequence
+exists. The additional obstruction is complete positivity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+(Theorem B1d): the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+in the counterexample is positive semidefinite and entrywise nonnegative
+but not completely positive. Thus an observable characterization of
+tight sequences must combine Loewner complete monotonicity with
+complete-positivity and positive-realization constraints; this remains
+the natural open classification problem beyond the counterexample.</p>
 <hr />
 <h2 id="data-and-code-availability">Data and code availability</h2>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.53.0</code>. The exact symmetric-tilt derivative and
+<code>v1.54.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
@@ -1590,7 +1772,9 @@ universal canonical-family symbolic certificate by
 explicit dimension-free gap certificate of Theorem B9 by
 <code>examples/project_b_explicit_gap_certificate.py</code>; and the
 matrix-valued non-default bound of Theorem B11 by
-<code>examples/project_b_multiport_explicit_certificate.py</code>. Their
+<code>examples/project_b_multiport_explicit_certificate.py</code>; and
+the five-port converse counterexample of Theorem B4d by
+<code>examples/project_b_converse_counterexample.py</code>. Their
 outputs are stored in <code>results/project_b/</code>. The manuscript
 source and arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are
 included in the same repository.</p>
@@ -1632,6 +1816,8 @@ problem</em>, IEEE Trans. Autom. Control <strong>49</strong>, 651-664
 Press, 1941).</li>
 <li>R. Bhatia, <em>Positive Definite Matrices</em> (Princeton University
 Press, 2007).</li>
+<li>A. Berman, N. Shaked-Monderer, <em>Completely Positive Matrices</em>
+(World Scientific, 2003).</li>
 </ol>
 </body>
 </html>
