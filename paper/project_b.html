@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.5</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.51.0<br />
+<p><strong>Preprint v1.6</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.52.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.51.0</code>)</p>
+<code>v1.52.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -205,10 +205,11 @@ The obstruction is stable under small perturbations of the observed
 kernels, extends to boundary-support kernels with zeros at the initial
 time via positive-time tests (Theorem B1b) and to arbitrary nonnegative
 supports with symmetric observed channel support (Theorem B1c), and is
-sharp in the one-port class. For the canonical blind-cycle model the
-criterion yields a scalar Hankel obstruction at order 1 for the default
-parameters and an explicit block-Hankel minor that is strictly negative
-for the entire canonical family
+sharp in the one-port class and, more generally, for arbitrary-port
+blocks with diagonal hidden rates (Theorem B4b). For the canonical
+blind-cycle model the criterion yields a scalar Hankel obstruction at
+order 1 for the default parameters and an explicit block-Hankel minor
+that is strictly negative for the entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -782,9 +783,96 @@ detailed balance holds trivially, and Theorem A16 of [1] gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}=0</annotation></semantics></math>.</p>
 <p>Thus in the one-port class complete monotonicity is both necessary
 (Corollary B3) and sufficient for a tight finite realization of a finite
-exponential mixture. For multi-port blocks simultaneous entry/exit
-factorizations impose additional compatibility constraints and no
-general converse is claimed.</p>
+exponential mixture. For general non-diagonal multi-port blocks
+simultaneous entry/exit factorizations impose additional compatibility
+constraints and no general converse is claimed; the diagonal-rate
+multi-port class is settled completely by the following theorem.</p>
+<h3 id="theorem-b4b-multi-port-sharpness-for-diagonal-hidden-blocks">Theorem
+B4b (Multi-port sharpness for diagonal hidden blocks)</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>D</mi></msub><annotation encoding="application/x-tex">I_D</annotation></semantics></math>
+be an arbitrary finite port set, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>λ</mi><mi>m</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_1,\dots,\lambda_m&gt;0</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_a(k)&gt;0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">a\in I_D</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">k=1,\dots,m</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>k</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>b</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></msub><msub><mi>w</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_k=\sum_{b\in I_D}w_b(k)</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>a</mi></msub><mo>:=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mfrac><mrow><msub><mi>S</mi><mi>k</mi></msub><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>λ</mi><mi>k</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_a:=\left(\sum_{k=1}^{m}\frac{S_kw_a(k)}{\lambda_k}\right)^{-1}.
+\tag{4.2}
+</annotation></semantics></math> Then the kernels
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>w</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">
+H_{ac}(t)=c_a\sum_{k=1}^{m}w_a(k)w_c(k)e^{-\lambda_kt}
+\tag{4.3}
+</annotation></semantics></math> admit a residual-free finite
+Markov-renewal lift with diagonal sub-generator
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>b</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><mi>−</mi><msub><mi>λ</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+Q_b=\operatorname{diag}(-\lambda_1,\dots,-\lambda_m),
+</annotation></semantics></math> entry distributions
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>c</mi><mi>a</mi></msub><msub><mi>S</mi><mi>k</mi></msub><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>λ</mi><mi>k</mi></msub></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+v_a(k)=\frac{c_aS_kw_a(k)}{\lambda_k},
+</annotation></semantics></math> and exit vectors
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>λ</mi><mi>k</mi></msub><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>S</mi><mi>k</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r_a(k)=\frac{\lambda_kw_a(k)}{S_k}.
+\tag{4.4}
+</annotation></semantics></math> Conversely, every residual-free finite
+lift whose hidden block has a diagonal sub-generator with positive
+entries and exits has the form (4.2)-(4.4). In particular, Proposition
+B4 is the one-port special case.</p>
+<p><strong>Proof.</strong> For (4.2)-(4.4), each row of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>a</mi></msub><annotation encoding="application/x-tex">v_a</annotation></semantics></math>
+sums to one by definition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>a</mi></msub><annotation encoding="application/x-tex">c_a</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>a</mi></msub><msub><mi>r</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{a}r_a(k)=\lambda_k</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>b</mi></msub><annotation encoding="application/x-tex">Q_b</annotation></semantics></math>
+together with the exits is a valid block sub-generator. Moreover
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><mfrac><msubsup><mi>S</mi><mi>k</mi><mn>2</mn></msubsup><msubsup><mi>λ</mi><mi>k</mi><mn>2</mn></msubsup></mfrac><mspace width="0.167em"></mspace><msub><mi>r</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><msub><mi>γ</mi><mi>k</mi></msub><msub><mi>r</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>γ</mi><mi>k</mi></msub><mo>:=</mo><mfrac><msubsup><mi>S</mi><mi>k</mi><mn>2</mn></msubsup><msubsup><mi>λ</mi><mi>k</mi><mn>2</mn></msubsup></mfrac><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+v_a(k)=c_a\frac{S_k^2}{\lambda_k^2}\,r_a(k)
+ =c_a\gamma_k r_a(k),\qquad
+\gamma_k:=\frac{S_k^2}{\lambda_k^2}&gt;0,
+</annotation></semantics></math> and detailed balance is trivial for a
+diagonal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>b</mi></msub><annotation encoding="application/x-tex">Q_b</annotation></semantics></math>.
+Theorem A16 of [1] therefore gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}=0</annotation></semantics></math>.
+The observed kernels are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>r</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><mrow><msub><mi>c</mi><mi>a</mi></msub><msub><mi>S</mi><mi>k</mi></msub><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>λ</mi><mi>k</mi></msub></mfrac><mfrac><mrow><msub><mi>λ</mi><mi>k</mi></msub><msub><mi>w</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>S</mi><mi>k</mi></msub></mfrac><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>w</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_k v_a(k)r_c(k)e^{-\lambda_kt}
+=\sum_k\frac{c_aS_kw_a(k)}{\lambda_k}
+       \frac{\lambda_kw_c(k)}{S_k}e^{-\lambda_kt}
+=c_a\sum_k w_a(k)w_c(k)e^{-\lambda_kt}.
+</annotation></semantics></math> Conversely, if a residual-free lift has
+diagonal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>b</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q_b=\operatorname{diag}(-\lambda_k)</annotation></semantics></math>
+and positive entries/exits, Theorem A16 gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>k</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma_k&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_a&gt;0</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><msub><mi>γ</mi><mi>k</mi></msub><msub><mi>r</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_a(k)=c_a\gamma_kr_a(k)</annotation></semantics></math>.
+Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><msub><mi>γ</mi><mi>k</mi></msub></msqrt><msub><mi>r</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w_a(k)=\sqrt{\gamma_k}r_a(k)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>k</mi></msub><mo>=</mo><msqrt><msub><mi>γ</mi><mi>k</mi></msub></msqrt><mspace width="0.167em"></mspace><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">S_k=\sqrt{\gamma_k}\,\lambda_k</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>λ</mi><mi>k</mi></msub><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>S</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">r_a(k)=\lambda_kw_a(k)/S_k</annotation></semantics></math>,
+and summing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><msqrt><msub><mi>γ</mi><mi>k</mi></msub></msqrt><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_a(k)=c_a\sqrt{\gamma_k}w_a(k)</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+yields (4.2); the observed kernels become (4.3). ∎</p>
+<p>Theorem B4b shows that the obstruction theory is sharp in an
+arbitrary-port class: complete monotonicity/factorization obstructions
+are the only obstructions when the hidden block can be taken with
+diagonal rates. For non-diagonal multi-port blocks, positive-realization
+constraints remain the natural source of a possible converse
+failure.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -1409,15 +1497,17 @@ gives
 at the non-default two-port point
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c,d,\rho)=(1,1,1,2,1/4)</annotation></semantics></math>,
 where both diagonal kernels are completely monotone to first order and
-the full matrix criterion is indispensable. Finding a converse in
-multi-port classes and connecting the Loewner/Hankel tests to positive
-realization theory are natural next steps.</p>
+the full matrix criterion is indispensable. The diagonal hidden-rate
+class is completely characterized by Theorem B4b, showing that the
+obstruction tests are sharp there. Finding a converse for non-diagonal
+multi-port blocks and connecting the Loewner/Hankel tests to general
+positive realization theory are natural next steps.</p>
 <hr />
 <h2 id="data-and-code-availability">Data and code availability</h2>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.51.0</code>. The exact symmetric-tilt derivative and
+<code>v1.52.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the

@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.51.0): Project B preprint v1.5 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 14 pages).
+Status (2026-12-21, `sttools` v1.52.0): Project B preprint v1.6 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 15 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -142,6 +142,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_cond >= 8.7243e-5 > 8e-5` for every finite lift
   (`multiport_explicit_certificate.json`), although diagonal scalar tests
   pass;
+- **Theorem B4b (multi-port sharpness for diagonal hidden blocks):** exact
+  characterization of arbitrary-port diagonal-rate blocks via
+  `H_ac(t)=c_a sum_k w_a(k)w_c(k) exp(-lambda_k t)`, extending Proposition B4
+  from one port to arbitrary finite port sets;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -176,8 +180,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.51.0)
-- preprint `paper/project_b.md` v1.5 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.52.0)
+- preprint `paper/project_b.md` v1.6 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.

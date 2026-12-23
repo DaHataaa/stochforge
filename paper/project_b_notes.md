@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.51.0
+Package: `sttools` v1.52.0
 
 ---
 
@@ -228,9 +228,14 @@ v_k=\gamma_k r_k,
 \]
 so the residual-free criterion of Theorem A16 applies.  In this one-port
 class complete monotonicity is therefore also sufficient for a residual-free
-finite realization.  For multi-port blocks this converse is expected to fail
-in general because simultaneous entry/exit factorizations impose additional
-rank-one compatibility constraints.
+finite realization. The diagonal-rate multi-port class is also completely
+characterized in the manuscript (Theorem B4b): a residual-free diagonal
+\(Q_b=\operatorname{diag}(-\lambda_k)\) exists iff the observed kernels admit
+a decomposition
+\(H_{ac}(t)=c_a\sum_k w_a(k)w_c(k)e^{-\lambda_kt}\) with
+\(w_a(k)>0\), \(c_a^{-1}=\sum_k S_kw_a(k)/\lambda_k\), \(S_k=\sum_bw_b(k)\).
+For non-diagonal multi-port blocks a converse is expected to require
+additional positive-realization compatibility conditions.
 
 ### 4.3 Explicit canonical parameter box (draft)
 
@@ -348,7 +353,7 @@ channel support, \(H_{ac}\equiv0\iff H_{ca}\equiv0\), every active port has
 monotone on \((0,\infty)\). This covers identically zero cross channels and
 reducible hidden support.
 
-## 5. First computational observations (v1.40.0-v1.51.0 probe)
+## 5. First computational observations (v1.40.0-v1.52.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.5} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.51.0\\
+\textbf{Preprint v1.6} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.52.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.51.0})
+\texttt{v1.52.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -119,11 +119,12 @@ on \(\sigma_{\mathrm{cond}}\). The obstruction is stable under small
 perturbations of the observed kernels, extends to boundary-support
 kernels with zeros at the initial time via positive-time tests (Theorem
 B1b) and to arbitrary nonnegative supports with symmetric observed
-channel support (Theorem B1c), and is sharp in the one-port class. For
-the canonical blind-cycle model the criterion yields a scalar Hankel
-obstruction at order 1 for the default parameters and an explicit
-block-Hankel minor that is strictly negative for the entire canonical
-family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem A19 of
+channel support (Theorem B1c), and is sharp in the one-port class and,
+more generally, for arbitrary-port blocks with diagonal hidden rates
+(Theorem B4b). For the canonical blind-cycle model the criterion yields
+a scalar Hankel obstruction at order 1 for the default parameters and an
+explicit block-Hankel minor that is strictly negative for the entire
+canonical family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem A19 of
 \cite{project_a} from one parameter point to the full family.
 Positive-time moment matrices yield explicit dimension-free bounds:
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\) at the default parameters
@@ -465,9 +466,60 @@ balance holds trivially, and Theorem A16 of \cite{project_a} gives
 
 Thus in the one-port class complete monotonicity is both necessary
 (Corollary B3) and sufficient for a tight finite realization of a finite
-exponential mixture. For multi-port blocks simultaneous entry/exit
-factorizations impose additional compatibility constraints and no
-general converse is claimed.
+exponential mixture. For general non-diagonal multi-port blocks
+simultaneous entry/exit factorizations impose additional compatibility
+constraints and no general converse is claimed; the diagonal-rate
+multi-port class is settled completely by the following theorem.
+
+\subsubsection{Theorem B4b (Multi-port sharpness for diagonal hidden
+blocks)}\label{theorem-b4b-multi-port-sharpness-for-diagonal-hidden-blocks}
+
+Let \(I_D\) be an arbitrary finite port set, let
+\(\lambda_1,\dots,\lambda_m>0\), and let \(w_a(k)>0\) for \(a\in I_D\),
+\(k=1,\dots,m\). Put \(S_k=\sum_{b\in I_D}w_b(k)\) and \[
+c_a:=\left(\sum_{k=1}^{m}\frac{S_kw_a(k)}{\lambda_k}\right)^{-1}.
+\tag{4.2}
+\] Then the kernels \[
+H_{ac}(t)=c_a\sum_{k=1}^{m}w_a(k)w_c(k)e^{-\lambda_kt}
+\tag{4.3}
+\] admit a residual-free finite Markov-renewal lift with diagonal
+sub-generator \[
+Q_b=\operatorname{diag}(-\lambda_1,\dots,-\lambda_m),
+\] entry distributions \[
+v_a(k)=\frac{c_aS_kw_a(k)}{\lambda_k},
+\] and exit vectors \[
+r_a(k)=\frac{\lambda_kw_a(k)}{S_k}.
+\tag{4.4}
+\] Conversely, every residual-free finite lift whose hidden block has a
+diagonal sub-generator with positive entries and exits has the form
+(4.2)-(4.4). In particular, Proposition B4 is the one-port special case.
+
+\textbf{Proof.} For (4.2)-(4.4), each row of \(v_a\) sums to one by
+definition of \(c_a\), and \(\sum_{a}r_a(k)=\lambda_k\), so \(Q_b\)
+together with the exits is a valid block sub-generator. Moreover \[
+v_a(k)=c_a\frac{S_k^2}{\lambda_k^2}\,r_a(k)
+ =c_a\gamma_k r_a(k),\qquad
+\gamma_k:=\frac{S_k^2}{\lambda_k^2}>0,
+\] and detailed balance is trivial for a diagonal \(Q_b\). Theorem A16
+of \cite{project_a} therefore gives \(\sigma_{\mathrm{cond}}=0\). The
+observed kernels are \[
+\sum_k v_a(k)r_c(k)e^{-\lambda_kt}
+=\sum_k\frac{c_aS_kw_a(k)}{\lambda_k}
+       \frac{\lambda_kw_c(k)}{S_k}e^{-\lambda_kt}
+=c_a\sum_k w_a(k)w_c(k)e^{-\lambda_kt}.
+\] Conversely, if a residual-free lift has diagonal
+\(Q_b=\operatorname{diag}(-\lambda_k)\) and positive entries/exits,
+Theorem A16 gives \(\gamma_k>0\) and \(c_a>0\) with
+\(v_a(k)=c_a\gamma_kr_a(k)\). Set \(w_a(k)=\sqrt{\gamma_k}r_a(k)\) and
+\(S_k=\sqrt{\gamma_k}\,\lambda_k\). Then \(r_a(k)=\lambda_kw_a(k)/S_k\),
+and summing \(v_a(k)=c_a\sqrt{\gamma_k}w_a(k)\) over \(k\) yields (4.2);
+the observed kernels become (4.3). \ensuremath{\blacksquare}
+
+Theorem B4b shows that the obstruction theory is sharp in an
+arbitrary-port class: complete monotonicity/factorization obstructions
+are the only obstructions when the hidden block can be taken with
+diagonal rates. For non-diagonal multi-port blocks, positive-realization
+constraints remain the natural source of a possible converse failure.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -870,9 +922,11 @@ matrix-valued bound of Theorem B11 gives
 \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at the non-default two-port
 point \((a,b,c,d,\rho)=(1,1,1,2,1/4)\), where both diagonal kernels are
 completely monotone to first order and the full matrix criterion is
-indispensable. Finding a converse in multi-port classes and connecting
-the Loewner/Hankel tests to positive realization theory are natural next
-steps.
+indispensable. The diagonal hidden-rate class is completely
+characterized by Theorem B4b, showing that the obstruction tests are
+sharp there. Finding a converse for non-diagonal multi-port blocks and
+connecting the Loewner/Hankel tests to general positive realization
+theory are natural next steps.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -881,7 +935,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.51.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.52.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by
