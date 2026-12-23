@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.12</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.58.0<br />
+<p><strong>Preprint v1.13</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.59.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.58.0</code>)</p>
+<code>v1.59.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -230,10 +230,16 @@ is completely positive and diagonally dominant, yet
 ceases to be completely positive at large time and every lift satisfies
 the explicit bound
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≥</mo><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\ge2\cdot10^{-6}</annotation></semantics></math>.
-For the canonical blind-cycle model the criterion yields a scalar Hankel
-obstruction at order 1 for the default parameters and an explicit
-block-Hankel minor that is strictly negative for the entire canonical
-family
+A third five-port example has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+completely positive for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>
+and Loewner completely monotone, but violates the multi-time
+complete-positivity moment condition of Theorem B1e, so the three
+obstructions form a strict hierarchy. For the canonical blind-cycle
+model the criterion yields a scalar Hankel obstruction at order 1 for
+the default parameters and an explicit block-Hankel minor that is
+strictly negative for the entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -857,6 +863,13 @@ which turns
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒦</mi><annotation encoding="application/x-tex">\mathcal K</annotation></semantics></math>
 into a positive scalar multiple of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_0(0)</annotation></semantics></math>.</p>
+<p>The statement of Theorem B1e extends to finite nonnegative Borel
+measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\phi_i</annotation></semantics></math>
+with compact support: approximate each measure by nonnegative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>1</mn></msup><annotation encoding="application/x-tex">L^1</annotation></semantics></math>
+bumps, pass to the limit in the moment matrix, and use closedness of the
+completely positive cone. This measure form is used in Theorem B4h.</p>
 <h3 id="corollary-b1f-pointwise-complete-positivity-at-all-times">Corollary
 B1f (Pointwise complete positivity at all times)</h3>
 <p>Under the assumptions of Theorem B1 or B1c, any tight sequence forces
@@ -1527,6 +1540,157 @@ so the same error estimate as in Theorem B4e yields
 \ge\frac{800}{6341}\cdot1.9644722\cdot10^{-5}
 &gt;2\cdot10^{-6}.
 </annotation></semantics></math> ∎</p>
+<h3 id="theorem-b4h-multi-time-cp-obstruction-beyond-all-time-pointwise-cp">Theorem
+B4h (Multi-time CP obstruction beyond all-time pointwise CP)</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>′</mo></msup><mo>=</mo><mi>A</mi><mo>+</mo><mi>J</mi><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">A&#39;=A+J/100</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">A,J</annotation></semantics></math>
+as in Theorem B4f, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>r</mi><mi>a</mi><mo>′</mo></msubsup><mo>=</mo><msub><mo>∑</mo><mi>c</mi></msub><msubsup><mi>A</mi><mrow><mi>a</mi><mi>c</mi></mrow><mo>′</mo></msubsup><mo>=</mo><msub><mi>r</mi><mi>a</mi></msub><mo>+</mo><mn>1</mn><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">r&#39;_a=\sum_cA&#39;_{ac}=r_a+1/20</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>4</mn><mi>/</mi><mn>25</mn></mrow><annotation encoding="application/x-tex">\alpha=4/25</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>a</mi></msub><mo>:=</mo><mn>1</mn><mo>−</mo><mfrac><msubsup><mi>r</mi><mi>a</mi><mo>′</mo></msubsup><mn>6250</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>β</mi><mi>a</mi></msub><msub><mi>δ</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>+</mo><mi>α</mi><msubsup><mi>A</mi><mrow><mi>a</mi><mi>c</mi></mrow><mo>′</mo></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mn>1000</mn><mi>t</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>,</mo><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\beta_a:=1-\frac{r&#39;_a}{6250},\qquad
+H_{ac}(t)=\beta_a\delta_{ac}e^{-t}
++\alpha A&#39;_{ac}e^{-1000t},
+\qquad a,c\in\{1,\dots,5\}.
+</annotation></semantics></math> Then:</p>
+<ol type="1">
+<li>the kernels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">H_{ac}</annotation></semantics></math>
+are generated by a valid finite lift with ten hidden states,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1000</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>−</mi><mn>1000</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q=\operatorname{diag}(-1,\dots,-1,-1000,\dots,-1000)</annotation></semantics></math>,
+entry vectors
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>β</mi><mi>a</mi></msub><msub><mi>δ</mi><mrow><mi>a</mi><mi>k</mi></mrow></msub><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>α</mi><msubsup><mi>A</mi><mrow><mi>a</mi><mi>k</mi></mrow><mo>′</mo></msubsup></mrow><mn>1000</mn></mfrac><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+v_a(k)=\beta_a\delta_{ak}\quad(k=1,\dots,5),\qquad
+v_a(5+k)=\frac{\alpha A&#39;_{ak}}{1000}\quad(k=1,\dots,5),
+</annotation></semantics></math> and exits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>δ</mi><mrow><mi>k</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_c(k)=\delta_{kc}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1000</mn><msub><mi>δ</mi><mrow><mi>k</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_c(5+k)=1000\delta_{kc}</annotation></semantics></math>;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>+</mo><mi>α</mi><msup><mi>A</mi><mo>′</mo></msup><msup><mi>e</mi><mrow><mi>−</mi><mn>1000</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">M(t)=H(t)=\operatorname{diag}(\beta_a)e^{-t}
++\alpha A&#39;e^{-1000t}</annotation></semantics></math> is Loewner
+completely monotone and is completely positive for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>;</li>
+<li>nevertheless, there exist two nonnegative finite atomic test
+measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ϕ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\phi_1,\phi_2</annotation></semantics></math>
+for which the moment matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+of Theorem B1e is not completely positive, so no tight sequence
+exists.</li>
+</ol>
+<p><strong>Proof.</strong> For (1), each row of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>a</mi></msub><annotation encoding="application/x-tex">v_a</annotation></semantics></math>
+sums to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>a</mi></msub><mo>+</mo><mi>α</mi><msubsup><mi>r</mi><mi>a</mi><mo>′</mo></msubsup><mi>/</mi><mn>1000</mn><mo>=</mo><mn>1</mn><mo>−</mo><msubsup><mi>r</mi><mi>a</mi><mo>′</mo></msubsup><mi>/</mi><mn>6250</mn><mo>+</mo><msubsup><mi>r</mi><mi>a</mi><mo>′</mo></msubsup><mi>/</mi><mn>6250</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\beta_a+\alpha r&#39;_a/1000=1-r&#39;_a/6250+r&#39;_a/6250=1</annotation></semantics></math>,
+and the exit rows sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>Q</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>1000</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">-Q_{kk}\in\{1,1000\}</annotation></semantics></math>.
+Direct exponentiation gives the displayed kernels. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mo>′</mo></msup><annotation encoding="application/x-tex">A&#39;</annotation></semantics></math>
+is symmetric,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+is symmetric, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">M=H</annotation></semantics></math>;
+its spectral measure is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>δ</mi><mn>1</mn></msub><mo>+</mo><mi>α</mi><msup><mi>A</mi><mo>′</mo></msup><msub><mi>δ</mi><mn>1000</mn></msub></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\beta_a)\delta_1+\alpha A&#39;\delta_{1000}</annotation></semantics></math>,
+which is positive semidefinite. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is Loewner completely monotone.</p>
+<p>For (2), write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ε</mi><mspace width="0.167em"></mspace><mi>α</mi><msup><mi>A</mi><mo>′</mo></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>999</mn><mi>t</mi></mrow></msup><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M(t)=e^{-t}\Bigl(\operatorname{diag}(\beta_a)
++\varepsilon\,\alpha A&#39;\Bigr),\qquad \varepsilon=e^{-999t}\in[0,1].
+</annotation></semantics></math> The diagonal matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\beta_a)</annotation></semantics></math>
+is completely positive. The endpoint
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>α</mi><msup><mi>A</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">M(0)=\operatorname{diag}(\beta_a)+\alpha A&#39;</annotation></semantics></math>
+is strictly diagonally dominant because its diagonal entry minus its
+off-diagonal row sum equals
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>a</mi></msub><mo>+</mo><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msubsup><mi>A</mi><mrow><mi>a</mi><mi>a</mi></mrow><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>r</mi><mi>a</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">{</mo><mfrac><mn>84039</mn><mn>125000</mn></mfrac><mo>,</mo><mfrac><mn>44079</mn><mn>125000</mn></mfrac><mo>,</mo><mfrac><mn>104259</mn><mn>125000</mn></mfrac><mo>,</mo><mfrac><mn>163959</mn><mn>125000</mn></mfrac><mo>,</mo><mfrac><mn>3959</mn><mn>125000</mn></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\beta_a+\alpha(2A&#39;_{aa}-r&#39;_a)
+\in\Bigl\{\frac{84039}{125000},\frac{44079}{125000},
+\frac{104259}{125000},\frac{163959}{125000},
+\frac{3959}{125000}\Bigr\},
+</annotation></semantics></math> all positive. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+is completely positive by the decomposition
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>&lt;</mo><mi>c</mi></mrow></munder><mi>α</mi><msubsup><mi>A</mi><mrow><mi>a</mi><mi>c</mi></mrow><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>a</mi></msub><mo>+</mo><msub><mi>e</mi><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>a</mi></msub><mo>+</mo><msub><mi>e</mi><mi>c</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>δ</mi><mi>a</mi></msub><mo>=</mo><msub><mi>β</mi><mi>a</mi></msub><mo>+</mo><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msubsup><mi>A</mi><mrow><mi>a</mi><mi>a</mi></mrow><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>r</mi><mi>a</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M(0)=\operatorname{diag}(\delta_a)
++\sum_{a&lt;c}\alpha A&#39;_{ac}(e_a+e_c)(e_a+e_c)^T,\qquad
+\delta_a=\beta_a+\alpha(2A&#39;_{aa}-r&#39;_a)&gt;0.
+</annotation></semantics></math> The CP cone is convex, so every convex
+combination
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ε</mi><mi>α</mi><msup><mi>A</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\beta_a)+\varepsilon\alpha A&#39;</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>ε</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le\varepsilon\le1</annotation></semantics></math>,
+is completely positive. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is completely positive for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>.</p>
+<p>For (3), set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mi>/</mi><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>999</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>10</mn></mrow><mn>999</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ϕ</mi><mn>1</mn></msub><mo>=</mo><msup><mi>e</mi><msub><mi>T</mi><mn>1</mn></msub></msup><msub><mi>δ</mi><msub><mi>T</mi><mn>1</mn></msub></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ϕ</mi><mn>2</mn></msub><mo>=</mo><msup><mi>e</mi><msub><mi>T</mi><mn>2</mn></msub></msup><msub><mi>δ</mi><msub><mi>T</mi><mn>2</mn></msub></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_1=\frac{\log(10/9)}{999},\qquad
+T_2=\frac{\log 10}{999},\qquad
+\phi_1=e^{T_1}\delta_{T_1},\qquad
+\phi_2=e^{T_2}\delta_{T_2}.
+</annotation></semantics></math> These are nonnegative compactly
+supported atomic measures, and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mo>∫</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1000</mn><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>ϕ</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>9</mn><mn>10</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mo>∫</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1000</mn><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>ϕ</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int e^{-s}\,d\phi_i(s)=1,\qquad
+\int e^{-1000s}\,d\phi_1(s)=\frac9{10},\qquad
+\int e^{-1000s}\,d\phi_2(s)=\frac1{10}.
+</annotation></semantics></math> Thus, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">u=(1,1)^T</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>10</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v=(9/10,1/10)^T</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><msup><mi>u</mi><mi>T</mi></msup><mo>⊗</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>v</mi><msup><mi>v</mi><mi>T</mi></msup><mo>⊗</mo><mi>α</mi><msup><mi>A</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal K(M)=u u^T\otimes\operatorname{diag}(\beta_a)
++v v^T\otimes\alpha A&#39;.
+</annotation></semantics></math> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be the nonnegative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">5\times10</annotation></semantics></math>
+matrix with ones in columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,8)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,5,7)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,6,9)</annotation></semantics></math>
+of its five rows, respectively, and zeros elsewhere (indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0,\dots,4</annotation></semantics></math>
+correspond to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\phi_1</annotation></semantics></math>
+and ports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1,\dots,5</annotation></semantics></math>,
+while indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">5,\dots,9</annotation></semantics></math>
+correspond to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\phi_2</annotation></semantics></math>
+and ports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1,\dots,5</annotation></semantics></math>).
+Direct exact arithmetic gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">⟨</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mspace width="0.167em"></mspace><mi>P</mi><mspace width="0.167em"></mspace><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>P</mi><mi>T</mi></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">⟩</mo><mo>=</mo><mi>−</mi><mfrac><mn>4476</mn><mn>15625</mn></mfrac><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bigl\langle C_{\mathrm{Horn}},\,P\,\mathcal K(M)\,P^T\bigr\rangle
+=-\frac{4476}{15625}&lt;0.
+</annotation></semantics></math> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+were completely positive, then so would be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>P</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">P\mathcal K(M)P^T</annotation></semantics></math>,
+contradicting copositivity of the Horn matrix. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+is not completely positive, and Theorem B1e (in its finite measure form)
+rules out any tight sequence. ∎</p>
+<p>The three five-port examples now separate the obstruction hierarchy
+strictly: Loewner complete monotonicity does not imply complete
+positivity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+(Theorem B4d); complete positivity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+does not imply complete positivity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+at all times (Theorem B4f); and all-time pointwise complete positivity
+does not imply the multi-time complete-positivity moment condition of
+Theorem B1e (Theorem B4h).</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -2188,10 +2352,20 @@ fails complete positivity for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>16590</mn><mi>/</mi><mn>59</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t&gt;\log(16590/59)</annotation></semantics></math>;
 Theorem B4g gives the explicit bound
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≥</mo><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\ge2\cdot10^{-6}</annotation></semantics></math>.
-Thus an observable characterization of tight sequences must combine
-Loewner complete monotonicity with complete-positivity and
-positive-realization constraints; this remains the natural open
-classification problem beyond the counterexample.</p>
+The hierarchy is completed by Theorem B4h: its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is completely positive for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>
+and Loewner completely monotone, yet two atomic test measures produce a
+moment matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+that is not completely positive
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mi>P</mi><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>P</mi><mi>T</mi></msup><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>−</mi><mn>4476</mn><mi>/</mi><mn>15625</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C_{\mathrm{Horn}},P\mathcal K(M)P^T\rangle=-4476/15625&lt;0</annotation></semantics></math>).
+Thus Theorem B1e is strictly stronger than Corollary B1f, which in turn
+is strictly stronger than Theorem B1d. An observable characterization of
+tight sequences must combine Loewner complete monotonicity with
+complete-positivity and positive-realization constraints; this remains
+the natural open classification problem beyond the counterexample.</p>
 <p>The minimal port count at which the full converse fails is also open.
 Theorem B4d shows that five ports suffice, while for two ports and at
 most two test functions the complete-positivity constraint of Theorem
@@ -2204,7 +2378,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.58.0</code>. The exact symmetric-tilt derivative and
+<code>v1.59.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
@@ -2221,10 +2395,12 @@ five-port gap bound of Theorem B4e) by
 <code>examples/project_b_converse_counterexample.py</code>; the all-time
 complete-positivity counterexample of Theorem B4f and its explicit gap
 bound of Theorem B4g by
-<code>examples/project_b_alltime_counterexample.py</code>. Their outputs
-are stored in <code>results/project_b/</code>. The manuscript source and
-arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are included in
-the same repository.</p>
+<code>examples/project_b_alltime_counterexample.py</code>; the
+multi-time CP counterexample of Theorem B4h by
+<code>examples/project_b_multitime_cp_counterexample.py</code>. Their
+outputs are stored in <code>results/project_b/</code>. The manuscript
+source and arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are
+included in the same repository.</p>
 <hr />
 <h2 id="references">References</h2>
 <ol type="1">

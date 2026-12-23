@@ -288,3 +288,25 @@ def test_alltime_complete_positivity_counterexample_certificate():
     assert Fraction(gap["gap_exact_lower_bound"]) > Fraction(gap["clean_lower_bound"])
     assert Fraction(gap["clean_lower_bound"]) == Fraction(2, 10**6)
     assert Fraction(gap["flux_lower"]) == Fraction(800, 6341)
+
+
+def test_multitime_cp_counterexample_certificate():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "multitime_cp_counterexample.json")
+        .read_text(encoding="utf-8")
+    )
+    assert data["M_loewner_completely_monotone"] is True
+    assert data["M_all_time_completely_positive"] is True
+    assert data["hidden_dimension"] == 10
+    assert data["Q_diagonal"] == [-1] * 5 + [-1000] * 5
+    assert data["V_row_sums"] == ["1"] * 5
+    assert data["R_row_sums"] == ["1"] * 5 + ["1000"] * 5
+    assert all(Fraction(x) > 0 for x in data["M0_diagonal_dominance_remainders"])
+    assert Fraction(data["horn_inner_product_A_prime"]) == Fraction(-59, 20)
+    assert Fraction(data["Horn_inner_product_P_K_PT"]) == Fraction(-4476, 15625)
+    assert Fraction(data["Horn_inner_product_float"]) < 0
+    P = data["compression_P"]
+    assert all(x in (0, 1) for row in P for x in row)
+    assert sum(sum(row) for row in P) == 10
+    assert data["test_measures"]["moments_at_1"] == ["1", "1"]
+    assert data["test_measures"]["moments_at_1000"] == ["9/10", "1/10"]

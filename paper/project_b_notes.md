@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.58.0
+Package: `sttools` v1.59.0
 
 ---
 
@@ -378,7 +378,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
 `(1-e^{-1})^2 > 289/729`, hence
 `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` (Theorem B4e).
 
-## 5. First computational observations (v1.40.0-v1.58.0 probe)
+## 5. First computational observations (v1.40.0-v1.59.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
@@ -420,7 +420,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
   evaluation gives \(R_{\mathrm{obs}}\approx0.04806\),
   \(\sigma_{\mathrm{hidden}}\approx0.11866\), residual \(\approx0.07060\).
 
-## 6. Low-port threshold investigation (v1.58.0)
+## 6. Low-port threshold investigation (v1.59.0)
 
 Several strategies were tried to lower the five-port counterexample of
 Theorem B4d:
@@ -443,7 +443,7 @@ Theorem B4d:
 * A valid two-port tight lift with a non-diagonal symmetric hidden generator
   already exists in Proposition B4c.
 
-### 6.1 All-time complete positivity and the all-time counterexample (v1.58.0)
+### 6.1 All-time complete positivity and the all-time counterexample (v1.59.0)
 
 Corollary B1f upgrades Theorem B1d from `M(0)` to `M(t)` for every time: the
 finite-lift matrices `S_n(t)=X_n(t)^T X_n(t)` with `X_n(t)>=0` are completely
@@ -471,6 +471,30 @@ even though the time-zero test B1d passes and all derivatives/Hankel tests
 pass. Theorem B4g uses the test function `1_[3,4]` and the stationary flux
 `J_{a,D}=800/6341` to obtain the explicit bound `sigma_cond >= 2e-6`
 (exact rational interval certificate: about `2.4784e-6`).
+
+### 6.2 Multi-time CP beyond all-time pointwise CP (v1.59.0)
+
+Theorem B4h completes the strict hierarchy. With `A'=A+J/100`, `alpha=4/25`,
+`beta_a=1-r'_a/6250` and
+
+```
+H_ac(t) = beta_a delta_ac e^{-t} + alpha A'_ac e^{-1000 t},
+```
+
+the observed law has a valid ten-hidden-state lift, `M(t)=H(t)` is Loewner
+completely monotone, and both `diag(beta)` and `diag(beta)+alpha A'` are CP
+(the latter by strict diagonal dominance with positive remainders
+`[84039,44079,104259,163959,3959]/125000`). By convexity of the CP cone,
+`M(t)` is completely positive for every `t>=0`.
+
+Nevertheless, the two atomic measures `phi_1=e^{T_1} delta_{T_1}` and
+`phi_2=e^{T_2} delta_{T_2}` with `T_1=log(10/9)/999`, `T_2=log(10)/999` have
+moments `(1,1)` at `lambda=1` and `(9/10,1/10)` at `lambda=1000`. Their
+`10x10` moment matrix `K` is not CP: for the sparse 0/1 compression `P` with
+rows `[4,8],[3],[2],[1,5,7],[0,6,9]` one obtains exactly
+`<Horn, P K P^T> = -4476/15625 < 0`. Thus Theorem B1e (in its finite-measure
+form) rules out a tight sequence even though Corollary B1f holds at every
+time.
 
 Conclusion: the minimal port threshold remains open between four and five;
 five ports remain the first proven failure. Any lower-port counterexample must

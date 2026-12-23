@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.58.0): Project B preprint v1.12 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 22 pages).
+Status (2026-12-21, `sttools` v1.59.0): Project B preprint v1.13 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 24 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -170,6 +170,12 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - **Theorem B4g (explicit all-time gap):** single test function `1_[3,4]`
   yields the explicit bound `sigma_cond >= 2e-6` (exact interval certificate
   gives about `2.4784e-6`) for every finite lift of the B4f observed law;
+- **Theorem B4h (multi-time CP beyond all-time pointwise CP):** explicit
+  ten-hidden-state five-port lift with `M(t)` Loewner completely monotone and
+  completely positive for every `t>=0`, yet two atomic test measures give a
+  `10x10` moment matrix `K` with `P K P^T` violating the Horn inequality:
+  `<Horn, P K P^T> = -4476/15625 < 0`; hence no tight sequence by Theorem
+  B1e and the obstruction hierarchy B4d < B4f < B4h is strict;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -215,8 +221,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.58.0)
-- preprint `paper/project_b.md` v1.12 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.59.0)
+- preprint `paper/project_b.md` v1.13 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
