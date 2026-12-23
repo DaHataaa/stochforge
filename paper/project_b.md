@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.6** — 21 December 2026  
-Code and certificates: `sttools` v1.52.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.52.0`)
+**Preprint v1.7** — 21 December 2026  
+Code and certificates: `sttools` v1.53.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.53.0`)
 
 ---
 
@@ -35,8 +35,9 @@ eigenvalue of a positive-time moment matrix into an explicit lower bound on
 the observed kernels, extends to boundary-support kernels with zeros at the
 initial time via positive-time tests (Theorem B1b) and to arbitrary
 nonnegative supports with symmetric observed channel support (Theorem B1c),
-and is sharp in the one-port class and, more generally, for arbitrary-port
-blocks with diagonal hidden rates (Theorem B4b). For the canonical
+and is sharp in the one-port class and for arbitrary-port blocks with diagonal
+hidden rates; a non-diagonal symmetric two-state example shows that the
+diagonal-rate class is strictly smaller than the exact tight class. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
@@ -460,9 +461,52 @@ kernels become (4.3). ∎
 
 Theorem B4b shows that the obstruction theory is sharp in an arbitrary-port
 class: complete monotonicity/factorization obstructions are the only
-obstructions when the hidden block can be taken with diagonal rates. For
-non-diagonal multi-port blocks, positive-realization constraints remain the
-natural source of a possible converse failure.
+obstructions when the hidden block can be taken with diagonal rates. The
+non-diagonal class is strictly larger, as the following exact example shows.
+
+### Proposition B4c (Non-diagonal tight lift beyond the diagonal class)
+
+Consider two ports and the observed block kernels
+\[
+H_{AA}(t)=H_{BB}(t)=\frac{e^{-t}+e^{-3t}}{2},\qquad
+H_{AB}(t)=H_{BA}(t)=\frac{e^{-t}-e^{-3t}}{2}.
+\tag{4.5}
+\]
+Then:
+
+1. \(H_{AB}(t)>0\) for \(t>0\), \(H_{AB}(0)=0\), and the kernels admit a
+   residual-free finite lift, so \(\sigma_{\mathrm{cond}}=0\);
+2. no residual-free lift of this law has a diagonal hidden sub-generator.
+
+**Proof.** For (1), take two hidden states, symmetric sub-generator
+\[
+Q=\begin{pmatrix}-2&1\\1&-2\end{pmatrix},
+\]
+entries \(v_A=(1,0)\), \(v_B=(0,1)\), and exits
+\(r_A=(1,0)^T\), \(r_B=(0,1)^T\) (with \(c_A=c_B=1\), \(\gamma=(1,1)\)).
+The row sums of \(Q\) equal \(-1\), and the total exits from each hidden
+state equal \(1\), so this is a valid block sub-generator; Theorem A16 gives
+\(\sigma_{\mathrm{cond}}=0\). Direct exponentiation gives
+\[
+e^{tQ}=\frac12\begin{pmatrix}
+e^{-t}+e^{-3t}&e^{-t}-e^{-3t}\\
+e^{-t}-e^{-3t}&e^{-t}+e^{-3t}
+\end{pmatrix},
+\]
+which yields (4.5).
+
+For (2), any residual-free lift with diagonal
+\(Q=\operatorname{diag}(-\lambda_1,\dots,-\lambda_m)\) has, by Theorem A16,
+positive weights and \(v_a(k)=c_a\gamma_k r_a(k)\), so
+\[
+H_{AB}(t)=c_A\sum_{k=1}^{m}\gamma_k r_A(k)r_B(k)e^{-\lambda_k t}.
+\]
+All coefficients are nonnegative, hence \(H_{AB}\) would be nonincreasing;
+but \(H'_{AB}(0)=\frac12(-1+3)=1>0\). Contradiction. ∎
+
+Thus diagonal hidden rates do not exhaust even the exact tight lifts with
+non-diagonal symmetric generators; a general converse must genuinely involve
+positive realization theory.
 
 ---
 
@@ -917,9 +961,19 @@ non-default two-port point \((a,b,c,d,\rho)=(1,1,1,2,1/4)\), where both
 diagonal kernels are completely monotone to first order and the full matrix
 criterion is indispensable. The diagonal hidden-rate class is completely
 characterized by Theorem B4b, showing that the obstruction tests are sharp
-there. Finding a converse for non-diagonal multi-port blocks and connecting
-the Loewner/Hankel tests to general positive realization theory are natural
-next steps.
+there. The non-diagonal tight example of Proposition B4c shows that diagonal
+rates do not exhaust even the exact tight lifts.
+
+**Open problem (converse).** For a general non-diagonal phase-type block,
+does Loewner complete monotonicity of \(M(t)\) imply the existence of a tight
+sequence of finite lifts? The diagonal class is settled by Theorem B4b and
+the exact non-diagonal class is strictly larger by Proposition B4c, but the
+general converse remains open and is tied to the positive-realization
+problem.
+
+Finding a converse for non-diagonal multi-port blocks and connecting the
+Loewner/Hankel tests to general positive realization theory are natural next
+steps.
 
 ---
 
@@ -927,7 +981,7 @@ next steps.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.52.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.53.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

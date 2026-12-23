@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.52.0
+Package: `sttools` v1.53.0
 
 ---
 
@@ -235,7 +235,12 @@ a decomposition
 \(H_{ac}(t)=c_a\sum_k w_a(k)w_c(k)e^{-\lambda_kt}\) with
 \(w_a(k)>0\), \(c_a^{-1}=\sum_k S_kw_a(k)/\lambda_k\), \(S_k=\sum_bw_b(k)\).
 For non-diagonal multi-port blocks a converse is expected to require
-additional positive-realization compatibility conditions.
+additional positive-realization compatibility conditions. Proposition B4c
+gives an explicit non-diagonal tight example
+`H_AA=H_BB=(e^-t+e^-3t)/2`, `H_AB=H_BA=(e^-t-e^-3t)/2` with symmetric
+`Q=[[-2,1],[1,-2]]`, which cannot have any diagonal residual-free lift
+because `H_AB'(0)=1>0`; thus the diagonal class is strictly smaller than the
+exact tight class.
 
 ### 4.3 Explicit canonical parameter box (draft)
 
@@ -353,7 +358,7 @@ channel support, \(H_{ac}\equiv0\iff H_{ca}\equiv0\), every active port has
 monotone on \((0,\infty)\). This covers identically zero cross channels and
 reducible hidden support.
 
-## 5. First computational observations (v1.40.0-v1.52.0 probe)
+## 5. First computational observations (v1.40.0-v1.53.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
