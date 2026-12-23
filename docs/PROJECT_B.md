@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.55.0): Project B preprint v1.9 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 19 pages).
+Status (2026-12-21, `sttools` v1.56.0): Project B preprint v1.10 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 20 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -158,6 +158,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   monotone `M(t)=D_c^{1/2}A D_c^{1/2}exp(-t)` but no tight sequence, because
   `A` is PSD entrywise nonnegative and not completely positive
   (`<Horn, A> = -3 < 0`);
+- **Theorem B4e (explicit five-port gap):** using the Horn functional on the
+  single-test-function moment matrix yields the explicit bound
+  `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` for every finite lift
+  of the five-port observed law;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -199,8 +203,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.55.0)
-- preprint `paper/project_b.md` v1.9 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.56.0)
+- preprint `paper/project_b.md` v1.10 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.

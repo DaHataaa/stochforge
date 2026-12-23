@@ -1,5 +1,5 @@
 {
-  "description": "Five-port counterexample to the full converse: M(t)=M0*exp(-t) is Loewner completely monotone, but M0 is PSD and entrywise nonnegative yet not completely positive, so no tight sequence exists.",
+  "description": "Five-port counterexample to the full converse: M(t)=M0*exp(-t) is Loewner completely monotone, but M0 is PSD and entrywise nonnegative yet not completely positive, so no tight sequence exists. The certificate also yields an explicit lower bound on sigma_cond.",
   "V": [
     [
       -2,
@@ -127,5 +127,14 @@
     "r_c(k)": "delta_{c,k}",
     "note": "Row sums of v_a are 1 and total exits from hidden state k are 1 = -Q_kk, so this is a valid finite block lift."
   },
-  "conclusion": "The observed law passes all Loewner/Hankel tests (M(t)=M0e^{-t} is CM) but has a uniform positive gap for every finite lift. Thus the converse of Theorem B1c is false; complete positivity of M(0) is an additional obstruction for at least five ports."
+  "conclusion": "The observed law passes all Loewner/Hankel tests (M(t)=M0e^{-t} is CM) but has a uniform positive gap for every finite lift. Thus the converse of Theorem B1c is false; complete positivity of M(0) is an additional obstruction for at least five ports.",
+  "explicit_gap_certificate": {
+    "method": "Horn functional on the single-test-function moment matrix K=(1-e^{-1})^2 M0; CP gives <Horn,K_n> >= 0, while <Horn,K(M)> = -(1-e^{-1})^2 delta < 0.",
+    "delta_lower_bound": "83/500",
+    "cphi_lower_bound": "289/729",
+    "C0": "33",
+    "derived_bound": "23987/12028500",
+    "clean_lower_bound": "19/10000",
+    "clean_lower_bound_float": 0.0019
+  }
 }

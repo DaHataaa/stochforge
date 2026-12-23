@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.55.0
+Package: `sttools` v1.56.0
 
 ---
 
@@ -373,9 +373,12 @@ port counts. Then Theorem B4d uses the doubly nonnegative non-CP matrix
 `v_a(k)=c_a A_ak`, `r_c(k)=delta_ck`; the limit `M(t)=M0 exp(-t)` is
 completely monotone while `M0` is not completely positive, so by B1e (with a
 single nonnegative test function) no tight sequence exists. This disproves the
-full converse.
+full converse. Evaluating the Horn functional on that moment matrix gives
+`sigma_cond >= (1-e^{-1})^2 delta / 33`, with `delta >= 83/500` and
+`(1-e^{-1})^2 > 289/729`, hence
+`sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` (Theorem B4e).
 
-## 5. First computational observations (v1.40.0-v1.55.0 probe)
+## 5. First computational observations (v1.40.0-v1.56.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

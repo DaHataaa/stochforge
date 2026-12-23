@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.9** — 21 December 2026  
-Code and certificates: `sttools` v1.55.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.55.0`)
+**Preprint v1.10** — 21 December 2026  
+Code and certificates: `sttools` v1.56.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.56.0`)
 
 ---
 
@@ -41,8 +41,10 @@ diagonal-rate class is strictly smaller than the exact tight class. The full
 converse is false: a five-port example with Loewner completely monotone
 \(M(t)\) but non-completely-positive \(M(0)\) admits no tight sequence,
 revealing a complete-positivity obstruction beyond derivative and Hankel
-tests. More generally, every multi-time block moment matrix with nonnegative
-test functions must be completely positive. For the canonical
+tests; the same certificate yields the explicit five-port bound
+\(\sigma_{\mathrm{cond}}\ge1.9\cdot10^{-3}\) for every finite lift. More
+generally, every multi-time block moment matrix with nonnegative test
+functions must be completely positive. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
@@ -399,7 +401,9 @@ is **completely positive**:
 \]
 This strengthens the PSD moment condition of Theorem B8 to complete
 positivity and is a non-perturbative obstruction for blocks with five or
-more ports and for multi-time moment matrices even with two ports.
+more ports; for smaller blocks it imposes nontrivial constraints on
+multi-time moment matrices (for two ports the first non-automatic size
+is three test functions).
 
 **Proof.** For a finite lift \(W'\), put
 \[
@@ -682,6 +686,66 @@ persists even though all Loewner/Hankel obstructions vanish. ∎
 
 Thus the obstruction of Theorems B1-B1d is sharp in several classes, but
 Loewner/Hankel positivity alone is not sufficient for a tight sequence.
+
+### Theorem B4e (Explicit gap in the five-port counterexample)
+
+Embed the five-port block of Theorem B4d into the finite irreducible CTMC
+with singleton port states \(1,\dots,5\) and hidden block \(D\) carrying the
+five hidden states; from port \(a\) the chain enters hidden state \(k\) with
+rate \(v_a(k)=c_aA_{ak}\), and hidden state \(k\) exits to port \(k\) with
+rate \(1\). Then every finite Markov-renewal lift \(W'\) of the resulting
+observed law satisfies
+\[
+\sigma_{\mathrm{cond}}(W')\ge\frac{19}{10000}=0.0019.
+\tag{4.8}
+\]
+More precisely, the exact rational certificate gives
+\(\sigma_{\mathrm{cond}}(W')\ge23987/12028500\approx0.001994\).
+
+**Proof.** The stationary distribution of the embedded hidden CTMC is
+\[
+\pi_{\text{port }a}=\pi_{\text{hidden }a}=\frac{r_a}{170},\qquad
+r=(18,16,7,22,22),
+\]
+so the observed flux from port \(a\) into \(D\) is \(J_{a,D}=r_a/170\).
+Let \(\mathcal K(M)\) be the moment matrix of Theorem B1e with the single
+nonnegative test function \(\phi_0=\mathbf 1_{[0,1]}\). Then
+\[
+\mathcal K(M)
+=\left(\int_0^1 e^{-s}\,ds\right)^2M_0
+=(1-e^{-1})^2M_0.
+\]
+By Theorem B1e, \(\mathcal K(S_n)\) is completely positive, so
+\(\langle C_{\mathrm{Horn}},\mathcal K(S_n)\rangle\ge0\). On the other hand,
+exact rational interval bounds on the five square roots in
+\(\langle C_{\mathrm{Horn}},M_0\rangle\) give
+\[
+\langle C_{\mathrm{Horn}},M_0\rangle\le-\frac{83}{500}<0.
+\]
+For the error \(E=\mathcal K(M)-\mathcal K(S_n)\), the channel bounds
+\(0\le H_{aa}-S_{n,aa}\le H_{aa}\mathrm{KL}_{aa}\) and, for \(A_{ab}>0\),
+\(|M_{ab}-S_{n,ab}|\le\sqrt{r_a/r_b}\,H_{ab}\mathrm{KL}_{ab}\) (choosing
+whichever orientation is convenient) imply, using the residual weights
+\(J_{a,D}=r_a/170\),
+\[
+\bigl|\langle C_{\mathrm{Horn}},E\rangle\bigr|
+\le33\,\sigma_{\mathrm{cond}}(W').
+\]
+Indeed, the diagonal coefficients are bounded by
+\(170/r_a\le170/7<33\), and the off-diagonal coefficients by
+\(340/\sqrt{r_ar_b}\le340/\sqrt{7\cdot16}<33\). Since
+\(\langle C_{\mathrm{Horn}},\mathcal K(S_n)\rangle\ge0\), it follows that
+\[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{(1-e^{-1})^2\cdot(83/500)}{33}.
+\]
+Using \(e>27/10\) gives \((1-e^{-1})^2>(17/27)^2=289/729\), so
+\[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{289}{729}\cdot\frac{83}{500}\cdot\frac1{33}
+=\frac{23987}{12028500}>\frac{19}{10000}.
+\]
+∎
 
 ---
 
@@ -1144,10 +1208,13 @@ block for which \(M(t)\) is Loewner completely monotone for all \(t\ge0\)
 and every derivative/block-Hankel test passes, yet no tight sequence exists.
 The additional obstruction is complete positivity of \(M(0)\) (Theorem
 B1d): the matrix \(M(0)\) in the counterexample is positive semidefinite and
-entrywise nonnegative but not completely positive. Thus an observable
-characterization of tight sequences must combine Loewner complete
+entrywise nonnegative but not completely positive. Moreover, the Horn
+functional applied to a single positive test function gives the explicit
+bound \(\sigma_{\mathrm{cond}}\ge1.9\cdot10^{-3}\) in Theorem B4e. Thus an
+observable characterization of tight sequences must combine Loewner complete
 monotonicity with complete-positivity and positive-realization constraints;
-this remains the natural open classification problem beyond the counterexample.
+this remains the natural open classification problem beyond the
+counterexample.
 
 ---
 
@@ -1155,7 +1222,7 @@ this remains the natural open classification problem beyond the counterexample.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.55.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.56.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -1166,8 +1233,8 @@ dimension-free gap certificate of Theorem B9 by
 `examples/project_b_explicit_gap_certificate.py`; and the matrix-valued
 non-default bound of Theorem B11 by
 `examples/project_b_multiport_explicit_certificate.py`; and the five-port
-converse counterexample of Theorem B4d by
-`examples/project_b_converse_counterexample.py`. Their outputs are stored in
+converse counterexample of Theorem B4d (and the explicit five-port gap bound
+of Theorem B4e) by `examples/project_b_converse_counterexample.py`. Their outputs are stored in
 `results/project_b/`. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
 

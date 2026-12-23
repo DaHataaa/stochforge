@@ -216,6 +216,12 @@ def test_converse_counterexample_certificate_for_five_ports():
     assert data["c"] == ["1/18", "1/16", "1/7", "1/22", "1/22"]
     assert data["M0_entrywise_nonnegative_psd"] is True
     assert "converse" in data["conclusion"].lower()
+    gap = data["explicit_gap_certificate"]
+    assert gap["delta_lower_bound"] == "83/500"
+    assert gap["cphi_lower_bound"] == "289/729"
+    assert gap["C0"] == "33"
+    assert Fraction(gap["derived_bound"]) == Fraction(23987, 12028500)
+    assert Fraction(gap["clean_lower_bound"]) == Fraction(19, 10000)
     A = data["A"]
     assert all(A[i][j] == A[j][i] >= 0 for i in range(5) for j in range(5))
 

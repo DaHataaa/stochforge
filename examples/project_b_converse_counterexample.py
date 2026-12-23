@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 
 import sympy as sp
@@ -59,6 +60,45 @@ def main() -> None:
 
     row_sums = [sum(A.row(i)) for i in range(5)]
     assert row_sums == [18, 16, 7, 22, 22]
+
+    # Rigorous positive lower bound for delta = -<Horn, M0>.
+    scale = 10**9
+
+    def sqrt_bounds(q: int):
+        n = q * scale * scale
+        lo = isqrt(n)
+        hi = lo if lo * lo == n else lo + 1
+        return Fraction(lo, scale), Fraction(hi, scale)
+
+    inner_lo = Fraction(0)
+    inner_hi = Fraction(0)
+    for i in range(5):
+        val = Fraction(int(A[i, i]), row_sums[i])
+        inner_lo += val
+        inner_hi += val
+    for i in range(5):
+        for j in range(i + 1, 5):
+            aij = int(A[i, j])
+            if aij == 0:
+                continue
+            coef = Fraction(2 * int(H[i, j]) * aij)
+            s_lo, s_hi = sqrt_bounds(row_sums[i] * row_sums[j])
+            inv_lo, inv_hi = 1 / s_hi, 1 / s_lo
+            if coef > 0:
+                inner_lo += coef * inv_lo
+                inner_hi += coef * inv_hi
+            else:
+                inner_lo += coef * inv_hi
+                inner_hi += coef * inv_lo
+    assert inner_hi < -Fraction(83, 500)
+    delta_lower = Fraction(83, 500)
+    cphi_lower = Fraction(17, 27) ** 2  # e > 27/10
+    assert cphi_lower == Fraction(289, 729)
+    C0 = Fraction(33)
+    derived = delta_lower * cphi_lower / C0
+    assert derived == Fraction(23987, 12028500)
+    assert derived > Fraction(19, 10000)
+
     c = [sp.Rational(1, int(r)) for r in row_sums]
     D_sqrt = sp.diag(*[sp.sqrt(x) for x in c])
     M0 = D_sqrt * A * D_sqrt
@@ -72,7 +112,8 @@ def main() -> None:
             "Five-port counterexample to the full converse: M(t)=M0*exp(-t) "
             "is Loewner completely monotone, but M0 is PSD and entrywise "
             "nonnegative yet not completely positive, so no tight sequence "
-            "exists."
+            "exists. The certificate also yields an explicit lower bound "
+            "on sigma_cond."
         ),
         "V": [[int(x) for x in V.row(i)] for i in range(5)],
         "A": [[int(x) for x in A.row(i)] for i in range(5)],
@@ -105,6 +146,19 @@ def main() -> None:
             "Thus the converse of Theorem B1c is false; complete positivity "
             "of M(0) is an additional obstruction for at least five ports."
         ),
+        "explicit_gap_certificate": {
+            "method": (
+                "Horn functional on the single-test-function moment matrix "
+                "K=(1-e^{-1})^2 M0; CP gives <Horn,K_n> >= 0, while "
+                "<Horn,K(M)> = -(1-e^{-1})^2 delta < 0."
+            ),
+            "delta_lower_bound": "83/500",
+            "cphi_lower_bound": "289/729",
+            "C0": "33",
+            "derived_bound": "23987/12028500",
+            "clean_lower_bound": "19/10000",
+            "clean_lower_bound_float": 0.0019,
+        },
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2), encoding="utf-8")
