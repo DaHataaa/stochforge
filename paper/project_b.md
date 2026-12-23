@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.8** — 21 December 2026  
-Code and certificates: `sttools` v1.54.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.54.0`)
+**Preprint v1.9** — 21 December 2026  
+Code and certificates: `sttools` v1.55.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.55.0`)
 
 ---
 
@@ -41,7 +41,8 @@ diagonal-rate class is strictly smaller than the exact tight class. The full
 converse is false: a five-port example with Loewner completely monotone
 \(M(t)\) but non-completely-positive \(M(0)\) admits no tight sequence,
 revealing a complete-positivity obstruction beyond derivative and Hankel
-tests. For the canonical
+tests. More generally, every multi-time block moment matrix with nonnegative
+test functions must be completely positive. For the canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
 strictly negative for the entire canonical family \(a,b,c,d>0\),
@@ -379,6 +380,54 @@ S_n(0)_{ab}=u_{n,a}^Tu_{n,b}
 is the Gram matrix of the entrywise nonnegative vectors \(u_{n,a}\ge0\);
 each \(S_n(0)\) is completely positive. The completely positive cone is
 closed \cite{berman2003}, so the limit \(M^\circ(0)\) is completely positive. ∎
+
+### Theorem B1e (Completely positive moment obstruction)
+
+Let \(\phi_0,\dots,\phi_m\) be nonnegative compactly supported functions in
+\(L^1(0,\infty)\). Under the assumptions of Theorem B1 or B1c, any tight
+sequence implies that the block matrix of size \((m+1)|I_D|\) with blocks
+\[
+\mathcal K_{ij,ab}
+=\int_0^\infty\!\!\int_0^\infty
+\phi_i(s)\phi_j(t)M^\circ_{ab}(s+t)\,ds\,dt
+\]
+is **completely positive**:
+\[
+\mathcal K_{(i,a),(j,b)}
+=\sum_{k=1}^{N}w_{i,a}(k)w_{j,b}(k),
+\qquad w_{i,a}(k)\ge0.
+\]
+This strengthens the PSD moment condition of Theorem B8 to complete
+positivity and is a non-perturbative obstruction for blocks with five or
+more ports and for multi-time moment matrices even with two ports.
+
+**Proof.** For a finite lift \(W'\), put
+\[
+S_n(t)=U_n^Te^{tQ_n(-1/2)}U_n,
+\qquad U_n=[u_{n,1},\dots,u_{n,r}],
+\]
+where \(Q_n(-1/2)\) is symmetric Metzler and \(U_n\ge0\). Since
+\(e^{tQ_n(-1/2)}=e^{(t/2)Q_n(-1/2)}e^{(t/2)Q_n(-1/2)}\) and the
+exponential of a Metzler matrix is entrywise nonnegative,
+\[
+W_{n,i}:=\int_0^\infty\phi_i(s)e^{sQ_n(-1/2)}U_n\,ds\ge0.
+\]
+Because \(Q_n(-1/2)\) is symmetric,
+\[
+W_{n,i}^TW_{n,j}
+=\int_0^\infty\!\!\int_0^\infty
+\phi_i(s)\phi_j(t)S_n(s+t)\,ds\,dt.
+\]
+Thus the block matrix \(\mathcal K^{(n)}\) built from \(S_n\) is a Gram matrix
+of entrywise nonnegative vectors, hence completely positive. The Hellinger
+convergence \(S_n(t)\to M^\circ(t)\) for a.e. \(t>0\), compact support of
+\(\phi_i\), and dominated convergence give
+\(\mathcal K^{(n)}\to\mathcal K\). The completely positive cone is closed
+\cite{berman2003}, so \(\mathcal K\) is completely positive. ∎
+
+Consequently the five-port counterexample of Theorem B4d is already detected
+by a single nonnegative test function \(\phi_0=\mathbf 1_{[0,1]}\), which
+turns \(\mathcal K\) into a positive scalar multiple of \(M_0(0)\).
 
 ### Corollary B2 (Uniform gap from a finite certificate)
 
@@ -1106,7 +1155,7 @@ this remains the natural open classification problem beyond the counterexample.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.54.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.55.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

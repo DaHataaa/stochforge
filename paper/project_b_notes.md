@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.54.0
+Package: `sttools` v1.55.0
 
 ---
 
@@ -361,15 +361,21 @@ reducible hidden support.
 ### 4.8 Complete-positivity obstruction and converse counterexample
 
 Theorem B1d shows that a tight sequence forces \(M(0)\) to be completely
-positive. For \(|I_D|\le4\) this is equivalent to PSD plus entrywise
-nonnegativity, but at five ports it is strictly stronger. Theorem B4d uses
-the doubly nonnegative non-CP matrix \(A=VV^T\) above with
-Horn inner product \(-3\), `c=(1/18,1/16,1/7,1/22,1/22)`, and the block lift
-`Q=-I_5`, `v_a(k)=c_a A_ak`, `r_c(k)=delta_ck`; the limit
-`M(t)=M0 exp(-t)` is completely monotone while `M0` is not completely
-positive, so no tight sequence exists. This disproves the full converse.
+positive. Theorem B1e strengthens this to every multi-time block moment
+matrix with nonnegative test functions: the big matrix
+\(K_{(i,a),(j,b)}=\int\int\phi_i(s)\phi_j(t)M_{ab}(s+t)\) must be completely
+positive. For \(|I_D|\le4\) pointwise CP at \(t=0\) is automatic, but already
+with two test functions the block matrix has size `2|I_D|` and can exceed 4,
+so complete-positivity moment constraints remain nontrivial even for small
+port counts. Then Theorem B4d uses the doubly nonnegative non-CP matrix
+\(A=VV^T\) above with Horn inner product \(-3\),
+`c=(1/18,1/16,1/7,1/22,1/22)`, and the block lift `Q=-I_5`,
+`v_a(k)=c_a A_ak`, `r_c(k)=delta_ck`; the limit `M(t)=M0 exp(-t)` is
+completely monotone while `M0` is not completely positive, so by B1e (with a
+single nonnegative test function) no tight sequence exists. This disproves the
+full converse.
 
-## 5. First computational observations (v1.40.0-v1.54.0 probe)
+## 5. First computational observations (v1.40.0-v1.55.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).

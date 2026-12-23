@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.54.0): Project B preprint v1.8 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 18 pages).
+Status (2026-12-21, `sttools` v1.55.0): Project B preprint v1.9 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 19 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -169,6 +169,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - **Theorem B1d (complete-positivity obstruction):** under the tight-sequence
   hypothesis the active matrix `M(0)` must be completely positive; this is
   automatic for at most 4 ports and a new obstruction for 5 or more ports;
+- **Theorem B1e (completely positive moment obstruction):** for any nonnegative
+  compactly supported test functions the multi-time block moment matrix
+  `K_{(i,a),(j,b)} = int int phi_i(s) phi_j(t) M_ab(s+t)` must be completely
+  positive, strengthening the PSD moment criterion to complete positivity;
 - three-port non-canonical example with diagonal-complete-monotone kernels and
   a negative \(M(0)\) principal minor, embedded in a concrete five-state CTMC;
 - proof skeleton, tests and this plan.
@@ -195,8 +199,8 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.54.0)
-- preprint `paper/project_b.md` v1.8 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.55.0)
+- preprint `paper/project_b.md` v1.9 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
