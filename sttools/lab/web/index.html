@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project B Research Lab</title>
+<title>Stochastic Thermodynamics Research Lab</title>
 <script src="/static/plotly.min.js"></script>
 <style>
 :root { --bg:#0f141a; --panel:#171e27; --panel2:#1d2632; --line:#2c3948; --text:#e6edf3; --muted:#8ba0b5; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#58a6ff; }
@@ -50,8 +50,9 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
 </head>
 <body>
 <header>
-  <h1>Project B Research Lab</h1>
-  <label>Model <select id="modelSelect"></select></label>
+  <h1>Stochastic Thermodynamics Research Lab</h1>
+  <span class="pill">local · universal ST platform</span>
+  <label>Project B model <select id="modelSelect"></select></label>
   <label>t_max <input id="tMax" type="number" value="10" step="0.5" style="width:90px"></label>
   <label>n_times <input id="nTimes" type="number" value="160" step="10" style="width:90px"></label>
   <label>window a <input id="winA" type="number" value="0" step="0.1" style="width:80px"></label>
@@ -70,17 +71,75 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <button id="bannerDismissBtn" class="secondary">Dismiss</button>
   </div>
   <div class="tabs">
-    <div class="tab active" data-tab="dashboard">Dashboard</div>
-    <div class="tab" data-tab="kernels">Kernels</div>
-    <div class="tab" data-tab="certificates">Certificates</div>
-    <div class="tab" data-tab="experiments">Experiments</div>
-    <div class="tab" data-tab="custom">Custom model</div>
+    <div class="tab active" data-tab="platform">Platform</div>
+    <div class="tab" data-tab="dashboard">Project B dashboard</div>
+    <div class="tab" data-tab="kernels">Project B kernels</div>
+    <div class="tab" data-tab="certificates">Project B certificates</div>
+    <div class="tab" data-tab="experiments">Ring sweep</div>
+    <div class="tab" data-tab="custom">Project B custom QVR</div>
     <div class="tab" data-tab="open">Open problem r=4</div>
     <div class="tab" data-tab="theorems">Theorems</div>
     <div class="tab" data-tab="updates">Updates</div>
   </div>
 
-  <section id="dashboard" class="section active">
+  <section id="platform" class="section active">
+    <div class="card" style="margin-bottom:14px">
+      <div class="k">Universal stochastic thermodynamics platform</div>
+      <div class="s" style="margin-top:8px;color:var(--text)">
+        Unified local workspace for CTMC networks, hidden Markov models (Project A blind cycle),
+        Fokker-Planck relaxation, many-body Ising/Glauber chains, entropy production, TUR/MTUR/WTD bounds,
+        spectral relaxation/Mpemba diagnostics, parameter sweeps and arbitrary custom CTMC generators.
+        Project B phase-type tests and the open r=4 problem remain available in the dedicated tabs.
+      </div>
+    </div>
+    <div class="row">
+      <label>System <select id="systemSelect"></select></label>
+      <button id="systemEvalBtn">Evaluate system</button>
+      <span id="systemStatus" class="note"></span>
+    </div>
+    <div id="systemDescription" class="note" style="margin-bottom:10px"></div>
+    <div class="row" id="systemParams"></div>
+    <div id="systemCards" class="grid cards"></div>
+    <div class="grid panels">
+      <div class="plot" id="plotRelax"></div>
+      <div class="plot" id="plotStationary"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>Parameter sweep</h2>
+      <div class="row">
+        <label>Parameter <select id="sweepParamSelect"></select></label>
+        <label>Values (comma-separated) <input id="sweepValues" type="text" value="0.2,0.5,1,2,4" style="min-width:240px"></label>
+        <button id="systemSweepBtn" class="secondary">Run sweep</button>
+        <span id="sweepStatus" class="note"></span>
+      </div>
+      <div class="plot" id="plotSystemSweep" style="min-height:420px"></div>
+      <pre id="systemSweepJson"></pre>
+    </div>
+    <div class="grid panels" style="margin-top:14px">
+      <div class="card">
+        <h2>Observation, bounds &amp; spectral details</h2>
+        <pre id="systemDetails"></pre>
+      </div>
+      <div class="card">
+        <h2>Custom CTMC generator</h2>
+        <div class="note" style="margin-bottom:8px">
+          Paste a generator <code>W</code> (rows sum to zero) with optional deterministic
+          <code>mapping</code>, <code>labels</code>, initial distributions and relaxation metric.
+        </div>
+        <textarea id="customCtmcJson" style="width:100%;height:160px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:12px">{
+  "W": [[-2, 1.6, 0.4], [0.4, -2, 1.6], [1.6, 0.4, -2]],
+  "labels": ["0", "1", "2"]
+}</textarea>
+        <div class="row" style="margin-top:10px"><button id="customCtmcBtn">Evaluate custom CTMC</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>Method toolbox in <code>sttools</code></h2>
+      <div id="methodCards" class="grid cards"></div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section">
     <div class="row"><button id="saveBtn">Save current run</button><button id="downloadBtn" class="secondary">Download JSON</button><span id="saveStatus" class="note"></span></div>
     <div id="cards" class="grid cards"></div>
     <div class="grid panels">
@@ -188,6 +247,9 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
 <script>
 let currentData = null;
 let updateState = null;
+let platformSystems = [];
+let platformMethods = [];
+let currentSystemData = null;
 const models = [];
 
 function fmt(x, digits=4) {
@@ -229,8 +291,228 @@ async function init() {
   document.getElementById('bannerDismissBtn').onclick = dismissUpdateBanner;
   document.getElementById('bannerDownloadBtn').onclick = () => downloadUpdate(null, false);
   await loadTheorems();
+  await initPlatform();
   await evaluate();
   await initUpdates();
+}
+async function initPlatform() {
+  const res = await fetch('/api/platform/systems');
+  const data = await res.json();
+  platformSystems = data.systems || [];
+  platformMethods = data.methods || [];
+  const sel = document.getElementById('systemSelect');
+  sel.textContent = '';
+  for (const sys of platformSystems) {
+    const opt = document.createElement('option');
+    opt.value = sys.id; opt.textContent = `${sys.name} (${sys.category})`;
+    sel.appendChild(opt);
+  }
+  sel.value = 'three_state_ring';
+  sel.onchange = () => {
+    renderSystemParams();
+    updateSweepParamSelect();
+    evaluateSystem();
+  };
+  document.getElementById('systemEvalBtn').onclick = evaluateSystem;
+  document.getElementById('systemSweepBtn').onclick = runSystemSweep;
+  document.getElementById('customCtmcBtn').onclick = evaluateCustomCtmc;
+  renderMethodCards();
+  renderSystemParams();
+  updateSweepParamSelect();
+  await evaluateSystem();
+}
+function selectedSystemSpec() {
+  const id = document.getElementById('systemSelect').value;
+  return platformSystems.find(s => s.id === id) || null;
+}
+function renderMethodCards() {
+  const box = document.getElementById('methodCards');
+  box.textContent = '';
+  for (const m of platformMethods) {
+    const c = document.createElement('div');
+    c.className = 'card';
+    const k = document.createElement('div'); k.className = 'k'; k.textContent = m.module;
+    const v = document.createElement('div'); v.className = 'v'; v.style.fontSize = '14px'; v.textContent = m.title;
+    const s = document.createElement('div'); s.className = 's'; s.textContent = m.description;
+    c.appendChild(k); c.appendChild(v); c.appendChild(s);
+    box.appendChild(c);
+  }
+}
+function renderSystemParams() {
+  const spec = selectedSystemSpec();
+  const box = document.getElementById('systemParams');
+  box.textContent = '';
+  if (!spec) return;
+  document.getElementById('systemDescription').textContent = `${spec.description} [${spec.category} · ${spec.kind}]`;
+  for (const p of spec.parameters) {
+    const label = document.createElement('label');
+    label.title = p.description || p.name;
+    label.textContent = p.name;
+    const input = document.createElement('input');
+    input.dataset.param = p.name;
+    input.dataset.kind = p.kind;
+    if (p.kind === 'bool') {
+      input.type = 'checkbox'; input.checked = !!p.default;
+    } else {
+      input.type = 'number';
+      input.value = p.default;
+      if (p.step !== null && p.step !== undefined) input.step = p.step;
+      if (p.min !== null && p.min !== undefined) input.min = p.min;
+      if (p.max !== null && p.max !== undefined) input.max = p.max;
+    }
+    label.appendChild(input);
+    box.appendChild(label);
+  }
+}
+function collectSystemParams() {
+  const params = {};
+  for (const input of document.querySelectorAll('#systemParams [data-param]')) {
+    const name = input.dataset.param;
+    if (input.dataset.kind === 'bool') params[name] = input.checked;
+    else if (input.dataset.kind === 'int') params[name] = parseInt(input.value);
+    else params[name] = parseFloat(input.value);
+  }
+  return params;
+}
+function updateSweepParamSelect() {
+  const spec = selectedSystemSpec();
+  const sel = document.getElementById('sweepParamSelect');
+  const old = sel.value;
+  sel.textContent = '';
+  if (!spec) return;
+  for (const p of spec.parameters) {
+    if (p.kind === 'bool') continue;
+    const opt = document.createElement('option');
+    opt.value = p.name; opt.textContent = p.name;
+    sel.appendChild(opt);
+  }
+  const names = Array.from(sel.options).map(o => o.value);
+  if (names.includes(old)) { sel.value = old; return; }
+  const preferred = ['affinity', 'rho', 'T', 'T_bath', 'e', 'k12'];
+  sel.value = preferred.find(x => names.includes(x)) || names[0] || '';
+}
+async function evaluateSystem() {
+  const status = document.getElementById('systemStatus');
+  status.textContent = 'evaluating...';
+  status.className = 'note';
+  const system = document.getElementById('systemSelect').value;
+  try {
+    const res = await fetch('/api/platform/evaluate', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({system, params: collectSystemParams(), include_bounds: true, include_relaxation: true, n_times: 120})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    currentSystemData = data;
+    renderUniversal(data);
+    status.textContent = `system: ${data.system.id} (${data.n_states} states, ${data.elapsed_seconds.toFixed(3)} s)`;
+  } catch (e) {
+    status.textContent = `error: ${e.message}`;
+    status.className = 'note bad';
+  }
+}
+async function evaluateCustomCtmc() {
+  const status = document.getElementById('systemStatus');
+  let model;
+  try { model = JSON.parse(document.getElementById('customCtmcJson').value); }
+  catch (e) { status.textContent = `JSON error: ${e.message}`; status.className = 'note bad'; return; }
+  status.textContent = 'evaluating custom CTMC...';
+  status.className = 'note';
+  try {
+    const res = await fetch('/api/platform/evaluate_custom', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({model, include_bounds: true, include_relaxation: true, n_times: 120})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    currentSystemData = data;
+    renderUniversal(data);
+    status.textContent = `custom CTMC: ${data.n_states} states, ${data.elapsed_seconds.toFixed(3)} s`;
+  } catch (e) {
+    status.textContent = `error: ${e.message}`;
+    status.className = 'note bad';
+  }
+}
+function renderUniversal(data) {
+  const rel = data.relaxation || {};
+  const obs = data.observation || {};
+  const cur = data.currents || {};
+  const spec = data.system || {};
+  const cards = [];
+  cards.push(card('System', data.n_states === undefined ? '—' : String(data.n_states), `${spec.name || spec.id || 'custom'} · ${data.n_states} states`));
+  cards.push(card('Entropy production σ', fmt(data.entropy_production, 4), data.entropy_production > 1e-12 ? '<span class="ok">nonequilibrium</span>' : '<span class="warn">equilibrium / reversible</span>'));
+  cards.push(card('Activity', fmt(data.activity, 4), 'mean jump rate'));
+  cards.push(card('Relaxation gap', fmt(data.spectral ? data.spectral.relaxation_gap : null, 4), `mixing time ≈ ${fmt(data.spectral ? data.spectral.mixing_time_estimate : null, 3)}`));
+  if (obs.observed_kl_rate !== null && obs.observed_kl_rate !== undefined) {
+    cards.push(card('Observed KL rate', fmt(obs.observed_kl_rate, 4), `observed/hidden = ${fmt(obs.observed_to_hidden_ratio, 3)}`));
+  }
+  if (cur.sigma_bound !== null && cur.sigma_bound !== undefined) {
+    cards.push(card('MTUR σ bound', fmt(cur.sigma_bound, 4), `${cur.n_currents || 0} currents, precision ${fmt(cur.precision, 3)}`));
+  } else if (cur.error) {
+    cards.push(card('Current bounds', '—', cur.error));
+  }
+  const crossing = rel.crossing_time;
+  cards.push(card('Mpemba', rel.has_mpemba ? '<span class="ok">yes</span>' : '<span class="warn">not detected</span>', crossing !== null && crossing !== undefined ? `crossing t ≈ ${fmt(crossing, 3)}` : (rel.metric || 'relaxation')));
+  document.getElementById('systemCards').innerHTML = cards.join('');
+
+  Plotly.newPlot('plotRelax', rel.times ? [
+    {x: rel.times, y: rel.D_hot, mode:'lines', name:'hot initial', line:{color:'#f85149', width:2}},
+    {x: rel.times, y: rel.D_cold, mode:'lines', name:'cold initial', line:{color:'#58a6ff', width:2}}
+  ] : [], {
+    paper_bgcolor:'#171e27', plot_bgcolor:'#171e27', font:{color:'#e6edf3'},
+    margin:{l:60,r:20,t:40,b:40}, title:`Relaxation distance (${rel.metric || 'metric'})`,
+    xaxis:{title:'t', gridcolor:'#2c3948'}, yaxis:{title:'distance', gridcolor:'#2c3948'},
+    legend:{orientation:'h', y:-0.2}
+  }, {responsive:true, displaylogo:false});
+
+  const stat = data.stationary || [];
+  const labels = data.labels && data.labels.length === stat.length ? data.labels : stat.map((_, i) => String(i));
+  Plotly.newPlot('plotStationary', [{
+    x: labels, y: stat, type:'bar', marker:{color:'#58a6ff'}
+  }], {
+    paper_bgcolor:'#171e27', plot_bgcolor:'#171e27', font:{color:'#e6edf3'},
+    margin:{l:60,r:20,t:40,b:60}, title:'Stationary distribution π',
+    xaxis:{title:'state', gridcolor:'#2c3948'}, yaxis:{title:'π_i', gridcolor:'#2c3948'}
+  }, {responsive:true, displaylogo:false});
+
+  const details = {
+    system: spec,
+    parameters: data.parameters,
+    spectral: data.spectral,
+    top_current_edges: data.top_current_edges,
+    currents: data.currents,
+    observation: data.observation
+  };
+  document.getElementById('systemDetails').textContent = JSON.stringify(details, null, 2);
+}
+async function runSystemSweep() {
+  const status = document.getElementById('sweepStatus');
+  const system = document.getElementById('systemSelect').value;
+  const param = document.getElementById('sweepParamSelect').value;
+  const raw = document.getElementById('sweepValues').value;
+  const values = raw.split(/[,;]/).map(x => parseFloat(x.trim())).filter(x => Number.isFinite(x));
+  if (!values.length) { status.textContent = 'enter comma-separated numeric values'; return; }
+  status.textContent = 'sweeping...';
+  try {
+    const res = await fetch('/api/platform/sweep', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({system, param, values, params: collectSystemParams(), metrics: ['entropy_production', 'activity', 'relaxation_gap', 'observed_kl', 'sigma_bound']})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const rows = data.rows || [];
+    const x = rows.map(r => r.value);
+    const names = ['entropy_production', 'activity', 'relaxation_gap', 'observed_kl', 'sigma_bound'].filter(k => rows.some(r => r[k] !== null && r[k] !== undefined));
+    const traces = names.map(k => ({x, y: rows.map(r => r[k]), mode:'lines+markers', name:k}));
+    Plotly.newPlot('plotSystemSweep', traces, {
+      paper_bgcolor:'#171e27', plot_bgcolor:'#171e27', font:{color:'#e6edf3'},
+      margin:{l:60,r:20,t:40,b:40}, title:`Sweep: ${system} vs ${param}`,
+      xaxis:{title:param, gridcolor:'#2c3948'}, yaxis:{title:'value', gridcolor:'#2c3948'},
+      legend:{orientation:'h', y:-0.2}
+    }, {responsive:true, displaylogo:false});
+    document.getElementById('systemSweepJson').textContent = JSON.stringify(data, null, 2);
+    status.textContent = `${rows.length} points`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
 }
 async function initUpdates() {
   try {

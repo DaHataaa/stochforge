@@ -1,4 +1,4 @@
-"""Project B Research Lab: reproducible experiments and diagnostics."""
+"""Local stochastic-thermodynamics research platform with Project B diagnostics."""
 
 from .models import MODEL_REGISTRY, ModelSpec, get_model, list_models, model_from_dict
 from .diagnostics import (
@@ -13,6 +13,13 @@ from .updater import (
     current_version,
     download_update,
     status_payload,
+)
+from .platform import (
+    evaluate_custom_ctmc,
+    evaluate_system,
+    list_methods,
+    list_systems,
+    sweep_system,
 )
 
 __all__ = [
@@ -31,4 +38,9 @@ __all__ = [
     "current_version",
     "download_update",
     "status_payload",
+    "evaluate_custom_ctmc",
+    "evaluate_system",
+    "list_methods",
+    "list_systems",
+    "sweep_system",
 ]

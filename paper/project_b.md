@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.28** — 21 December 2026  
-Code and certificates: `sttools` v1.74.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.74.0`)
+**Preprint v1.29** — 21 December 2026  
+Code and certificates: `sttools` v1.75.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.75.0`)
 
 ---
 
@@ -2019,7 +2019,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.74.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.75.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2041,10 +2041,12 @@ rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their
 outputs are stored in `results/project_b/`. The reusable numerical diagnostic
 routines of Section 8 are implemented in `sttools/project_b_inference.py`.
-An interactive local research environment with model presets, plots, exact
-certificates, Lean status, the r=4 scan and a local-first update checker is
-provided by `python -m sttools.lab serve` (package `sttools/lab/`); the CLI
-`python -m sttools.lab update` offers local/GitHub release checks and
+An interactive local stochastic-thermodynamics research platform with model
+presets (CTMC rings, hidden Markov / blind cycle, Fokker-Planck, spin chains),
+project B plots, exact certificates, Lean status, the r=4 scan and a
+local-first update checker is provided by `python -m sttools.lab serve`
+(package `sttools/lab/`, universal engine in `sttools/lab/platform.py`); the
+CLI `python -m sttools.lab update` offers local/GitHub release checks and
 checksum-verified staged downloads. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
 

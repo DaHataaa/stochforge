@@ -45,47 +45,62 @@ def _sha256(path: Path) -> str:
 
 
 def _release_notes(version: str) -> str:
-    return f"""# Project B Research Lab v{version}
+    return f"""# Stochastic Thermodynamics Research Lab v{version}
 
-Local-first research software accompanying the Project B preprint.
+Local-first research platform for stochastic thermodynamics, with Project B
+phase-type certificates and the open r=4 threshold problem as a dedicated module.
 
 ## Highlights
 
-- Fully local web UI on `python -m sttools.lab serve`: model presets, kernel
-  plots, exact Loewner certificates, Horn/B4i diagnostics, finite-affinity
-  ring sweep, custom `Q,V,R` editor, theorem ledger, Lean audit, run
-  save/download and the open r=4 multi-mode scan.
-- New local-first auto-updater:
+- Universal stochastic-thermodynamics platform, fully local:
+  - model catalog covering CTMC networks, Project A's blind-cycle hidden Markov
+    model, overdamped Fokker-Planck double wells and Ising/Glauber spin chains;
+  - unified diagnostics: entropy production, activity, stationary state,
+    spectral gap, edge currents, MTUR/current bounds, exact semi-Markov
+    observed KL, observation/lumpability checks, relaxation curves and Mpemba
+    crossing detection;
+  - one-parameter sweeps and arbitrary custom CTMC generator evaluation;
+  - method toolbox catalog linking the `sttools` modules.
+- Project B module retained: model presets, kernel plots, exact Loewner
+  certificates, Horn/B4i diagnostics, finite-affinity ring sweep, custom
+  `Q,V,R` editor, theorem ledger, Lean audit, run save/download and r=4
+  multi-mode scan.
+- Local-first auto-updater:
   - checks the latest GitHub release or a local JSON manifest;
-  - shows an update banner and an Updates tab with release notes and assets;
+  - update banner and **Updates** tab with release notes and assets;
   - optional auto-check on launch and optional automatic asset download;
   - SHA-256 verification from release digests or `SHA256SUMS.txt`;
-  - downloads are staged under `results/lab/updates/downloads/` and never
-    replace the running package silently.
+  - downloads staged under `results/lab/updates/downloads/` without silently
+    replacing the running package.
 - No telemetry, no external CDN, no cloud backend. Plotly JS is served
   locally; updates work offline with a local manifest or `file://` URL.
-- Portable bundle includes embedded Project B artifacts; wheel includes the
-  lab web UI and data for installed use.
+- Portable bundle includes embedded Project B artifacts and the universal
+  platform UI; wheel includes the lab web UI, data and `platform.py`.
 
-## Update usage
+## Usage
 
 ```powershell
+python -m sttools.lab serve --port 8765
 python -m sttools.lab update status
 python -m sttools.lab update check
 python -m sttools.lab update download
-python -m sttools.lab update config --auto-check on --auto-download off
 ```
 
-In the UI open the **Updates** tab or click **Check updates** in the header.
+In the UI open the **Platform** tab for the universal workspace, or the
+**Project B** tabs for phase-type analysis and the open r=4 problem.
 """
 
 
 def _portable_readme(version: str, tag: str) -> str:
-    return f"""# Project B Research Lab v{version}
+    return f"""# Stochastic Thermodynamics Research Lab v{version}
 
-Portable local research environment. Requires Python 3.10+ with the packages
-listed in `requirements.txt` (numpy, scipy, sympy, plotly, matplotlib, numba,
-networkx).
+Portable local research environment for stochastic thermodynamics (CTMC
+networks, hidden Markov / Project A blind cycle, Fokker-Planck relaxation,
+Ising/Glauber spin chains) with the Project B phase-type module and local-first
+auto-updates.
+
+Requires Python 3.10+ with the packages listed in `requirements.txt` (numpy,
+scipy, sympy, plotly, matplotlib, numba, networkx).
 
 ## Run
 
@@ -95,7 +110,9 @@ Windows: double-click `start_lab.cmd` (or run `start_lab.ps1` in PowerShell).
 python -m sttools.lab serve --port 8765
 ```
 
-Then open <http://127.0.0.1:8765>.
+Then open <http://127.0.0.1:8765> and use the **Platform** tab for the
+universal workspace; **Project B** tabs contain phase-type kernels, exact
+Loewner certificates, the theorem ledger and the open r=4 scan.
 
 ## Updates
 
@@ -125,7 +142,7 @@ def _launcher_cmd(version: str) -> str:
         "set PYTHONPATH=%~dp0\r\n"
         "set PORT=8765\r\n"
         "if not \"%~1\"==\"\" set PORT=%~1\r\n"
-        f"echo Project B Research Lab v{version}\r\n"
+        f"echo Stochastic Thermodynamics Research Lab v{version}\r\n"
         "echo Starting at http://127.0.0.1:%PORT%\r\n"
         "python -m sttools.lab serve --host 127.0.0.1 --port %PORT%\r\n"
     ).encode("utf-8")
@@ -137,7 +154,7 @@ def _launcher_ps1(version: str) -> str:
         "$ErrorActionPreference = 'Stop'\n"
         "Set-Location -LiteralPath $PSScriptRoot\n"
         "$env:PYTHONPATH = $PSScriptRoot\n"
-        f"Write-Host 'Project B Research Lab v{version}'\n"
+        f"Write-Host 'Stochastic Thermodynamics Research Lab v{version}'\n"
         "Write-Host \"Starting at http://127.0.0.1:$Port\"\n"
         "python -m sttools.lab serve --host 127.0.0.1 --port $Port\n"
     ).encode("utf-8")
@@ -254,7 +271,7 @@ def build_release(output: Path | None = None, *, skip_wheel: bool = False) -> di
     manifest = {
         "version": version,
         "tag": tag,
-        "name": f"Project B Research Lab v{version}",
+        "name": f"Stochastic Thermodynamics Research Lab v{version}",
         "notes": notes,
         "release_url": f"https://github.com/{REPO}/releases/tag/{tag}",
         "feed_url": FEED_URL,

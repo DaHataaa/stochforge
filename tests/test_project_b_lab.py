@@ -17,6 +17,13 @@ from sttools.lab.lean import lean_status
 from sttools.lab.models import DATA_DIR, artifact_path, get_model, model_from_dict
 from sttools.lab.theorems import list_theorems
 from sttools.lab import updater
+from sttools.lab.platform import (
+    evaluate_custom_ctmc,
+    evaluate_system,
+    list_methods,
+    list_systems,
+    sweep_system,
+)
 
 
 def test_lab_registry_and_physical_ring_evaluation():
@@ -212,6 +219,71 @@ def test_lab_update_http_api(tmp_path, monkeypatch):
         thread.join(timeout=5)
 
 
+def test_lab_platform_catalog_and_universal_systems():
+    systems = list_systems()
+    ids = {s["id"] for s in systems}
+    assert {
+        "two_state_equilibrium",
+        "three_state_ring",
+        "four_state_ring",
+        "blind_cycle",
+        "fokker_double_well",
+        "ising_chain",
+    } <= ids
+    assert len(list_methods()) >= 6
+
+    eq = evaluate_system("two_state_equilibrium")
+    assert abs(eq["entropy_production"]) < 1e-12
+    assert eq["activity"] > 0.0
+
+    ring = evaluate_system("three_state_ring")
+    assert ring["entropy_production"] > 0.0
+    assert ring["currents"]["sigma_bound"] is not None
+    assert ring["currents"]["sigma_bound"] <= ring["entropy_production"] + 1e-8
+    assert ring["relaxation"]["has_mpemba"] is True
+    assert len(ring["relaxation"]["times"]) == 120
+
+    blind = evaluate_system("blind_cycle")
+    assert blind["observation"]["observed_kl_rate"] > 0.0
+    assert blind["entropy_production"] > blind["observation"]["observed_kl_rate"]
+    assert blind["observation"]["strongly_lumpable"] is False
+
+    fokker = evaluate_system("fokker_double_well")
+    assert fokker["n_states"] == 41
+    assert len(fokker["relaxation"]["D_hot"]) == 120
+    assert abs(fokker["entropy_production"]) < 1e-10
+
+    spin = evaluate_system("ising_chain")
+    assert spin["n_states"] == 32
+    assert len(spin["relaxation"]["D_hot"]) > 0
+
+    for out in (eq, ring, blind, fokker, spin):
+        json.dumps(out, allow_nan=False)
+
+
+def test_lab_platform_sweep_and_custom_ctmc():
+    sweep = sweep_system("three_state_ring", "affinity", [0.0, 1.0, 2.0])
+    rows = sweep["rows"]
+    assert len(rows) == 3
+    assert rows[0]["entropy_production"] < rows[1]["entropy_production"] < rows[2]["entropy_production"]
+    assert rows[0]["entropy_production"] == 0.0
+    json.dumps(sweep, allow_nan=False)
+
+    W = [
+        [-2.0, 1.6, 0.4],
+        [0.4, -2.0, 1.6],
+        [1.6, 0.4, -2.0],
+    ]
+    custom = evaluate_custom_ctmc({"W": W, "mapping": [0, 1, 1], "labels": ["x", "y", "z"]})
+    assert custom["system"]["id"] == "custom_ctmc"
+    assert custom["entropy_production"] > 0.0
+    assert custom["observation"]["n_obs"] == 2
+    json.dumps(custom, allow_nan=False)
+
+    custom_sweep = evaluate_custom_ctmc({"W": [[-1.0, 1.0], [2.0, -2.0]]})
+    assert abs(custom_sweep["entropy_production"]) < 1e-12
+
+
 def test_lab_release_builder_creates_portable_assets(tmp_path):
     out = tmp_path / "dist"
     result = subprocess.run(
@@ -246,6 +318,59 @@ def test_lab_release_builder_creates_portable_assets(tmp_path):
     checksums = (out / "SHA256SUMS.txt").read_text(encoding="utf-8")
     assert zip_path.name in checksums
     assert (out / "RELEASE_NOTES.md").exists()
+
+
+def test_lab_platform_http_api():
+    server = create_server("127.0.0.1", 0)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/platform/systems", timeout=10) as fh:
+            catalog = json.loads(fh.read().decode("utf-8"))
+        assert any(s["id"] == "three_state_ring" for s in catalog["systems"])
+        assert len(catalog["methods"]) >= 6
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/platform/evaluate",
+            data=json.dumps({"system": "blind_cycle", "params": {}}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            result = json.loads(fh.read().decode("utf-8"))
+        assert result["system"]["id"] == "blind_cycle"
+        assert result["entropy_production"] > 0.0
+        assert result["observation"]["observed_kl_rate"] > 0.0
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/platform/sweep",
+            data=json.dumps(
+                {"system": "three_state_ring", "param": "affinity", "values": [0.0, 1.0]}
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            sweep = json.loads(fh.read().decode("utf-8"))
+        assert len(sweep["rows"]) == 2
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/platform/evaluate_custom",
+            data=json.dumps(
+                {"model": {"W": [[-1.0, 1.0], [2.0, -2.0]]}}
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            custom = json.loads(fh.read().decode("utf-8"))
+        assert custom["system"]["id"] == "custom_ctmc"
+        assert custom["n_states"] == 2
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
 
 
 def test_lab_http_server_smoke():

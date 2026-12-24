@@ -1,4 +1,4 @@
-"""Local HTTP server for the Project B Research Lab.
+"""Local HTTP server for the Stochastic Thermodynamics Research Lab.
 
 Run:
     python -m sttools.lab serve --port 8765
@@ -27,6 +27,13 @@ from .artifacts import list_runs, save_run
 from .diagnostics import evaluate_model, scan_r4_threshold, sweep_physical_ring
 from .lean import lean_status
 from .models import get_model, list_models, model_from_dict
+from .platform import (
+    evaluate_custom_ctmc,
+    evaluate_system,
+    list_methods,
+    list_systems,
+    sweep_system,
+)
 from .theorems import list_theorems
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -99,6 +106,12 @@ class LabHandler(BaseHTTPRequestHandler):
         if path == "/api/update/status":
             self._json(updater.status_payload())
             return
+        if path == "/api/platform/systems":
+            self._json({"systems": list_systems(), "methods": list_methods()})
+            return
+        if path == "/api/platform/methods":
+            self._json({"methods": list_methods()})
+            return
         if path.startswith("/api/model/"):
             model_id = path.split("/", 3)[3]
             try:
@@ -123,6 +136,58 @@ class LabHandler(BaseHTTPRequestHandler):
             self._json({"error": f"invalid JSON: {exc}"}, status=400)
             return
         try:
+            if path == "/api/platform/evaluate":
+                system_id = str(body.get("system", "three_state_ring"))
+                result = evaluate_system(
+                    system_id,
+                    params=body.get("params") or {},
+                    include_bounds=bool(body.get("include_bounds", True)),
+                    include_relaxation=bool(body.get("include_relaxation", True)),
+                    n_times=int(body.get("n_times", 120)),
+                )
+                _append_history(
+                    "platform_evaluate",
+                    {"system": system_id, "n_states": result.get("n_states")},
+                )
+                self._json(result)
+                return
+            if path == "/api/platform/evaluate_custom":
+                result = evaluate_custom_ctmc(
+                    body.get("model", body),
+                    include_bounds=bool(body.get("include_bounds", True)),
+                    include_relaxation=bool(body.get("include_relaxation", True)),
+                    n_times=int(body.get("n_times", 120)),
+                )
+                _append_history("platform_evaluate_custom", {"n_states": result.get("n_states")})
+                self._json(result)
+                return
+            if path == "/api/platform/sweep":
+                values = body.get("values")
+                if values is None:
+                    values = body.get("values_text", "")
+                if isinstance(values, str):
+                    values = [float(x) for x in values.replace(";", ",").split(",") if x.strip()]
+                if not isinstance(values, list) or not values:
+                    raise ValueError("values must be a nonempty list of numbers")
+                if len(values) > 100:
+                    raise ValueError("at most 100 sweep values are allowed")
+                result = sweep_system(
+                    str(body.get("system", "three_state_ring")),
+                    str(body.get("param", "affinity")),
+                    [float(x) for x in values],
+                    params=body.get("params") or {},
+                    metrics=body.get("metrics"),
+                )
+                _append_history(
+                    "platform_sweep",
+                    {
+                        "system": result.get("system"),
+                        "param": result.get("parameter"),
+                        "n": len(result.get("rows", [])),
+                    },
+                )
+                self._json(result)
+                return
             if path == "/api/evaluate":
                 model_id = body.get("model", "physical_ring")
                 t_max = float(body.get("t_max", 10.0))
@@ -308,7 +373,7 @@ def _cmd_update(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Project B Research Lab local server")
+    parser = argparse.ArgumentParser(description="Stochastic Thermodynamics Research Lab local server")
     sub = parser.add_subparsers(dest="command")
     serve = sub.add_parser("serve", help="start the local web interface")
     serve.add_argument("--host", default="127.0.0.1")
@@ -335,7 +400,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.print_help()
         return
     server = create_server(args.host, args.port)
-    print(f"Project B Research Lab {PACKAGE_VERSION} running at http://{args.host}:{args.port}")
+    print(f"Stochastic Thermodynamics Research Lab {PACKAGE_VERSION} running at http://{args.host}:{args.port}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

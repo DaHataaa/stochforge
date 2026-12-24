@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.74.0): Project B preprint v1.28 is
+Status (2026-12-21, `sttools` v1.75.0): Project B preprint v1.29 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 32 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
@@ -255,17 +255,17 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.74.0)
-- preprint `paper/project_b.md` v1.28 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.75.0)
+- preprint `paper/project_b.md` v1.29 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.74.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.75.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.74.0):** Section 8
+- **Physical interpretation and inference section (v1.75.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
@@ -282,7 +282,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 
-### Phase 5 - Project B Research Lab (done, v1.74.0)
+### Phase 5 - Project B Research Lab (done, v1.75.0)
 
 - interactive local environment `sttools/lab/`:
   - `models.py`: presets `physical_ring`, `b4h`, `b4f`, `canonical_default`,
@@ -307,6 +307,26 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - release tooling: `scripts/build_lab_release.py` builds `sttools-lab-*.zip`,
   wheel, `update_manifest.json`, `SHA256SUMS.txt` and `RELEASE_NOTES.md`;
   `python -m sttools.lab update ...` exposes status/check/download/config CLI.
+
+### Phase 6 - Universal stochastic-thermodynamics platform (done, v1.75.0)
+
+- new `sttools/lab/platform.py` with a system catalog and unified diagnostics:
+  - CTMC networks: two-state equilibrium switch, driven three-/four-state rings;
+  - hidden Markov / Project A: blind-cycle model with observed KL and bounds;
+  - Fokker-Planck: overdamped double well on a lattice;
+  - many-body: Ising/Glauber spin chain with local Mpemba diagnostics;
+  - arbitrary custom CTMC generator evaluation;
+- diagnostics include EPR, activity, stationary distribution, spectral gap,
+  edge currents, MTUR/current bounds, semi-Markov observed KL, lumpability,
+  observation bounds, relaxation curves and Mpemba crossing;
+- one-parameter sweeps (`sweep_system`) and JSON API:
+  `/api/platform/systems`, `/api/platform/evaluate`,
+  `/api/platform/evaluate_custom`, `/api/platform/sweep`;
+- UI opens on the universal **Platform** tab with parameter inputs, Plotly
+  relaxation/stationary plots, sweep plots, custom CTMC editor and a method
+  toolbox; Project B tabs remain a separate module;
+- tests: platform catalog, all preset evaluations, sweep, custom CTMC and
+  HTTP endpoints in `tests/test_project_b_lab.py`.
 
 ## Risk register
 
