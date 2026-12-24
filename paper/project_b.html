@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.22</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.68.0<br />
+<p><strong>Preprint v1.23</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.69.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.68.0</code>)</p>
+<code>v1.69.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -1940,21 +1940,7 @@ the multi-time moment matrix
 of Theorem B1e is completely positive. In particular, a multi-time CP
 obstruction cannot be produced by two rank-one spectral modes, for any
 number of ports.</p>
-<p><strong>Proof.</strong> Entrywise nonnegativity at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
-gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><msub><mi>u</mi><mi>b</mi></msub><mo>+</mo><msub><mi>v</mi><mi>a</mi></msub><msub><mi>v</mi><mi>b</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_au_b+v_av_b\ge0</annotation></semantics></math>
-for all
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>.
-Taking
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>
-and using
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_a\ge0</annotation></semantics></math>
-yields
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>u</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">|v_a|\le u_a</annotation></semantics></math>
-for every
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
-For each test index
+<p><strong>Proof.</strong> For each test index
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
 set
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>:=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -1963,22 +1949,133 @@ a_i^{(k)}:=\int_0^\infty e^{-\lambda_k s}\,d\phi_i(s)\ge0.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>λ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\lambda_1&lt;\lambda_2</annotation></semantics></math>
 and the test measures are nonnegative,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>≥</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_i^{(1)}\ge a_i^{(2)}\ge0</annotation></semantics></math>.
-Define vectors
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>:=</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msub><mi>u</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>:=</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msub><mi>v</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
-p_{i,a}:=a_i^{(1)}u_a\ge0,\qquad q_{i,a}:=a_i^{(2)}v_a.
-</annotation></semantics></math> Then
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">|q_{i,a}|\le p_{i,a}</annotation></semantics></math>,
-so both
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p+q</annotation></semantics></math>
+Define the vectors
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>:=</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msub><mi>u</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>:=</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msub><mi>v</mi><mi>a</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+p_{i,a}:=a_i^{(1)}u_a\ge0,\qquad q_{i,a}:=a_i^{(2)}v_a,
+</annotation></semantics></math> so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mspace width="0.167em"></mspace><msup><mi>p</mi><mi>T</mi></msup><mo>+</mo><mi>q</mi><mspace width="0.167em"></mspace><msup><mi>q</mi><mi>T</mi></msup><mo>=</mo><mi>P</mi><msup><mi>P</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathcal K(M)=p\,p^T+q\,q^T=P P^T</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+has columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is a scalar multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+the matrix is a positive multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msup><mi>p</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">pp^T</annotation></semantics></math>
+and hence CP. If all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_a\ge0</annotation></semantics></math>
+or all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_a\le0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q\ge0</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>q</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-q\ge0</annotation></semantics></math>,
+and the decomposition is already a sum of two nonnegative rank-one
+matrices.</p>
+<p>It remains to consider the case where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+has both signs. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_a&gt;0</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p-q</annotation></semantics></math>
-are entrywise nonnegative, and
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mspace width="0.167em"></mspace><msup><mi>p</mi><mi>T</mi></msup><mo>+</mo><mi>q</mi><mspace width="0.167em"></mspace><msup><mi>q</mi><mi>T</mi></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
-\mathcal K(M)
-=p\,p^T+q\,q^T
-=\frac12\Bigl[(p+q)(p+q)^T+(p-q)(p-q)^T\Bigr]
-</annotation></semantics></math> is a completely positive Gram
-decomposition. ∎</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>b</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_b&lt;0</annotation></semantics></math>,
+entrywise nonnegativity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><msub><mi>u</mi><mi>b</mi></msub><mo>≥</mo><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_au_b\ge v_a|v_b|&gt;0</annotation></semantics></math>,
+hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><mo>,</mo><msub><mi>u</mi><mi>b</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_a,u_b&gt;0</annotation></semantics></math>.
+Put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>:=</mo><mfrac><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mfrac><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mi mathvariant="normal">max</mi></msub><mo>:=</mo><munder><mi mathvariant="normal">max</mi><mi>i</mi></munder><msub><mi>r</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
+r_i:=\frac{a_i^{(2)}}{a_i^{(1)}}\in[0,1]
+\quad(a_i^{(1)}&gt;0),\qquad
+r_{\max}:=\max_i r_i\le1
+</annotation></semantics></math> (if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_{\max}=0</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math>
+and the claim is trivial). The nonnegative vectors in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mi mathvariant="normal">span</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\operatorname{span}\{p,q\}</annotation></semantics></math>
+are those
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>p</mi><mo>+</mo><mi>β</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\alpha p+\beta q</annotation></semantics></math>
+for which, for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">i,a</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><msub><mi>u</mi><mi>a</mi></msub><mo>+</mo><mi>β</mi><msub><mi>r</mi><mi>i</mi></msub><msub><mi>v</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\alpha u_a+\beta r_i v_a\ge0.
+</annotation></semantics></math> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math>,
+this restricts the slope
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+to an interval
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>s</mi><mo>*</mo></msub><mo>≤</mo><mi>β</mi><mo>≤</mo><msub><mi>m</mi><mo>*</mo></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+-s_*\le\beta\le m_*,
+</annotation></semantics></math> where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mo>*</mo></msub><mo>:=</mo><mfrac><mrow><munder><mi mathvariant="normal">min</mi><mrow><msub><mi>v</mi><mi>a</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></munder><msub><mi>u</mi><mi>a</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><msub><mi>r</mi><mi mathvariant="normal">max</mi></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mo>*</mo></msub><mo>:=</mo><mfrac><mrow><munder><mi mathvariant="normal">min</mi><mrow><msub><mi>v</mi><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mi>u</mi><mi>a</mi></msub><mi>/</mi><msub><mi>v</mi><mi>a</mi></msub></mrow><msub><mi>r</mi><mi mathvariant="normal">max</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+m_*:=\frac{\min_{v_a&lt;0}u_a/|v_a|}{r_{\max}},\qquad
+s_*:=\frac{\min_{v_a&gt;0}u_a/v_a}{r_{\max}}.
+</annotation></semantics></math> These are positive finite numbers
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+has both signs. For any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_a&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>b</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_b&lt;0</annotation></semantics></math>,
+the inequality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><msub><mi>u</mi><mi>b</mi></msub><mo>+</mo><msub><mi>v</mi><mi>a</mi></msub><msub><mi>v</mi><mi>b</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_au_b+v_av_b\ge0</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>u</mi><mi>a</mi></msub><msub><mi>v</mi><mi>a</mi></msub></mfrac><mspace width="0.167em"></mspace><mfrac><msub><mi>u</mi><mi>b</mi></msub><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{u_a}{v_a}\,\frac{u_b}{|v_b|}\ge1.
+</annotation></semantics></math> Taking minima over positive and
+negative ports yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mo>*</mo></msub><msub><mi>s</mi><mo>*</mo></msub><mo>=</mo><mfrac><mrow><munder><mi mathvariant="normal">min</mi><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>a</mi></msub><mi>/</mi><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>v</mi><mo>&lt;</mo><mn>0</mn></mrow></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>b</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><msubsup><mi>r</mi><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mn>2</mn></msubsup></mfrac><mo>≥</mo><mfrac><mn>1</mn><msubsup><mi>r</mi><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mn>2</mn></msubsup></mfrac><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+m_*s_*=\frac{\min_{v&gt;0}(u_a/v_a)\min_{v&lt;0}(u_b/|v_b|)}{r_{\max}^2}
+\ge\frac1{r_{\max}^2}\ge1.
+</annotation></semantics></math> Therefore the two boundary rays
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>m</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,m_*)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><msub><mi>s</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-s_*)</annotation></semantics></math>
+of the cone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∩</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>r</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">S\cap\mathbb R_+^{(m+1)r}</annotation></semantics></math>
+satisfy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>m</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><msub><mi>s</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>m</mi><mo>*</mo></msub><msub><mi>s</mi><mo>*</mo></msub><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(1,m_*)\cdot(1,-s_*)=1-m_*s_*\le0.
+</annotation></semantics></math> A convex cone in a two-dimensional real
+space whose two boundary rays make an angle at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>
+contains an orthonormal pair of unit vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1,c_2</annotation></semantics></math>,
+both nonnegative in the basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>
+have columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1,c_2</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>
+is orthogonal and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>O</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P O\ge0</annotation></semantics></math>,
+so
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><msup><mi>P</mi><mi>T</mi></msup><mo>=</mo><mi>P</mi><mi>O</mi><msup><mi>O</mi><mi>T</mi></msup><msup><mi>P</mi><mi>T</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>O</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>O</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">
+\mathcal K(M)=P P^T=P O O^T P^T=(P O)(P O)^T
+</annotation></semantics></math> is completely positive. ∎</p>
+<p>The same conclusion holds in the special case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>u</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">|v_a|\le u_a</annotation></semantics></math>,
+where the more elementary two-column factorization
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mspace width="0.167em"></mspace><msup><mi>p</mi><mi>T</mi></msup><mo>+</mo><mi>q</mi><mspace width="0.167em"></mspace><msup><mi>q</mi><mi>T</mi></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+p\,p^T+q\,q^T
+=\frac12\bigl[(p+q)(p+q)^T+(p-q)(p-q)^T\bigr]
+</annotation></semantics></math> applies. In general one only has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><msub><mi>u</mi><mi>b</mi></msub><mo>+</mo><msub><mi>v</mi><mi>a</mi></msub><msub><mi>v</mi><mi>b</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_au_b+v_av_b\ge0</annotation></semantics></math>
+for opposite signs, and the cone-angle argument above is needed.</p>
 <p>Proposition B4m shows that the simplest possible spectral mechanism
 for a multi-time CP violation is already impossible at any port count.
 In particular, for
@@ -2986,7 +3083,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.68.0</code>. The exact symmetric-tilt derivative and
+<code>v1.69.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
@@ -3029,8 +3126,10 @@ identities <code>B4d_horn_AList</code>,
 <code>B4d_horn_APrimeList</code>, <code>B4e_rational_gap</code>,
 <code>B4e_clean_bound</code>, <code>B4g_clean_bound</code>,
 <code>B4h_horn_compression</code> and
-<code>B4h_horn_compression_negative</code>, and the algebraic core
-<code>cp_of_abs_le</code> of Proposition B4m. The axiom audit reports
+<code>B4h_horn_compression_negative</code>, and the special-case
+factorization <code>cp_of_abs_le</code> (for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">|q_i|\le p_i</annotation></semantics></math>)
+used in the elementary part of Proposition B4m. The axiom audit reports
 only the standard axioms
 <code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <hr />

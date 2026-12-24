@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.22** — 21 December 2026  
-Code and certificates: `sttools` v1.68.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.68.0`)
+**Preprint v1.23** — 21 December 2026  
+Code and certificates: `sttools` v1.69.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.69.0`)
 
 ---
 
@@ -1208,25 +1208,77 @@ finite family of nonnegative compactly supported test measures
 Theorem B1e is completely positive. In particular, a multi-time CP obstruction
 cannot be produced by two rank-one spectral modes, for any number of ports.
 
-**Proof.** Entrywise nonnegativity at \(t=0\) gives
-\(u_au_b+v_av_b\ge0\) for all \(a,b\). Taking \(a=b\) and using \(u_a\ge0\)
-yields \(|v_a|\le u_a\) for every \(a\). For each test index \(i\) set
+**Proof.** For each test index \(i\) set
 \[
 a_i^{(k)}:=\int_0^\infty e^{-\lambda_k s}\,d\phi_i(s)\ge0.
 \]
 Since \(\lambda_1<\lambda_2\) and the test measures are nonnegative,
-\(a_i^{(1)}\ge a_i^{(2)}\ge0\). Define vectors
+\(a_i^{(1)}\ge a_i^{(2)}\ge0\). Define the vectors
 \[
-p_{i,a}:=a_i^{(1)}u_a\ge0,\qquad q_{i,a}:=a_i^{(2)}v_a.
+p_{i,a}:=a_i^{(1)}u_a\ge0,\qquad q_{i,a}:=a_i^{(2)}v_a,
 \]
-Then \(|q_{i,a}|\le p_{i,a}\), so both \(p+q\) and \(p-q\) are entrywise
-nonnegative, and
+so that \(\mathcal K(M)=p\,p^T+q\,q^T=P P^T\), where \(P\) has columns
+\(p,q\). If \(q\) is a scalar multiple of \(p\), the matrix is a positive
+multiple of \(pp^T\) and hence CP. If all \(v_a\ge0\) or all \(v_a\le0\),
+then \(q\ge0\) or \(-q\ge0\), and the decomposition is already a sum of two
+nonnegative rank-one matrices.
+
+It remains to consider the case where \(v\) has both signs. For \(a\) with
+\(v_a>0\) and \(b\) with \(v_b<0\), entrywise nonnegativity of \(M(0)\)
+gives \(u_au_b\ge v_a|v_b|>0\), hence \(u_a,u_b>0\). Put
 \[
-\mathcal K(M)
-=p\,p^T+q\,q^T
-=\frac12\Bigl[(p+q)(p+q)^T+(p-q)(p-q)^T\Bigr]
+r_i:=\frac{a_i^{(2)}}{a_i^{(1)}}\in[0,1]
+\quad(a_i^{(1)}>0),\qquad
+r_{\max}:=\max_i r_i\le1
 \]
-is a completely positive Gram decomposition. ∎
+(if \(r_{\max}=0\), then \(q=0\) and the claim is trivial). The nonnegative
+vectors in \(S=\operatorname{span}\{p,q\}\) are those \( \alpha p+\beta q\)
+for which, for every \(i,a\),
+\[
+\alpha u_a+\beta r_i v_a\ge0.
+\]
+For \(\alpha=1\), this restricts the slope \(\beta\) to an interval
+\[
+-s_*\le\beta\le m_*,
+\]
+where
+\[
+m_*:=\frac{\min_{v_a<0}u_a/|v_a|}{r_{\max}},\qquad
+s_*:=\frac{\min_{v_a>0}u_a/v_a}{r_{\max}}.
+\]
+These are positive finite numbers because \(v\) has both signs. For any
+\(a\) with \(v_a>0\) and \(b\) with \(v_b<0\), the inequality
+\(u_au_b+v_av_b\ge0\) gives
+\[
+\frac{u_a}{v_a}\,\frac{u_b}{|v_b|}\ge1.
+\]
+Taking minima over positive and negative ports yields
+\[
+m_*s_*=\frac{\min_{v>0}(u_a/v_a)\min_{v<0}(u_b/|v_b|)}{r_{\max}^2}
+\ge\frac1{r_{\max}^2}\ge1.
+\]
+Therefore the two boundary rays \((1,m_*)\) and \((1,-s_*)\) of the cone
+\(S\cap\mathbb R_+^{(m+1)r}\) satisfy
+\[
+(1,m_*)\cdot(1,-s_*)=1-m_*s_*\le0.
+\]
+A convex cone in a two-dimensional real space whose two boundary rays make an
+angle at least \(90^\circ\) contains an orthonormal pair of unit vectors
+\(c_1,c_2\), both nonnegative in the basis \(p,q\). Let \(O\) have columns
+\(c_1,c_2\). Then \(O\) is orthogonal and \(P O\ge0\), so
+\[
+\mathcal K(M)=P P^T=P O O^T P^T=(P O)(P O)^T
+\]
+is completely positive. ∎
+
+The same conclusion holds in the special case \(|v_a|\le u_a\), where the
+more elementary two-column factorization
+\[
+p\,p^T+q\,q^T
+=\frac12\bigl[(p+q)(p+q)^T+(p-q)(p-q)^T\bigr]
+\]
+applies. In general one only has \(u_au_b+v_av_b\ge0\) for opposite signs,
+and the cone-angle argument above is needed.
 
 Proposition B4m shows that the simplest possible spectral mechanism for a
 multi-time CP violation is already impossible at any port count. In
@@ -1967,7 +2019,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.68.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.69.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -1999,7 +2051,8 @@ five-port matrix \(A\) is not completely positive), the nonnegative
 compression lemma `horn_inner_compression_nonneg`, and the exact rational
 identities `B4d_horn_AList`, `B4d_horn_APrimeList`, `B4e_rational_gap`,
 `B4e_clean_bound`, `B4g_clean_bound`, `B4h_horn_compression` and
-`B4h_horn_compression_negative`, and the algebraic core `cp_of_abs_le` of
+`B4h_horn_compression_negative`, and the special-case factorization
+`cp_of_abs_le` (for \(|q_i|\le p_i\)) used in the elementary part of
 Proposition B4m. The axiom audit reports only the standard
 axioms `[propext, Classical.choice, Quot.sound]`.
 

@@ -115,7 +115,7 @@ def test_project_b_arxiv_bundle_present_and_consistent():
     assert "Author: Danila Hatuncev" in meta
     assert "Affiliation: Ryazan State Radio Engineering University" in meta
     assert "cond-mat.stat-mech" in meta
-    assert "tag v1.68.0" in meta
+    assert "tag v1.69.0" in meta
     tex = main_tex.read_text(encoding="utf-8")
     assert "\\author{Danila Hatuncev}" in tex
     assert "Ryazan State Radio Engineering University" in tex
