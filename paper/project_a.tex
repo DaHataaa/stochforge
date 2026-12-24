@@ -151,8 +151,8 @@ Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
 \textbf{Preprint v1.8.3} --- 21 December 2026\\
-Code, data and Lean artefacts: \texttt{sttools} v1.47.0\\
-Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
+Code, data and Lean artefacts: \texttt{stochforge} v1.47.0\\
+Repository: \texttt{https://github.com/DaHataaa/stochforge} (tag
 \texttt{v1.47.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -400,10 +400,10 @@ R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
   residual asymptotic
   \((\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to \pi_3^0 c\).
 \item
-  \textbf{Reproducible artefact.} Python package \texttt{sttools} (exact
-  reduction, dissipation report, exact rate decomposition, numerical
-  tests, deterministic visibility scan) and Lean library with 139
-  audited declarations and zero \texttt{sorry}/\texttt{admit}.
+  \textbf{Reproducible artefact.} Python package \texttt{stochforge}
+  (exact reduction, dissipation report, exact rate decomposition,
+  numerical tests, deterministic visibility scan) and Lean library with
+  139 audited declarations and zero \texttt{sorry}/\texttt{admit}.
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -1788,7 +1788,7 @@ in Lean (\texttt{VisibilityLimit.lean}, \texttt{ObservedLimit.lean},
 \subsection{5. Numerical validation and visibility
 scan}\label{numerical-validation-and-visibility-scan}
 
-The Python module \texttt{sttools.semimarkov} implements the general
+The Python module \texttt{stochforge.semimarkov} implements the general
 reduction and the exact quadrature of \(R_{\mathrm{obs}}\); the report
 function \texttt{observed\_dissipation\_report} returns
 \texttt{sigma\_hidden}, \texttt{R\_obs}, \texttt{residual} and
@@ -2052,8 +2052,8 @@ declarations, with no \texttt{sorry}/\texttt{admit} in the source.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{git clone https}\OperatorTok{://}\NormalTok{github}\OperatorTok{.}\FunctionTok{com}\OperatorTok{/}\NormalTok{DaHataaa}\OperatorTok{/}\NormalTok{sttools}\OperatorTok{.}\FunctionTok{git}
-\FunctionTok{cd}\NormalTok{ sttools}
+\NormalTok{git clone https}\OperatorTok{://}\NormalTok{github}\OperatorTok{.}\FunctionTok{com}\OperatorTok{/}\NormalTok{DaHataaa}\OperatorTok{/}\NormalTok{stochforge}\OperatorTok{.}\FunctionTok{git}
+\FunctionTok{cd}\NormalTok{ stochforge}
 \NormalTok{python }\OperatorTok{{-}}\NormalTok{m pip install }\OperatorTok{{-}}\NormalTok{e }\OperatorTok{.}
 \NormalTok{python }\OperatorTok{{-}}\NormalTok{m pytest }\OperatorTok{{-}}\NormalTok{q}
 \NormalTok{python scripts\textbackslash{}verify\_all}\OperatorTok{.}\FunctionTok{py}
@@ -2155,11 +2155,11 @@ which structural conditions enforce such positive lower bounds on
 availability}\label{data-and-code-availability}
 
 All numerical and exact-arithmetic certificates, the Python package
-\texttt{sttools}, and the Lean 4 development are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.47.0}.
-The exact rational certificate for Theorem A19 is produced by
-\texttt{examples/project\_a\_uniform\_gap\_certificate.py}; the
-two-state interval certificate by
+\texttt{stochforge}, and the Lean 4 development are available at
+\texttt{https://github.com/DaHataaa/stochforge} under tag
+\texttt{v1.47.0}. The exact rational certificate for Theorem A19 is
+produced by \texttt{examples/project\_a\_uniform\_gap\_certificate.py};
+the two-state interval certificate by
 \texttt{examples/project\_a\_two\_state\_certificate.py}; their outputs
 are stored in \texttt{results/project\_a/}. The manuscript source and
 arXiv LaTeX bundle (\texttt{paper/arxiv/main.tex}) are included in the

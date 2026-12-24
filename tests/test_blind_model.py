@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import sympy as sp
 
-from sttools import (
+from stochforge import (
     BLIND_MAPPING,
     BlindCycleModel,
     entropy_production_rate,

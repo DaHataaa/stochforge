@@ -4,7 +4,7 @@ The strong Mpemba condition for an equilibrium quench is that the hot Gibbs
 preparation has zero overlap with the slowest non-stationary mode of the
 relaxation generator.  For a fixed graph and energy landscape the slow-mode
 coefficient is scanned as a function of ``beta_hot`` and roots are refined by
-Brent's method (same protocol as :func:`sttools.search.find_strong_mpemba_example`).
+Brent's method (same protocol as :func:`stochforge.search.find_strong_mpemba_example`).
 
 This module factors that protocol into a reusable routine for a fixed network
 and provides ``classify_graph_atlas`` for scanning all connected graphs with
@@ -42,7 +42,7 @@ def find_strong_mpemba_for_network(
     """Find a strong Mpemba quench for one graph and one energy landscape.
 
     Returns a protocol dictionary (same fields as
-    :func:`sttools.search.find_strong_mpemba_example`) or ``None``.
+    :func:`stochforge.search.find_strong_mpemba_example`) or ``None``.
     """
     edges = [tuple(map(int, e)) for e in edges]
     energies = np.asarray(energies, dtype=float)

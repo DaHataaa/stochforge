@@ -17,7 +17,7 @@ from scipy.sparse.linalg import expm_multiply
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools import (
+from stochforge import (
     analyze_local_mpemba,
     ising_generator,
     ising_gibbs,

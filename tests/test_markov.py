@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     CTMC,
     entropy_production_rate,
     mean_activity,
@@ -9,8 +9,8 @@ from sttools import (
     stationary_distribution,
     validate_generator,
 )
-from sttools.markov import MarkovChainError
-from sttools.networks import (
+from stochforge.markov import MarkovChainError
+from stochforge.networks import (
     connected_graph_atlas,
     rates_from_energies,
     gibbs_distribution,

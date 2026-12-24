@@ -1,7 +1,7 @@
 """Project B probe: symmetric-tilt Loewner certificates for block kernels.
 
 This script exercises the general exact certificate in
-``sttools.symmetric_tilt`` on the canonical blind-cycle D-block and on a
+``stochforge.symmetric_tilt`` on the canonical blind-cycle D-block and on a
 small rational parameter scan.  It records:
 
 * the generic derivative/block-Hankel certificate;
@@ -22,8 +22,8 @@ from pathlib import Path
 import numpy as np
 import sympy as sp
 
-from sttools import entropy_production_rate, observed_kl_rate_semimarkov
-from sttools.symmetric_tilt import (
+from stochforge import entropy_production_rate, observed_kl_rate_semimarkov
+from stochforge.symmetric_tilt import (
     build_symmetric_tilt_certificate,
     canonical_affinity_matrix_from_kernel,
     matrix_determinant,

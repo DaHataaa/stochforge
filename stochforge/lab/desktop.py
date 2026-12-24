@@ -1,13 +1,13 @@
-"""Desktop window host for the Stochastic Thermodynamics Research Lab.
+"""Desktop window host for StochForge.
 
 The application logic remains the fully local HTTP server in
-:mod:`sttools.lab.server`.  This module launches it on a free loopback port and
+:mod:`stochforge.lab.server`.  This module launches it on a free loopback port and
 opens a native-looking desktop window using an installed Chrome/Edge in
 ``--app`` mode with a dedicated local profile.  If no Chromium-based browser is
 found it falls back to the system browser.
 
 Run:
-    python -m sttools.lab desktop
+    python -m stochforge.lab desktop
 
 The desktop shell never sends data anywhere; all computations and saved
 workspaces stay on the local machine.
@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _candidate_paths() -> list[tuple[str, Path]]:
     candidates: list[tuple[str, Path]] = []
-    env_browser = os.environ.get("STTOOLS_LAB_BROWSER")
+    env_browser = os.environ.get("STOCHFORGE_LAB_BROWSER")
     if env_browser:
         candidates.append(("env", Path(env_browser)))
     for name in ("chrome", "chrome.exe", "msedge", "msedge.exe"):
@@ -86,7 +86,7 @@ def find_app_browser(engine: str = "auto") -> tuple[str, Path] | None:
 
 
 def profile_dir() -> Path:
-    env = os.environ.get("STTOOLS_LAB_PROFILE_DIR")
+    env = os.environ.get("STOCHFORGE_LAB_PROFILE_DIR")
     if env:
         return Path(env)
     return ROOT / "results" / "lab" / "desktop_profile"
@@ -130,7 +130,7 @@ def run_desktop(
     width: int = 1500,
     height: int = 960,
     profile: str | Path | None = None,
-    title: str = "Stochastic Thermodynamics Research Lab",
+    title: str = "StochForge ? Stochastic Thermodynamics Lab",
     _popen: Callable[..., Any] | None = None,
     _webbrowser_open: Callable[[str], Any] | None = None,
 ) -> int:

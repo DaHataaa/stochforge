@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from sttools import (
+from stochforge import (
     current_increments,
     finite_time_current_moments,
     first_passage_ensemble,
@@ -21,7 +21,7 @@ from sttools import (
     long_time_cumulants,
     stationary_distribution,
 )
-from sttools import native as native_mod
+from stochforge import native as native_mod
 
 
 def bench(fn, repeats=1):
@@ -45,7 +45,7 @@ def random_generator(n, seed):
 
 def set_native(enabled: bool):
     """Enable or disable the native DLL through the environment switch."""
-    os.environ["STTOOLS_DISABLE_NATIVE"] = "0" if enabled else "1"
+    os.environ["STOCHFORGE_DISABLE_NATIVE"] = "0" if enabled else "1"
 
 
 def main() -> None:

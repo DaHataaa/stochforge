@@ -1,4 +1,4 @@
-"""Theorem ledger exposed by Project B Research Lab."""
+"""Theorem ledger exposed by StochForge."""
 
 from __future__ import annotations
 

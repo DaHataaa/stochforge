@@ -2,7 +2,7 @@
 
 Этот документ выводит минимальную модель, объясняющую blind CT-героев кампании
 0.9.0, и фиксирует точные/асимптотические утверждения, реализованные в
-`sttools/blind_model.py` и `sttools/semimarkov.py`.
+`stochforge/blind_model.py` и `stochforge/semimarkov.py`.
 
 ## 1. Каноническая модель
 

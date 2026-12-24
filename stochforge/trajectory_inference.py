@@ -16,7 +16,7 @@ emission matrix.  By the data-processing inequality
     E[R(o)] / (T - 1) <= sigma_hidden(P),
 
 where ``sigma_hidden(P)`` is the hidden entropy production per step
-(:func:`sttools.discrete.dtmc_entropy_production`).  The finite-T ratio is
+(:func:`stochforge.discrete.dtmc_entropy_production`).  The finite-T ratio is
 therefore an unbiased-type estimator of a guaranteed lower bound; a one-sided
 bootstrap quantile gives a lower confidence bound suitable for inference.
 """
@@ -273,7 +273,7 @@ def observed_link_tur_bound_dtmc(P, mapping, link) -> dict:
     """Valid discrete-time TUR lower bound from one observed link current.
 
     Uses the embedded-CTMC bound ``sigma >= 2 j^2 / (Var_rate + j^2)``
-    returned by :func:`sttools.discrete.dtmc_sigma_bound`.
+    returned by :func:`stochforge.discrete.dtmc_sigma_bound`.
     """
     from .discrete import dtmc_long_time_cumulants, dtmc_sigma_bound
 

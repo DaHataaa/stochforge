@@ -25,13 +25,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 
 from campaign_cthmm import make_mapping
-from sttools import (
+from stochforge import (
     ObservationModel,
     entropy_production_rate,
     evaluate_bounds,
 )
-from sttools.cthmm import estimate_observed_kl_rate_ctmc
-from sttools.discrete import dtmc_stationary
+from stochforge.cthmm import estimate_observed_kl_rate_ctmc
+from stochforge.discrete import dtmc_stationary
 
 
 def build_network(rec: dict):

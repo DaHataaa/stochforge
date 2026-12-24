@@ -3,7 +3,7 @@
 All bounds here are **model-based** lower bounds computed from a generator
 ``W`` (or an observed coarse-grained generator) and, where needed, an
 observation model.  They do not use finite trajectory samples; see
-:mod:`sttools.estimators` for data-driven estimators.
+:mod:`stochforge.estimators` for data-driven estimators.
 
 Scopes
 ------

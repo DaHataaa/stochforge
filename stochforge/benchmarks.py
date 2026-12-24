@@ -190,7 +190,7 @@ def random_hmm(
     """Random discrete-time HMM with row-stochastic ``P`` and emission ``E``.
 
     Emission ``E[o, i]`` has shape ``(n_obs, n_hidden)`` and columns summing
-    to one, matching :class:`ObservationModel` and :mod:`sttools.hidden`.
+    to one, matching :class:`ObservationModel` and :mod:`stochforge.hidden`.
     """
     if n_hidden < 1 or n_obs < 1:
         raise ValueError("n_hidden and n_obs must be positive.")

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     current_increments,
     entropy_production_rate,
     finite_time_current_moments,
@@ -11,10 +11,10 @@ from sttools import (
     long_time_cumulants,
     stationary_distribution,
 )
-from sttools import native as native_mod
+from stochforge import native as native_mod
 
 pytestmark = pytest.mark.skipif(
-    not native_mod.available(), reason="native stfast.dll is not available"
+    not native_mod.available(), reason="native stochforge_native.dll is not available"
 )
 
 
@@ -51,7 +51,7 @@ def test_native_exact_kernels_match_python(monkeypatch):
     stat_n = stationary_distribution(W)
     ft_n = finite_time_current_moments(W, d, 25.0, p0=p0)
 
-    monkeypatch.setenv("STTOOLS_DISABLE_NATIVE", "1")
+    monkeypatch.setenv("STOCHFORGE_DISABLE_NATIVE", "1")
     assert native_mod.get_native() is None
     mean_p = long_time_cumulants(W, d)
     stat_p = stationary_distribution(W)
@@ -77,7 +77,7 @@ def test_native_simulation_matches_fallback(monkeypatch):
     fp_n = first_passage_ensemble(W, p0, [2], T, n_traj=n_traj, seed=21)
     assert res_n["native"] is True and fp_n["native"] is True
 
-    monkeypatch.setenv("STTOOLS_DISABLE_NATIVE", "1")
+    monkeypatch.setenv("STOCHFORGE_DISABLE_NATIVE", "1")
     res_p = gillespie_ensemble(W, p0, T, n_traj=n_traj, seed=21, d=d)
     fp_p = first_passage_ensemble(W, p0, [2], T, n_traj=n_traj, seed=21)
     assert res_p["native"] is False and fp_p["native"] is False
@@ -98,7 +98,7 @@ def test_native_path_and_threads(monkeypatch):
         assert res["occupation"].shape == (5000, 4)
         assert np.allclose(res["occupation"].sum(axis=1), 1.0, atol=1e-10)
     tr_n = gillespie_trajectory(W, 0, 3.0, seed=11)
-    monkeypatch.setenv("STTOOLS_DISABLE_NATIVE", "1")
+    monkeypatch.setenv("STOCHFORGE_DISABLE_NATIVE", "1")
     tr_p = gillespie_trajectory(W, 0, 3.0, seed=11)
     assert tr_n["times"][0] == 0.0 and tr_n["times"][-1] == pytest.approx(3.0)
     assert tr_p["times"][0] == 0.0 and tr_p["times"][-1] == pytest.approx(3.0)

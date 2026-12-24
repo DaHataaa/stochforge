@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     analyze_fokker_mpemba,
     asymmetric_double_well,
     dashboard_fokker,
@@ -84,7 +84,7 @@ def test_gillespie_plots_and_html(strong_example, tmp_path):
 
 
 def test_large_deviation_plot_smoke(tmp_path):
-    from sttools import current_increments
+    from stochforge import current_increments
 
     n = 3
     A = 2.0

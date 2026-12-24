@@ -1,6 +1,6 @@
-﻿# sttools — стохастическая термодинамика и вывод диссипации по неполным наблюдениям
+﻿# stochforge — стохастическая термодинамика и вывод диссипации по неполным наблюдениям
 
-**GitHub:** https://github.com/DaHataaa/sttools
+**GitHub:** https://github.com/DaHataaa/stochforge
 
 Инструменты и исследования: TUR/MTUR, Mpemba, первые проходы, WTD, частичное
 наблюдение, HMM/CT-HMM, observed-path KL, аналитическая blind-cycle модель,
@@ -13,7 +13,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
 
 ## Что доказано сейчас
 
-Версия **1.76.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; Project A v1.8.3 и Project B preprint v1.30 подготовлены к arXiv):
+Версия **1.77.0** (L3 закрыт полностью, Lean 4 + Mathlib, без `sorry`/`admit`; Project A v1.8.3 и Project B preprint v1.31 подготовлены к arXiv):
 
 - **L3 / теорема 2 (канонический blind-cycle):**
   - `canonicalStationary_tendsto_pi0`: `pi_rho -> bcPi*`;
@@ -80,7 +80,7 @@ Lean-сертификаты. Проверено на Windows, Python 3.13, Ryzen
   `KL(observed path) <= N * sigmaDTMC`, скелетная CTMC-оценка,
   `0 <= sigmaCTMC`.
 - **Python:** точная semi-Markov редукция и расчёт `R_obs` без Монте-Карло
-  (`sttools.semimarkov`), включая общий класс block-conditional /
+  (`stochforge.semimarkov`), включая общий класс block-conditional /
   rank-one renewal разбиений; `semimarkov_reduction` возвращает блоки, ядра,
   входные/выходные векторы, потоки и стационарные веса рёбер.
 - **Проверка:** `python scripts/verify_all.py` — Python-модули и тесты,
@@ -109,8 +109,8 @@ TUR и inference-неравенства, задача о минимальной 
 ## Быстрый старт
 
 ```powershell
-git clone https://github.com/DaHataaa/sttools.git
-cd sttools
+git clone https://github.com/DaHataaa/stochforge.git
+cd stochforge
 python -m pip install -e .
 python -m pytest -q
 python scripts\verify_all.py
@@ -120,7 +120,7 @@ python scripts\verify_all.py
 
 ```python
 import numpy as np
-from sttools import (
+from stochforge import (
     BlindCycleModel,
     observed_kl_rate_semimarkov,
     semimarkov_reduction,
@@ -152,7 +152,7 @@ lake build LeanL2.Axioms
 ничего не дают, а необратимость наблюдаемой траектории восстанавливает почти всю
 диссипацию.
 
-Каноническая модель (`sttools/blind_model.py`): 5 скрытых состояний, 4
+Каноническая модель (`stochforge/blind_model.py`): 5 скрытых состояний, 4
 наблюдаемых блока `mapping = [1,0,2,3,3]`:
 
 ```
@@ -182,7 +182,7 @@ R_obs / sigma -> kappa   при rho -> 0, a > 0
 
 ### 2. Точная observed-KL скорость (без Монте-Карло)
 
-`sttools/semimarkov.py` даёт точную скорость относительной энтропии
+`stochforge/semimarkov.py` даёт точную скорость относительной энтропии
 `R_obs = lim (1/T) D(P_fwd || P_rev)` через марковский процесс обновления на
 ориентированных наблюдаемых рёбрах:
 
@@ -303,7 +303,7 @@ R_obs = (1/m) sum_e rho_e sum_f ∫ psi_{e,f} ln(psi_{e,f}/psi^R_{e,f}) dt
   оценка observed-path KL, semi-Markov точная скорость.
 - **Blind-cycle аналитика:** `BlindCycleModel` (замкнутые формулы, активности,
   `kappa`, точная `R_obs`, slow-trap TUR-асимптотика, SymPy-выводы).
-- **Симуляция и ускорение:** Gillespie SSA (numba), native DLL `stfast.dll`
+- **Симуляция и ускорение:** Gillespie SSA (numba), native DLL `stochforge_native.dll`
   (C + AVX2/FMA inline asm + Win32 threads), HMM native kernel, AVX-инструменты.
 - **Визуализация:** matplotlib-панели и интерактивные Plotly HTML.
 - **Исследовательские кампании:** адаптивные CT/DTMC-кампании, fair MTUR-аудит,
@@ -314,16 +314,16 @@ R_obs = (1/m) sum_e rho_e sum_f ∫ psi_{e,f} ln(psi_{e,f}/psi^R_{e,f}) dt
 ### Ключевые модули
 
 ```
-sttools/blind_model.py      каноническая blind-cycle модель
-sttools/semimarkov.py       точная observed-KL скорость (марковское обновление)
-sttools/cthmm.py            CT-HMM likelihood и MC-оценка observed-KL
-sttools/trajectory_inference.py  DTMC/HMM observed-KL
-sttools/inference.py        модельные TUR/MTUR/WTD-границы
-sttools/estimators.py       оценки по конечным данным + bootstrap
-sttools/observation.py      частичное наблюдение, lumpability, waiting times
-sttools/mtur.py, wtd.py, first_passage.py, discrete.py, counting.py
-sttools/mpemba.py, spins.py, fokker.py, classification.py, networks.py
-sttools/simulation.py, hidden.py, benchmarks.py, native.py, visualize.py
+stochforge/blind_model.py      каноническая blind-cycle модель
+stochforge/semimarkov.py       точная observed-KL скорость (марковское обновление)
+stochforge/cthmm.py            CT-HMM likelihood и MC-оценка observed-KL
+stochforge/trajectory_inference.py  DTMC/HMM observed-KL
+stochforge/inference.py        модельные TUR/MTUR/WTD-границы
+stochforge/estimators.py       оценки по конечным данным + bootstrap
+stochforge/observation.py      частичное наблюдение, lumpability, waiting times
+stochforge/mtur.py, wtd.py, first_passage.py, discrete.py, counting.py
+stochforge/mpemba.py, spins.py, fokker.py, classification.py, networks.py
+stochforge/simulation.py, hidden.py, benchmarks.py, native.py, visualize.py
 ```
 
 ---
@@ -331,8 +331,8 @@ sttools/simulation.py, hidden.py, benchmarks.py, native.py, visualize.py
 ## Быстрый старт
 
 ```powershell
-git clone https://github.com/DaHataaa/sttools.git
-cd sttools
+git clone https://github.com/DaHataaa/stochforge.git
+cd stochforge
 python -m pip install -r requirements.txt
 python -m pip install -e .
 python -m pytest -q
@@ -341,7 +341,7 @@ python -m pytest -q
 Короткий пример:
 
 ```python
-from sttools import BlindCycleModel
+from stochforge import BlindCycleModel
 
 model = BlindCycleModel()  # k=1, a=.9, b=.1, c=d=1, e=g=2e-4, rho=1e-4
 s = model.summary()
@@ -376,8 +376,8 @@ Lean 4.37.1 ставится через общий elan (`ELAN_HOME`, на эт�
 
 | путь | содержимое |
 |---|---|
-| `sttools/` | Python-библиотека |
-| `csrc/` | исходники native DLL (`stfast.c/.h`) |
+| `stochforge/` | Python-библиотека |
+| `csrc/` | исходники native DLL (`stochforge_native.c/.h`) |
 | `tests/` | pytest: 197 тестов (включая Lean L1/L2 проверки) |
 | `scripts/` | кампании, аналитические свипы, генератор Lean L1 |
 | `results/` | результаты кампаний, свипов, фазовая диаграмма |
@@ -392,14 +392,14 @@ Lean 4.37.1 ставится через общий elan (`ELAN_HOME`, на эт�
 
 ## Статус
 
-Версия `1.76.0`; Project A — `paper/project_a.md` (preprint v1.8.3, tag v1.47.0, arXiv-ready bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`) и форматы `project_a.tex/.html/.docx/.pdf`; Project B — `paper/project_b.md` (preprint v1.30, tag v1.76.0, arXiv-ready bundle `paper/arxiv_b/` и `paper/project_b_arxiv.zip`) и форматы `project_b.tex/.html/.docx/.pdf`. Lean L1, L2 и L3 проверены
+Версия `1.77.0`; Project A — `paper/project_a.md` (preprint v1.8.3, tag v1.47.0, arXiv-ready bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`) и форматы `project_a.tex/.html/.docx/.pdf`; Project B — `paper/project_b.md` (preprint v1.31, tag v1.77.0, arXiv-ready bundle `paper/arxiv_b/` и `paper/project_b_arxiv.zip`) и форматы `project_b.tex/.html/.docx/.pdf`. Lean L1, L2 и L3 проверены
 локально (`LeanL2.Axioms`: 168 аудированных деклараций, только стандартные
 аксиомы; без `sorry`/`admit`). Тесты:
 `250 passed` (Lean-часть — при установленном toolchain; не запускать
 Lean-тесты параллельно с `lake build`; для сборки статей используется
 `paper/build_article.py` и `paper/build_article.py --project b`). Project B:
 препринт — `paper/project_b.md`, план — `docs/PROJECT_B.md`, заметки —
-`paper/project_b_notes.md`, инструменты — `sttools/symmetric_tilt.py`,
+`paper/project_b_notes.md`, инструменты — `stochforge/symmetric_tilt.py`,
 артефакты — `results/project_b/`. История решений и тайминги — в
 `docs/RESEARCH_LOG.md`.
 
@@ -409,16 +409,16 @@ Lean-тесты параллельно с `lake build`; для сборки ст
 
 **Project A:** общая теория наблюдаемой полумарковской диссипации; статья v1.8.3 (preprint) закрывает A19 и включает Theorems A15–A19, Proposition A17, сертифицированную оценку A18 и точный рациональный сертификат A19; `paper/project_a.md` (v1.8.3), `project_a.tex/.html/.docx/.pdf`, arXiv-bundle `paper/arxiv/` и `paper/project_a_arxiv.zip`. Автор — Danila Hatuncev, Ryazan State Radio Engineering University.
 
-**Project B (v1.76.0, preprint v1.30):** общий критерий симметричного тилта для произвольных наблюдаемых semi-Markov законов. Препринт — `paper/project_b.md` (arXiv-ready bundle `paper/arxiv_b/` и `paper/project_b_arxiv.zip`, форматы `project_b.tex/.html/.docx/.pdf`); доказаны/сформулированы Theorem B1, **Theorem B1b** (boundary-support версия с нулями при `t=0`) и **Theorem B1c** (support-general версия с тождественно нулевыми каналами и приводимым носителем), Corollary B2 (равномерный зазор по конечному минору), Corollary B3 (скалярный диагональный тест), **Theorem B4b** (multi-port sharpness для диагональных hidden-блоков), **Proposition B4c** (явный недиагональный tight-пример), Proposition B4 (one-port sharpness), **Theorem B1d** (complete-positivity obstruction), **Theorem B1e** (completely positive multi-time moment obstruction), **Corollary B1f** (полная позитивность `M(t)` при всех временах), **Theorem B4d** (пятипортовый контрпример к полному converse), **Theorem B4e** (явная оценка `sigma_cond >= 0.0019` для пятипортового контрпримера), **Theorem B4f** (пятипортовый контрпример с completely positive `M(0)`), **Theorem B4g** (явная оценка `sigma_cond >= 2e-6` для all-time контрпримера), **Theorem B4h** (multi-time CP контрпример при all-time pointwise CP), **Theorem B4i** (общая количественная CP-моментная оценка `sigma_cond >= Delta / Gamma(C,phi)`), **Theorem B4j** (устойчивость CP-оценки к возмущениям ядер), **Corollary B4k** (скрытая диссипация при нулевом наблюдаемом производстве энтропии), **Corollary B4l** (отказ converse для всех `r>=5`), **Proposition B4m** (два rank-one спектральных атома всегда дают CP-моментную матрицу), **Proposition B4n** (Diananda-редукция для четырёх портов), **Conjecture B4o** (Diananda positivity), Theorem B5 (устойчивость на окрестности параметров), Proposition B6 (явный рациональный параметрический бокс канонического семейства), **Theorem B7** (универсальный символьный минор блочного Hankel порядка 1 для всего канонического семейства `rho != 1`), **Theorem B8** (общий количественный моментный obstruction), **Theorem B9** (явная размерно-независимая оценка `sigma_cond >= 1.4e-8` для default-модели), **Theorem B10** (матричный количественный моментный obstruction) и **Theorem B11** (явная оценка `sigma_cond >= 8e-5` для не-default двухпортовой точки `(a,b,c,d,rho)=(1,1,1,2,1/4)`). Реализован точный модуль `sttools/symmetric_tilt.py` (производные ядер, Loewner PSD-проверка, скалярные и блочные ганкелевы матрицы, JSON-сертификаты), скрипт `examples/project_b_symmetric_tilt_probe.py`, артефакт `results/project_b/symmetric_tilt_probe.json` (7 рациональных случаев + 15-точечная рациональная окрестность default + трёхпортный пример). Первые результаты: (i) для канонического default-блока скалярный ганкелев минор `H_AA(0) H_AA''(0) - (H_AA'(0))^2 = -25066932883/312500000000000000000 < 0` уже даёт более простое препятствие, чем матричный детерминант A19 порядка 4; (ii) скалярный тест не универсален — при `(a,b,c,d,rho)=(1,1,1,2,1/4)` оба диагональных минора положительны и все матричные derivative-PSD тесты до порядка 6 проходят, но блочный Hankel-тест порядка 1 падает (`-9/1024`); (iii) построен трёхпортный неканонический пример, где все диагональные ядра completely monotone, но `det M_{1,2}(0) = -1/512 < 0`, встроенный в конкретный пятисостояниевый CTMC; (iv) доказан явный параметрический бокс `[4/5,1] x [1/10,1/5] x [1,3/2] x [9/10,1] x [10^-4,10^-3]` с равномерным скалярным Hankel-препятствием (`results/project_b/canonical_box_certificate.json`); (v) **Theorem B7** — символьный сертификат для всего канонического семейства (`results/project_b/canonical_family_certificate.json`). План — `docs/PROJECT_B.md`, заметки — `paper/project_b_notes.md`. **Section 8** переводит критерии в наблюдаемый термодинамический протокол вывода и демонстрирует его на finite-affinity пятипортовом кольце (`examples/project_b_physical_ring.py`, `results/project_b/physical_ring.json`): при `R_obs≈0.00405` и истинном `sigma_hidden≈0.64765` сертифицирован дополнительный зазор `>=3.30e-4` (улучшение гарантированной нижней оценки над `R_obs` на ~8.2%). Конечные сертификаты, копозитивность Хорна и лемма о сжатии формализованы в Lean 4 (`lean_l2/LeanL2/ProjectB.lean`, 168 audited declarations, только стандартные аксиомы).
+**Project B (v1.77.0, preprint v1.31):** общий критерий симметричного тилта для произвольных наблюдаемых semi-Markov законов. Препринт — `paper/project_b.md` (arXiv-ready bundle `paper/arxiv_b/` и `paper/project_b_arxiv.zip`, форматы `project_b.tex/.html/.docx/.pdf`); доказаны/сформулированы Theorem B1, **Theorem B1b** (boundary-support версия с нулями при `t=0`) и **Theorem B1c** (support-general версия с тождественно нулевыми каналами и приводимым носителем), Corollary B2 (равномерный зазор по конечному минору), Corollary B3 (скалярный диагональный тест), **Theorem B4b** (multi-port sharpness для диагональных hidden-блоков), **Proposition B4c** (явный недиагональный tight-пример), Proposition B4 (one-port sharpness), **Theorem B1d** (complete-positivity obstruction), **Theorem B1e** (completely positive multi-time moment obstruction), **Corollary B1f** (полная позитивность `M(t)` при всех временах), **Theorem B4d** (пятипортовый контрпример к полному converse), **Theorem B4e** (явная оценка `sigma_cond >= 0.0019` для пятипортового контрпримера), **Theorem B4f** (пятипортовый контрпример с completely positive `M(0)`), **Theorem B4g** (явная оценка `sigma_cond >= 2e-6` для all-time контрпримера), **Theorem B4h** (multi-time CP контрпример при all-time pointwise CP), **Theorem B4i** (общая количественная CP-моментная оценка `sigma_cond >= Delta / Gamma(C,phi)`), **Theorem B4j** (устойчивость CP-оценки к возмущениям ядер), **Corollary B4k** (скрытая диссипация при нулевом наблюдаемом производстве энтропии), **Corollary B4l** (отказ converse для всех `r>=5`), **Proposition B4m** (два rank-one спектральных атома всегда дают CP-моментную матрицу), **Proposition B4n** (Diananda-редукция для четырёх портов), **Conjecture B4o** (Diananda positivity), Theorem B5 (устойчивость на окрестности параметров), Proposition B6 (явный рациональный параметрический бокс канонического семейства), **Theorem B7** (универсальный символьный минор блочного Hankel порядка 1 для всего канонического семейства `rho != 1`), **Theorem B8** (общий количественный моментный obstruction), **Theorem B9** (явная размерно-независимая оценка `sigma_cond >= 1.4e-8` для default-модели), **Theorem B10** (матричный количественный моментный obstruction) и **Theorem B11** (явная оценка `sigma_cond >= 8e-5` для не-default двухпортовой точки `(a,b,c,d,rho)=(1,1,1,2,1/4)`). Реализован точный модуль `stochforge/symmetric_tilt.py` (производные ядер, Loewner PSD-проверка, скалярные и блочные ганкелевы матрицы, JSON-сертификаты), скрипт `examples/project_b_symmetric_tilt_probe.py`, артефакт `results/project_b/symmetric_tilt_probe.json` (7 рациональных случаев + 15-точечная рациональная окрестность default + трёхпортный пример). Первые результаты: (i) для канонического default-блока скалярный ганкелев минор `H_AA(0) H_AA''(0) - (H_AA'(0))^2 = -25066932883/312500000000000000000 < 0` уже даёт более простое препятствие, чем матричный детерминант A19 порядка 4; (ii) скалярный тест не универсален — при `(a,b,c,d,rho)=(1,1,1,2,1/4)` оба диагональных минора положительны и все матричные derivative-PSD тесты до порядка 6 проходят, но блочный Hankel-тест порядка 1 падает (`-9/1024`); (iii) построен трёхпортный неканонический пример, где все диагональные ядра completely monotone, но `det M_{1,2}(0) = -1/512 < 0`, встроенный в конкретный пятисостояниевый CTMC; (iv) доказан явный параметрический бокс `[4/5,1] x [1/10,1/5] x [1,3/2] x [9/10,1] x [10^-4,10^-3]` с равномерным скалярным Hankel-препятствием (`results/project_b/canonical_box_certificate.json`); (v) **Theorem B7** — символьный сертификат для всего канонического семейства (`results/project_b/canonical_family_certificate.json`). План — `docs/PROJECT_B.md`, заметки — `paper/project_b_notes.md`. **Section 8** переводит критерии в наблюдаемый термодинамический протокол вывода и демонстрирует его на finite-affinity пятипортовом кольце (`examples/project_b_physical_ring.py`, `results/project_b/physical_ring.json`): при `R_obs≈0.00405` и истинном `sigma_hidden≈0.64765` сертифицирован дополнительный зазор `>=3.30e-4` (улучшение гарантированной нижней оценки над `R_obs` на ~8.2%). Конечные сертификаты, копозитивность Хорна и лемма о сжатии формализованы в Lean 4 (`lean_l2/LeanL2/ProjectB.lean`, 168 audited declarations, только стандартные аксиомы).
 
-**Stochastic Thermodynamics Research Lab — desktop (v1.76.0).** Универсальное локальное десктоп-приложение для исследования стохастической термодинамики, в котором Project B — отдельный модуль. Запуск окна: `StochasticThermodynamicsLab.cmd`, `StochasticThermodynamicsLab.pyw` или `python -m sttools.lab desktop` (локальный сервер на loopback + отдельное окно Chrome/Edge в app-режиме с собственным профилем; закрытие окна останавливает сервер). Вкладка **Platform** охватывает CTMC-сети (two-state, driven 3/4-state rings), скрытую марковскую модель Project A blind cycle, overdamped Fokker-Planck double well, Ising/Glauber spin chains, произвольный custom CTMC, единую диагностику (EPR, активность, стационарное распределение, спектральная щель, edge currents, MTUR/TUR-оценки, semi-Markov observed KL, lumpability/observation, релаксационные кривые и Mpemba crossing), параметрические свипы и method toolbox по всем модулям `sttools`. Вкладка **Experiment Studio** — среда для творчества: конструктор многошаговых экспериментов (multi-step pipelines), 8 шаблонов, редактор JSON, сохранение/загрузка именованных workspace в `results/lab/workspaces/`, журнал прогонов в `results/lab/experiments/`, экспорт автономного Python-скрипта, конструктор CTMC-сетей из направленных ставок или обратимых энергий с `beta`/`metropolis`, сравнение систем side-by-side. Project B модуль сохраняет модели, графики ядер, точные Loewner-сертификаты, B4i, ring sweep, QVR-редактор, реестр теорем, Lean-аудит, r=4 скан и сохранение прогонов. Полностью локальная основа: Plotly JS отдаётся из установленного Python-пакета, без внешних CDN и телеметрии. Автообновление предлагает новые релизы через GitHub Releases API или локальный JSON-manifest, показывает баннер и вкладку **Updates**, поддерживает опциональные auto-check/auto-download, проверяет SHA-256 и складывает загруженное в `results/lab/updates/downloads/` без молчаливой замены работающего пакета.
+**StochForge — desktop (v1.77.0).** Универсальное локальное десктоп-приложение для исследования стохастической термодинамики, в котором Project B — отдельный модуль. Запуск окна: `StochForge.cmd`, `StochForge.pyw` или `python -m stochforge.lab desktop` (локальный сервер на loopback + отдельное окно Chrome/Edge в app-режиме с собственным профилем; закрытие окна останавливает сервер). Вкладка **Platform** охватывает CTMC-сети (two-state, driven 3/4-state rings), скрытую марковскую модель Project A blind cycle, overdamped Fokker-Planck double well, Ising/Glauber spin chains, произвольный custom CTMC, единую диагностику (EPR, активность, стационарное распределение, спектральная щель, edge currents, MTUR/TUR-оценки, semi-Markov observed KL, lumpability/observation, релаксационные кривые и Mpemba crossing), параметрические свипы и method toolbox по всем модулям `stochforge`. Вкладка **Experiment Studio** — среда для творчества: конструктор многошаговых экспериментов (multi-step pipelines), 8 шаблонов, редактор JSON, сохранение/загрузка именованных workspace в `results/lab/workspaces/`, журнал прогонов в `results/lab/experiments/`, экспорт автономного Python-скрипта, конструктор CTMC-сетей из направленных ставок или обратимых энергий с `beta`/`metropolis`, сравнение систем side-by-side. Project B модуль сохраняет модели, графики ядер, точные Loewner-сертификаты, B4i, ring sweep, QVR-редактор, реестр теорем, Lean-аудит, r=4 скан и сохранение прогонов. Полностью локальная основа: Plotly JS отдаётся из установленного Python-пакета, без внешних CDN и телеметрии. Автообновление предлагает новые релизы через GitHub Releases API или локальный JSON-manifest, показывает баннер и вкладку **Updates**, поддерживает опциональные auto-check/auto-download, проверяет SHA-256 и складывает загруженное в `results/lab/updates/downloads/` без молчаливой замены работающего пакета.
 
 ```powershell
-python -m sttools.lab desktop
-python -m sttools.lab serve --port 8765
-python -m sttools.lab update status
-python -m sttools.lab update check
-python -m sttools.lab update download
+python -m stochforge.lab desktop
+python -m stochforge.lab serve --port 8765
+python -m stochforge.lab update status
+python -m stochforge.lab update check
+python -m stochforge.lab update download
 ```
 
-Интерфейс: `http://127.0.0.1:<port>` (desktop выбирает свободный порт; `serve --port 8765` — серверный режим). Код: `sttools/lab/` (`desktop.py`, `studio.py`, `platform.py`, `models.py`, `diagnostics.py`, `updater.py`, `theorems.py`, `lean.py`, `artifacts.py`, `server.py`, `web/index.html`, `data/`). API: `/api/platform/*`, `/api/studio/*`, `/api/update/*`. Тесты: `tests/test_project_b_lab.py`. Релизные артефакты собираются локально командой `python scripts/build_lab_release.py` (portable zip, wheel, `update_manifest.json`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`).
+Интерфейс: `http://127.0.0.1:<port>` (desktop выбирает свободный порт; `serve --port 8765` — серверный режим). Код: `stochforge/lab/` (`desktop.py`, `studio.py`, `platform.py`, `models.py`, `diagnostics.py`, `updater.py`, `theorems.py`, `lean.py`, `artifacts.py`, `server.py`, `web/index.html`, `data/`). API: `/api/platform/*`, `/api/studio/*`, `/api/update/*`. Тесты: `tests/test_project_b_lab.py`. Релизные артефакты собираются локально командой `python scripts/build_lab_release.py` (portable zip, wheel, `update_manifest.json`, `SHA256SUMS.txt`, `RELEASE_NOTES.md`).

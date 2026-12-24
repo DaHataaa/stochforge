@@ -9,22 +9,22 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-from sttools.lab import evaluate_model, list_models, scan_r4_threshold
-from sttools.lab.server import create_server
-from sttools.lab.artifacts import list_runs, save_run
-from sttools.lab.diagnostics import sweep_physical_ring
-from sttools.lab.lean import lean_status
-from sttools.lab.models import DATA_DIR, artifact_path, get_model, model_from_dict
-from sttools.lab.theorems import list_theorems
-from sttools.lab import updater
-from sttools.lab.platform import (
+from stochforge.lab import evaluate_model, list_models, scan_r4_threshold
+from stochforge.lab.server import create_server
+from stochforge.lab.artifacts import list_runs, save_run
+from stochforge.lab.diagnostics import sweep_physical_ring
+from stochforge.lab.lean import lean_status
+from stochforge.lab.models import DATA_DIR, artifact_path, get_model, model_from_dict
+from stochforge.lab.theorems import list_theorems
+from stochforge.lab import updater
+from stochforge.lab.platform import (
     evaluate_custom_ctmc,
     evaluate_system,
     list_methods,
     list_systems,
     sweep_system,
 )
-from sttools.lab import desktop, studio
+from stochforge.lab import desktop, studio
 
 
 def test_lab_registry_and_physical_ring_evaluation():
@@ -100,7 +100,7 @@ def _write_manifest(path, version, asset_path=None, sha256=None, notes="Test rel
     if asset_path is not None:
         assets.append(
             {
-                "name": f"sttools-lab-{version}.zip",
+                "name": f"stochforge-lab-{version}.zip",
                 "url": str(asset_path),
                 "size": asset_path.stat().st_size,
                 "sha256": sha256,
@@ -108,7 +108,7 @@ def _write_manifest(path, version, asset_path=None, sha256=None, notes="Test rel
         )
     data = {
         "version": version,
-        "name": f"Project B Research Lab {version}",
+        "name": f"StochForge {version}",
         "notes": notes,
         "release_url": f"https://example.invalid/releases/v{version}",
         "published_at": "2026-12-24T00:00:00Z",
@@ -130,7 +130,7 @@ def test_lab_embedded_artifacts_and_version_compare():
 def test_lab_updater_local_manifest_check_download_and_preferences(tmp_path):
     current = updater.current_version()
     newer = "999.0.0"
-    asset = tmp_path / f"sttools-lab-{newer}.zip"
+    asset = tmp_path / f"stochforge-lab-{newer}.zip"
     asset.write_bytes(b"fake release asset payload")
     digest = hashlib.sha256(asset.read_bytes()).hexdigest()
     manifest = _write_manifest(tmp_path / "manifest.json", newer, asset, digest)
@@ -140,12 +140,12 @@ def test_lab_updater_local_manifest_check_download_and_preferences(tmp_path):
     assert result["status"] == "update_available"
     assert result["update_available"] is True
     assert result["latest_version"] == newer
-    assert result["recommended_asset"]["name"] == f"sttools-lab-{newer}.zip"
+    assert result["recommended_asset"]["name"] == f"stochforge-lab-{newer}.zip"
 
     entry = updater.download_update(directory=state)
     assert entry["verified"] is True
     assert entry["sha256"] == digest
-    assert (state / "downloads" / f"sttools-lab-{newer}.zip").exists()
+    assert (state / "downloads" / f"stochforge-lab-{newer}.zip").exists()
     payload = updater.status_payload(directory=state)
     assert payload["current_version"] == current
     assert len(payload["staged"]) == 1
@@ -172,9 +172,9 @@ def test_lab_updater_local_manifest_check_download_and_preferences(tmp_path):
 
 
 def test_lab_update_http_api(tmp_path, monkeypatch):
-    monkeypatch.setenv("STTOOLS_LAB_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setenv("STOCHFORGE_LAB_STATE_DIR", str(tmp_path / "state"))
     newer = "999.0.0"
-    asset = tmp_path / f"sttools-lab-{newer}.zip"
+    asset = tmp_path / f"stochforge-lab-{newer}.zip"
     asset.write_bytes(b"http release payload")
     digest = hashlib.sha256(asset.read_bytes()).hexdigest()
     manifest = _write_manifest(tmp_path / "manifest.json", newer, asset, digest)
@@ -347,8 +347,8 @@ def test_lab_studio_network_builder_pipeline_and_workspaces(tmp_path):
 
 
 def test_lab_studio_http_api(tmp_path, monkeypatch):
-    monkeypatch.setenv("STTOOLS_LAB_WORKSPACES_DIR", str(tmp_path / "ws"))
-    monkeypatch.setenv("STTOOLS_LAB_EXPERIMENTS_DIR", str(tmp_path / "exp"))
+    monkeypatch.setenv("STOCHFORGE_LAB_WORKSPACES_DIR", str(tmp_path / "ws"))
+    monkeypatch.setenv("STOCHFORGE_LAB_EXPERIMENTS_DIR", str(tmp_path / "exp"))
     server = create_server("127.0.0.1", 0)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -489,20 +489,20 @@ def test_lab_release_builder_creates_portable_assets(tmp_path):
     )
     info = json.loads(result.stdout)
     version = updater.current_version()
-    zip_path = out / f"sttools-lab-{version}.zip"
+    zip_path = out / f"stochforge-lab-{version}.zip"
     assert zip_path.exists()
     assert info["version"] == version
     with zipfile.ZipFile(zip_path) as zf:
         names = set(zf.namelist())
-        assert "sttools/lab/web/index.html" in names
-        assert "sttools/lab/data/physical_ring.json" in names
-        assert "sttools/lab/updater.py" in names
-        assert "sttools/lab/platform.py" in names
-        assert "sttools/lab/studio.py" in names
-        assert "sttools/lab/desktop.py" in names
+        assert "stochforge/lab/web/index.html" in names
+        assert "stochforge/lab/data/physical_ring.json" in names
+        assert "stochforge/lab/updater.py" in names
+        assert "stochforge/lab/platform.py" in names
+        assert "stochforge/lab/studio.py" in names
+        assert "stochforge/lab/desktop.py" in names
         assert "start_lab.cmd" in names
-        assert "StochasticThermodynamicsLab.cmd" in names
-        assert "StochasticThermodynamicsLab.pyw" in names
+        assert "StochForge.cmd" in names
+        assert "StochForge.pyw" in names
         assert "README_LAB.md" in names
     manifest = json.loads((out / "update_manifest.json").read_text(encoding="utf-8"))
     assert manifest["version"] == version

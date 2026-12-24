@@ -1,16 +1,16 @@
 /*
- * stfast.c - native core for sttools: exact Markov-chain kernels and a
+ * stochforge_native.c - native core for stochforge: exact Markov-chain kernels and a
  * multi-threaded Gillespie SSA engine.  Built as a Windows x86-64 DLL.
  *
  * Compile with zig cc (clang):
  *   python -m ziglang cc -O3 -mavx2 -mfma -mbmi2 -mtune=znver1 -funroll-loops
- *       -fno-math-errno -fno-trapping-math -shared -o sttools/native/stfast.dll csrc/stfast.c -lm
+ *       -fno-math-errno -fno-trapping-math -shared -o stochforge/native/stochforge_native.dll csrc/stochforge_native.c -lm
  *
  * Requirements: x86-64 CPU with AVX2+FMA (e.g. AMD Zen+, Intel Haswell+).
  */
 #define _CRT_SECURE_NO_WARNINGS
-#define STFAST_BUILD
-#include "stfast.h"
+#define STOCHFORGE_NATIVE_BUILD
+#include "stochforge_native.h"
 
 #include <windows.h>
 #include <math.h>

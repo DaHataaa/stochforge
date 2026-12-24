@@ -1,10 +1,10 @@
-#ifndef STFAST_H
-#define STFAST_H
+#ifndef STOCHFORGE_NATIVE_H
+#define STOCHFORGE_NATIVE_H
 
 #include <stdint.h>
 
 #if defined(_WIN32)
-  #ifdef STFAST_BUILD
+  #ifdef STOCHFORGE_NATIVE_BUILD
     #define ST_API __declspec(dllexport)
   #else
     #define ST_API __declspec(dllimport)
@@ -61,4 +61,4 @@ ST_API int st_hmm_forward_batch(int n_hidden, int n_obs, const double *P, const 
 }
 #endif
 
-#endif /* STFAST_H */
+#endif /* STOCHFORGE_NATIVE_H */

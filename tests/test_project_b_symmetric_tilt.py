@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import sympy as sp
 
-from sttools.symmetric_tilt import (
+from stochforge.symmetric_tilt import (
     SymmetricTiltError,
     build_symmetric_tilt_certificate,
     principal_minor_psd_check,
@@ -332,7 +332,7 @@ def test_physical_ring_benchmark_certificate():
 def test_project_b_inference_module_basic():
     import numpy as np
 
-    from sttools.project_b_inference import (
+    from stochforge.project_b_inference import (
         horn_functional,
         min_eigenvalue,
         b4i_single_window_bound,

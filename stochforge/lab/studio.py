@@ -19,15 +19,15 @@ from typing import Any
 
 import numpy as np
 
-from sttools.lab import diagnostics
-from sttools.lab.platform import (
+from stochforge.lab import diagnostics
+from stochforge.lab.platform import (
     _jsonable,
     evaluate_custom_ctmc,
     evaluate_system,
     sweep_system,
 )
-from sttools.markov import validate_generator
-from sttools.networks import reversible_generator
+from stochforge.markov import validate_generator
+from stochforge.networks import reversible_generator
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -40,11 +40,11 @@ def _state_dir(env: str, fallback: str) -> Path:
 
 
 def workspaces_dir(directory: str | Path | None = None) -> Path:
-    return Path(directory) if directory is not None else _state_dir("STTOOLS_LAB_WORKSPACES_DIR", "workspaces")
+    return Path(directory) if directory is not None else _state_dir("STOCHFORGE_LAB_WORKSPACES_DIR", "workspaces")
 
 
 def experiments_dir(directory: str | Path | None = None) -> Path:
-    return Path(directory) if directory is not None else _state_dir("STTOOLS_LAB_EXPERIMENTS_DIR", "experiments")
+    return Path(directory) if directory is not None else _state_dir("STOCHFORGE_LAB_EXPERIMENTS_DIR", "experiments")
 
 
 def _slug(text: str) -> str:
@@ -469,9 +469,9 @@ def export_experiment_script(definition: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("experiment definition must contain a steps list")
     body = json.dumps(definition, ensure_ascii=False, indent=2)
     script = (
-        '"""Standalone experiment exported from Stochastic Thermodynamics Research Lab."""\n'
+        '"""Standalone experiment exported from StochForge."""\n'
         "import json\n"
-        "from sttools.lab.studio import run_experiment\n\n"
+        "from stochforge.lab.studio import run_experiment\n\n"
         f"DEFINITION = {body}\n\n"
         'if __name__ == "__main__":\n'
         "    result = run_experiment(DEFINITION, save_result=False)\n"

@@ -1,4 +1,4 @@
-"""sttools: toolkit for stochastic thermodynamics (TUR, Mpemba effect).
+"""stochforge: toolkit for stochastic thermodynamics (TUR, Mpemba effect).
 
 Conventions
 -----------
@@ -459,4 +459,4 @@ __all__ = [
     "wtd_bound_for_model",
 ]
 
-__version__ = "1.76.0"
+__version__ = "1.77.0"

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sttools import SemiMarkovError, observed_dissipation_report
+from stochforge import SemiMarkovError, observed_dissipation_report
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "project_a" / "visibility_scan.json"

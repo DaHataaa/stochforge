@@ -19,8 +19,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools import analyze_mpemba
-from sttools.search import random_quench
+from stochforge import analyze_mpemba
+from stochforge.search import random_quench
 
 
 def scan(n: int, kind: str, trials: int, seed: int, t_max: float = 200.0) -> dict:

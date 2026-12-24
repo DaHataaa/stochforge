@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools.classification import classify_graph_atlas
+from stochforge.classification import classify_graph_atlas
 
 
 def main() -> None:

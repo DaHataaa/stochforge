@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools import (
+from stochforge import (
     alternating_ring_example,
     estimate_tur_bound_from_samples,
     evaluate_bounds,

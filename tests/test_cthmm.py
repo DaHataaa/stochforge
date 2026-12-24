@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.linalg import expm
 
-from sttools import (
+from stochforge import (
     ObservationModel,
     entropy_production_rate,
     random_rate_matrix,
@@ -10,7 +10,7 @@ from sttools import (
     simulate_observation,
     stationary_distribution,
 )
-from sttools.cthmm import (
+from stochforge.cthmm import (
     CTHMM,
     CTHMMError,
     _BlockEvolver,

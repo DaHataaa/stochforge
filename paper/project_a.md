@@ -4,8 +4,8 @@ Ryazan State Radio Engineering University
 Email: `hata2019nc@gmail.com`
 
 **Preprint v1.8.3** — 21 December 2026  
-Code, data and Lean artefacts: `sttools` v1.47.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.47.0`)
+Code, data and Lean artefacts: `stochforge` v1.47.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.47.0`)
 
 ---
 
@@ -206,7 +206,7 @@ R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
 - **Canonical blind cycle.** Exact finite-\(\rho\) reduction, Lean-verified
   limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), and residual asymptotic
   \((\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to \pi_3^0 c\).
-- **Reproducible artefact.** Python package `sttools` (exact reduction,
+- **Reproducible artefact.** Python package `stochforge` (exact reduction,
   dissipation report, exact rate decomposition, numerical tests, deterministic
   visibility scan) and Lean library with 139 audited declarations and zero
   `sorry`/`admit`.
@@ -1632,7 +1632,7 @@ bounds. All steps, including the matrix-exponential estimates for the
 
 ## 5. Numerical validation and visibility scan
 
-The Python module `sttools.semimarkov` implements the general reduction and
+The Python module `stochforge.semimarkov` implements the general reduction and
 the exact quadrature of \(R_{\mathrm{obs}}\); the report function
 `observed_dissipation_report` returns `sigma_hidden`, `R_obs`, `residual` and
 `visibility_kappa` with data-processing diagnostics. Tests in
@@ -1829,8 +1829,8 @@ no `sorry`/`admit` in the source.
 ### 6.3 Reproducibility
 
 ```powershell
-git clone https://github.com/DaHataaa/sttools.git
-cd sttools
+git clone https://github.com/DaHataaa/stochforge.git
+cd stochforge
 python -m pip install -e .
 python -m pytest -q
 python scripts\verify_all.py
@@ -1916,8 +1916,8 @@ enforce such positive lower bounds on \(\kappa\) is a natural next step.
 ## Data and code availability
 
 All numerical and exact-arithmetic certificates, the Python package
-`sttools`, and the Lean 4 development are available at
-`https://github.com/DaHataaa/sttools` under tag `v1.47.0`. The exact rational
+`stochforge`, and the Lean 4 development are available at
+`https://github.com/DaHataaa/stochforge` under tag `v1.47.0`. The exact rational
 certificate for Theorem A19 is produced by
 `examples/project_a_uniform_gap_certificate.py`; the two-state interval
 certificate by `examples/project_a_two_state_certificate.py`; their outputs

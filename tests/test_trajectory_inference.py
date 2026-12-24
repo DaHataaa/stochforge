@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from sttools.discrete import dtmc_entropy_production, dtmc_stationary
-from sttools.observation import ObservationModel
-from sttools.trajectory_inference import (
+from stochforge.discrete import dtmc_entropy_production, dtmc_stationary
+from stochforge.observation import ObservationModel
+from stochforge.trajectory_inference import (
     TrajectoryInferenceError,
     best_observed_link_tur_bound_dtmc,
     deterministic_emission,

@@ -15,7 +15,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools import (
+from stochforge import (
     best_current_combination,
     check_mtur,
     current_increments,

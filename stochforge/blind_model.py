@@ -46,7 +46,7 @@ Three analytical facts organise the model.
 2. **Exact observed-path KL rate at finite rho.**  Because every neighbour of
    the only non-singleton block D is a singleton, the observed jump process is
    a Markov renewal process on directed observed edges.  Its exact KL rate is
-   computed deterministically by :mod:`sttools.semimarkov` (no Monte Carlo).
+   computed deterministically by :mod:`stochforge.semimarkov` (no Monte Carlo).
 
 3. **Current blindness via a slow trap.**  State 2 is entered from A at rate
    ``e`` and leaves to B at rate ``g``.  For ``e, g -> 0`` the observed currents

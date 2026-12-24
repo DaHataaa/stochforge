@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     check_tur,
     cumulants_numeric,
     current_increments,
@@ -123,7 +123,7 @@ def test_tilted_generator_nonzero_chi_changes_scgf():
 
 
 def test_rate_function_minimum_at_mean_current():
-    from sttools import rate_function
+    from stochforge import rate_function
 
     W = ring_generator(2.0)
     d = current_increments(3, 0, 1)

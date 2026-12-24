@@ -1,9 +1,9 @@
-# Research log — sttools
+# Research log — stochforge
 
 ## 2026-12-19 — session: continuous-time trajectory inference
 
 ### Starting state (v0.7.0)
-- GitHub: DaHataaa/sttools, commit 7b0ed3e.
+- GitHub: DaHataaa/stochforge, commit 7b0ed3e.
 - Discrete-time observed-path KL campaign finished:
   - 12 iterations, 1426 genuine partially observed hidden DTMCs (`n_hidden > n_obs`),
   - screening 50.4 s + validation 2.2 s, 28.3 cases/s, ~35 ms/case,
@@ -39,7 +39,7 @@
   as a valid (statistical) lower bound.
 
 ### Progress log
-- (started) notes created; implementing `sttools/cthmm.py`.
+- (started) notes created; implementing `stochforge/cthmm.py`.
 - Implemented `cthmm.py`: `time_reversed_generator`, `_BlockEvolver` (cached eig +
   expm fallback), `CTHMM` (block event forward, loglik forward/reverse, log ratio),
   `estimate_observed_kl_rate_ctmc` (stationary path sampling + bootstrap LCB).
@@ -174,7 +174,7 @@
 
 ## 2026-12-19 - 1.0.0: analytical blind-cycle model, exact semi-Markov KL rate, Lean L1
 
-### Theory (`sttools/blind_model.py`, `docs/ANALYTICAL_BLIND_MODEL.md`)
+### Theory (`stochforge/blind_model.py`, `docs/ANALYTICAL_BLIND_MODEL.md`)
 - Canonical model: 5 hidden states, mapping [1,0,2,3,3]: A={1}, B={0}, C={2} trap,
   D={3,4}; forward rates k=1,a=.9,b=.1,c=d=1,e=g=2e-4, reverse rho*forward.
 - Closed-form unidirectional pi: weights [c d g(a+b+e), c d g k, c d e k, b d g k,
@@ -192,7 +192,7 @@
   At eta=1e-3 exact link 0.00082015 vs formula 0.00082000 (rel 1.8e-4);
   at eta=2e-5 old MTUR/sigma 2.35e-5, R_obs/sigma 0.9716.
 
-### Exact observed KL rate (`sttools/semimarkov.py`)
+### Exact observed KL rate (`stochforge/semimarkov.py`)
 - Observed process is Markov renewal on directed observed edges for partitions where
   every neighbour of a non-singleton block is a singleton; kernels
   psi_{ab,bc}(t)=v_{a->b} exp(Q_b t) r_{b->c}, embedded P, stationary rho,
@@ -256,7 +256,7 @@
 ### Audit before changes
 - All 27 Python modules import; dependencies present: numpy 2.5.5, scipy 1.18.1,
   sympy 1.14.0, mpmath 1.3.0, networkx 3.7, numba 0.68.1, matplotlib 3.11.2,
-  plotly 7.2.0, pytest 9.2.0, ziglang; stfast.dll present; pip check clean.
+  plotly 7.2.0, pytest 9.2.0, ziglang; stochforge_native.dll present; pip check clean.
 - 195 existing tests passed; ruff F/E9/B clean.
 - Fuzzed semi-Markov rate against CTHMM Monte-Carlo on 8 random complete 5-state
   chains with partition [0,0,1,2,3]: all DPI valid, exact vs MC z in [-1.6,1.3].
@@ -493,7 +493,7 @@
   L2/L3 build ok; canonical/hero values OK.
 - Updated Axioms.lean, LeanL2.lean, README, lean_l2/README,
   docs/THEOREM_STATUS.md, tests/test_lean_l2.py, scripts/verify_all.py,
-  pyproject.toml, sttools/__init__.py. Version 1.8.0.
+  pyproject.toml, stochforge/__init__.py. Version 1.8.0.
 - Remaining L3: point 2 exact hidden semi-Markov R_obs integral over phase-type
   kernels; point 3 rho -> 0 limit and R_obs/sigma -> kappa.
 
@@ -520,5 +520,5 @@
   L2/L3 build ok; canonical/hero values OK.
 - Updated Axioms.lean, LeanL2.lean, README, lean_l2/README,
   docs/THEOREM_STATUS.md, tests/test_lean_l2.py, scripts/verify_all.py,
-  pyproject.toml, sttools/__init__.py. Version 1.9.0.
+  pyproject.toml, stochforge/__init__.py. Version 1.9.0.
 - Remaining L3: point 3 rho -> 0 limit and R_obs/sigma -> kappa.

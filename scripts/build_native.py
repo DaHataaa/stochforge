@@ -1,8 +1,8 @@
-"""Build the native stfast DLL using the zig cc toolchain bundled with pip.
+"""Build the native stochforge_native DLL using the zig cc toolchain bundled with pip.
 
 Usage:  python scripts/build_native.py
 Requires: python -m pip install ziglang
-Output:   sttools/native/stfast.dll
+Output:   stochforge/native/stochforge_native.dll
 """
 
 from __future__ import annotations
@@ -13,9 +13,9 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "csrc", "stfast.c")
-OUT_DIR = os.path.join(ROOT, "sttools", "native")
-OUT = os.path.join(OUT_DIR, "stfast.dll")
+SRC = os.path.join(ROOT, "csrc", "stochforge_native.c")
+OUT_DIR = os.path.join(ROOT, "stochforge", "native")
+OUT = os.path.join(OUT_DIR, "stochforge_native.dll")
 
 
 def main() -> None:

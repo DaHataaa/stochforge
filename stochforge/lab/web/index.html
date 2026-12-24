@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stochastic Thermodynamics Research Lab</title>
+<title>StochForge</title>
 <script src="/static/plotly.min.js"></script>
 <style>
 :root { --bg:#0f141a; --panel:#171e27; --panel2:#1d2632; --line:#2c3948; --text:#e6edf3; --muted:#8ba0b5; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#58a6ff; }
@@ -50,8 +50,8 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
 </head>
 <body>
 <header>
-  <h1>Stochastic Thermodynamics Research Lab</h1>
-  <span class="pill">local · universal ST platform</span>
+  <h1>StochForge</h1>
+  <span class="pill">local desktop ? stochastic thermodynamics</span>
   <label>Project B model <select id="modelSelect"></select></label>
   <label>t_max <input id="tMax" type="number" value="10" step="0.5" style="width:90px"></label>
   <label>n_times <input id="nTimes" type="number" value="160" step="10" style="width:90px"></label>
@@ -135,7 +135,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
       </div>
     </div>
     <div class="card" style="margin-top:14px">
-      <h2>Method toolbox in <code>sttools</code></h2>
+      <h2>Method toolbox in <code>stochforge</code></h2>
       <div id="methodCards" class="grid cards"></div>
     </div>
   </section>
@@ -886,7 +886,7 @@ function renderUpdateBanner() {
   if (!updateState) { banner.style.display = 'none'; return; }
   const last = updateState.last_check;
   if (!last || !last.update_available) { banner.style.display = 'none'; return; }
-  const dismissed = localStorage.getItem('sttools_dismissed_update');
+  const dismissed = localStorage.getItem('stochforge_dismissed_update');
   if (dismissed === String(last.latest_version)) { banner.style.display = 'none'; return; }
   banner.style.display = 'flex';
   document.getElementById('bannerTitle').textContent = `Update available: v${last.latest_version} (installed v${last.current_version})`;
@@ -899,7 +899,7 @@ function renderUpdateBanner() {
 }
 function dismissUpdateBanner() {
   const last = updateState && updateState.last_check;
-  if (last && last.latest_version) localStorage.setItem('sttools_dismissed_update', String(last.latest_version));
+  if (last && last.latest_version) localStorage.setItem('stochforge_dismissed_update', String(last.latest_version));
   document.getElementById('updateBanner').style.display = 'none';
 }
 async function checkUpdates(silent=false, source=null) {

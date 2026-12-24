@@ -73,8 +73,8 @@ def test_project_a_citations_order_and_portable_instructions():
     assert "\\cite{gallavotti1995,hatano2001,seifert2012}" in md
     assert "\\cite{neuts1981,asmussen2003}" in md
     assert "D:\\Prog\\Science" not in md
-    assert "git clone https://github.com/DaHataaa/sttools.git" in md
-    assert "cd sttools" in md
+    assert "git clone https://github.com/DaHataaa/stochforge.git" in md
+    assert "cd stochforge" in md
 
     assert "Proposition A13" not in md
     assert "Corollary A9.1" in md

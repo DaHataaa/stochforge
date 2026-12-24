@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from sttools import (
+from stochforge import (
     alternating_ring_example,
     benchmark_suite,
     empirical_occupation,
@@ -61,7 +61,7 @@ def main() -> None:
     exn = random_hidden_ctmc(n_obs=3, n_hidden=2, seed=4, lumpable=False)
     print("lumpability error:", round(exn["lumpability_error"], 6))
     print("sigma exact      :", round(exn["sigma_exact"], 6))
-    from sttools import coarse_grained_generator
+    from stochforge import coarse_grained_generator
 
     print("coarse-grained generator (approximation):\n", np.round(coarse_grained_generator(exn["W"], exn["model"]), 6))
 

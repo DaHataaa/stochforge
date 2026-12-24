@@ -1,11 +1,11 @@
-"""Local HTTP server for the Stochastic Thermodynamics Research Lab.
+"""Local HTTP server for StochForge.
 
 Run:
-    python -m sttools.lab serve --port 8765
+    python -m stochforge.lab serve --port 8765
 
 The server uses only the Python standard library plus the already installed
 scientific stack.  It exposes a small JSON API and serves a browser UI from
-``sttools/lab/web``.
+``stochforge/lab/web``.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from sttools import __version__ as PACKAGE_VERSION
+from stochforge import __version__ as PACKAGE_VERSION
 
 from . import updater
 from .artifacts import list_runs, save_run
@@ -73,7 +73,7 @@ def _append_history(kind: str, payload: dict[str, Any]) -> None:
 
 
 class LabHandler(BaseHTTPRequestHandler):
-    server_version = f"ProjectBLab/{PACKAGE_VERSION}"
+    server_version = f"StochForge/{PACKAGE_VERSION}"
 
     def log_message(self, fmt, *args):  # quieter console
         return
@@ -457,7 +457,7 @@ def _cmd_update(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Stochastic Thermodynamics Research Lab local server")
+    parser = argparse.ArgumentParser(description="StochForge local server")
     sub = parser.add_subparsers(dest="command")
     serve = sub.add_parser("serve", help="start the local web interface")
     serve.add_argument("--host", default="127.0.0.1")
@@ -502,7 +502,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.print_help()
         return
     server = create_server(args.host, args.port)
-    print(f"Stochastic Thermodynamics Research Lab {PACKAGE_VERSION} running at http://{args.host}:{args.port}")
+    print(f"StochForge {PACKAGE_VERSION} running at http://{args.host}:{args.port}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

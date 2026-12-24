@@ -1,14 +1,14 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     current_increments,
     entropy_production_rate,
     long_time_cumulants,
     reversible_generator,
     stationary_distribution,
 )
-from sttools.wtd import (
+from stochforge.wtd import (
     best_observed_link,
     counterexample_2601_04039,
     entropy_bounds,

@@ -20,7 +20,7 @@ by `native_decide`, the canonical blind-cycle instance
   value is about `1.18e-4`).
 
 The non-rational observed-path KL rate (`R_obs / sigma ≈ 0.9716`) is computed
-deterministically by the Markov-renewal module `sttools/semimarkov.py`; Lean L1
+deterministically by the Markov-renewal module `stochforge/semimarkov.py`; Lean L1
 certifies the rational structural and TUR facts, not the exponential/log
 integral.
 

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from sttools import hmm_forward_batch
+from stochforge import hmm_forward_batch
 
 
 def main() -> None:
@@ -28,7 +28,7 @@ def main() -> None:
     seqs = [rng.integers(0, n_obs, size=T) for _ in range(n_seq)]
 
     def run(use_native: bool, repeats: int = 3):
-        os.environ["STTOOLS_DISABLE_NATIVE"] = "0" if use_native else "1"
+        os.environ["STOCHFORGE_DISABLE_NATIVE"] = "0" if use_native else "1"
         res = hmm_forward_batch(P, E, pi, seqs)  # warm-up
         t0 = time.perf_counter()
         for _ in range(repeats):
@@ -37,7 +37,7 @@ def main() -> None:
 
     res_native, t_native = run(True)
     res_python, t_python = run(False)
-    os.environ["STTOOLS_DISABLE_NATIVE"] = "0"
+    os.environ["STOCHFORGE_DISABLE_NATIVE"] = "0"
 
     print(f"native={res_native['native']}  python_native_flag={res_python['native']}")
     print(f"n_hidden={n_hidden} n_obs={n_obs} n_seq={n_seq} T={T}")

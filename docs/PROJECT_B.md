@@ -1,9 +1,9 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.76.0): Project B preprint v1.30 is
+Status (2026-12-21, `stochforge` v1.77.0): Project B preprint v1.31 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 32 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
-is implemented in `sttools/symmetric_tilt.py`; probe artifact is
+is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
 separate from Project A.
 
@@ -82,7 +82,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 
 ## Tools implemented
 
-* `sttools/symmetric_tilt.py`
+* `stochforge/symmetric_tilt.py`
   - `observed_kernel_derivatives`: exact \(H^{(k)}(0)=VQ^kR\);
   - `symmetric_tilt_derivatives`: exact/symbolic derivatives of \(M(t)\);
   - `principal_minor_psd_check`: exact PSD test via all principal minors;
@@ -255,17 +255,17 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.76.0)
-- preprint `paper/project_b.md` v1.30 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.77.0)
+- preprint `paper/project_b.md` v1.31 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.76.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.77.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.76.0):** Section 8
+- **Physical interpretation and inference section (v1.77.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
@@ -274,7 +274,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   guaranteed hidden lower bound over `R_obs` by about 8.2%; Theorem B4j gives
   explicit robustness to kernel perturbations and Corollary B4k certifies
   hidden dissipation at `R_obs=0`; reusable diagnostics live in
-  `sttools/project_b_inference.py`; a rigorous rational interval certificate
+  `stochforge/project_b_inference.py`; a rigorous rational interval certificate
   (`examples/project_b_physical_ring_certificate.py`,
   `results/project_b/physical_ring_certificate.json`) proves
   `sigma_cond >= 1.1448e-4 > 1e-4` for the same ring, and the final rational
@@ -282,14 +282,14 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 
-### Phase 5 - Project B Research Lab (done, v1.76.0)
+### Phase 5 - StochForge (done, v1.77.0)
 
-- interactive local environment `sttools/lab/`:
+- interactive local environment `stochforge/lab/`:
   - `models.py`: presets `physical_ring`, `b4h`, `b4f`, `canonical_default`,
     `three_port`;
   - `diagnostics.py`: kernel evaluation, exact Loewner certificate summary,
     Horn witness, B4i quantitative bound, r=4 threshold scan;
-  - `server.py`: local JSON API and static UI on `python -m sttools.lab serve`;
+  - `server.py`: local JSON API and static UI on `python -m stochforge.lab serve`;
   - `theorems.py`: theorem ledger with proved/open statuses (B1–B11, B4o);
   - `artifacts.py`: local run saving/listing under `results/lab/runs/`;
   - `updater.py`: local-first update checker with local/GitHub manifest,
@@ -304,13 +304,13 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - tests: `tests/test_project_b_lab.py` (API, evaluator, sweep, custom model,
   theorem ledger, Lean status, artifacts, multi-mode scan, updater local
   manifest/download/HTTP, embedded data, HTTP smoke);
-- release tooling: `scripts/build_lab_release.py` builds `sttools-lab-*.zip`,
+- release tooling: `scripts/build_lab_release.py` builds `stochforge-lab-*.zip`,
   wheel, `update_manifest.json`, `SHA256SUMS.txt` and `RELEASE_NOTES.md`;
-  `python -m sttools.lab update ...` exposes status/check/download/config CLI.
+  `python -m stochforge.lab update ...` exposes status/check/download/config CLI.
 
-### Phase 6 - Universal stochastic-thermodynamics platform (done, v1.76.0)
+### Phase 6 - Universal stochastic-thermodynamics platform (done, v1.77.0)
 
-- new `sttools/lab/platform.py` with a system catalog and unified diagnostics:
+- new `stochforge/lab/platform.py` with a system catalog and unified diagnostics:
   - CTMC networks: two-state equilibrium switch, driven three-/four-state rings;
   - hidden Markov / Project A: blind-cycle model with observed KL and bounds;
   - Fokker-Planck: overdamped double well on a lattice;
@@ -328,12 +328,12 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - tests: platform catalog, all preset evaluations, sweep, custom CTMC and
   HTTP endpoints in `tests/test_project_b_lab.py`.
 
-### Phase 7 - Desktop application and Experiment Studio (done, v1.76.0)
+### Phase 7 - Desktop application and Experiment Studio (done, v1.77.0)
 
-- `sttools/lab/desktop.py`: loopback server + dedicated Chrome/Edge app window
-  with isolated local profile; system-browser fallback; `python -m sttools.lab
-  desktop`; root launchers `StochasticThermodynamicsLab.cmd` and `.pyw`;
-- `sttools/lab/studio.py`: named workspaces, multi-step experiment pipelines
+- `stochforge/lab/desktop.py`: loopback server + dedicated Chrome/Edge app window
+  with isolated local profile; system-browser fallback; `python -m stochforge.lab
+  desktop`; root launchers `StochForge.cmd` and `.pyw`;
+- `stochforge/lab/studio.py`: named workspaces, multi-step experiment pipelines
   (platform evaluate/sweep, custom CTMC, network builder, compare, Project B
   evaluate/r4 scan, ring sweep), 8 templates, run persistence, script export,
   network construction from directed rates or reversible energies;

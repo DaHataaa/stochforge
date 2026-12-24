@@ -24,8 +24,8 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import differential_evolution, minimize
 
-from sttools import observed_dissipation_report
-from sttools.blind_model import BlindCycleModel
+from stochforge import observed_dissipation_report
+from stochforge.blind_model import BlindCycleModel
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "project_a" / "inverse_probe.json"

@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from scipy.linalg import expm
 
-from sttools.discrete import dtmc_entropy_production, dtmc_stationary
-from sttools.trajectory_inference import (
+from stochforge.discrete import dtmc_entropy_production, dtmc_stationary
+from stochforge.trajectory_inference import (
     best_observed_link_tur_bound_dtmc,
     deterministic_emission,
     estimate_observed_kl_rate,

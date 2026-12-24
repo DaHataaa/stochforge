@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     EstimatorError,
     current_increments,
     estimate_mtur_bound_from_samples,
@@ -13,7 +13,7 @@ from sttools import (
     random_ctmc_benchmark,
     tur_sigma_bound,
 )
-from sttools.mtur import mtur_precision
+from stochforge.mtur import mtur_precision
 
 
 def test_integrated_current_from_compressed_and_ensemble():

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     alternating_ring_example,
     benchmark_suite,
     coarse_grained_generator,

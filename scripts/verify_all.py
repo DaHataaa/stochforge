@@ -1,4 +1,4 @@
-"""Reproducible full verification of the sttools research/Lean spine.
+"""Reproducible full verification of the stochforge research/Lean spine.
 
 Checks:
   * all Python modules import, native DLL exists, package version;
@@ -33,18 +33,18 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 
 MODULES = [
-    "sttools", "sttools.markov", "sttools.thermodynamics", "sttools.counting",
-    "sttools.metrics", "sttools.networks", "sttools.mpemba", "sttools.search",
-    "sttools.simulation", "sttools.fokker", "sttools.mtur", "sttools.first_passage",
-    "sttools.discrete", "sttools.wtd", "sttools.spins", "sttools.classification",
-    "sttools.observation", "sttools.hidden", "sttools.benchmarks", "sttools.inference",
-    "sttools.estimators", "sttools.trajectory_inference", "sttools.cthmm",
-    "sttools.semimarkov", "sttools.symmetric_tilt", "sttools.blind_model",
-    "sttools.native", "sttools.visualize", "sttools.lab",
-    "sttools.lab.models", "sttools.lab.diagnostics", "sttools.lab.server",
-    "sttools.lab.theorems", "sttools.lab.lean", "sttools.lab.artifacts",
-    "sttools.lab.updater", "sttools.lab.platform", "sttools.lab.studio",
-    "sttools.lab.desktop",
+    "stochforge", "stochforge.markov", "stochforge.thermodynamics", "stochforge.counting",
+    "stochforge.metrics", "stochforge.networks", "stochforge.mpemba", "stochforge.search",
+    "stochforge.simulation", "stochforge.fokker", "stochforge.mtur", "stochforge.first_passage",
+    "stochforge.discrete", "stochforge.wtd", "stochforge.spins", "stochforge.classification",
+    "stochforge.observation", "stochforge.hidden", "stochforge.benchmarks", "stochforge.inference",
+    "stochforge.estimators", "stochforge.trajectory_inference", "stochforge.cthmm",
+    "stochforge.semimarkov", "stochforge.symmetric_tilt", "stochforge.blind_model",
+    "stochforge.native", "stochforge.visualize", "stochforge.lab",
+    "stochforge.lab.models", "stochforge.lab.diagnostics", "stochforge.lab.server",
+    "stochforge.lab.theorems", "stochforge.lab.lean", "stochforge.lab.artifacts",
+    "stochforge.lab.updater", "stochforge.lab.platform", "stochforge.lab.studio",
+    "stochforge.lab.desktop",
 ]
 
 ALLOWED_AXIOMS = "[propext, Classical.choice, Quot.sound]"
@@ -62,13 +62,13 @@ def check_python() -> dict:
     for name in MODULES:
         importlib.import_module(name)
     report["n_modules_imported"] = len(MODULES)
-    import sttools
-    report["version"] = sttools.__version__
-    report["dll_exists"] = (ROOT / "sttools" / "native" / "stfast.dll").exists()
+    import stochforge
+    report["version"] = stochforge.__version__
+    report["dll_exists"] = (ROOT / "stochforge" / "native" / "stochforge_native.dll").exists()
     if not report["dll_exists"]:
-        raise RuntimeError("stfast.dll missing")
+        raise RuntimeError("stochforge_native.dll missing")
 
-    from sttools import BlindCycleModel, entropy_production_rate, observed_kl_rate_semimarkov
+    from stochforge import BlindCycleModel, entropy_production_rate, observed_kl_rate_semimarkov
     from campaign_ct_structured import build_network
 
     model = BlindCycleModel()

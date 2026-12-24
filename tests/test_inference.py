@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     BoundResult,
     InferenceError,
     ObservationModel,
@@ -19,8 +19,8 @@ from sttools import (
     wtd_bound,
     wtd_bound_for_model,
 )
-from sttools.counting import long_time_cumulants
-from sttools.mtur import long_time_current_covariance, mtur_precision
+from stochforge.counting import long_time_cumulants
+from stochforge.mtur import long_time_current_covariance, mtur_precision
 
 
 def test_observed_current_increments_basics_and_errors():

@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from scipy.linalg import expm
 
-from sttools import current_increments, finite_time_current_moments, stationary_distribution
-from sttools.simulation import (
+from stochforge import current_increments, finite_time_current_moments, stationary_distribution
+from stochforge.simulation import (
     first_passage_ensemble,
     gillespie_ensemble,
     gillespie_trajectory,
@@ -55,7 +55,7 @@ def test_gillespie_ensemble_stationary_activity():
     pi = stationary_distribution(W_SMALL)
     T = 4.0
     ens = gillespie_ensemble(W_SMALL, pi, T, n_traj=30000, seed=11)
-    from sttools import mean_activity
+    from stochforge import mean_activity
 
     exact_activity = mean_activity(W_SMALL, pi)
     assert ens["jump_rate_mean"] == pytest.approx(exact_activity, rel=0.03)

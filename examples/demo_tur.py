@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools import (
+from stochforge import (
     check_tur,
     current_increments,
     entropy_production_rate,

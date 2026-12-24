@@ -29,14 +29,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 
 from campaign_ct_structured import build_network
-from sttools import (
+from stochforge import (
     BlindCycleModel,
     ObservationModel,
     entropy_production_rate,
     evaluate_bounds,
     observed_kl_rate_semimarkov,
 )
-from sttools.cthmm import estimate_observed_kl_rate_ctmc
+from stochforge.cthmm import estimate_observed_kl_rate_ctmc
 
 
 def _write_csv(path: str, rows: list[dict]) -> None:

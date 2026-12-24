@@ -1,4 +1,4 @@
-"""Hard cross-module verification of the complete sttools toolkit.
+"""Hard cross-module verification of the complete stochforge toolkit.
 
 These tests intentionally compare different engines against each other and
 against independent exact formulas (exhaustive enumeration, block matrix
@@ -11,8 +11,8 @@ import numpy as np
 import pytest
 from scipy.linalg import expm
 
-import sttools
-from sttools import (
+import stochforge
+from stochforge import (
     ObservationModel,
     check_mtur,
     dtmc_check_tur,
@@ -65,10 +65,10 @@ def _random_hidden_example(seed, n_obs=3, n_hidden=2, lumpable=False):
 
 
 def test_public_api_is_consistent():
-    assert len(sttools.__all__) == len(set(sttools.__all__))
-    for name in sttools.__all__:
-        assert hasattr(sttools, name), name
-    assert isinstance(sttools.__version__, str) and sttools.__version__.count(".") == 2
+    assert len(stochforge.__all__) == len(set(stochforge.__all__))
+    for name in stochforge.__all__:
+        assert hasattr(stochforge, name), name
+    assert isinstance(stochforge.__version__, str) and stochforge.__version__.count(".") == 2
 
 
 def test_random_ctmc_invariants_stress():
@@ -120,7 +120,7 @@ def test_simulation_vs_exact_stress():
         avg = pi @ E[:n, n:] / T
         assert np.allclose(ens["occupation_mean"], avg, atol=0.012)
         # exact finite-time current mean
-        from sttools import finite_time_current_moments
+        from stochforge import finite_time_current_moments
 
         exact = finite_time_current_moments(W, d, T, p0=pi)
         assert ens["current_mean"] == pytest.approx(exact["mean"], abs=0.03)

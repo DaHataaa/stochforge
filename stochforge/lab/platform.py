@@ -1,6 +1,6 @@
 """Universal stochastic-thermodynamics layer for the Research Lab.
 
-The Project B phase-type checks remain in :mod:`sttools.lab.diagnostics`.
+The Project B phase-type checks remain in :mod:`stochforge.lab.diagnostics`.
 This module adds a broad model catalog and unified diagnostics covering
 classical CTMC networks, Project A's blind-cycle hidden Markov model,
 overdamped Fokker-Planck relaxation, and many-body Ising/Glauber chains.
@@ -18,23 +18,23 @@ from typing import Any, Callable
 
 import numpy as np
 
-from sttools.blind_model import BlindCycleModel
-from sttools.counting import current_increments
-from sttools.fokker import double_well, equilibrium_on_grid, fokker_planck_generator
-from sttools.inference import evaluate_bounds
-from sttools.markov import stationary_distribution, validate_generator
-from sttools.metrics import l1_distance, relative_entropy
-from sttools.mpemba import distances_from_modes, spectral_modes
-from sttools.mtur import best_current_combination, long_time_current_covariance
-from sttools.observation import (
+from stochforge.blind_model import BlindCycleModel
+from stochforge.counting import current_increments
+from stochforge.fokker import double_well, equilibrium_on_grid, fokker_planck_generator
+from stochforge.inference import evaluate_bounds
+from stochforge.markov import stationary_distribution, validate_generator
+from stochforge.metrics import l1_distance, relative_entropy
+from stochforge.mpemba import distances_from_modes, spectral_modes
+from stochforge.mtur import best_current_combination, long_time_current_covariance
+from stochforge.observation import (
     ObservationModel,
     is_strongly_lumpable,
     lumpability_error,
     projected_stationary,
 )
-from sttools.semimarkov import observed_kl_rate_semimarkov
-from sttools.spins import analyze_local_mpemba
-from sttools.thermodynamics import entropy_production_rate, mean_activity, net_edge_currents
+from stochforge.semimarkov import observed_kl_rate_semimarkov
+from stochforge.spins import analyze_local_mpemba
+from stochforge.thermodynamics import entropy_production_rate, mean_activity, net_edge_currents
 
 
 def _jsonable(value: Any) -> Any:
@@ -165,7 +165,7 @@ def _build_blind_cycle(params: dict[str, Any]) -> dict[str, Any]:
     # Use observed-link increments where possible; they are the currents that
     # the hidden Markov model actually exposes.
     try:
-        from sttools.inference import observed_current_increments
+        from stochforge.inference import observed_current_increments
 
         currents = [
             observed_current_increments(obs_model, (a, b))
@@ -438,42 +438,42 @@ SYSTEMS: dict[str, SystemDef] = {
 
 METHOD_CATALOG: list[dict[str, Any]] = [
     {
-        "module": "sttools.markov / sttools.networks",
+        "module": "stochforge.markov / stochforge.networks",
         "title": "Markov generators & networks",
         "description": "CTMC validation, stationary distributions, reversible/random graphs, Gibbs rates.",
     },
     {
-        "module": "sttools.thermodynamics / sttools.counting",
+        "module": "stochforge.thermodynamics / stochforge.counting",
         "title": "Entropy production & currents",
         "description": "EPR, activity, edge currents, tilted generators, SCGF, cumulants, large deviations.",
     },
     {
-        "module": "sttools.mtur / sttools.wtd / sttools.inference",
+        "module": "stochforge.mtur / stochforge.wtd / stochforge.inference",
         "title": "Thermodynamic bounds",
         "description": "TUR, multidimensional MTUR, waiting-time/link TUR, WTD and hidden-state bounds.",
     },
     {
-        "module": "sttools.observation / sttools.semimarkov / sttools.blind_model",
+        "module": "stochforge.observation / stochforge.semimarkov / stochforge.blind_model",
         "title": "Partial observation & hidden dissipation",
         "description": "Coarse graining, strong lumpability, exact semi-Markov observed KL, blind cycle.",
     },
     {
-        "module": "sttools.mpemba / sttools.metrics / sttools.fokker / sttools.spins",
+        "module": "stochforge.mpemba / stochforge.metrics / stochforge.fokker / stochforge.spins",
         "title": "Relaxation & Mpemba",
         "description": "Spectral modes, distances, crossing times, Fokker-Planck and spin-chain Mpemba.",
     },
     {
-        "module": "sttools.discrete / sttools.first_passage / sttools.simulation",
+        "module": "stochforge.discrete / stochforge.first_passage / stochforge.simulation",
         "title": "Discrete time, first passage & simulation",
         "description": "DTMC thermodynamics, first-passage TUR, Gillespie ensembles and trajectory utilities.",
     },
     {
-        "module": "sttools.cthmm / sttools.hidden / sttools.trajectory_inference",
+        "module": "stochforge.cthmm / stochforge.hidden / stochforge.trajectory_inference",
         "title": "Trajectory inference",
         "description": "Hidden Markov forward/backward, path likelihood ratios, observed irreversibility bounds.",
     },
     {
-        "module": "sttools.symmetric_tilt / sttools.lab.*",
+        "module": "stochforge.symmetric_tilt / stochforge.lab.*",
         "title": "Project B & exact certificates",
         "description": "Symmetric-tilt Loewner checks, complete-positivity moments, r=4 search and local lab tools.",
     },

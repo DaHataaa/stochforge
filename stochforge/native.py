@@ -1,7 +1,7 @@
-"""ctypes wrapper around the native stfast.dll engine (AVX2/FMA + Win32 threads).
+"""ctypes wrapper around the native stochforge_native.dll engine (AVX2/FMA + Win32 threads).
 
 The DLL is optional: every caller falls back to the pure Python/numba
-implementation if the library is missing or if STTOOLS_DISABLE_NATIVE=1.
+implementation if the library is missing or if STOCHFORGE_DISABLE_NATIVE=1.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from typing import Optional
 
 import numpy as np
 
-_DLL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "native", "stfast.dll")
+_DLL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "native", "stochforge_native.dll")
 _dll = None
 _load_attempted = False
 _load_error: Optional[str] = None
@@ -65,8 +65,8 @@ def _load_dll():
     if _load_attempted:
         return _dll
     _load_attempted = True
-    if os.environ.get("STTOOLS_DISABLE_NATIVE", "") not in ("", "0", "false", "False"):
-        _load_error = "disabled by STTOOLS_DISABLE_NATIVE"
+    if os.environ.get("STOCHFORGE_DISABLE_NATIVE", "") not in ("", "0", "false", "False"):
+        _load_error = "disabled by STOCHFORGE_DISABLE_NATIVE"
         return None
     if not os.path.exists(_DLL_PATH):
         _load_error = f"DLL not found: {_DLL_PATH}"
@@ -83,7 +83,7 @@ def _load_dll():
 
 def get_native():
     """Return the loaded DLL object or ``None`` if unavailable/disabled."""
-    if os.environ.get("STTOOLS_DISABLE_NATIVE", "") not in ("", "0", "false", "False"):
+    if os.environ.get("STOCHFORGE_DISABLE_NATIVE", "") not in ("", "0", "false", "False"):
         return None
     return _load_dll()
 

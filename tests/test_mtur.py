@@ -1,14 +1,14 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     current_increments,
     entropy_production_rate,
     finite_time_current_moments,
     long_time_cumulants,
     stationary_distribution,
 )
-from sttools.mtur import (
+from stochforge.mtur import (
     best_current_combination,
     check_mtur,
     finite_time_current_covariance,

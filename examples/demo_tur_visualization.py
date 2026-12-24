@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from sttools import (
+from stochforge import (
     current_increments,
     entropy_production_rate,
     long_time_cumulants,
@@ -67,7 +67,7 @@ def main() -> None:
     ax_q.set_title("TUR saturation in linear response")
     ax_q.grid(True, which="both", alpha=0.25)
     ax_q.legend(fontsize=8)
-    from sttools import rate_function, scgf
+    from stochforge import rate_function, scgf
 
     lt = long_time_cumulants(W, d)
     mean, var = lt["mean_rate"], lt["variance_rate"]

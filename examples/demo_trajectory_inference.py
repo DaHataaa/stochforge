@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from sttools import (
+from stochforge import (
     best_observed_link_tur_bound_dtmc,
     deterministic_emission,
     dtmc_entropy_production,

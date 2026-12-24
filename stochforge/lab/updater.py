@@ -1,10 +1,10 @@
-"""Local-first update checker for the Project B Research Lab.
+"""Local-first update checker for StochForge.
 
 The lab works fully offline.  Update checks are performed only when the user
 (or the optional UI auto-check setting) asks for them, using a configurable
 feed.  The default feed is the public GitHub "latest release" endpoint:
 
-    https://api.github.com/repos/DaHataaa/sttools/releases/latest
+    https://api.github.com/repos/DaHataaa/stochforge/releases/latest
 
 A local JSON manifest (path or ``file://`` URL) is also accepted, so release
 channels can be tested and used without any network access.
@@ -28,8 +28,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_FEED_URL = "https://api.github.com/repos/DaHataaa/sttools/releases/latest"
-USER_AGENT = "sttools-lab-updater/1.0"
+DEFAULT_FEED_URL = "https://api.github.com/repos/DaHataaa/stochforge/releases/latest"
+USER_AGENT = "stochforge-lab-updater/1.0"
 MAX_DOWNLOAD_BYTES = 250 * 1024 * 1024
 DEFAULT_PREFERENCES = {
     "auto_check": True,
@@ -40,7 +40,7 @@ DEFAULT_PREFERENCES = {
 
 def current_version() -> str:
     """Return the installed package version."""
-    from sttools import __version__
+    from stochforge import __version__
 
     return str(__version__)
 
@@ -48,13 +48,13 @@ def current_version() -> str:
 def state_dir(path: str | Path | None = None) -> Path:
     """Return the local update state directory.
 
-    The environment variable ``STTOOLS_LAB_STATE_DIR`` overrides the default
+    The environment variable ``STOCHFORGE_LAB_STATE_DIR`` overrides the default
     ``results/lab/updates`` location, which is useful for tests and portable
     installations.
     """
     if path is not None:
         return Path(path)
-    env = os.environ.get("STTOOLS_LAB_STATE_DIR")
+    env = os.environ.get("STOCHFORGE_LAB_STATE_DIR")
     if env:
         return Path(env)
     return ROOT / "results" / "lab" / "updates"
@@ -114,7 +114,7 @@ def get_preferences(directory: str | Path | None = None) -> dict[str, Any]:
             prefs["auto_download"] = stored["auto_download"]
         if isinstance(stored.get("feed_url"), str) and stored["feed_url"].strip():
             prefs["feed_url"] = stored["feed_url"].strip()
-    env_feed = os.environ.get("STTOOLS_UPDATE_FEED")
+    env_feed = os.environ.get("STOCHFORGE_UPDATE_FEED")
     if env_feed:
         prefs["feed_url"] = env_feed
     return prefs
@@ -198,17 +198,17 @@ def _normalize_assets(raw_assets: Any) -> list[dict[str, Any]]:
 def _recommended_asset(assets: list[dict[str, Any]], version: str) -> dict[str, Any] | None:
     if not assets:
         return None
-    wanted = f"sttools-lab-{version}.zip".lower()
+    wanted = f"stochforge-lab-{version}.zip".lower()
     for asset in assets:
         if asset["name"].lower() == wanted:
             return asset
     for asset in assets:
         lower = asset["name"].lower()
-        if lower.startswith("sttools-lab-") and lower.endswith(".zip"):
+        if lower.startswith("stochforge-lab-") and lower.endswith(".zip"):
             return asset
     for asset in assets:
         lower = asset["name"].lower()
-        if lower.endswith(".whl") and lower.startswith("sttools-"):
+        if lower.endswith(".whl") and lower.startswith("stochforge-"):
             return asset
     return assets[0]
 

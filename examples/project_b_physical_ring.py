@@ -21,8 +21,8 @@ from pathlib import Path
 
 import numpy as np
 
-from sttools.semimarkov import observed_kl_rate_semimarkov
-from sttools.thermodynamics import entropy_production_rate
+from stochforge.semimarkov import observed_kl_rate_semimarkov
+from stochforge.thermodynamics import entropy_production_rate
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "project_b" / "physical_ring.json"
@@ -102,7 +102,7 @@ def analyse(eps: float = 0.05) -> dict:
     horn_M0 = float(np.sum(HORN * M0))
 
     # B4i witness: phi = 1_[0,1], K(M) = int_0^1 int_0^1 M(s+t) ds dt.
-    from sttools.project_b_inference import b4i_single_window_bound
+    from stochforge.project_b_inference import b4i_single_window_bound
 
     cert = b4i_single_window_bound(
         Mmat,

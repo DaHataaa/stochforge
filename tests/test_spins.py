@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from scipy.sparse.linalg import expm_multiply
 
-from sttools import spectral_modes, stationary_distribution
-from sttools.spins import (
+from stochforge import spectral_modes, stationary_distribution
+from stochforge.spins import (
     analyze_local_mpemba,
     ising_energies,
     ising_generator,

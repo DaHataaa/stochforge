@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sttools import (
+from stochforge import (
     BlindCycleModel,
     SemiMarkovError,
     entropy_production_rate,
@@ -13,8 +13,8 @@ from sttools import (
     reversible_generator,
     semimarkov_reduction,
 )
-from sttools.cthmm import estimate_observed_kl_rate_ctmc
-from sttools.markov import MarkovChainError
+from stochforge.cthmm import estimate_observed_kl_rate_ctmc
+from stochforge.markov import MarkovChainError
 
 
 def test_identity_observation_equals_hidden_entropy_production():

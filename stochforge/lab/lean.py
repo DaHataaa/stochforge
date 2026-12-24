@@ -1,4 +1,4 @@
-"""Local Lean audit summary for the Project B Research Lab."""
+"""Local Lean audit summary for the StochForge."""
 
 from __future__ import annotations
 

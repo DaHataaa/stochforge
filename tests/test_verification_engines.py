@@ -5,7 +5,7 @@ import pytest
 from scipy.linalg import expm
 from scipy.sparse.linalg import expm_multiply
 
-from sttools import (
+from stochforge import (
     absorption_probabilities,
     analyze_local_mpemba,
     best_current_combination,
@@ -55,9 +55,9 @@ from sttools import (
     validate_transition_matrix,
     wtd_bound,
 )
-from sttools.classification import find_strong_mpemba_for_network
-from sttools.markov import MarkovChainError
-from sttools.search import find_strong_mpemba_example
+from stochforge.classification import find_strong_mpemba_for_network
+from stochforge.markov import MarkovChainError
+from stochforge.search import find_strong_mpemba_example
 
 
 def random_generator(n=4, seed=0, cycle=0.0):

@@ -17,15 +17,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import numpy as np
 
-from sttools import (
+from stochforge import (
     ObservationModel,
     entropy_production_rate,
     evaluate_bounds,
     random_rate_matrix,
     stationary_distribution,
 )
-from sttools.cthmm import estimate_observed_kl_rate_ctmc
-from sttools.observation import lumpability_error
+from stochforge.cthmm import estimate_observed_kl_rate_ctmc
+from stochforge.observation import lumpability_error
 
 
 def make_mapping(kind: str, n_hidden: int, n_obs: int, rng: np.random.Generator) -> np.ndarray:

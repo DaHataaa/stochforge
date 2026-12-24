@@ -1,8 +1,8 @@
 # Токовая слепота и траекторная видимость диссипации в скрытой марковской динамике: точная semi-Markov формула и минимальная модель
 
 **Статус:** материалы статьи, черновик v0.1 (2026-12-19).
-**Код:** `sttools 1.0.0` (ветка `master`, коммит `aa94880`).
-**Связанные файлы:** `sttools/semimarkov.py`, `sttools/blind_model.py`,
+**Код:** `stochforge 1.0.0` (ветка `master`, коммит `aa94880`).
+**Связанные файлы:** `stochforge/semimarkov.py`, `stochforge/blind_model.py`,
 `docs/ANALYTICAL_BLIND_MODEL.md`, `lean/BlindCertificate.lean`.
 
 ---
@@ -73,10 +73,10 @@ R_obs = lim_{T -> inf} (1/T) D(P_obs^T || (P_obs^T)^R),
 R_obs <= sigma(W).
 ```
 
-Именно эта величина использовалась в предыдущих версиях `sttools` как
+Именно эта величина использовалась в предыдущих версиях `stochforge` как
 observed-path KL-граница; в дискретном времени она оценивалась по HMM, в
 непрерывном — по блочному forward-алгоритму с временами ожидания
-(`sttools/cthmm.py`).
+(`stochforge/cthmm.py`).
 
 ### 1.2. Что было обнаружено эмпирически
 

@@ -224,8 +224,8 @@ dissipation in coarse-grained Markov chains</h1>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
 <p><strong>Preprint v1.8.3</strong> — 21 December 2026<br />
-Code, data and Lean artefacts: <code>sttools</code> v1.47.0<br />
-Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
+Code, data and Lean artefacts: <code>stochforge</code> v1.47.0<br />
+Repository: <code>https://github.com/DaHataaa/stochforge</code> (tag
 <code>v1.47.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
@@ -522,7 +522,7 @@ reduction, Lean-verified limit
 and residual asymptotic
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><msubsup><mi>π</mi><mn>3</mn><mn>0</mn></msubsup><mi>c</mi></mrow><annotation encoding="application/x-tex">(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to \pi_3^0 c</annotation></semantics></math>.</li>
 <li><strong>Reproducible artefact.</strong> Python package
-<code>sttools</code> (exact reduction, dissipation report, exact rate
+<code>stochforge</code> (exact reduction, dissipation report, exact rate
 decomposition, numerical tests, deterministic visibility scan) and Lean
 library with 139 audited declarations and zero
 <code>sorry</code>/<code>admit</code>.</li>
@@ -2871,7 +2871,7 @@ block, are formalised in Lean (<code>VisibilityLimit.lean</code>,
 <hr />
 <h2 id="numerical-validation-and-visibility-scan">5. Numerical
 validation and visibility scan</h2>
-<p>The Python module <code>sttools.semimarkov</code> implements the
+<p>The Python module <code>stochforge.semimarkov</code> implements the
 general reduction and the exact quadrature of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>;
 the report function <code>observed_dissipation_report</code> returns
@@ -3201,8 +3201,8 @@ Theorem A16 (<code>pathRateProduct</code>,
 <code>path_weight_ratio_of_detailed_balance</code>).</li>
 </ul>
 <h3 id="reproducibility">6.3 Reproducibility</h3>
-<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>git clone https<span class="op">://</span>github<span class="op">.</span><span class="fu">com</span><span class="op">/</span>DaHataaa<span class="op">/</span>sttools<span class="op">.</span><span class="fu">git</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> sttools</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>git clone https<span class="op">://</span>github<span class="op">.</span><span class="fu">com</span><span class="op">/</span>DaHataaa<span class="op">/</span>stochforge<span class="op">.</span><span class="fu">git</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> stochforge</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">-</span>e <span class="op">.</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pytest <span class="op">-</span>q</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>python scripts\verify_all<span class="op">.</span><span class="fu">py</span></span></code></pre></div>
@@ -3317,8 +3317,8 @@ bounds on
 is a natural next step.</p>
 <h2 id="data-and-code-availability">Data and code availability</h2>
 <p>All numerical and exact-arithmetic certificates, the Python package
-<code>sttools</code>, and the Lean 4 development are available at
-<code>https://github.com/DaHataaa/sttools</code> under tag
+<code>stochforge</code>, and the Lean 4 development are available at
+<code>https://github.com/DaHataaa/stochforge</code> under tag
 <code>v1.47.0</code>. The exact rational certificate for Theorem A19 is
 produced by <code>examples/project_a_uniform_gap_certificate.py</code>;
 the two-state interval certificate by

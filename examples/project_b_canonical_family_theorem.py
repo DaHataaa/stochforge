@@ -20,7 +20,7 @@ from pathlib import Path
 
 import sympy as sp
 
-from sttools.symmetric_tilt import (
+from stochforge.symmetric_tilt import (
     block_hankel_matrix,
     symmetric_tilt_derivatives,
 )

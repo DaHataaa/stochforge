@@ -15,13 +15,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from sttools import (
+from stochforge import (
     ObservationModel,
     entropy_production_rate,
     evaluate_bounds,
     random_rate_matrix,
 )
-from sttools.cthmm import estimate_observed_kl_rate_ctmc
+from stochforge.cthmm import estimate_observed_kl_rate_ctmc
 
 
 def main() -> None:

@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.linalg import expm
 
-from sttools import (
+from stochforge import (
     analyze_mpemba,
     crossing_time,
     energy_distance,
@@ -16,7 +16,7 @@ from sttools import (
     spectral_modes,
     stationary_distribution,
 )
-from sttools.search import find_strong_mpemba_example, find_weak_mpemba_example
+from stochforge.search import find_strong_mpemba_example, find_weak_mpemba_example
 
 
 @pytest.fixture(scope="module")
@@ -48,7 +48,7 @@ def ring_generator(affinity: float, n: int = 3) -> np.ndarray:
 def test_reversible_spectral_modes_reconstruct_distribution():
     energies = np.array([0.0, 1.2, -0.4, 0.7])
     edges = [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)]
-    from sttools import rates_from_energies
+    from stochforge import rates_from_energies
 
     W = rates_from_energies(edges, energies, 1.1, kind="metropolis")
     modes = spectral_modes(W)
@@ -102,7 +102,7 @@ def test_strong_mpemba_example(strong_example):
     assert r.slow_overlap_cold > 1e-4
     assert r.crossing_time is not None and r.crossing_time > 0.0
     # Direct check: at the crossing the two distances agree and ordering flipped.
-    from sttools import distances_from_modes
+    from stochforge import distances_from_modes
 
     modes = spectral_modes(ex["W"])
     f = lambda tt: float(distances_from_modes(modes, ex["p_hot"], tt, "kl")) - float(
@@ -116,7 +116,7 @@ def test_strong_mpemba_example(strong_example):
 
 
 def test_accurate_kl_for_tiny_deviations():
-    from sttools.metrics import relative_entropy_delta
+    from stochforge.metrics import relative_entropy_delta
 
     pi = np.array([0.5, 0.3, 0.2])
     delta = np.array([1e-150, -0.4e-150, -0.6e-150])

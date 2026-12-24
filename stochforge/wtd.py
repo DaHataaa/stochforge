@@ -255,7 +255,7 @@ def counterexample_2601_04039() -> dict:
     """Explicit four-state counterexample from arXiv:2601.04039 (Eq. 12).
 
     The paper uses the column convention; the matrix returned here is its
-    transpose so that it follows the row-generator convention of sttools.
+    transpose so that it follows the row-generator convention of stochforge.
     The observed link is ``(0, 3)``.
     """
     W = np.array(

@@ -1,4 +1,4 @@
-"""Model registry for the Project B Research Lab.
+"""Model registry for the StochForge.
 
 Every model is a finite phase-type block ``H_ac(t) = v_a exp(t Q) r_c``
 specified by rational matrices ``Q``, ``V`` and ``R``.  The registry also
@@ -158,7 +158,7 @@ def _load_artifact_model(
         metadata={
             "family": family,
             "artifact": f"results/project_b/{artifact}",
-            "embedded_artifact": f"sttools/lab/data/{artifact}",
+            "embedded_artifact": f"stochforge/lab/data/{artifact}",
             "note": "fluxes shown as uniform placeholder; use physical_ring for true fluxes",
         },
     )

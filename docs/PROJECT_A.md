@@ -1,6 +1,6 @@
 # Project A — observed semi-Markov entropy production for general hidden CTMCs
 
-Status (2026-12-21, `sttools` v1.47.0): Project A preprint v1.8.3 is
+Status (2026-12-21, `stochforge` v1.47.0): Project A preprint v1.8.3 is
 arXiv-ready (`paper/arxiv/`, `paper/project_a_arxiv.zip`); Theorems A1–A16,
 Proposition A17, Theorem A18 and Theorem A19 are proved. The uniform
 strict gap over all finite lifts (A19) is closed via the symmetric tilt
@@ -55,7 +55,7 @@ For singleton blocks `S_a = {k}` this is automatic. The canonical blind-cycle
 model satisfies it (`A = {1}`, `B = {0}`, `D = {3,4}`; only `A->D` and
 `B->D` enter the non-singleton block `D`, and both source blocks are
 singletons). More generally this is a checkable sufficient condition; the
-Python module `sttools.semimarkov` verifies it numerically.
+Python module `stochforge.semimarkov` verifies it numerically.
 
 Under this hypothesis the observed block process is a time-homogeneous
 Markov-renewal process on `E` with phase-type kernels
@@ -116,7 +116,7 @@ and the exact finite-path reversal identity of `SemiMarkovHidden.lean` applies.
 
 ## Python prototype (M0–M1)
 
-`sttools/semimarkov.py` already implements the exact reduction and quadrature
+`stochforge/semimarkov.py` already implements the exact reduction and quadrature
 of `R_obs`; Project A extends it to expose the structural data:
 
 * `semimarkov_reduction(W, mapping)` returns blocks, edges, survival data,
@@ -206,7 +206,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   (9 log 3 - 4 log 2)/36 + o(1); paper proposition and Python asymptotic test.
 - Paper draft v1.1 (v1.30.0): paper integrated Theorems A7-A12, Proposition A13,
   hidden-dissipation scan, timing decomposition and updated Lean/status counts; header
-  and README synchronised to sttools v1.30.0.
+  and README synchronised to stochforge v1.30.0.
 - A14 (v1.31.0): full visibility spectrum theorem: for fixed irreversible observed
   law (4-cycle with transparent block D), R_obs=(p-q)log(p/q)>0 fixed; hidden lifts
   realize sigma_hidden in [R_obs,+infinity), kappa in (0,1]. Sharp minimum at

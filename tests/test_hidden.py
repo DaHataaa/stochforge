@@ -3,8 +3,8 @@ import itertools
 import numpy as np
 import pytest
 
-from sttools import hidden as hidden_mod
-from sttools.hidden import (
+from stochforge import hidden as hidden_mod
+from stochforge.hidden import (
     HiddenMarkovError,
     hmm_backward,
     hmm_forward,
@@ -153,16 +153,16 @@ def test_forward_batch_native_matches_python(monkeypatch):
     assert np.allclose(res["log_likelihood"], ref["log_likelihood"], atol=1e-11, rtol=1e-11)
     if hidden_mod.__dict__.get("native") is not None:
         pass
-    from sttools import native as native_mod
+    from stochforge import native as native_mod
 
     if native_mod.available():
         assert res["native"] is True
         # explicit disabled path must give same result
-        monkeypatch.setenv("STTOOLS_DISABLE_NATIVE", "1")
+        monkeypatch.setenv("STOCHFORGE_DISABLE_NATIVE", "1")
         res2 = hmm_forward_batch(P, E, pi, seqs, use_native=True)
         assert res2["native"] is False
         assert np.allclose(res2["log_likelihood"], ref["log_likelihood"], atol=1e-12)
-        monkeypatch.delenv("STTOOLS_DISABLE_NATIVE", raising=False)
+        monkeypatch.delenv("STOCHFORGE_DISABLE_NATIVE", raising=False)
         # thread counts do not change results
         for nt in (1, 2, 4, 0):
             r = hmm_forward_batch(P, E, pi, seqs, n_threads=nt)

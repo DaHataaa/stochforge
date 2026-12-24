@@ -37,7 +37,7 @@ Compile locally with:
     pdflatex main.tex
 
 Metadata for the arXiv form is in metadata.txt.
-Source repository: https://github.com/DaHataaa/sttools (tag %s).
+Source repository: https://github.com/DaHataaa/stochforge (tag %s).
 """
 
 
@@ -73,7 +73,7 @@ Compile locally with:
     pdflatex main.tex
 
 Metadata for the arXiv form is in metadata.txt.
-Source repository: https://github.com/DaHataaa/sttools (tag {version}).
+Source repository: https://github.com/DaHataaa/stochforge (tag {version}).
 """
     figures = (
         "project_a_visibility_scan.png",
@@ -86,7 +86,7 @@ def _bundle_b():
     arxiv = PAPER / "arxiv_b"
     zip_path = PAPER / "project_b_arxiv.zip"
     src_tex = PAPER / "project_b.tex"
-    version = "v1.76.0"
+    version = "v1.77.0"
     pages = _pdf_pages(PAPER / "project_b.pdf")
     pages_text = f"{pages} pages" if pages else "manuscript pages"
     metadata = f"""Title: {TITLE_B}

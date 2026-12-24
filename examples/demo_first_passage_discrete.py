@@ -9,7 +9,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools import (
+from stochforge import (
     absorption_probabilities,
     check_first_passage_tur,
     committor,

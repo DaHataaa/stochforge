@@ -15,13 +15,13 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sttools import (
+from stochforge import (
     entropy_bounds,
     plot_wtd_curves,
     search_wtd_tur_counterexample,
     wtd_bound,
 )
-from sttools.wtd import counterexample_2601_04039
+from stochforge.wtd import counterexample_2601_04039
 
 FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
 

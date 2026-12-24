@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.30** — 21 December 2026  
-Code and certificates: `sttools` v1.76.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.76.0`)
+**Preprint v1.31** — 21 December 2026  
+Code and certificates: `stochforge` v1.77.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.77.0`)
 
 ---
 
@@ -2017,10 +2017,10 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 ## Data and code availability
 
-All exact-arithmetic certificates, the Python package `sttools`, and the
-manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.76.0`. The exact symmetric-tilt derivative and block-Hankel
-certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
+All exact-arithmetic certificates, the Python package `stochforge`, and the
+manuscript sources are available at `https://github.com/DaHataaa/stochforge`
+under tag `v1.77.0`. The exact symmetric-tilt derivative and block-Hankel
+certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
 `examples/project_b_canonical_box_certificate.py`; the universal
@@ -2040,15 +2040,15 @@ physical ring benchmark by `examples/project_b_physical_ring.py`, with its
 rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their
 outputs are stored in `results/project_b/`. The reusable numerical diagnostic
-routines of Section 8 are implemented in `sttools/project_b_inference.py`.
+routines of Section 8 are implemented in `stochforge/project_b_inference.py`.
 An interactive local **desktop** stochastic-thermodynamics research platform
 with model presets (CTMC rings, hidden Markov / blind cycle, Fokker-Planck,
 spin chains), project B plots, exact certificates, Lean status, the r=4 scan,
 a local-first update checker and an Experiment Studio for workspaces, custom
-networks and reproducible pipelines is provided by `python -m sttools.lab
-desktop` (package `sttools/lab/`, universal engine in
-`sttools/lab/platform.py`, studio in `sttools/lab/studio.py`); the CLI
-`python -m sttools.lab update` offers local/GitHub release checks and
+networks and reproducible pipelines is provided by `python -m stochforge.lab
+desktop` (package `stochforge/lab/`, universal engine in
+`stochforge/lab/platform.py`, studio in `stochforge/lab/studio.py`); the CLI
+`python -m stochforge.lab update` offers local/GitHub release checks and
 checksum-verified staged downloads. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
 
@@ -2071,7 +2071,7 @@ axioms `[propext, Classical.choice, Quot.sound]`.
 
 1. <!-- ref:project_a --> D. Hatuncev, *Observed semi-Markov entropy production and hidden
    dissipation in coarse-grained Markov chains*, preprint v1.8.3 (2026),
-   `https://github.com/DaHataaa/sttools`.
+   `https://github.com/DaHataaa/stochforge`.
 2. <!-- ref:seifert2012 --> U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
    machines*, Rep. Prog. Phys. **75**, 126001 (2012).
 3. <!-- ref:esposito2012 --> M. Esposito, *Stochastic thermodynamics under coarse graining*, Phys. Rev. E

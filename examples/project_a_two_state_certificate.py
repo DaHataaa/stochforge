@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sttools.blind_model import BlindCycleModel
+from stochforge.blind_model import BlindCycleModel
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "project_a" / "two_state_certificate.json"

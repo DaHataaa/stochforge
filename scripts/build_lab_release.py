@@ -1,8 +1,8 @@
-"""Build local release assets for the Project B Research Lab.
+"""Build local release assets for StochForge.
 
 Outputs into ``dist/`` by default:
-  * sttools-lab-<version>.zip       portable lab bundle (source + UI + data)
-  * sttools-<version>-py3-none-any.whl  installable wheel
+  * stochforge-lab-<version>.zip       portable lab bundle (source + UI + data)
+  * stochforge-<version>-py3-none-any.whl  installable wheel
   * update_manifest.json            local/GitHub-compatible update manifest
   * SHA256SUMS.txt                  checksums for published assets
   * RELEASE_NOTES.md                human-readable release notes
@@ -26,12 +26,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-REPO = "DaHataaa/sttools"
+REPO = "DaHataaa/stochforge"
 FEED_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
 
 
 def _version() -> str:
-    from sttools import __version__
+    from stochforge import __version__
 
     return str(__version__)
 
@@ -45,7 +45,7 @@ def _sha256(path: Path) -> str:
 
 
 def _release_notes(version: str) -> str:
-    return f"""# Stochastic Thermodynamics Research Lab v{version}
+    return f"""# StochForge v{version}
 
 Local-first **desktop** research platform for stochastic thermodynamics, with
 Project B phase-type certificates and the open r=4 threshold problem as a
@@ -53,11 +53,11 @@ dedicated module.
 
 ## Highlights
 
-- Desktop application shell (`python -m sttools.lab desktop`): starts a
+- Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:
-  `start_lab.cmd`, `StochasticThermodynamicsLab.cmd`,
-  `StochasticThermodynamicsLab.pyw`.
+  `start_lab.cmd`, `StochForge.cmd`,
+  `StochForge.pyw`.
 - **Experiment Studio** for creating rather than only viewing:
   - multi-step experiment pipelines saved as named workspaces in
     `results/lab/workspaces/`;
@@ -76,7 +76,7 @@ dedicated module.
     observed KL, observation/lumpability checks, relaxation curves and Mpemba
     crossing detection;
   - one-parameter sweeps and arbitrary custom CTMC generator evaluation;
-  - method toolbox catalog linking the `sttools` modules.
+  - method toolbox catalog linking the `stochforge` modules.
 - Project B module retained: model presets, kernel plots, exact Loewner
   certificates, Horn/B4i diagnostics, finite-affinity ring sweep, custom
   `Q,V,R` editor, theorem ledger, Lean audit, run save/download and r=4
@@ -96,10 +96,10 @@ dedicated module.
 ## Usage
 
 ```powershell
-python -m sttools.lab serve --port 8765
-python -m sttools.lab update status
-python -m sttools.lab update check
-python -m sttools.lab update download
+python -m stochforge.lab serve --port 8765
+python -m stochforge.lab update status
+python -m stochforge.lab update check
+python -m stochforge.lab update download
 ```
 
 In the UI open the **Platform** tab for the universal workspace, or the
@@ -108,7 +108,7 @@ In the UI open the **Platform** tab for the universal workspace, or the
 
 
 def _portable_readme(version: str, tag: str) -> str:
-    return f"""# Stochastic Thermodynamics Research Lab v{version}
+    return f"""# StochForge v{version}
 
 Portable local desktop research environment for stochastic thermodynamics
 (CTMC networks, hidden Markov / Project A blind cycle, Fokker-Planck
@@ -122,13 +122,13 @@ Chrome/Edge for the desktop window (or a system browser fallback).
 ## Run (desktop)
 
 Windows: double-click `start_lab.cmd`, `start_lab.ps1`, or
-`StochasticThermodynamicsLab.pyw`. The launcher starts a loopback-only local
+`StochForge.pyw`. The launcher starts a loopback-only local
 server and opens a native-looking application window with a dedicated local
 profile.
 
 ```powershell
-python -m sttools.lab desktop
-# optional server-only mode: python -m sttools.lab serve --port 8765
+python -m stochforge.lab desktop
+# optional server-only mode: python -m stochforge.lab serve --port 8765
 ```
 
 Use the **Platform** tab for the universal workspace, **Experiment Studio**
@@ -143,9 +143,9 @@ The lab checks updates only locally unless auto-check is enabled in the
 offline manifest path or `file://` URL can be configured instead:
 
 ```powershell
-python -m sttools.lab update check
-python -m sttools.lab update download
-python -m sttools.lab update config --auto-check on --auto-download off
+python -m stochforge.lab update check
+python -m stochforge.lab update download
+python -m stochforge.lab update config --auto-check on --auto-download off
 ```
 
 Downloaded release assets are staged in `results/lab/updates/downloads/` and
@@ -164,9 +164,9 @@ def _launcher_cmd(version: str) -> str:
         "set PYTHONPATH=%~dp0\r\n"
         "set PORT=0\r\n"
         "if not \"%~1\"==\"\" set PORT=%~1\r\n"
-        f"echo Stochastic Thermodynamics Research Lab v{version}\r\n"
+        f"echo StochForge v{version}\r\n"
         "echo Opening desktop window (close it to stop the local server)...\r\n"
-        "python -m sttools.lab desktop --host 127.0.0.1 --port %PORT%\r\n"
+        "python -m stochforge.lab desktop --host 127.0.0.1 --port %PORT%\r\n"
     ).encode("utf-8")
 
 
@@ -176,21 +176,21 @@ def _launcher_ps1(version: str) -> str:
         "$ErrorActionPreference = 'Stop'\n"
         "Set-Location -LiteralPath $PSScriptRoot\n"
         "$env:PYTHONPATH = $PSScriptRoot\n"
-        f"Write-Host 'Stochastic Thermodynamics Research Lab v{version}'\n"
+        f"Write-Host 'StochForge v{version}'\n"
         "Write-Host 'Opening desktop window (close it to stop the local server)...'\n"
-        "python -m sttools.lab desktop --host 127.0.0.1 --port $Port\n"
+        "python -m stochforge.lab desktop --host 127.0.0.1 --port $Port\n"
     ).encode("utf-8")
 
 
 def _pyw_launcher() -> str:
     return (
-        "\"\"\"Double-click desktop launcher for the Stochastic Thermodynamics Research Lab.\"\"\"\n"
+        "\"\"\"Double-click desktop launcher for the StochForge.\"\"\"\n"
         "import sys\n"
         "from pathlib import Path\n\n"
         "root = Path(__file__).resolve().parent\n"
         "if str(root) not in sys.path:\n"
         "    sys.path.insert(0, str(root))\n\n"
-        "from sttools.lab.desktop import run_desktop\n\n"
+        "from stochforge.lab.desktop import run_desktop\n\n"
         "if __name__ == \"__main__\":\n"
         "    raise SystemExit(run_desktop())\n"
     ).encode("utf-8")
@@ -198,7 +198,7 @@ def _pyw_launcher() -> str:
 
 def _iter_package_files() -> list[Path]:
     files: list[Path] = []
-    for path in sorted((ROOT / "sttools").rglob("*")):
+    for path in sorted((ROOT / "stochforge").rglob("*")):
         if not path.is_file():
             continue
         if "__pycache__" in path.parts or path.suffix in (".pyc", ".pyo"):
@@ -209,7 +209,7 @@ def _iter_package_files() -> list[Path]:
 
 def build_portable_zip(version: str, output: Path) -> Path:
     tag = f"v{version}"
-    archive = output / f"sttools-lab-{version}.zip"
+    archive = output / f"stochforge-lab-{version}.zip"
     entries: list[tuple[str, bytes]] = []
     for path in _iter_package_files():
         entries.append((path.relative_to(ROOT).as_posix(), path.read_bytes()))
@@ -241,9 +241,9 @@ def build_portable_zip(version: str, output: Path) -> Path:
                 ).encode("utf-8"),
             ),
             ("start_lab.cmd", _launcher_cmd(version)),
-            ("StochasticThermodynamicsLab.cmd", _launcher_cmd(version)),
+            ("StochForge.cmd", _launcher_cmd(version)),
             ("start_lab.ps1", _launcher_ps1(version)),
-            ("StochasticThermodynamicsLab.pyw", _pyw_launcher()),
+            ("StochForge.pyw", _pyw_launcher()),
         ]
     )
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -275,13 +275,13 @@ def build_wheel(output: Path) -> Path | None:
         print(f"warning: wheel build failed: {exc}", file=sys.stderr)
         return None
     finally:
-        for extra in (ROOT / "build", ROOT / "sttools.egg-info"):
+        for extra in (ROOT / "build", ROOT / "stochforge.egg-info"):
             if extra.exists():
                 shutil.rmtree(extra, ignore_errors=True)
     if result.returncode != 0:
         print("warning: wheel build failed:", result.stderr[-1000:], file=sys.stderr)
         return None
-    wheels = sorted(output.glob("sttools-*.whl"))
+    wheels = sorted(output.glob("stochforge-*.whl"))
     return wheels[-1] if wheels else None
 
 
@@ -309,7 +309,7 @@ def build_release(output: Path | None = None, *, skip_wheel: bool = False) -> di
     manifest = {
         "version": version,
         "tag": tag,
-        "name": f"Stochastic Thermodynamics Research Lab v{version}",
+        "name": f"StochForge v{version}",
         "notes": notes,
         "release_url": f"https://github.com/{REPO}/releases/tag/{tag}",
         "feed_url": FEED_URL,

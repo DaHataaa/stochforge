@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from sttools import (
+from stochforge import (
     analyze_fokker_mpemba,
     asymmetric_double_well,
     dashboard_fokker,

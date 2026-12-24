@@ -17,8 +17,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from sttools import analyze_mpemba, evolve_from_modes, get_metric, spectral_modes
-from sttools.search import find_strong_mpemba_example, find_weak_mpemba_example
+from stochforge import analyze_mpemba, evolve_from_modes, get_metric, spectral_modes
+from stochforge.search import find_strong_mpemba_example, find_weak_mpemba_example
 
 
 def print_result(title: str, ex: dict) -> None:

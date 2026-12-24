@@ -18,7 +18,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from sttools import (
+from stochforge import (
     dashboard_mpemba,
     find_strong_mpemba_example,
     find_weak_mpemba_example,

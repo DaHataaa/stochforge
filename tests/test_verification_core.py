@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from scipy.linalg import expm
 
-from sttools import (
+from stochforge import (
     CTMC,
     cumulants_numeric,
     current_increments,
@@ -21,8 +21,8 @@ from sttools import (
     finite_time_current_moments,
     gibbs_distribution,
 )
-from sttools.markov import MarkovChainError
-from sttools.metrics import (
+from stochforge.markov import MarkovChainError
+from stochforge.metrics import (
     chi2_delta,
     chi2_delta_batch,
     chi2_distance,
@@ -42,7 +42,7 @@ from sttools.metrics import (
     relative_entropy_delta,
     relative_entropy_delta_batch,
 )
-from sttools.mpemba import spectral_modes, evolve_from_modes
+from stochforge.mpemba import spectral_modes, evolve_from_modes
 
 
 def random_generator(n=4, seed=0, scale=1.0, strong_cycle=False):
@@ -319,7 +319,7 @@ def test_cumulants_numeric_higher_orders():
 
 
 def test_simulation_input_validation():
-    from sttools import first_passage_ensemble, gillespie_ensemble, gillespie_trajectory
+    from stochforge import first_passage_ensemble, gillespie_ensemble, gillespie_trajectory
 
     W = random_generator(3, seed=1)
     with pytest.raises(ValueError):
@@ -354,7 +354,7 @@ def test_simulation_input_validation():
 
 
 def test_stationary_native_matches_python_on_varied_scales(monkeypatch):
-    from sttools import native as native_mod
+    from stochforge import native as native_mod
 
     if not native_mod.available():
         pytest.skip("native library unavailable")
@@ -365,10 +365,10 @@ def test_stationary_native_matches_python_on_varied_scales(monkeypatch):
         W = (rng.random((n, n)) + 0.05) * scale
         np.fill_diagonal(W, 0.0)
         np.fill_diagonal(W, -W.sum(axis=1))
-        monkeypatch.delenv("STTOOLS_DISABLE_NATIVE", raising=False)
+        monkeypatch.delenv("STOCHFORGE_DISABLE_NATIVE", raising=False)
         pi_nat = stationary_distribution(W)
-        monkeypatch.setenv("STTOOLS_DISABLE_NATIVE", "1")
+        monkeypatch.setenv("STOCHFORGE_DISABLE_NATIVE", "1")
         pi_py = stationary_distribution(W)
         assert np.allclose(pi_nat, pi_py, atol=1e-10)
         assert np.max(np.abs(pi_nat @ W)) <= 1e-10 * np.max(np.abs(W)) * max(1.0, np.max(pi_nat))
-        monkeypatch.delenv("STTOOLS_DISABLE_NATIVE", raising=False)
+        monkeypatch.delenv("STOCHFORGE_DISABLE_NATIVE", raising=False)

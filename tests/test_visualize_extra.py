@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from sttools import (
+from stochforge import (
     analyze_local_mpemba,
     current_increments,
     entropy_production_rate,
@@ -16,7 +16,7 @@ from sttools import (
     plot_wtd_curves,
     wtd_bound,
 )
-from sttools.wtd import counterexample_2601_04039
+from stochforge.wtd import counterexample_2601_04039
 
 
 def test_mtur_covariance_plot_smoke(tmp_path):
@@ -59,7 +59,7 @@ def test_local_mpemba_and_wtd_plots_smoke(tmp_path):
 
 
 def test_visualization_single_state_and_large_deviations_axes():
-    from sttools import (
+    from stochforge import (
         plot_large_deviations,
         plot_network,
         plot_probabilities,

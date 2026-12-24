@@ -1,4 +1,4 @@
-"""Diagnostic engine for the Project B Research Lab.
+"""Diagnostic engine for the StochForge.
 
 The engine evaluates phase-type block kernels, the symmetric-tilt matrix M(t),
 exact Loewner derivatives/Hankel certificates (when rational arithmetic is
@@ -17,13 +17,13 @@ from typing import Any
 import numpy as np
 from scipy.linalg import expm
 
-from sttools.project_b_inference import (
+from stochforge.project_b_inference import (
     HORN_5,
     b4i_single_window_bound,
     horn_functional,
     min_eigenvalue,
 )
-from sttools.symmetric_tilt import build_symmetric_tilt_certificate
+from stochforge.symmetric_tilt import build_symmetric_tilt_certificate
 
 from .models import ROOT, ModelSpec, get_model
 
@@ -180,8 +180,8 @@ def sweep_physical_ring(
     Returns true sigma_hidden, observed R_obs, true sigma_cond and the B4i
     certified lower bound as functions of epsilon.
     """
-    from sttools.semimarkov import observed_kl_rate_semimarkov
-    from sttools.thermodynamics import entropy_production_rate
+    from stochforge.semimarkov import observed_kl_rate_semimarkov
+    from stochforge.thermodynamics import entropy_production_rate
 
     if eps_values is None:
         eps_values = [0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15, 0.20]

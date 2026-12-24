@@ -1,6 +1,6 @@
 import numpy as np
 
-from sttools import (
+from stochforge import (
     analyze_fokker_mpemba,
     asymmetric_double_well,
     distances_from_modes,

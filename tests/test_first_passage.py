@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from sttools import first_passage_ensemble, stationary_distribution
-from sttools.first_passage import (
+from stochforge import first_passage_ensemble, stationary_distribution
+from stochforge.first_passage import (
     absorption_probabilities,
     check_first_passage_tur,
     committor,

@@ -5,7 +5,7 @@ Convention
 * ``P[i, j] = P(hidden_{t+1} = j | hidden_t = i)`` -- row-stochastic ``(n, n)``.
 * ``E[o, i] = P(observation = o | hidden = i)`` -- ``(n_obs, n_hidden)`` with
   columns summing to one.  This is the same layout as
-  :attr:`sttools.observation.ObservationModel.emission`.
+  :attr:`stochforge.observation.ObservationModel.emission`.
 * ``pi`` is the initial hidden distribution (row vector).
 * Scaled forward variables ``alpha[t]`` are the filtering distributions
   ``P(hidden_t | observations_{0..t})``; ``scales[t]`` are their normalisation

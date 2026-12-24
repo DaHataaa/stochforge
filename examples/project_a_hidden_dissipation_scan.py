@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sttools import observed_dissipation_report, semimarkov_reduction
+from stochforge import observed_dissipation_report, semimarkov_reduction
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "project_a" / "hidden_dissipation_scan.json"

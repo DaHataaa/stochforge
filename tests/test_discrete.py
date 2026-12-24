@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from sttools import current_increments
-from sttools.discrete import (
+from stochforge import current_increments
+from stochforge.discrete import (
     dtmc_check_tur,
     dtmc_entropy_production,
     dtmc_finite_time_moments,
@@ -15,7 +15,7 @@ from sttools.discrete import (
     dtmc_tur_ratio,
     validate_transition_matrix,
 )
-from sttools.markov import MarkovChainError
+from stochforge.markov import MarkovChainError
 
 
 def random_chain(n=4, seed=1):

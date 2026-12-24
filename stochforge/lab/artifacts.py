@@ -1,4 +1,4 @@
-"""Local artifact storage for Project B Research Lab runs."""
+"""Local artifact storage for StochForge runs."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from sttools.classification import classify_graph_atlas, find_strong_mpemba_for_network
-from sttools.search import find_strong_mpemba_example
+from stochforge.classification import classify_graph_atlas, find_strong_mpemba_for_network
+from stochforge.search import find_strong_mpemba_example
 
 
 def test_fixed_network_routine_reproduces_known_example():

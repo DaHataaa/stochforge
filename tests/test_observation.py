@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.linalg import expm
 
-from sttools import (
+from stochforge import (
     ObservationError,
     ObservationModel,
     alternating_ring_example,
@@ -19,7 +19,7 @@ from sttools import (
     simulate_observation,
     waiting_times,
 )
-from sttools.markov import stationary_distribution
+from stochforge.markov import stationary_distribution
 
 
 def test_deterministic_model_basics_and_validation():
