@@ -171,6 +171,84 @@ def evaluate_model(
     }
 
 
+def sweep_physical_ring(
+    eps_values: list[float] | None = None,
+    window: tuple[float, float] = (0.0, 1.0),
+) -> dict[str, Any]:
+    """Sweep the reverse rate epsilon of the finite-affinity ring.
+
+    Returns true sigma_hidden, observed R_obs, true sigma_cond and the B4i
+    certified lower bound as functions of epsilon.
+    """
+    from sttools.semimarkov import observed_kl_rate_semimarkov
+    from sttools.thermodynamics import entropy_production_rate
+
+    if eps_values is None:
+        eps_values = [0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15, 0.20]
+    A = np.array(
+        [
+            [8, 6, 0, 0, 4],
+            [6, 6, 2, 0, 2],
+            [0, 2, 3, 2, 0],
+            [0, 0, 2, 12, 8],
+            [4, 2, 0, 8, 8],
+        ],
+        dtype=float,
+    )
+    rs = A.sum(axis=1)
+    mapping = [0, 1, 2, 3, 4, 5, 5, 5, 5, 5]
+    rows = []
+    for eps in eps_values:
+        eps = float(eps)
+        W = np.zeros((10, 10))
+        for a in range(5):
+            for k in range(5):
+                if A[a, k] > 0:
+                    W[a, 5 + k] = A[a, k] / rs[a]
+                    W[5 + k, a] = (1.0 if k == a else 0.0) + eps
+        for i in range(10):
+            W[i, i] = -W[i].sum()
+        sigma_hidden = float(entropy_production_rate(W))
+        R_obs = float(observed_kl_rate_semimarkov(W, mapping)["rate"])
+        vals, vecs = np.linalg.eig(W.T)
+        idx = int(np.argmin(np.abs(vals)))
+        pi = np.real(vecs[:, idx])
+        pi = pi / pi.sum()
+        V = W[:5, 5:]
+        R = W[5:, :5]
+        Q = W[5:, 5:]
+        fluxes = pi[:5] * V.sum(axis=1)
+        lam = np.diag(Q)
+        # diagonal hidden block: H_ab(t) = sum_k V[a,k] R[k,b] exp(lam_k t)
+        def Hfunc(t, V=V, R=R, lam=lam):
+            ex = np.exp(lam * float(t))
+            return (V * ex[None, :]) @ R
+        def Mfunc(t, Hfunc=Hfunc):
+            H = Hfunc(t)
+            M = H.copy()
+            for a in range(5):
+                for b in range(a + 1, 5):
+                    val = float(np.sqrt(max(H[a, b] * H[b, a], 0.0)))
+                    M[a, b] = M[b, a] = val
+            return M
+        cert = b4i_single_window_bound(
+            Mfunc, fluxes, window=window, Hkernel=Hfunc, order=24, n_grid=300
+        )
+        rows.append(
+            {
+                "epsilon": eps,
+                "true_sigma_hidden": sigma_hidden,
+                "observed_R_obs": R_obs,
+                "true_sigma_cond": sigma_hidden - R_obs,
+                "certified_sigma_cond": float(cert["bound"]) if cert["positive_part"] else 0.0,
+                "certified_hidden_lower_bound": R_obs + (float(cert["bound"]) if cert["positive_part"] else 0.0),
+                "Delta": float(cert["Delta"]),
+                "Gamma": float(cert["Gamma"]),
+            }
+        )
+    return {"window": list(window), "rows": rows}
+
+
 def scan_r4_threshold(n_trials: int = 200, seed: int = 0) -> dict[str, Any]:
     """Quick numerical scan for a two-mode r=4 CP moment counterexample.
 

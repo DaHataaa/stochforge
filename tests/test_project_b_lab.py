@@ -5,6 +5,8 @@ import urllib.request
 
 from sttools.lab import evaluate_model, list_models, scan_r4_threshold
 from sttools.lab.server import create_server
+from sttools.lab.diagnostics import sweep_physical_ring
+from sttools.lab.theorems import list_theorems
 
 
 def test_lab_registry_and_physical_ring_evaluation():
@@ -34,6 +36,18 @@ def test_lab_r4_scan_api():
     assert out["best_normalized_horn"] >= 0.0
 
 
+def test_lab_ring_sweep_and_theorem_ledger():
+    sweep = sweep_physical_ring([0.02, 0.05], window=(0.0, 1.0))
+    assert len(sweep["rows"]) == 2
+    for row in sweep["rows"]:
+        assert row["true_sigma_hidden"] > row["observed_R_obs"] > 0.0
+        assert row["certified_hidden_lower_bound"] >= row["observed_R_obs"]
+    ledger = list_theorems()
+    ids = {t["id"] for t in ledger}
+    assert {"B1", "B4h", "B4n", "B4o"} <= ids
+    assert next(t for t in ledger if t["id"] == "B4o")["status"] == "open"
+
+
 def test_lab_http_server_smoke():
     server = create_server("127.0.0.1", 0)
     port = server.server_address[1]
@@ -43,6 +57,9 @@ def test_lab_http_server_smoke():
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/models", timeout=10) as fh:
             data = json.loads(fh.read().decode("utf-8"))
         assert any(m["id"] == "physical_ring" for m in data["models"])
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/theorems", timeout=10) as fh:
+            theorems = json.loads(fh.read().decode("utf-8"))
+        assert any(t["id"] == "B4o" for t in theorems["theorems"])
         req = urllib.request.Request(
             f"http://127.0.0.1:{port}/api/evaluate",
             data=json.dumps({"model": "three_port", "t_max": 1.0, "n_times": 5, "max_order": 1}).encode("utf-8"),

@@ -54,7 +54,9 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="tab active" data-tab="dashboard">Dashboard</div>
     <div class="tab" data-tab="kernels">Kernels</div>
     <div class="tab" data-tab="certificates">Certificates</div>
+    <div class="tab" data-tab="experiments">Experiments</div>
     <div class="tab" data-tab="open">Open problem r=4</div>
+    <div class="tab" data-tab="theorems">Theorems</div>
   </div>
 
   <section id="dashboard" class="section active">
@@ -75,6 +77,19 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
       <div><h2>Exact Loewner certificate</h2><pre id="loewnerJson"></pre></div>
       <div><h2>B4i quantitative witness</h2><pre id="b4iJson"></pre></div>
     </div>
+  </section>
+
+  <section id="experiments" class="section">
+    <div class="row">
+      <button id="sweepBtn">Run finite-affinity ring sweep over epsilon</button>
+      <span class="note">Compares R_obs, true sigma_hidden and B4i certified lower bound.</span>
+    </div>
+    <div class="plot" id="plotSweep" style="min-height:480px"></div>
+    <pre id="sweepJson"></pre>
+  </section>
+
+  <section id="theorems" class="section">
+    <div id="theoremsList" class="grid cards"></div>
   </section>
 
   <section id="open" class="section">
@@ -128,7 +143,18 @@ async function init() {
   }
   document.getElementById('showH').onclick = () => plotKernels('H');
   document.getElementById('showM').onclick = () => plotKernels('M');
+  document.getElementById('sweepBtn').onclick = runSweep;
+  await loadTheorems();
   await evaluate();
+}
+async function loadTheorems() {
+  const res = await fetch('/api/theorems');
+  const data = await res.json();
+  const cards = data.theorems.map(t => {
+    const cls = t.status === 'open' ? 'warn' : 'ok';
+    return `<div class="card"><div class="k">${t.kind} ${t.id}</div><div class="v" style="font-size:13px">${t.title}</div><div class="s"><span class="${cls}">${t.status}</span> · ${t.certified}</div></div>`;
+  });
+  document.getElementById('theoremsList').innerHTML = cards.join('');
 }
 function selectTab(name) {
   for (const t of document.querySelectorAll('.tab')) t.classList.toggle('active', t.dataset.tab === name);
@@ -217,6 +243,28 @@ function renderCertificates(data) {
   const compactExact = data.loewner_exact || {};
   document.getElementById('loewnerJson').textContent = JSON.stringify(compactExact, null, 2);
   document.getElementById('b4iJson').textContent = JSON.stringify(data.b4i, null, 2);
+}
+async function runSweep() {
+  document.getElementById('sweepJson').textContent = 'running...';
+  const payload = {window: [parseFloat(document.getElementById('winA').value), parseFloat(document.getElementById('winB').value)]};
+  try {
+    const res = await fetch('/api/sweep_ring', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const rows = data.rows;
+    const eps = rows.map(r => r.epsilon);
+    const traces = [
+      {x:eps, y:rows.map(r=>r.observed_R_obs), mode:'lines+markers', name:'observed R_obs'},
+      {x:eps, y:rows.map(r=>r.certified_hidden_lower_bound), mode:'lines+markers', name:'R_obs + B4i bound'},
+      {x:eps, y:rows.map(r=>r.true_sigma_hidden), mode:'lines+markers', name:'true sigma_hidden'}
+    ];
+    Plotly.newPlot('plotSweep', traces, {
+      paper_bgcolor:'#171e27', plot_bgcolor:'#171e27', font:{color:'#e6edf3'},
+      margin:{l:60,r:20,t:40,b:40}, title:'Finite-affinity ring: observed vs certified vs true dissipation',
+      xaxis:{title:'epsilon', gridcolor:'#2c3948'}, yaxis:{title:'rate', type:'log', gridcolor:'#2c3948'}
+    }, {responsive:true, displaylogo:false});
+    document.getElementById('sweepJson').textContent = JSON.stringify(data, null, 2);
+  } catch (e) { document.getElementById('sweepJson').textContent = `error: ${e.message}`; }
 }
 async function runR4() {
   const payload = {

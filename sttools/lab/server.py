@@ -19,8 +19,9 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from .diagnostics import evaluate_model, scan_r4_threshold
+from .diagnostics import evaluate_model, scan_r4_threshold, sweep_physical_ring
 from .models import get_model, list_models
+from .theorems import list_theorems
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 ROOT = Path(__file__).resolve().parents[2]
@@ -80,6 +81,9 @@ class LabHandler(BaseHTTPRequestHandler):
         if path == "/api/models":
             self._json({"models": list_models()})
             return
+        if path == "/api/theorems":
+            self._json({"theorems": list_theorems()})
+            return
         if path.startswith("/api/model/"):
             model_id = path.split("/", 3)[3]
             try:
@@ -127,6 +131,18 @@ class LabHandler(BaseHTTPRequestHandler):
                 seed = int(body.get("seed", 0))
                 result = scan_r4_threshold(n_trials=n_trials, seed=seed)
                 _append_history("search_r4", {"n_trials": n_trials, "seed": seed, "best": result["best_normalized_horn"]})
+                self._json(result)
+                return
+            if path == "/api/sweep_ring":
+                eps_values = body.get("eps_values")
+                if eps_values is None:
+                    eps_values = [0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15, 0.20]
+                window = body.get("window", [0.0, 1.0])
+                result = sweep_physical_ring(
+                    eps_values=[float(x) for x in eps_values],
+                    window=(float(window[0]), float(window[1])),
+                )
+                _append_history("sweep_ring", {"n": len(eps_values)})
                 self._json(result)
                 return
             self._json({"error": "not found"}, status=404)
