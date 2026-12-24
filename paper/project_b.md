@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.21** — 21 December 2026  
-Code and certificates: `sttools` v1.67.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.67.0`)
+**Preprint v1.22** — 21 December 2026  
+Code and certificates: `sttools` v1.68.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.68.0`)
 
 ---
 
@@ -55,7 +55,10 @@ monotone, but violates the multi-time complete-positivity moment condition of
 Theorem B1e, so the three obstructions form a strict hierarchy; the failure of
 the converse extends to every port count \(r\ge5\) by a direct-sum
 construction, while two rank-one spectral modes always satisfy the
-multi-time CP moment condition (Proposition B4m). The
+multi-time CP moment condition (Proposition B4m). For four ports the
+remaining CP threshold question is reduced to an explicit Diananda
+decomposition problem for \(4\times4\) copositive matrices (Proposition B4n
+and Conjecture B4o). The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1230,6 +1233,78 @@ multi-time CP violation is already impossible at any port count. In
 particular, for \(r=4\) a counterexample, if it exists, must involve at least
 three spectral modes or genuinely non-rank-one signed spectral atoms.
 
+### Proposition B4n (Diananda reduction for four ports)
+
+Assume \(r=4\) and let \(M(t)=\int_{(0,\infty)}e^{-\lambda t}\Sigma(d\lambda)\)
+be a Loewner completely monotone matrix with \(\Sigma(d\lambda)\succeq0\).
+For nonnegative test measures \(\phi_0,\dots,\phi_m\), put
+\[
+a_i(\lambda):=\int_0^\infty e^{-\lambda s}\,d\phi_i(s)\ge0,
+\qquad i=0,\dots,m.
+\]
+For a symmetric copositive matrix \(C\) of order \(4(m+1)\), define the
+\(4\times4\) matrix
+\[
+D_C(a)_{ab}:=\sum_{i,j=0}^m a_i a_j\,C_{(i,a),(j,b)}.
+\]
+Then
+\[
+\langle C,\mathcal K(M)\rangle
+=\int_{(0,\infty)}\operatorname{tr}\!\bigl(D_C(a(\lambda))\Sigma(d\lambda)\bigr),
+\]
+and for every nonnegative \(z\in\mathbb R_+^4\),
+\[
+z^T D_C(a)z=(a\otimes z)^T C(a\otimes z)\ge0.
+\]
+Thus \(D_C(a)\) is a \(4\times4\) copositive matrix, and by Diananda's theorem
+it decomposes as
+\[
+D_C(a)=P_C(a)+N_C(a),
+\qquad P_C(a)\succeq0,\quad N_C(a)\ge0\ \text{entrywise}.
+\]
+The PSD part has nonnegative integral against the positive matrix measure
+\(\Sigma\):
+\[
+\int\operatorname{tr}\!\bigl(P_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0.
+\]
+Consequently, the multi-time CP moment condition at \(r=4\) is equivalent to
+the nonnegativity of the remaining nonnegative-part integral
+\[
+\int\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0
+\quad\text{for all copositive }C\text{ and all CM vectors }a.
+\]
+This is an exact reduction of the four-port CP question to the cone of
+\(4\times4\) copositive matrices and its Diananda decomposition.
+
+**Proof.** The identity is a rearrangement of the definition of
+\(\mathcal K(M)\) and \(\Sigma\). For fixed \(a\) and \(z\ge0\),
+\[
+z^TD_C(a)z
+=\sum_{i,j,a,b}a_i z_a\,C_{(i,a),(j,b)}\,a_j z_b
+=(a\otimes z)^T C(a\otimes z)\ge0.
+\]
+Thus \(D_C(a)\) is \(4\times4\) copositive. By Diananda's theorem every
+\(4\times4\) copositive matrix is a sum of a positive semidefinite and an
+entrywise nonnegative matrix. The PSD term gives a nonnegative trace against
+each positive semidefinite matrix \(\Sigma(d\lambda)\). ∎
+
+The unresolved positivity of the \(N_C\)-term is precisely the four-port
+threshold problem. It can be isolated as the following clean conjecture.
+
+### Conjecture B4o (Diananda positivity)
+
+For every \(m\ge1\), every symmetric copositive matrix \(C\) of order
+\(4(m+1)\), every vector \(a(\lambda)\in\mathbb R_+^{m+1}\) of completely
+monotone functions, and every PSD matrix measure \(\Sigma\) on \((0,\infty)\)
+whose Laplace transform \(M(t)\) is entrywise nonnegative, one has
+\[
+\int_{(0,\infty)}
+\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0,
+\]
+where \(D_C(a)=P_C(a)+N_C(a)\) is any Diananda decomposition with
+\(P_C(a)\succeq0\), \(N_C(a)\ge0\). Equivalently, the multi-time CP moment
+condition is automatic for \(r\le4\), and the minimal port threshold is \(5\).
+
 ---
 
 ## 5. Stability under perturbations
@@ -1892,7 +1967,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.67.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.68.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

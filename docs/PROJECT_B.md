@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.67.0): Project B preprint v1.21 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 30 pages).
+Status (2026-12-21, `sttools` v1.68.0): Project B preprint v1.22 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 31 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -198,6 +198,15 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   matrix is explicitly CP via `p±q >= 0`; this rules out the simplest
   two-mode mechanism at every port count, so an `r=4` counterexample would
   require at least three modes or non-rank-one signed atoms;
+- **Proposition B4n (Diananda reduction for four ports):** for a copositive
+  witness `C` on `4(m+1)` indices, the moment pairing reduces to
+  `int tr(D_C(a(lambda)) Sigma(d lambda))`, where `D_C(a)` is a `4x4`
+  copositive matrix; Diananda's theorem splits it into PSD + entrywise
+  nonnegative parts, and the PSD part integrates nonnegatively;
+- **Conjecture B4o (Diananda positivity):** the remaining nonnegative-part
+  integral is nonnegative for all completely monotone test vectors and
+  PSD measures with entrywise-nonnegative Laplace transform; equivalently
+  the minimal port threshold is 5;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -243,17 +252,17 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.67.0)
-- preprint `paper/project_b.md` v1.21 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.68.0)
+- preprint `paper/project_b.md` v1.22 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.67.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.68.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.67.0):** Section 8
+- **Physical interpretation and inference section (v1.68.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
