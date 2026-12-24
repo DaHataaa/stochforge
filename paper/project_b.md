@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.34** — 21 December 2026  
-Code and certificates: `stochforge` v1.80.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.80.0`)
+**Preprint v1.35** — 21 December 2026  
+Code and certificates: `stochforge` v1.81.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.81.0`)
 
 ---
 
@@ -1509,6 +1509,83 @@ consistent with complete positivity of \(\mathcal K(M)\). Thus only the
 decomposition-independent strengthening fails; the decomposition-free
 Conjecture B4o and the threshold question remain open. ∎
 
+### Proposition B4s (Block-Diananda sufficient condition)
+
+Let \(C\) be a symmetric matrix of order \(4(m+1)\) and suppose there exist
+symmetric matrices \(P,N\) of the same order such that
+\[
+C=P+N,\qquad N\ge0\ \text{entrywise},\qquad
+D_P(a):=\sum_{i,j=0}^m a_i a_j P^{(ij)}\succeq0
+\quad\text{for all }a\in\mathbb R_+^{m+1},
+\]
+where \(P^{(ij)}\) are the \(4\times4\) blocks of \(P\). Then for every CM
+vector \(a(\lambda)\) and every PSD matrix measure \(\Sigma\) with entrywise
+nonnegative \(M(t)\),
+\[
+\int_{(0,\infty)}\operatorname{tr}\!\bigl(D_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0.
+\]
+In particular, the decomposition-free Conjecture B4o holds for this \(C\).
+
+**Proof.** Write \(D_C=D_P+D_N\). The entries of \(D_N(a)\) are
+\[
+D_N(a)_{ab}=\sum_{i,j=0}^m a_i(\lambda)a_j(\lambda)N_{(i,a),(j,b)},
+\]
+with all coefficients \(N_{(i,a),(j,b)}\ge0\). Products of nonnegative
+completely monotone functions are completely monotone (they are Laplace
+transforms of convolutions of nonnegative measures). Hence every function
+\(\lambda\mapsto D_N(a(\lambda))_{ab}\) is nonnegative and completely
+monotone. By Bernstein's theorem it has a representation
+\[
+D_N(a(\lambda))_{ab}=\int_0^\infty e^{-\lambda s}\,\mu_{ab}(ds),
+\qquad \mu_{ab}\ge0.
+\]
+Therefore, using the definition \(M_{ab}(s)=\int e^{-\lambda s}\Sigma_{ab}(d\lambda)\),
+\[
+\int\operatorname{tr}\!\bigl(D_N(a(\lambda))\Sigma(d\lambda)\bigr)
+=\sum_{a,b}\int_0^\infty M_{ab}(s)\,\mu_{ab}(ds)\ge0.
+\]
+The \(D_P\) term is nonnegative because \(D_P(a(\lambda))\succeq0\),
+\(\Sigma(d\lambda)\succeq0\), and the trace of a product of PSD matrices is
+nonnegative. Summing proves the claim. ∎
+
+### Corollary B4s.1 (The \(C_8\) witness passes the corrected B4o)
+
+For \(C_8\) of Proposition B4r there is a block-Diananda decomposition
+satisfying Proposition B4s. With \(a=(x,y)\in\mathbb R_+^2\), define \(N(a)\)
+by
+\[
+N(a)_{03}=N(a)_{30}=2(x^2+y^2),
+\]
+\[
+N(a)_{01}=N(a)_{10}=N(a)_{02}=N(a)_{20}
+=N(a)_{13}=N(a)_{31}=N(a)_{23}=N(a)_{32}=2xy,
+\]
+and all other entries zero. These entries are nonnegative quadratic polynomials
+with nonnegative coefficients. For \(P(a):=D_{C_8}(a)-N(a)\), its eigenvalues
+are
+\[
+4xy,\quad 0,\quad
+2\bigl(x^2+xy+y^2\pm\sqrt{x^4+3x^2y^2+y^4}\bigr).
+\]
+The smaller of the last two is nonnegative because
+\[
+(x^2+xy+y^2)^2-(x^4+3x^2y^2+y^4)=2xy(x^2+y^2)\ge0.
+\]
+Thus \(P(a)\succeq0\) for all \(x,y\ge0\). The corresponding coefficient
+matrix \(P\) is not PSD as an \(8\times8\) matrix; the block condition is
+strictly weaker than \(P\succeq0\). By Proposition B4s, the \(N\)-integral for
+this chosen decomposition is nonnegative for every admissible \(\Sigma\),
+even though other Diananda decompositions can have negative \(N\)-integral as
+shown in Proposition B4r.
+
+### Conjecture B4t (Block-Diananda decomposition)
+
+Every symmetric copositive matrix \(C\) of order \(4(m+1)\) admits a
+decomposition \(C=P+N\) as in Proposition B4s:
+\(N\ge0\) entrywise and \(D_P(a)\succeq0\) for all \(a\in\mathbb R_+^{m+1}\).
+If this holds, Proposition B4s proves the decomposition-free Conjecture B4o
+and hence that the minimal port threshold is \(5\).
+
 ---
 
 ## 5. Stability under perturbations
@@ -2171,7 +2248,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.80.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.81.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

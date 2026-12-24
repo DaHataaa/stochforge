@@ -86,6 +86,11 @@ dedicated module.
     decomposition-independent strengthening of B4o
     (`tr(N1 S1)+tr(N2 S2) = -143/100 < 0` while K is CP by B4m);
     Conjecture B4o is corrected to its decomposition-free form;
+  - Proposition B4s: block-Diananda sufficient condition (N>=0 and D_P(a)
+    PSD for all a>=0); Corollary B4s.1 gives an explicit good decomposition
+    for C8; Conjecture B4t says every copositive C admits such a
+    decomposition and would imply threshold 5;
+  - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn
     functionals, explicit spectral-model JSON analysis and structured
     3+-mode search; new API `/api/r4/analyze`, `/api/r4/scan_spectral`

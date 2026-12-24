@@ -70,6 +70,69 @@ def horn_principal_analysis(K: np.ndarray, tol: float = 1e-9) -> dict[str, Any]:
     }
 
 
+def cycle_copositive_witness(n: int) -> np.ndarray:
+    """C_n = J_n - 2 A(C_n): diag 1, -1 on cycle edges, +1 elsewhere.
+
+    For every triangle-free graph, including all cycles C_n with n >= 4,
+    the same bipartite/clique-number argument gives x^T C_n x >= 0 for x >= 0.
+    """
+    if n < 4:
+        raise ValueError("cycle witness requires at least 4 vertices")
+    C = np.ones((n, n), dtype=float)
+    np.fill_diagonal(C, 1.0)
+    for i in range(n):
+        j = (i + 1) % n
+        C[i, j] = C[j, i] = -1.0
+    return C
+
+
+def copositive_witness_analysis(
+    K: np.ndarray,
+    tol: float = 1e-9,
+    cycle_lengths: tuple[int, ...] = (5, 6, 7, 8),
+) -> dict[str, Any]:
+    """Check Horn principal minors and cycle copositive witnesses."""
+    A = np.asarray(K, dtype=float)
+    if A.ndim != 2 or A.shape[0] != A.shape[1]:
+        raise ValueError("K must be square")
+    A = 0.5 * (A + A.T)
+    n = A.shape[0]
+    horn = horn_principal_analysis(A, tol=tol)
+    cycle_results = []
+    best_cycle = None
+    negative_cycles = []
+    for length in cycle_lengths:
+        if length > n:
+            continue
+        Cn = cycle_copositive_witness(int(length))
+        for idx in itertools.combinations(range(n), int(length)):
+            sub = A[np.ix_(idx, idx)]
+            raw = float(np.sum(Cn * sub))
+            trace = float(np.trace(sub))
+            normalized = raw / trace if trace > 0 else raw
+            item = {
+                "cycle_length": int(length),
+                "subset": list(idx),
+                "value": raw,
+                "normalized": normalized,
+            }
+            cycle_results.append(item)
+            if best_cycle is None or raw < best_cycle["value"]:
+                best_cycle = item
+            if raw < -float(tol):
+                negative_cycles.append(item)
+    negative_cycles.sort(key=lambda x: x["value"])
+    return {
+        "horn_negative": bool(horn["negative_witness"]),
+        "horn_best": horn["best_horn"],
+        "cycle_best": best_cycle,
+        "cycle_negative_witness": bool(negative_cycles),
+        "cycle_negative_examples": negative_cycles[:8],
+        "n_cycle_functionals_checked": len(cycle_results),
+        "negative_witness": bool(horn["negative_witness"] or negative_cycles),
+    }
+
+
 def _atom_matrix(atom: dict[str, Any], n: int) -> np.ndarray:
     if "matrix" in atom:
         S = np.asarray(atom["matrix"], dtype=float)
@@ -142,6 +205,7 @@ def evaluate_spectral_model(
 
     K = np.block([[M(t0 + t0), M(t0 + t1)], [M(t1 + t0), M(t1 + t1)]])
     analysis = horn_principal_analysis(K, tol=tol)
+    witnesses = copositive_witness_analysis(K, tol=tol)
     return _jsonable(
         {
             "n_states": int(n_states),
@@ -159,10 +223,11 @@ def evaluate_spectral_model(
             "M_2t1": M(t1 + t1),
             "K": K,
             "horn": analysis,
+            "copositive_witnesses": witnesses,
             "counterexample_certificate": bool(
                 neg_count == 0
                 and asymptotic_min >= -tol
-                and analysis["negative_witness"]
+                and witnesses["negative_witness"]
                 and analysis["entrywise_nonnegative"]
                 and analysis["psd"]
             ),
@@ -234,6 +299,8 @@ def scan_r4_spectral(
 
 
 __all__ = [
+    "copositive_witness_analysis",
+    "cycle_copositive_witness",
     "evaluate_spectral_model",
     "horn_principal_analysis",
     "scan_r4_spectral",

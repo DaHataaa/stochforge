@@ -32,6 +32,8 @@ from stochforge.lab.observables import (
     evaluate_first_passage,
 )
 from stochforge.lab.r4_lab import (
+    copositive_witness_analysis,
+    cycle_copositive_witness,
     evaluate_spectral_model,
     horn_principal_analysis,
     scan_r4_spectral,
@@ -318,6 +320,13 @@ def test_lab_r4_spectral_analysis_and_structured_scan():
     analysis = horn_principal_analysis(K)
     assert analysis["negative_witness"] is True
     assert analysis["best_horn"]["value"] < 0.0
+    C8 = cycle_copositive_witness(8)
+    assert C8.shape == (8, 8)
+    assert np.allclose(np.diag(C8), 1.0)
+    # C8 applied to a K with negative off-cycle pattern can be checked too.
+    cycle_info = copositive_witness_analysis(K)
+    assert cycle_info["n_cycle_functionals_checked"] > 0
+    assert cycle_info["horn_negative"] is True
 
     model = evaluate_spectral_model(
         [

@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.34</strong> — 21 December 2026<br />
-Code and certificates: <code>stochforge</code> v1.80.0<br />
+<p><strong>Preprint v1.35</strong> — 21 December 2026<br />
+Code and certificates: <code>stochforge</code> v1.81.0<br />
 Repository: <code>https://github.com/DaHataaa/stochforge</code> (tag
-<code>v1.80.0</code>)</p>
+<code>v1.81.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -2427,6 +2427,130 @@ consistent with complete positivity of
 Thus only the decomposition-independent strengthening fails; the
 decomposition-free Conjecture B4o and the threshold question remain
 open. ∎</p>
+<h3 id="proposition-b4s-block-diananda-sufficient-condition">Proposition
+B4s (Block-Diananda sufficient condition)</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+be a symmetric matrix of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">4(m+1)</annotation></semantics></math>
+and suppose there exist symmetric matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">P,N</annotation></semantics></math>
+of the same order such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>N</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>N</mi><mo>≥</mo><mn>0</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">entrywise</mtext><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>:=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><msub><mi>a</mi><mi>j</mi></msub><msup><mi>P</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>≽</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for all </mtext><mspace width="0.333em"></mspace></mrow><mi>a</mi><mo>∈</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+C=P+N,\qquad N\ge0\ \text{entrywise},\qquad
+D_P(a):=\sum_{i,j=0}^m a_i a_j P^{(ij)}\succeq0
+\quad\text{for all }a\in\mathbb R_+^{m+1},
+</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>P</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">P^{(ij)}</annotation></semantics></math>
+are the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>
+blocks of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+Then for every CM vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(\lambda)</annotation></semantics></math>
+and every PSD matrix measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>
+with entrywise nonnegative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_{(0,\infty)}\operatorname{tr}\!\bigl(D_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0.
+</annotation></semantics></math> In particular, the decomposition-free
+Conjecture B4o holds for this
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>C</mi></msub><mo>=</mo><msub><mi>D</mi><mi>P</mi></msub><mo>+</mo><msub><mi>D</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">D_C=D_P+D_N</annotation></semantics></math>.
+The entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_N(a)</annotation></semantics></math>
+are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>N</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+D_N(a)_{ab}=\sum_{i,j=0}^m a_i(\lambda)a_j(\lambda)N_{(i,a),(j,b)},
+</annotation></semantics></math> with all coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N_{(i,a),(j,b)}\ge0</annotation></semantics></math>.
+Products of nonnegative completely monotone functions are completely
+monotone (they are Laplace transforms of convolutions of nonnegative
+measures). Hence every function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>↦</mo><msub><mi>D</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\lambda\mapsto D_N(a(\lambda))_{ab}</annotation></semantics></math>
+is nonnegative and completely monotone. By Bernstein’s theorem it has a
+representation
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><msub><mi>μ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_N(a(\lambda))_{ab}=\int_0^\infty e^{-\lambda s}\,\mu_{ab}(ds),
+\qquad \mu_{ab}\ge0.
+</annotation></semantics></math> Therefore, using the definition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>s</mi></mrow></msup><msub><mi mathvariant="normal">Σ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_{ab}(s)=\int e^{-\lambda s}\Sigma_{ab}(d\lambda)</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></munder><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>μ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int\operatorname{tr}\!\bigl(D_N(a(\lambda))\Sigma(d\lambda)\bigr)
+=\sum_{a,b}\int_0^\infty M_{ab}(s)\,\mu_{ab}(ds)\ge0.
+</annotation></semantics></math> The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>P</mi></msub><annotation encoding="application/x-tex">D_P</annotation></semantics></math>
+term is nonnegative because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_P(a(\lambda))\succeq0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Sigma(d\lambda)\succeq0</annotation></semantics></math>,
+and the trace of a product of PSD matrices is nonnegative. Summing
+proves the claim. ∎</p>
+<h3 id="corollary-b4s.1-the-c_8-witness-passes-the-corrected-b4o">Corollary
+B4s.1 (The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>
+witness passes the corrected B4o)</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>
+of Proposition B4r there is a block-Diananda decomposition satisfying
+Proposition B4s. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a=(x,y)\in\mathbb R_+^2</annotation></semantics></math>,
+define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(a)</annotation></semantics></math>
+by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>03</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>30</mn></msub><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+N(a)_{03}=N(a)_{30}=2(x^2+y^2),
+</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>01</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>10</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>02</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>20</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>13</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>31</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>23</mn></msub><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mn>32</mn></msub><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+N(a)_{01}=N(a)_{10}=N(a)_{02}=N(a)_{20}
+=N(a)_{13}=N(a)_{31}=N(a)_{23}=N(a)_{32}=2xy,
+</annotation></semantics></math> and all other entries zero. These
+entries are nonnegative quadratic polynomials with nonnegative
+coefficients. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>:=</mo><msub><mi>D</mi><msub><mi>C</mi><mn>8</mn></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(a):=D_{C_8}(a)-N(a)</annotation></semantics></math>,
+its eigenvalues are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>x</mi><mi>y</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>2</mn><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>±</mo><msqrt><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>4</mn></msup></mrow></msqrt><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+4xy,\quad 0,\quad
+2\bigl(x^2+xy+y^2\pm\sqrt{x^4+3x^2y^2+y^4}\bigr).
+</annotation></semantics></math> The smaller of the last two is
+nonnegative because
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mi>y</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(x^2+xy+y^2)^2-(x^4+3x^2y^2+y^4)=2xy(x^2+y^2)\ge0.
+</annotation></semantics></math> Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(a)\succeq0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x,y\ge0</annotation></semantics></math>.
+The corresponding coefficient matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is not PSD as an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">8\times8</annotation></semantics></math>
+matrix; the block condition is strictly weaker than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P\succeq0</annotation></semantics></math>.
+By Proposition B4s, the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-integral
+for this chosen decomposition is nonnegative for every admissible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>,
+even though other Diananda decompositions can have negative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-integral
+as shown in Proposition B4r.</p>
+<h3 id="conjecture-b4t-block-diananda-decomposition">Conjecture B4t
+(Block-Diananda decomposition)</h3>
+<p>Every symmetric copositive matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">4(m+1)</annotation></semantics></math>
+admits a decomposition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">C=P+N</annotation></semantics></math>
+as in Proposition B4s:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N\ge0</annotation></semantics></math>
+entrywise and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_P(a)\succeq0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">a\in\mathbb R_+^{m+1}</annotation></semantics></math>.
+If this holds, Proposition B4s proves the decomposition-free Conjecture
+B4o and hence that the minimal port threshold is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -3315,7 +3439,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>stochforge</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/stochforge</code> under tag
-<code>v1.80.0</code>. The exact symmetric-tilt derivative and
+<code>v1.81.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>stochforge/symmetric_tilt.py</code>; the canonical parameter probe
 is produced by <code>examples/project_b_symmetric_tilt_probe.py</code>;
