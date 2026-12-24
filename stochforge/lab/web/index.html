@@ -406,6 +406,40 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     </div>
     <div id="r4Cards" class="grid cards"></div>
     <pre id="r4Json"></pre>
+    <div class="card" style="margin-top:14px">
+      <h2>Structured spectral measure workbench (3+ atoms)</h2>
+      <div class="note" style="margin-bottom:10px">
+        Generates multi-mode rank-one spectral models with verified entrywise-nonnegative
+        <code>M(t)</code> on a dense grid, or evaluates an explicit spectral model JSON.
+        A negative 5×5 principal Horn value on a valid model is a non-CP certificate.
+      </div>
+      <div class="row">
+        <label>atoms <select id="r4AtomsCount">
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select></label>
+        <label>trials <input id="r4SpecTrials" type="number" value="100" style="width:100px"></label>
+        <label>seed <input id="r4SpecSeed" type="number" value="0" style="width:80px"></label>
+        <button id="r4SpecScanBtn" class="secondary">Run structured scan</button>
+        <span id="r4SpecStatus" class="note"></span>
+      </div>
+      <div id="r4SpecCards" class="grid cards"></div>
+      <pre id="r4SpecJson"></pre>
+      <h2 style="margin-top:14px">Analyze an explicit spectral model</h2>
+      <textarea id="r4ModelJson" style="width:100%;height:150px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:12px">{
+  "atoms": [
+    {"lambda": 0.2, "v": [1.0, 0.2, 0.0, 0.0]},
+    {"lambda": 1.0, "v": [0.0, 0.5, 0.5, 0.0]}
+  ],
+  "test_times": [0.0, 1.0]
+}</textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="r4AnalyzeBtn" class="secondary">Analyze model</button>
+        <span id="r4AnalyzeStatus" class="note"></span>
+      </div>
+      <pre id="r4AnalyzeJson"></pre>
+    </div>
   </section>
 </main>
 <script>
@@ -442,6 +476,8 @@ async function init() {
   sel.value = 'physical_ring';
   document.getElementById('evalBtn').onclick = evaluate;
   document.getElementById('r4Btn').onclick = runR4;
+  document.getElementById('r4SpecScanBtn').onclick = runR4SpectralScan;
+  document.getElementById('r4AnalyzeBtn').onclick = analyzeR4Model;
   for (const tab of document.querySelectorAll('.tab')) {
     tab.onclick = () => selectTab(tab.dataset.tab);
   }
@@ -1388,6 +1424,49 @@ async function runSweep() {
     }, {responsive:true, displaylogo:false});
     document.getElementById('sweepJson').textContent = JSON.stringify(data, null, 2);
   } catch (e) { document.getElementById('sweepJson').textContent = `error: ${e.message}`; }
+}
+async function runR4SpectralScan() {
+  const status = document.getElementById('r4SpecStatus');
+  status.textContent = 'scanning...';
+  const payload = {
+    n_trials: parseInt(document.getElementById('r4SpecTrials').value),
+    seed: parseInt(document.getElementById('r4SpecSeed').value),
+    atoms_count: parseInt(document.getElementById('r4AtomsCount').value)
+  };
+  try {
+    const res = await fetch('/api/r4/scan_spectral', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const ok = !data.counterexample_found;
+    document.getElementById('r4SpecCards').innerHTML = [
+      card('Valid models', `${data.n_valid}/${data.n_trials}`, `atoms=${data.atoms_count}, seed=${data.seed}`),
+      card('Best normalized Horn', fmt(data.best_normalized_horn, 4), ok ? '<span class="ok">no violation in scan</span>' : '<span class="bad">counterexample candidate!</span>'),
+      card('Elapsed', `${fmt(data.elapsed_seconds, 2)} s`, data.note)
+    ].join('');
+    document.getElementById('r4SpecJson').textContent = JSON.stringify(data, null, 2);
+    status.textContent = data.counterexample_found ? 'counterexample found' : 'scan complete';
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function analyzeR4Model() {
+  const status = document.getElementById('r4AnalyzeStatus');
+  status.textContent = 'analyzing...';
+  let payload;
+  try { payload = JSON.parse(document.getElementById('r4ModelJson').value); }
+  catch (e) { status.textContent = `JSON error: ${e.message}`; return; }
+  try {
+    const res = await fetch('/api/r4/analyze', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const cert = data.counterexample_certificate;
+    document.getElementById('r4AnalyzeJson').textContent = JSON.stringify(data, null, 2);
+    status.innerHTML = cert
+      ? '<span class="bad">non-CP certificate candidate on valid model</span>'
+      : (data.horn.negative_witness ? '<span class="warn">Horn negative, but model may fail M(t)≥0</span>' : '<span class="ok">no Horn violation; K appears copositive through tested principal 5×5 witnesses</span>');
+  } catch (e) { status.textContent = `error: ${e.message}`; }
 }
 async function runR4() {
   const payload = {

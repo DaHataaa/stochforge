@@ -7,4 +7,4 @@ Compile locally with:
     pdflatex main.tex
 
 Metadata for the arXiv form is in metadata.txt.
-Source repository: https://github.com/DaHataaa/stochforge (tag v1.78.0).
+Source repository: https://github.com/DaHataaa/stochforge (tag v1.79.0).

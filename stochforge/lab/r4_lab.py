@@ -1,0 +1,240 @@
+"""Workbench for the four-port threshold question (Conjecture B4o).
+
+The module keeps the original two-mode diagnostic in
+:mod:`stochforge.lab.diagnostics` and adds:
+
+* exact Horn principal-minor analysis of a candidate moment matrix K;
+* evaluation of arbitrary finite spectral models
+  ``M(t) = sum_k exp(-lambda_k t) Sigma_k`` with PSD ``Sigma_k`` and dense
+  verification of entrywise nonnegativity;
+* a structured random search over multi-mode rank-one spectral models;
+* a clean numerical interface for testing proposed B4o witnesses.
+
+No numerical routine here claims a proof; a negative Horn inner product on a
+valid entrywise-nonnegative spectral model would be a certified non-CP
+counterexample, while a nonnegative scan is only evidence.
+"""
+
+from __future__ import annotations
+
+import itertools
+import time
+from typing import Any
+
+import numpy as np
+
+from stochforge.project_b_inference import HORN_5
+from stochforge.lab.platform import _jsonable
+
+
+def horn_principal_analysis(K: np.ndarray, tol: float = 1e-9) -> dict[str, Any]:
+    """Check all 5x5 principal Horn functionals of a symmetric matrix K."""
+    A = np.asarray(K, dtype=float)
+    if A.ndim != 2 or A.shape[0] != A.shape[1]:
+        raise ValueError("K must be square")
+    if A.shape[0] < 5:
+        raise ValueError("K must have order at least 5")
+    A = 0.5 * (A + A.T)
+    n = A.shape[0]
+    eig = np.linalg.eigvalsh(A)
+    best = None
+    negative = []
+    for idx in itertools.combinations(range(n), 5):
+        sub = A[np.ix_(idx, idx)]
+        raw = float(np.sum(HORN_5 * sub))
+        trace = float(np.trace(sub))
+        normalized = raw / trace if trace > 0 else raw
+        item = {
+            "subset": list(idx),
+            "value": raw,
+            "normalized": normalized,
+            "min_entry": float(np.min(sub)),
+            "min_eigenvalue": float(np.linalg.eigvalsh(sub)[0]),
+        }
+        if best is None or raw < best["value"]:
+            best = item
+        if raw < -float(tol):
+            negative.append(item)
+    negative.sort(key=lambda x: x["value"])
+    return {
+        "order": n,
+        "n_subsets_checked": int(len(list(itertools.combinations(range(n), 5)))),
+        "min_entry": float(np.min(A)),
+        "min_eigenvalue": float(eig[0]),
+        "psd": bool(eig[0] >= -1e-9),
+        "entrywise_nonnegative": bool(np.min(A) >= -1e-9),
+        "best_horn": best,
+        "negative_witness": bool(negative),
+        "n_negative_witnesses": len(negative),
+        "negative_witnesses": negative[:8],
+    }
+
+
+def _atom_matrix(atom: dict[str, Any], n: int) -> np.ndarray:
+    if "matrix" in atom:
+        S = np.asarray(atom["matrix"], dtype=float)
+        if S.shape != (n, n):
+            raise ValueError(f"atom matrix must have shape {(n, n)}")
+        if not np.allclose(S, S.T, atol=1e-10):
+            raise ValueError("atom matrix must be symmetric")
+    elif "v" in atom:
+        v = np.asarray(atom["v"], dtype=float)
+        if v.shape != (n,):
+            raise ValueError("atom vector v has wrong length")
+        S = np.outer(v, v)
+    else:
+        raise ValueError("each atom needs 'matrix' or 'v'")
+    vals = np.linalg.eigvalsh(S)
+    if vals[0] < -1e-8 * max(1.0, float(np.max(np.abs(vals)))):
+        raise ValueError(f"atom matrix must be PSD (min eig {vals[0]})")
+    return S
+
+
+def evaluate_spectral_model(
+    atoms: list[dict[str, Any]],
+    *,
+    test_times: tuple[float, float] = (0.0, 1.0),
+    n_states: int = 4,
+    n_time_check: int = 1500,
+    tol: float = 1e-8,
+) -> dict[str, Any]:
+    """Build M(t), check nonnegativity on a dense grid and analyse K."""
+    if not atoms:
+        raise ValueError("at least one spectral atom is required")
+    if len(test_times) != 2:
+        raise ValueError("test_times must contain exactly two nonnegative times")
+    t0, t1 = float(test_times[0]), float(test_times[1])
+    if t0 < 0 or t1 < 0:
+        raise ValueError("test times must be nonnegative")
+    parsed = []
+    for atom in atoms:
+        lam = float(atom["lambda"])
+        if not np.isfinite(lam) or lam <= 0.0:
+            raise ValueError("all decay rates lambda must be strictly positive")
+        S = _atom_matrix(atom, int(n_states))
+        parsed.append((lam, S))
+    lams = np.array([x[0] for x in parsed], dtype=float)
+    mats = [x[1] for x in parsed]
+
+    def M(t: float) -> np.ndarray:
+        out = np.zeros((int(n_states), int(n_states)), dtype=float)
+        for lam, S in parsed:
+            out += np.exp(-lam * float(t)) * S
+        return out
+
+    t_max = max(20.0 / float(np.min(lams)), 20.0)
+    grid = np.unique(np.concatenate(([0.0], np.geomspace(1e-5, t_max, int(n_time_check)))))
+    min_entry = float("inf")
+    worst_t = 0.0
+    neg_count = 0
+    for t in grid:
+        mt = M(float(t))
+        mn = float(np.min(mt))
+        if mn < min_entry:
+            min_entry = mn
+            worst_t = float(t)
+        if mn < -tol:
+            neg_count += 1
+    # Asymptotic tail is governed by the smallest decay rate.
+    slowest = [(lam, S) for lam, S in parsed if abs(lam - float(np.min(lams))) <= 1e-12]
+    tail_matrix = sum((S for _, S in slowest), np.zeros((int(n_states), int(n_states))))
+    asymptotic_min = float(np.min(tail_matrix))
+
+    K = np.block([[M(t0 + t0), M(t0 + t1)], [M(t1 + t0), M(t1 + t1)]])
+    analysis = horn_principal_analysis(K, tol=tol)
+    return _jsonable(
+        {
+            "n_states": int(n_states),
+            "n_atoms": len(parsed),
+            "lambdas": lams,
+            "test_times": [t0, t1],
+            "entrywise_min_on_grid": min_entry,
+            "worst_time": worst_t,
+            "negative_grid_points": neg_count,
+            "entrywise_nonnegative_on_grid": bool(neg_count == 0),
+            "asymptotic_tail_min_entry": asymptotic_min,
+            "asymptotic_nonnegative": bool(asymptotic_min >= -tol),
+            "M0": M(t0 + t0),
+            "M_t1": M(t0 + t1),
+            "M_2t1": M(t1 + t1),
+            "K": K,
+            "horn": analysis,
+            "counterexample_certificate": bool(
+                neg_count == 0
+                and asymptotic_min >= -tol
+                and analysis["negative_witness"]
+                and analysis["entrywise_nonnegative"]
+                and analysis["psd"]
+            ),
+        }
+    )
+
+
+def scan_r4_spectral(
+    n_trials: int = 100,
+    seed: int = 0,
+    atoms_count: int = 3,
+    n_states: int = 4,
+) -> dict[str, Any]:
+    """Structured scan over 3+ rank-one spectral atoms with M(t)>=0 check."""
+    rng = np.random.default_rng(int(seed))
+    atoms_count = max(3, int(atoms_count))
+    n_states = int(n_states)
+    best = float("inf")
+    best_trial = -1
+    valid = 0
+    found = None
+    t0 = time.time()
+    for trial in range(int(n_trials)):
+        lams = np.sort(np.exp(rng.uniform(np.log(0.1), np.log(8.0), size=atoms_count)))[::-1]
+        # slowest mode must give an entrywise nonnegative tail
+        v0 = np.abs(rng.normal(size=n_states)) + 0.05
+        atoms = [{"lambda": float(lams[0]), "v": v0.tolist()}]
+        for k in range(1, atoms_count):
+            vk = rng.normal(size=n_states) * rng.uniform(0.1, 1.5)
+            atoms.append({"lambda": float(lams[k]), "v": vk.tolist()})
+        t1 = float(rng.uniform(0.05, 2.0))
+        try:
+            result = evaluate_spectral_model(
+                atoms,
+                test_times=(0.0, t1),
+                n_states=n_states,
+                n_time_check=600,
+            )
+        except Exception:
+            continue
+        if not result["entrywise_nonnegative_on_grid"] or not result["asymptotic_nonnegative"]:
+            continue
+        valid += 1
+        val = result["horn"]["best_horn"]["normalized"]
+        if val < best:
+            best = val
+            best_trial = trial
+        if result["counterexample_certificate"]:
+            found = {"trial": trial, "atoms": atoms, "test_times": [0.0, t1], **result}
+            break
+    return _jsonable(
+        {
+            "n_trials": int(n_trials),
+            "seed": int(seed),
+            "atoms_count": atoms_count,
+            "n_states": n_states,
+            "n_valid": valid,
+            "best_normalized_horn": best if best < float("inf") else None,
+            "best_trial": best_trial,
+            "counterexample_found": found is not None,
+            "candidate": found,
+            "elapsed_seconds": time.time() - t0,
+            "note": (
+                "Structured multi-mode scan with dense M(t)>=0 verification; "
+                "a negative Horn witness on a valid model is a non-CP certificate."
+            ),
+        }
+    )
+
+
+__all__ = [
+    "evaluate_spectral_model",
+    "horn_principal_analysis",
+    "scan_r4_spectral",
+]

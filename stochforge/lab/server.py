@@ -32,6 +32,7 @@ from .observables import (
     evaluate_dtmc,
     evaluate_first_passage,
 )
+from .r4_lab import evaluate_spectral_model, scan_r4_spectral
 from .platform import (
     evaluate_custom_ctmc,
     evaluate_system,
@@ -234,6 +235,44 @@ class LabHandler(BaseHTTPRequestHandler):
                 _append_history(
                     "observables_dtmc",
                     {"n_states": result.get("n_states"), "sigma": result.get("entropy_production")},
+                )
+                self._json(result)
+                return
+            if path == "/api/r4/analyze":
+                atoms = body.get("atoms")
+                if not isinstance(atoms, list) or not atoms:
+                    raise ValueError("atoms must be a nonempty list")
+                times = body.get("test_times", [0.0, 1.0])
+                if not isinstance(times, list) or len(times) != 2:
+                    raise ValueError("test_times must be [t0, t1]")
+                result = evaluate_spectral_model(
+                    atoms,
+                    test_times=(float(times[0]), float(times[1])),
+                    n_states=int(body.get("n_states", 4)),
+                )
+                _append_history(
+                    "r4_analyze",
+                    {
+                        "n_atoms": result.get("n_atoms"),
+                        "negative": (result.get("horn") or {}).get("negative_witness"),
+                    },
+                )
+                self._json(result)
+                return
+            if path == "/api/r4/scan_spectral":
+                result = scan_r4_spectral(
+                    n_trials=int(body.get("n_trials", 100)),
+                    seed=int(body.get("seed", 0)),
+                    atoms_count=int(body.get("atoms_count", 3)),
+                    n_states=int(body.get("n_states", 4)),
+                )
+                _append_history(
+                    "r4_scan_spectral",
+                    {
+                        "n_trials": result.get("n_trials"),
+                        "best": result.get("best_normalized_horn"),
+                        "counterexample": result.get("counterexample_found"),
+                    },
                 )
                 self._json(result)
                 return

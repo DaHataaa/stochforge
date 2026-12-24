@@ -77,6 +77,15 @@ dedicated module.
   - arbitrary discrete-time Markov chain (DTMC) analysis with EPR, current
     cumulants, DTMC TUR, SCGF, rate function and spectral gap;
   - new studio steps/templates for currents, first passage and DTMC.
+- **Open r=4 problem workbench**:
+  - Proposition B4p: one arbitrary-rank spectral atom gives `K=(a a^T)⊗Σ`,
+    CP for `r<=4` by Diananda + Kronecker factorization;
+  - Proposition B4q: any decomposition into entrywise-nonnegative PSD atoms
+    gives a sum of CP matrices, hence CP for `r<=4`;
+  - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn
+    functionals, explicit spectral-model JSON analysis and structured
+    3+-mode search; new API `/api/r4/analyze`, `/api/r4/scan_spectral`
+    and UI panel in **Open problem r=4**.
 - Universal stochastic-thermodynamics platform, fully local:
   - model catalog covering CTMC networks, Project A's blind-cycle hidden Markov
     model, overdamped Fokker-Planck double wells and Ising/Glauber spin chains;

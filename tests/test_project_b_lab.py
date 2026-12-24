@@ -1,6 +1,7 @@
 import hashlib
 import json
 import subprocess
+import numpy as np
 import sys
 import threading
 import urllib.request
@@ -29,6 +30,11 @@ from stochforge.lab.observables import (
     evaluate_current_fluctuations,
     evaluate_dtmc,
     evaluate_first_passage,
+)
+from stochforge.lab.r4_lab import (
+    evaluate_spectral_model,
+    horn_principal_analysis,
+    scan_r4_spectral,
 )
 
 
@@ -290,6 +296,39 @@ def test_lab_platform_sweep_and_custom_ctmc():
     assert abs(custom_sweep["entropy_production"]) < 1e-12
 
 
+def test_lab_r4_spectral_analysis_and_structured_scan():
+    # Known rank-3 DNN non-CP 5x5 block (C5 pattern) detects a Horn witness.
+    n = 5
+    A = np.zeros((n, n))
+    phi = 1.618033988749895
+    for i in range(n):
+        A[i, i] = phi
+        A[i, (i + 1) % n] = A[(i + 1) % n, i] = 1.0
+    K = np.eye(8)
+    K[:5, :5] = A
+    analysis = horn_principal_analysis(K)
+    assert analysis["negative_witness"] is True
+    assert analysis["best_horn"]["value"] < 0.0
+
+    model = evaluate_spectral_model(
+        [
+            {"lambda": 0.2, "v": [1.0, 0.2, 0.0, 0.0]},
+            {"lambda": 1.0, "v": [0.0, 0.5, 0.5, 0.0]},
+        ],
+        test_times=(0.0, 1.0),
+    )
+    assert model["entrywise_nonnegative_on_grid"] is True
+    assert model["horn"]["negative_witness"] is False
+    assert model["counterexample_certificate"] is False
+    json.dumps(model, allow_nan=False)
+
+    scan = scan_r4_spectral(n_trials=10, seed=0, atoms_count=3)
+    assert scan["n_trials"] == 10
+    assert "best_normalized_horn" in scan
+    assert scan["counterexample_found"] in (False, True)
+    json.dumps(scan, allow_nan=False)
+
+
 def test_lab_observables_currents_first_passage_and_dtmc():
     cur = evaluate_current_fluctuations(
         {
@@ -513,6 +552,33 @@ def test_lab_studio_http_api(tmp_path, monkeypatch):
         with urllib.request.urlopen(req, timeout=20) as fh:
             dtmc = json.loads(fh.read().decode("utf-8"))
         assert dtmc["tur"]["ratio"] >= 1.0 - 1e-8
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/r4/analyze",
+            data=json.dumps(
+                {
+                    "atoms": [
+                        {"lambda": 0.2, "v": [1.0, 0.2, 0.0, 0.0]},
+                        {"lambda": 1.0, "v": [0.0, 0.5, 0.5, 0.0]},
+                    ],
+                    "test_times": [0.0, 1.0],
+                }
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            r4 = json.loads(fh.read().decode("utf-8"))
+        assert r4["horn"]["negative_witness"] is False
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/r4/scan_spectral",
+            data=json.dumps({"n_trials": 5, "seed": 0, "atoms_count": 3}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=30) as fh:
+            r4scan = json.loads(fh.read().decode("utf-8"))
+        assert r4scan["n_trials"] == 5
     finally:
         server.shutdown()
         server.server_close()

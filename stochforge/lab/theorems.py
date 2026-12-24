@@ -26,6 +26,8 @@ THEOREM_LEDGER = [
     {"id": "B4m", "kind": "Proposition", "title": "Two rank-one spectral atoms always pass CP tests", "status": "proved", "certified": "paper+Lean-special-case"},
     {"id": "B4n", "kind": "Proposition", "title": "Diananda reduction for four ports", "status": "proved", "certified": "paper"},
     {"id": "B4o", "kind": "Conjecture", "title": "Diananda positivity / threshold r=4", "status": "open", "certified": "open"},
+    {"id": "B4p", "kind": "Proposition", "title": "One arbitrary-rank spectral atom passes CP tests", "status": "proved", "certified": "paper"},
+    {"id": "B4q", "kind": "Proposition", "title": "Entrywise nonnegative atomic decompositions pass CP tests", "status": "proved", "certified": "paper"},
     {"id": "B5", "kind": "Theorem", "title": "Uniform gap on a parameter neighborhood", "status": "proved", "certified": "paper"},
     {"id": "B7", "kind": "Theorem", "title": "Entire canonical family Hankel minor", "status": "proved", "certified": "paper"},
     {"id": "B9", "kind": "Theorem", "title": "Explicit default dimension-free bound", "status": "proved", "certified": "paper"},

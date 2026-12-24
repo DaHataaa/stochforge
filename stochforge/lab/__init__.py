@@ -19,6 +19,7 @@ from .observables import (
     evaluate_dtmc,
     evaluate_first_passage,
 )
+from .r4_lab import evaluate_spectral_model, horn_principal_analysis, scan_r4_spectral
 from .platform import (
     evaluate_custom_ctmc,
     evaluate_system,
@@ -56,6 +57,9 @@ __all__ = [
     "evaluate_current_fluctuations",
     "evaluate_dtmc",
     "evaluate_first_passage",
+    "evaluate_spectral_model",
+    "horn_principal_analysis",
+    "scan_r4_spectral",
     "evaluate_custom_ctmc",
     "evaluate_system",
     "list_methods",

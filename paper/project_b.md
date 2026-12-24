@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.32** — 21 December 2026  
-Code and certificates: `stochforge` v1.78.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.78.0`)
+**Preprint v1.33** — 21 December 2026  
+Code and certificates: `stochforge` v1.79.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.79.0`)
 
 ---
 
@@ -1357,6 +1357,67 @@ where \(D_C(a)=P_C(a)+N_C(a)\) is any Diananda decomposition with
 \(P_C(a)\succeq0\), \(N_C(a)\ge0\). Equivalently, the multi-time CP moment
 condition is automatic for \(r\le4\), and the minimal port threshold is \(5\).
 
+### Proposition B4p (One arbitrary-rank spectral atom)
+
+Let \(r\le4\) and suppose
+\[
+M(t)=e^{-\lambda_0 t}\Sigma,\qquad \lambda_0>0,\quad \Sigma\succeq0,
+\]
+is entrywise nonnegative for all \(t\ge0\) (equivalently \(\Sigma_{ab}\ge0\)).
+Then for every finite family of nonnegative compactly supported test functions
+(or finite nonnegative Borel test measures) the moment matrix \(\mathcal K(M)\)
+of Theorem B1e is completely positive.
+
+**Proof.** Put \(a_i:=\int_0^\infty e^{-\lambda_0 s}\phi_i(s)\,ds\ge0\). Then
+\[
+\mathcal K_{(i,a),(j,b)}
+=a_i a_j\Sigma_{ab},
+\qquad\text{i.e.}\qquad
+\mathcal K=(aa^T)\otimes\Sigma .
+\]
+The matrix \(aa^T\) is completely positive (one nonnegative rank-one term).
+The \(4\times4\) matrix \(\Sigma\) is doubly nonnegative: it is PSD and
+entrywise nonnegative. By Diananda's theorem every doubly nonnegative
+matrix of order \(4\) is completely positive, so \(\Sigma=\sum_\ell b_\ell b_\ell^T\)
+with \(b_\ell\ge0\). Hence
+\[
+\mathcal K=\sum_\ell (a\otimes b_\ell)(a\otimes b_\ell)^T
+\]
+is a sum of nonnegative rank-one matrices, hence completely positive. ∎
+
+### Proposition B4q (Entrywise nonnegative atomic decompositions)
+
+Let \(r\le4\) and let
+\[
+M(t)=\sum_{k=1}^{N}e^{-\lambda_k t}\Sigma_k,
+\qquad \lambda_k>0,\quad \Sigma_k\succeq0,\quad \Sigma_k\ge0
+\ \text{entrywise},
+\]
+be a finite sum of doubly nonnegative spectral atoms. Then
+\(\mathcal K(M)\) is completely positive for every finite family of
+nonnegative test functions or measures.
+
+**Proof.** With \(a_i(\lambda_k):=\int_0^\infty e^{-\lambda_k s}\phi_i(s)\,ds\ge0\),
+\[
+\mathcal K(M)=\sum_{k=1}^{N}
+\bigl(a(\lambda_k)a(\lambda_k)^T\bigr)\otimes\Sigma_k .
+\]
+For each \(k\), the matrix \(a(\lambda_k)a(\lambda_k)^T\) is completely positive,
+and \(\Sigma_k\) is a \(4\times4\) doubly nonnegative matrix, hence completely
+positive by Diananda's theorem. A Kronecker product of completely positive
+matrices is completely positive by the tensor-product factorization above,
+and the sum of completely positive matrices is completely positive. ∎
+
+Combining Propositions B4m, B4p and B4q, an \(r=4\) counterexample must use
+at least three spectral atoms and at least one sign-indefinite spectral atom
+(one with a negative off-diagonal entry). Rank alone cannot replace this
+spectral structure: the circulant \(5\times5\) matrix with diagonal
+\(\varphi=(1+\sqrt5)/2\), entries \(1\) on a \(5\)-cycle and \(0\) otherwise
+is doubly nonnegative of rank \(3\), yet its Horn functional equals
+\(5\varphi-10<0\), so it is not completely positive. A proof of Conjecture B4o
+therefore has to exploit the completely monotone/Laplace structure, not merely
+double nonnegativity or low rank.
+
 ---
 
 ## 5. Stability under perturbations
@@ -2019,7 +2080,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.78.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.79.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
