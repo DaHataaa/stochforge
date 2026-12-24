@@ -25,6 +25,11 @@ from stochforge.lab.platform import (
     sweep_system,
 )
 from stochforge.lab import desktop, studio
+from stochforge.lab.observables import (
+    evaluate_current_fluctuations,
+    evaluate_dtmc,
+    evaluate_first_passage,
+)
 
 
 def test_lab_registry_and_physical_ring_evaluation():
@@ -285,6 +290,51 @@ def test_lab_platform_sweep_and_custom_ctmc():
     assert abs(custom_sweep["entropy_production"]) < 1e-12
 
 
+def test_lab_observables_currents_first_passage_and_dtmc():
+    cur = evaluate_current_fluctuations(
+        {
+            "system": "three_state_ring",
+            "params": {"affinity": 1.5, "rate": 1.0},
+            "current": {"edge": [0, 1]},
+            "chi_max": 8.0,
+            "n_chi": 41,
+            "t": 1.0,
+        }
+    )
+    assert cur["long_time"]["variance_rate"] > 0.0
+    assert cur["tur"]["ratio"] >= 2.0 - 1e-8
+    assert len(cur["scgf"]["chi"]) == 41
+    assert len(cur["rate_function"]["I"]) == 41
+    json.dumps(cur, allow_nan=False)
+
+    custom = evaluate_current_fluctuations(
+        {
+            "W": [[-2.0, 1.6, 0.4], [0.4, -2.0, 1.6], [1.6, 0.4, -2.0]],
+            "current": {"edges": [[0, 1, 1.0], [1, 2, -0.5]]},
+            "n_chi": 21,
+        }
+    )
+    assert custom["source"]["kind"] == "custom_ctmc"
+    assert custom["entropy_production"] > 0.0
+    json.dumps(custom, allow_nan=False)
+
+    fp = evaluate_first_passage(
+        {"system": "three_state_ring", "target": [2], "x0": 0, "times": [0.0, 0.5, 1.0]}
+    )
+    assert fp["stats"]["mean"] > 0.0
+    assert 0.0 <= fp["absorption_probabilities"][0] <= 1.0 + 1e-12
+    assert len(fp["distribution"]["pdf"]) == 3
+    json.dumps(fp, allow_nan=False)
+
+    P = [[0.5, 0.4, 0.1], [0.1, 0.5, 0.4], [0.4, 0.1, 0.5]]
+    dtmc = evaluate_dtmc({"P": P, "current": {"edge": [0, 1]}, "n_chi": 21})
+    assert dtmc["entropy_production"] > 0.0
+    assert dtmc["tur"]["ratio"] >= 1.0 - 1e-8
+    assert dtmc["spectral"]["spectral_gap"] > 0.0
+    assert len(dtmc["rate_function"]["I"]) == 21
+    json.dumps(dtmc, allow_nan=False)
+
+
 def test_lab_studio_network_builder_pipeline_and_workspaces(tmp_path):
     net = studio.build_network(
         {"states": 3, "edges_text": "0-1:1.5\n1 2 2.0\n2 1 0.5\n1 0 0.5\n2 0 0.5\n0 2 0.5"}
@@ -341,6 +391,15 @@ def test_lab_studio_network_builder_pipeline_and_workspaces(tmp_path):
     assert run["ok"] is True
     assert run["saved_path"] and Path(run["saved_path"]).exists()
     assert run["steps"][0]["summary"]["n_rows"] == 3
+    dtmc_run = studio.run_experiment(
+        studio.get_template("dtmc_probe"), save_result=False
+    )
+    assert dtmc_run["ok"] is True
+    curr_run = studio.run_experiment(
+        studio.get_template("current_fluctuations_probe"), save_result=False
+    )
+    assert curr_run["ok"] is True
+    assert curr_run["steps"][0]["summary"]["tur_ratio"] >= 2.0 - 1e-8
     exported = studio.export_experiment_script(studio.get_template("affinity_sweep"))
     assert exported["filename"].endswith(".py")
     assert "run_experiment" in exported["script"]
@@ -416,6 +475,44 @@ def test_lab_studio_http_api(tmp_path, monkeypatch):
         with urllib.request.urlopen(req, timeout=20) as fh:
             compared = json.loads(fh.read().decode("utf-8"))
         assert len(compared["rows"]) == 2
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/observables/currents",
+            data=json.dumps(
+                {"system": "three_state_ring", "current": {"edge": [0, 1]}, "n_chi": 21}
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=30) as fh:
+            currents = json.loads(fh.read().decode("utf-8"))
+        assert currents["tur"]["ratio"] >= 2.0 - 1e-8
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/observables/first_passage",
+            data=json.dumps({"system": "three_state_ring", "target": [2], "x0": 0}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            fp = json.loads(fh.read().decode("utf-8"))
+        assert fp["stats"]["mean"] > 0.0
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/observables/dtmc",
+            data=json.dumps(
+                {
+                    "P": [[0.5, 0.4, 0.1], [0.1, 0.5, 0.4], [0.4, 0.1, 0.5]],
+                    "current": {"edge": [0, 1]},
+                    "n_chi": 21,
+                }
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            dtmc = json.loads(fh.read().decode("utf-8"))
+        assert dtmc["tur"]["ratio"] >= 1.0 - 1e-8
     finally:
         server.shutdown()
         server.server_close()

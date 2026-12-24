@@ -72,6 +72,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
   </div>
   <div class="tabs">
     <div class="tab active" data-tab="platform">Platform</div>
+    <div class="tab" data-tab="observables">Currents &amp; DTMC</div>
     <div class="tab" data-tab="studio">Experiment Studio</div>
     <div class="tab" data-tab="dashboard">Project B dashboard</div>
     <div class="tab" data-tab="kernels">Project B kernels</div>
@@ -137,6 +138,87 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="card" style="margin-top:14px">
       <h2>Method toolbox in <code>stochforge</code></h2>
       <div id="methodCards" class="grid cards"></div>
+    </div>
+  </section>
+
+  <section id="observables" class="section">
+    <div class="card" style="margin-bottom:14px">
+      <div class="k">Observables Lab</div>
+      <div class="s" style="margin-top:8px;color:var(--text)">
+        Define arbitrary jump currents on a platform preset or custom CTMC generator, inspect
+        long/finite-time cumulants, TUR bounds, SCGF and large-deviation rate function, compute
+        first-passage statistics, or evaluate an arbitrary discrete-time Markov chain.
+      </div>
+    </div>
+    <div class="grid panels">
+      <div class="card">
+        <h2>Source system</h2>
+        <div class="row">
+          <label>System <select id="obsSourceSelect" style="min-width:220px"></select></label>
+          <label>params JSON <input id="obsParams" type="text" value="{}" style="min-width:180px"></label>
+        </div>
+        <label>Custom generator W (used when system = custom)
+          <textarea id="obsWJson" style="width:100%;height:110px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:Consolas,monospace;font-size:12px">[[-2, 1.6, 0.4], [0.4, -2, 1.6], [1.6, 0.4, -2]]</textarea>
+        </label>
+      </div>
+      <div class="card">
+        <h2>Current specification</h2>
+        <div class="row">
+          <label>Mode <select id="obsCurrentMode">
+            <option value="edge">oriented edge</option>
+            <option value="edges">weighted edge list</option>
+            <option value="matrix">increment matrix</option>
+          </select></label>
+          <label>edge i,j <input id="obsEdge" type="text" value="0,1" style="width:90px"></label>
+          <label>weighted edges <input id="obsEdges" type="text" value="0,1,1; 1,2,-0.5" style="min-width:180px"></label>
+        </div>
+        <label>increment matrix d (for matrix mode)
+          <textarea id="obsMatrix" style="width:100%;height:82px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:Consolas,monospace;font-size:12px">[[0, 1, 0], [-1, 0, 0], [0, 0, 0]]</textarea>
+        </label>
+        <div class="row">
+          <label>chi_max <input id="obsChiMax" type="number" value="8" step="0.5" style="width:85px"></label>
+          <label>n_chi <input id="obsNChi" type="number" value="81" step="10" style="width:85px"></label>
+          <label>finite time t <input id="obsT" type="number" value="1" step="0.1" style="width:85px"></label>
+          <button id="obsCurrentsBtn">Analyze current</button>
+          <span id="obsCurrentsStatus" class="note"></span>
+        </div>
+      </div>
+    </div>
+    <div id="obsCurrentCards" class="grid cards" style="margin-top:14px"></div>
+    <div class="grid panels" style="margin-top:14px">
+      <div class="plot" id="plotScgf"></div>
+      <div class="plot" id="plotRate"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>First passage &amp; absorption</h2>
+      <div class="row">
+        <label>target states <input id="obsTarget" type="text" value="2" style="width:100px"></label>
+        <label>x0 (optional) <input id="obsX0" type="text" value="0" style="width:80px"></label>
+        <button id="obsFpBtn">First-passage analysis</button>
+        <span id="obsFpStatus" class="note"></span>
+      </div>
+      <div id="obsFpCards" class="grid cards"></div>
+      <div class="plot" id="plotFpDist" style="min-height:360px;margin-top:14px"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>Discrete-time Markov chain</h2>
+      <div class="row">
+        <label style="flex:1;min-width:280px">Transition matrix P
+          <textarea id="dtmcP" style="width:100%;height:110px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:Consolas,monospace;font-size:12px">[[0.5, 0.4, 0.1], [0.1, 0.5, 0.4], [0.4, 0.1, 0.5]]</textarea>
+        </label>
+        <label>current edge i,j <input id="dtmcEdge" type="text" value="0,1" style="width:90px"></label>
+        <label>chi_max <input id="dtmcChiMax" type="number" value="8" step="0.5" style="width:85px"></label>
+        <label>n_chi <input id="dtmcNChi" type="number" value="81" step="10" style="width:85px"></label>
+        <button id="dtmcBtn">Evaluate DTMC</button>
+        <span id="dtmcStatus" class="note"></span>
+      </div>
+      <div id="dtmcCards" class="grid cards"></div>
+      <div class="grid panels" style="margin-top:14px">
+        <div class="plot" id="plotDtmcScgf"></div>
+        <div class="plot" id="plotDtmcRate"></div>
+      </div>
     </div>
   </section>
 
@@ -376,9 +458,175 @@ async function init() {
   document.getElementById('bannerDownloadBtn').onclick = () => downloadUpdate(null, false);
   await loadTheorems();
   await initPlatform();
+  await initObservables();
   await initStudio();
   await evaluate();
   await initUpdates();
+}
+function initObservables() {
+  const sel = document.getElementById('obsSourceSelect');
+  sel.textContent = '';
+  for (const sys of platformSystems) {
+    const opt = document.createElement('option');
+    opt.value = sys.id; opt.textContent = `${sys.name} (${sys.id})`;
+    sel.appendChild(opt);
+  }
+  const custom = document.createElement('option');
+  custom.value = '__custom__'; custom.textContent = 'Custom generator W';
+  sel.appendChild(custom);
+  sel.value = 'three_state_ring';
+  document.getElementById('obsCurrentsBtn').onclick = analyzeObsCurrents;
+  document.getElementById('obsFpBtn').onclick = analyzeObsFirstPassage;
+  document.getElementById('dtmcBtn').onclick = analyzeDtmc;
+}
+function obsSourcePayload() {
+  const source = document.getElementById('obsSourceSelect').value;
+  if (source === '__custom__') {
+    let W;
+    try { W = JSON.parse(document.getElementById('obsWJson').value); }
+    catch (e) { throw new Error(`W JSON error: ${e.message}`); }
+    return {W};
+  }
+  let params = {};
+  try { params = JSON.parse(document.getElementById('obsParams').value || '{}'); }
+  catch (e) { throw new Error(`params JSON error: ${e.message}`); }
+  return {system: source, params};
+}
+function obsCurrentSpec() {
+  const mode = document.getElementById('obsCurrentMode').value;
+  if (mode === 'edge') {
+    const parts = document.getElementById('obsEdge').value.split(/[,\s]+/).filter(Boolean).map(Number);
+    if (parts.length < 2) throw new Error('edge must be i,j');
+    return {edge: [parts[0], parts[1]]};
+  }
+  if (mode === 'edges') {
+    const edges = document.getElementById('obsEdges').value.split(';').map(s => s.trim()).filter(Boolean).map(part => {
+      const nums = part.split(/[,\s]+/).filter(Boolean).map(Number);
+      if (nums.length < 2) throw new Error(`bad edge entry: ${part}`);
+      return [nums[0], nums[1], nums.length > 2 ? nums[2] : 1.0];
+    });
+    return {edges};
+  }
+  let matrix;
+  try { matrix = JSON.parse(document.getElementById('obsMatrix').value); }
+  catch (e) { throw new Error(`matrix JSON error: ${e.message}`); }
+  return {matrix};
+}
+function plotScgfAndRate(prefix, data) {
+  Plotly.newPlot(prefix + 'Scgf', [{
+    x: data.scgf.chi, y: data.scgf.values, mode:'lines', line:{color:'#58a6ff', width:2}, name:'SCGF'
+  }], {
+    paper_bgcolor:'#171e27', plot_bgcolor:'#171e27', font:{color:'#e6edf3'},
+    margin:{l:60,r:20,t:40,b:40}, title:'SCGF ψ(χ)',
+    xaxis:{title:'χ', gridcolor:'#2c3948'}, yaxis:{title:'ψ(χ)', gridcolor:'#2c3948'}
+  }, {responsive:true, displaylogo:false});
+  Plotly.newPlot(prefix + 'Rate', [{
+    x: data.rate_function.j, y: data.rate_function.I, mode:'lines', line:{color:'#3fb950', width:2}, name:'I(j)'
+  }], {
+    paper_bgcolor:'#171e27', plot_bgcolor:'#171e27', font:{color:'#e6edf3'},
+    margin:{l:60,r:20,t:40,b:40}, title:'Large-deviation rate function I(j)',
+    xaxis:{title:'current j', gridcolor:'#2c3948'}, yaxis:{title:'I(j)', gridcolor:'#2c3948'}
+  }, {responsive:true, displaylogo:false});
+}
+async function analyzeObsCurrents() {
+  const status = document.getElementById('obsCurrentsStatus');
+  status.textContent = 'analyzing...';
+  let payload;
+  try {
+    payload = {
+      ...obsSourcePayload(),
+      current: obsCurrentSpec(),
+      chi_max: parseFloat(document.getElementById('obsChiMax').value),
+      n_chi: parseInt(document.getElementById('obsNChi').value),
+      t: parseFloat(document.getElementById('obsT').value)
+    };
+  } catch (e) { status.textContent = e.message; return; }
+  try {
+    const res = await fetch('/api/observables/currents', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const sigma = data.entropy_production_infinite ? '∞' : fmt(data.entropy_production, 4);
+    const tur = data.tur || {};
+    document.getElementById('obsCurrentCards').innerHTML = [
+      card('Mean current rate ⟨J⟩/t', fmt(data.long_time.mean_rate, 4), data.current.description),
+      card('Variance rate Var(J)/t', fmt(data.long_time.variance_rate, 4), 'long-time diffusion'),
+      card('EPR σ', sigma, data.entropy_production_infinite ? 'infinite transition' : 'full hidden process'),
+      card('TUR bound 2⟨J⟩²/Var', fmt(tur.sigma_bound, 4), tur.ratio !== null && tur.ratio !== undefined ? `ratio σ·Var/⟨J⟩² = ${fmt(tur.ratio, 3)}` : 'ratio undefined')
+    ].join('');
+    plotScgfAndRate('plot', data);
+    status.textContent = `done in ${data.elapsed_seconds.toFixed(2)} s`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function analyzeObsFirstPassage() {
+  const status = document.getElementById('obsFpStatus');
+  status.textContent = 'computing...';
+  let payload;
+  try {
+    const target = document.getElementById('obsTarget').value.split(/[,\s]+/).filter(Boolean).map(Number);
+    const x0Text = document.getElementById('obsX0').value.trim();
+    payload = { ...obsSourcePayload(), target };
+    if (x0Text !== '') payload.x0 = parseInt(x0Text);
+  } catch (e) { status.textContent = e.message; return; }
+  try {
+    const res = await fetch('/api/observables/first_passage', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const st = data.stats;
+    document.getElementById('obsFpCards').innerHTML = [
+      card('Mean first-passage time', fmt(st.mean, 4), `target=${data.target.join(',')}, x0=${data.x0}`),
+      card('Variance', fmt(st.variance, 4), `std=${fmt(st.std, 4)}`),
+      card('CV', fmt(st.cv, 4), 'coefficient of variation'),
+      card('Absorption probability', fmt(Array.isArray(data.absorption_probabilities) ? data.absorption_probabilities[0] : data.absorption_probabilities, 4), 'into target set')
+    ].join('');
+    Plotly.newPlot('plotFpDist', [
+      {x:data.distribution.times, y:data.distribution.pdf, mode:'lines', name:'pdf', line:{color:'#58a6ff', width:2}},
+      {x:data.distribution.times, y:data.distribution.cdf, mode:'lines', name:'cdf', line:{color:'#3fb950', width:2}},
+      {x:data.distribution.times, y:data.distribution.survival, mode:'lines', name:'survival', line:{color:'#d29922', width:2}}
+    ], {
+      paper_bgcolor:'#171e27', plot_bgcolor:'#171e27', font:{color:'#e6edf3'},
+      margin:{l:60,r:20,t:40,b:40}, title:'First-passage distribution',
+      xaxis:{title:'t', gridcolor:'#2c3948'}, yaxis:{title:'probability', gridcolor:'#2c3948'},
+      legend:{orientation:'h', y:-0.2}
+    }, {responsive:true, displaylogo:false});
+    status.textContent = `done in ${data.elapsed_seconds.toFixed(3)} s`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function analyzeDtmc() {
+  const status = document.getElementById('dtmcStatus');
+  status.textContent = 'evaluating...';
+  let payload;
+  try {
+    const P = JSON.parse(document.getElementById('dtmcP').value);
+    const edge = document.getElementById('dtmcEdge').value.split(/[,\s]+/).filter(Boolean).map(Number);
+    if (edge.length < 2) throw new Error('edge must be i,j');
+    payload = {
+      P,
+      current: {edge: [edge[0], edge[1]]},
+      chi_max: parseFloat(document.getElementById('dtmcChiMax').value),
+      n_chi: parseInt(document.getElementById('dtmcNChi').value)
+    };
+  } catch (e) { status.textContent = e.message; return; }
+  try {
+    const res = await fetch('/api/observables/dtmc', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const sigma = data.entropy_production_infinite ? '∞' : fmt(data.entropy_production, 4);
+    document.getElementById('dtmcCards').innerHTML = [
+      card('EPR per step', sigma, `states=${data.n_states}`),
+      card('Mean current / step', fmt(data.long_time.mean_rate, 4), data.current.description),
+      card('Variance / step', fmt(data.long_time.variance_rate, 4), 'long-time'),
+      card('DTMC TUR bound', fmt(data.tur.sigma_bound, 4), data.tur.ratio !== null && data.tur.ratio !== undefined ? `ratio = ${fmt(data.tur.ratio, 3)}` : 'ratio undefined'),
+      card('Spectral gap', fmt(data.spectral.spectral_gap, 4), `mixing steps ≈ ${fmt(data.spectral.mixing_steps_estimate, 3)}`)
+    ].join('');
+    plotScgfAndRate('plotDtmc', data);
+    status.textContent = `done in ${data.elapsed_seconds.toFixed(2)} s`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
 }
 async function initStudio() {
   const res = await fetch('/api/studio/templates');

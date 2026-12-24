@@ -20,6 +20,11 @@ from typing import Any
 import numpy as np
 
 from stochforge.lab import diagnostics
+from stochforge.lab.observables import (
+    evaluate_current_fluctuations,
+    evaluate_dtmc,
+    evaluate_first_passage,
+)
 from stochforge.lab.platform import (
     _jsonable,
     evaluate_custom_ctmc,
@@ -336,6 +341,25 @@ def _step_summary(step_type: str, result: dict[str, Any]) -> dict[str, Any]:
         return {"n_rows": len(result.get("rows", []))}
     if step_type == "compare_systems":
         return {"n_rows": len(result.get("rows", []))}
+    if step_type == "current_fluctuations":
+        return {
+            "mean_rate": (result.get("long_time") or {}).get("mean_rate"),
+            "variance_rate": (result.get("long_time") or {}).get("variance_rate"),
+            "entropy_production": result.get("entropy_production"),
+            "tur_bound": (result.get("tur") or {}).get("sigma_bound"),
+            "tur_ratio": (result.get("tur") or {}).get("ratio"),
+        }
+    if step_type == "first_passage":
+        st = result.get("stats") or {}
+        return {"mean": st.get("mean"), "variance": st.get("variance"), "cv": st.get("cv")}
+    if step_type == "dtmc_evaluate":
+        return {
+            "entropy_production": result.get("entropy_production"),
+            "mean_rate": (result.get("long_time") or {}).get("mean_rate"),
+            "variance_rate": (result.get("long_time") or {}).get("variance_rate"),
+            "tur_bound": (result.get("tur") or {}).get("sigma_bound"),
+            "spectral_gap": (result.get("spectral") or {}).get("spectral_gap"),
+        }
     return {}
 
 
@@ -395,6 +419,12 @@ def run_experiment(
                 result = evaluate_network(payload)
             elif step_type == "compare_systems":
                 result = compare_systems(step.get("items") or [])
+            elif step_type == "current_fluctuations":
+                result = evaluate_current_fluctuations(step)
+            elif step_type == "first_passage":
+                result = evaluate_first_passage(step)
+            elif step_type == "dtmc_evaluate":
+                result = evaluate_dtmc(step)
             elif step_type == "project_b_evaluate":
                 result = diagnostics.evaluate_model(
                     str(step.get("model", "physical_ring")),
@@ -562,6 +592,44 @@ TEMPLATES: dict[str, dict[str, Any]] = {
             },
         ],
     },
+    "current_fluctuations_probe": {
+        "name": "Current fluctuations, SCGF and TUR",
+        "description": "Arbitrary edge current on a driven ring, plus first-passage statistics.",
+        "steps": [
+            {
+                "type": "current_fluctuations",
+                "label": "Ring edge current 0->1",
+                "system": "three_state_ring",
+                "params": {"affinity": 1.5, "rate": 1.0},
+                "current": {"edge": [0, 1]},
+                "t": 1.0,
+                "chi_max": 8.0,
+                "n_chi": 61,
+            },
+            {
+                "type": "first_passage",
+                "label": "First passage to state 2",
+                "system": "three_state_ring",
+                "params": {"affinity": 1.5, "rate": 1.0},
+                "target": [2],
+                "x0": 0,
+            },
+        ],
+    },
+    "dtmc_probe": {
+        "name": "Driven discrete-time Markov chain",
+        "description": "Discrete-time EPR, current cumulants, TUR, SCGF and rate function.",
+        "steps": [
+            {
+                "type": "dtmc_evaluate",
+                "label": "Biased three-state DTMC",
+                "P": [[0.5, 0.4, 0.1], [0.1, 0.5, 0.4], [0.4, 0.1, 0.5]],
+                "current": {"edge": [0, 1]},
+                "chi_max": 8.0,
+                "n_chi": 61,
+            }
+        ],
+    },
     "project_b_r4": {
         "name": "Project B five-port check and r=4 scan",
         "description": "Evaluate the finite-affinity ring and run a two-mode r=4 Horn scan.",
@@ -638,6 +706,9 @@ STEP_TYPES: list[dict[str, Any]] = [
     {"type": "custom_ctmc", "label": "Custom CTMC generator"},
     {"type": "network_build", "label": "Construct CTMC network from rates/energies"},
     {"type": "compare_systems", "label": "Compare several systems"},
+    {"type": "current_fluctuations", "label": "Current cumulants, SCGF, rate function, TUR"},
+    {"type": "first_passage", "label": "First-passage statistics and distribution"},
+    {"type": "dtmc_evaluate", "label": "Discrete-time Markov chain evaluation"},
     {"type": "project_b_evaluate", "label": "Project B phase-type evaluation"},
     {"type": "project_b_r4_scan", "label": "Project B r=4 Horn scan"},
     {"type": "ring_sweep", "label": "Finite-affinity physical ring epsilon sweep"},

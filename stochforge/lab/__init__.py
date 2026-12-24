@@ -14,6 +14,11 @@ from .updater import (
     download_update,
     status_payload,
 )
+from .observables import (
+    evaluate_current_fluctuations,
+    evaluate_dtmc,
+    evaluate_first_passage,
+)
 from .platform import (
     evaluate_custom_ctmc,
     evaluate_system,
@@ -48,6 +53,9 @@ __all__ = [
     "current_version",
     "download_update",
     "status_payload",
+    "evaluate_current_fluctuations",
+    "evaluate_dtmc",
+    "evaluate_first_passage",
     "evaluate_custom_ctmc",
     "evaluate_system",
     "list_methods",

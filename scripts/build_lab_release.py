@@ -68,6 +68,15 @@ dedicated module.
   - network builder from directed rates or reversible energies;
   - custom CTMC generator editor;
   - system comparison endpoint and UI integration.
+- **Currents & DTMC / Observables Lab**:
+  - arbitrary current increment matrices (edge, weighted edges, full matrix) on
+    platform presets or custom CTMC generators;
+  - long/finite-time cumulants, TUR bounds/ratios, SCGF and large-deviation
+    rate function plots;
+  - first-passage statistics, absorption probabilities and distribution;
+  - arbitrary discrete-time Markov chain (DTMC) analysis with EPR, current
+    cumulants, DTMC TUR, SCGF, rate function and spectral gap;
+  - new studio steps/templates for currents, first passage and DTMC.
 - Universal stochastic-thermodynamics platform, fully local:
   - model catalog covering CTMC networks, Project A's blind-cycle hidden Markov
     model, overdamped Fokker-Planck double wells and Ising/Glauber spin chains;

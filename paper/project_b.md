@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.31** — 21 December 2026  
-Code and certificates: `stochforge` v1.77.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.77.0`)
+**Preprint v1.32** — 21 December 2026  
+Code and certificates: `stochforge` v1.78.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.78.0`)
 
 ---
 
@@ -2019,7 +2019,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.77.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.78.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2044,10 +2044,12 @@ routines of Section 8 are implemented in `stochforge/project_b_inference.py`.
 An interactive local **desktop** stochastic-thermodynamics research platform
 with model presets (CTMC rings, hidden Markov / blind cycle, Fokker-Planck,
 spin chains), project B plots, exact certificates, Lean status, the r=4 scan,
-a local-first update checker and an Experiment Studio for workspaces, custom
-networks and reproducible pipelines is provided by `python -m stochforge.lab
-desktop` (package `stochforge/lab/`, universal engine in
-`stochforge/lab/platform.py`, studio in `stochforge/lab/studio.py`); the CLI
+a local-first update checker, an Experiment Studio for workspaces, custom
+networks and reproducible pipelines, and an Observables Lab for arbitrary
+currents, first-passage statistics and discrete-time chains is provided by
+`python -m stochforge.lab desktop` (package `stochforge/lab/`, universal
+engine in `stochforge/lab/platform.py`, observables in
+`stochforge/lab/observables.py`, studio in `stochforge/lab/studio.py`); the CLI
 `python -m stochforge.lab update` offers local/GitHub release checks and
 checksum-verified staged downloads. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.

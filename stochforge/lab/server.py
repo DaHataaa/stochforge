@@ -27,6 +27,11 @@ from .artifacts import list_runs, save_run
 from .diagnostics import evaluate_model, scan_r4_threshold, sweep_physical_ring
 from .lean import lean_status
 from .models import get_model, list_models, model_from_dict
+from .observables import (
+    evaluate_current_fluctuations,
+    evaluate_dtmc,
+    evaluate_first_passage,
+)
 from .platform import (
     evaluate_custom_ctmc,
     evaluate_system,
@@ -203,6 +208,33 @@ class LabHandler(BaseHTTPRequestHandler):
             if path == "/api/platform/compare":
                 result = compare_systems(body.get("items") or [])
                 _append_history("platform_compare", {"n_rows": len(result.get("rows", []))})
+                self._json(result)
+                return
+            if path == "/api/observables/currents":
+                result = evaluate_current_fluctuations(body)
+                _append_history(
+                    "observables_currents",
+                    {
+                        "system": (result.get("source") or {}).get("id"),
+                        "mean": (result.get("long_time") or {}).get("mean_rate"),
+                    },
+                )
+                self._json(result)
+                return
+            if path == "/api/observables/first_passage":
+                result = evaluate_first_passage(body)
+                _append_history(
+                    "observables_first_passage",
+                    {"target": result.get("target"), "x0": result.get("x0")},
+                )
+                self._json(result)
+                return
+            if path == "/api/observables/dtmc":
+                result = evaluate_dtmc(body)
+                _append_history(
+                    "observables_dtmc",
+                    {"n_states": result.get("n_states"), "sigma": result.get("entropy_production")},
+                )
                 self._json(result)
                 return
             if path == "/api/studio/run":

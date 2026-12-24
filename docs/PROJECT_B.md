@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `stochforge` v1.77.0): Project B preprint v1.31 is
+Status (2026-12-21, `stochforge` v1.78.0): Project B preprint v1.32 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 32 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -255,17 +255,17 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.77.0)
-- preprint `paper/project_b.md` v1.31 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.78.0)
+- preprint `paper/project_b.md` v1.32 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.77.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.78.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.77.0):** Section 8
+- **Physical interpretation and inference section (v1.78.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
@@ -282,7 +282,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 
-### Phase 5 - StochForge (done, v1.77.0)
+### Phase 5 - StochForge (done, v1.78.0)
 
 - interactive local environment `stochforge/lab/`:
   - `models.py`: presets `physical_ring`, `b4h`, `b4f`, `canonical_default`,
@@ -308,7 +308,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   wheel, `update_manifest.json`, `SHA256SUMS.txt` and `RELEASE_NOTES.md`;
   `python -m stochforge.lab update ...` exposes status/check/download/config CLI.
 
-### Phase 6 - Universal stochastic-thermodynamics platform (done, v1.77.0)
+### Phase 6 - Universal stochastic-thermodynamics platform (done, v1.78.0)
 
 - new `stochforge/lab/platform.py` with a system catalog and unified diagnostics:
   - CTMC networks: two-state equilibrium switch, driven three-/four-state rings;
@@ -328,7 +328,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - tests: platform catalog, all preset evaluations, sweep, custom CTMC and
   HTTP endpoints in `tests/test_project_b_lab.py`.
 
-### Phase 7 - Desktop application and Experiment Studio (done, v1.77.0)
+### Phase 7 - Desktop application and Experiment Studio (done, v1.78.0)
 
 - `stochforge/lab/desktop.py`: loopback server + dedicated Chrome/Edge app window
   with isolated local profile; system-browser fallback; `python -m stochforge.lab
@@ -347,6 +347,20 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   desktop shell and studio modules;
 - tests: desktop launcher args/mocked session, studio pipelines, network
   builder, workspaces, comparison, export and HTTP endpoints.
+
+### Phase 8 - Observables Lab: currents, first passage, DTMC (done, v1.78.0)
+
+- `stochforge/lab/observables.py`:
+  - arbitrary current increment matrices on presets or custom CTMC;
+  - long/finite-time cumulants, TUR bound/ratio, SCGF and rate function;
+  - first-passage stats, absorption probabilities and distributions;
+  - DTMC stationary state, EPR, cumulants, TUR, SCGF, rate function, gap;
+- UI tab **Currents & DTMC** with current editor, SCGF/rate plots,
+  first-passage panel and DTMC editor;
+- studio step types `current_fluctuations`, `first_passage`, `dtmc_evaluate`
+  and templates `current_fluctuations_probe`, `dtmc_probe`;
+- API: `/api/observables/{currents,first_passage,dtmc}`;
+- tests cover observables, DTMC, first passage, HTTP endpoints and templates.
 
 ## Risk register
 

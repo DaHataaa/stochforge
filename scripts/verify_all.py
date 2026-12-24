@@ -44,7 +44,7 @@ MODULES = [
     "stochforge.lab.models", "stochforge.lab.diagnostics", "stochforge.lab.server",
     "stochforge.lab.theorems", "stochforge.lab.lean", "stochforge.lab.artifacts",
     "stochforge.lab.updater", "stochforge.lab.platform", "stochforge.lab.studio",
-    "stochforge.lab.desktop",
+    "stochforge.lab.desktop", "stochforge.lab.observables",
 ]
 
 ALLOWED_AXIOMS = "[propext, Classical.choice, Quot.sound]"
