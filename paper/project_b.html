@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.15</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.61.0<br />
+<p><strong>Preprint v1.16</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.62.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.61.0</code>)</p>
+<code>v1.62.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -258,7 +258,13 @@ finite rational certificates, the copositivity of the Horn form, the
 resulting non-complete-positivity theorem for the five-port matrix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
 and the nonnegative-compression lemma used in Theorem B4h are formally
-verified in Lean 4 with only the standard axioms.</p>
+verified in Lean 4 with only the standard axioms. The tests are
+organised into an observable thermodynamic inference protocol and
+illustrated on a finite-affinity five-site ring, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>
+captures less than one percent of the true hidden dissipation while the
+protocol certifies a positive gap beyond
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>.</p>
 <p><strong>Keywords:</strong> stochastic thermodynamics,
 coarse-graining, semi-Markov process, phase-type distribution, complete
 monotonicity, Loewner order, positive realization.</p>
@@ -312,7 +318,10 @@ diagonal-rate classes, a non-diagonal tight example, and a five-port
 counterexample to the full converse. Section 5 proves stability under
 parameter perturbations. Sections 6 and 7 present the canonical model
 and a new three-port example with completely monotone diagonal kernels
-but a negative two-port minor.</p>
+but a negative two-port minor. Section 8 translates the criteria into a
+thermodynamic inference protocol and illustrates them on a
+finite-affinity five-site ring; Section 9 discusses limitations and open
+problems.</p>
 <hr />
 <h2 id="setup-and-residual-weights">2. Setup and residual weights</h2>
 <p>Consider a stationary hidden CTMC with finite state space and a
@@ -2404,7 +2413,176 @@ This example is not a perturbation of the canonical two-port block and
 shows that the obstruction genuinely applies to broader observed
 semi-Markov laws.</p>
 <hr />
-<h2 id="discussion-and-limitations">8. Discussion and limitations</h2>
+<h2 id="physical-interpretation-and-thermodynamic-inference-workflow">8.
+Physical interpretation and thermodynamic inference workflow</h2>
+<h3 id="thermodynamic-meaning-of-the-tests">8.1 Thermodynamic meaning of
+the tests</h3>
+<p>The identity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}}</annotation></semantics></math>
+splits dissipation into the part visible in observed semi-Markov path
+statistics and the part hidden inside blocks. The matrix
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>H</mi><mrow><mi>c</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+M_{ac}(t)=\sqrt{H_{ac}(t)H_{ca}(t)}
+</annotation></semantics></math> is the geometric mean of the forward
+and reverse channel kernels; it measures the maximal time-reversal
+overlap of the hidden bridge laws. Loewner complete monotonicity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is the matrix Hausdorff–Bernstein–Widder condition: the hidden
+relaxation dynamics must be a positive superposition of exponential
+modes. A violation means that the observed dwell-time and
+transition-time statistics require a negative spectral weight and
+therefore cannot be produced by any finite Markov-renewal lift with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}\to0</annotation></semantics></math>.</p>
+<p>Complete positivity is the next physical layer: each spectral
+coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+must be a Gram matrix of nonnegative hidden pathway weights, not merely
+a positive semidefinite matrix. The three five-port examples admit a
+direct physical reading:</p>
+<ul>
+<li>Theorem B4d is <strong>static pathway frustration</strong>:
+instantaneous channel correlations cannot be decomposed into nonnegative
+hidden pathways.</li>
+<li>Theorem B4f is <strong>time-dependent mode inversion</strong>: the
+instantaneous matrix is completely positive at short times but loses
+this property at long times as a faster hidden mode changes the
+balance.</li>
+<li>Theorem B4h is <strong>multi-window correlation
+frustration</strong>: every time slice is completely positive, but
+comparing two different waiting-time windows exposes incompatible hidden
+pathway weights.</li>
+</ul>
+<p>Thus the hierarchy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Loewner CM</mtext><mo>⊋</mo><mtext mathvariant="normal">all-time CP</mtext><mo>⊋</mo><mtext mathvariant="normal">multi-time CP moment</mtext></mrow><annotation encoding="application/x-tex">
+\text{Loewner CM}\supsetneq \text{all-time CP}\supsetneq
+\text{multi-time CP moment}
+</annotation></semantics></math> is a hierarchy of physically distinct
+observable signatures of hidden dissipation, not only a sequence of
+algebraic strengthenings. In particular, the observed currents alone can
+vanish while the obstruction still certifies hidden entropy production
+beyond
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>.</p>
+<h3 id="observable-inference-protocol">8.2 Observable inference
+protocol</h3>
+<p>The tests use only the stationary observed semi-Markov law: the
+transition-time kernels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{ac}(t)</annotation></semantics></math>
+between incident observed blocks and the stationary fluxes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub><annotation encoding="application/x-tex">J_{a,D}</annotation></semantics></math>.
+No hidden dimension, hidden rates, or hidden steady state are
+assumed.</p>
+<ol type="1">
+<li><p><strong>Estimate the observed block kernels.</strong> From a
+stationary trajectory (or from a fitted semi-Markov model), estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_{ac}(t)</annotation></semantics></math>
+for all incident channels and the fluxes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub><annotation encoding="application/x-tex">J_{a,D}</annotation></semantics></math>.
+In practice one fits phase-type or exponential mixtures on a finite time
+grid.</p></li>
+<li><p><strong>Test Loewner complete monotonicity.</strong> Form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+from the estimated kernels and check derivative matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><msup><mi>M</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1)^kM^{(k)}(t_0)</annotation></semantics></math>
+and block Hankel matrices of derivatives. A negative principal minor,
+with a margin exceeding the statistical uncertainty, rejects saturation.
+The stability Theorem B5 gives the required perturbation
+margin.</p></li>
+<li><p><strong>Test complete positivity at a fixed time.</strong> Apply
+a copositive witness (for example the Horn matrix on the five active
+ports) to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+or to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+at a selected time. This detects static frustration and is the cheapest
+test beyond Loewner positivity.</p></li>
+<li><p><strong>Test the multi-time moment condition.</strong> Choose a
+small number of experimentally accessible nonnegative test windows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ϕ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\phi_0,\dots,\phi_m</annotation></semantics></math>
+and form the block moment matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+of Theorem B1e. A copositive witness with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C,\mathcal K(M)\rangle&lt;0</annotation></semantics></math>
+certifies that the observed dynamics cannot be a tight renewal limit
+even if every time slice passes step 3.</p></li>
+<li><p><strong>Convert the witness into a physical bound.</strong> Apply
+Theorem B4i (or Theorem B10 for a PSD witness) with the observed fluxes
+to obtain
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mfrac><mrow><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{hidden}}(W&#39;)\ge R_{\mathrm{obs}}
++\frac{-\langle C,\mathcal K(M)\rangle}{\Gamma(C,\phi)}.
+</annotation></semantics></math> The bound is dimension-free and
+model-independent.</p></li>
+</ol>
+<p>If all tests pass, one cannot conclude that a tight realization
+exists: the converse fails (Theorem B4d) and positive-realization
+constraints may still obstruct saturation. Passing the tests is
+therefore a necessary condition, not a certificate of hidden
+Markovianity.</p>
+<h3 id="finite-affinity-five-site-ring-benchmark">8.3 Finite-affinity
+five-site ring benchmark</h3>
+<p>To illustrate the protocol beyond the infinite-affinity
+counterexamples, we regularize the five-port block of Theorem B4d by
+assigning a positive reverse rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0.05</annotation></semantics></math>
+to every nonzero edge that previously had no reverse. The resulting
+ten-state hidden CTMC (five observed ports and five hidden mediator
+states) has finite affinity and finite entropy production, and the
+observed partition consists of the five singleton port states and the
+five-state hidden block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.</p>
+<p>Exact evaluation of the embedded CTMC gives:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≈</mo><mn>0.64765</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≈</mo><mn>0.004046</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≈</mo><mn>0.64360</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{hidden}}\approx0.64765,\qquad
+R_{\mathrm{obs}}\approx0.004046,\qquad
+\sigma_{\mathrm{cond}}\approx0.64360.
+</annotation></semantics></math> Thus the observed semi-Markov rate
+captures less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1\%</annotation></semantics></math>
+of the true hidden dissipation. The diagnostic already detects a strong
+incompatibility:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> has a negative eigenvalue </mtext><mspace width="0.333em"></mspace></mrow><mo>≈</mo><mi>−</mi><mn>0.00207</mn><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>≈</mo><mi>−</mi><mn>0.09015</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M(0)\text{ has a negative eigenvalue }\approx-0.00207,
+\qquad
+\langle C_{\mathrm{Horn}},M(0)\rangle\approx-0.09015.
+</annotation></semantics></math> Applying the quantitative CP-moment
+bound of Theorem B4i with the single window
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_0=\mathbf 1_{[0,1]}</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>≈</mo><mn>0.03069</mn><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>93.06</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\Delta=-\langle C_{\mathrm{Horn}},\mathcal K(M)\rangle\approx0.03069,
+\qquad
+\Gamma(C_{\mathrm{Horn}},\phi_0)\approx93.06,
+</annotation></semantics></math> and hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>3.30</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mn>3.30</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo>≈</mo><mn>0.004375</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{cond}}(W&#39;)\ge3.30\cdot10^{-4},\qquad
+\sigma_{\mathrm{hidden}}(W&#39;)\ge
+R_{\mathrm{obs}}+3.30\cdot10^{-4}\approx0.004375.
+</annotation></semantics></math> The obstruction therefore improves the
+guaranteed hidden lower bound over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>
+by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8.2\%</annotation></semantics></math>
+without any hidden-model assumption. The numbers above are a numerical
+evaluation of the protocol (Gaussian quadrature and a dense ratio grid);
+the rigorous interval version is obtained by the same rational Taylor
+method as in Theorems B4e and B4g. The script is
+<code>examples/project_b_physical_ring.py</code> and the data are stored
+in <code>results/project_b/physical_ring.json</code>.</p>
+<h3 id="practical-limitations">8.4 Practical limitations</h3>
+<p>Finite-sample estimation of continuous-time kernels introduces noise
+that can mimic a small negative minor; a violation should therefore be
+compared with null-model/bootstrap fluctuations and to the stability
+margin of Theorem B5. A detected violation falsifies saturation of the
+observed semi-Markov law by any finite Markov-renewal lift, but does not
+by itself identify the microscopic mechanism. Conversely, passing all
+finite tests does not prove existence of a tight lift. Finally, bounds
+are expressed in the physical time units of the observed fluxes and
+should be quoted together with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>,
+or as dimensionless fractions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>/</mi><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}/\sigma_{\mathrm{hidden}}</annotation></semantics></math>.</p>
+<hr />
+<h2 id="discussion-and-limitations">9. Discussion and limitations</h2>
 <p>The obstruction theorem is necessary, not a full classification:
 passing all finite Hankel tests does not by itself guarantee the
 existence of a tight sequence, and positive-realization constraints may
@@ -2494,7 +2672,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.61.0</code>. The exact symmetric-tilt derivative and
+<code>v1.62.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
@@ -2513,10 +2691,12 @@ complete-positivity counterexample of Theorem B4f and its explicit gap
 bound of Theorem B4g by
 <code>examples/project_b_alltime_counterexample.py</code>; the
 multi-time CP counterexample of Theorem B4h by
-<code>examples/project_b_multitime_cp_counterexample.py</code>. Their
-outputs are stored in <code>results/project_b/</code>. The manuscript
-source and arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are
-included in the same repository.</p>
+<code>examples/project_b_multitime_cp_counterexample.py</code>; the
+finite-affinity physical ring benchmark by
+<code>examples/project_b_physical_ring.py</code>. Their outputs are
+stored in <code>results/project_b/</code>. The manuscript source and
+arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are included in
+the same repository.</p>
 <p>The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are
 additionally formalised in Lean 4/Mathlib in
 <code>lean_l2/LeanL2/ProjectB.lean</code> and audited in

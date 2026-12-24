@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.15} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.61.0\\
+\textbf{Preprint v1.16} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.62.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.61.0})
+\texttt{v1.62.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -156,7 +156,11 @@ full matrix criterion is genuinely stronger. The finite rational
 certificates, the copositivity of the Horn form, the resulting
 non-complete-positivity theorem for the five-port matrix \(A\), and the
 nonnegative-compression lemma used in Theorem B4h are formally verified
-in Lean 4 with only the standard axioms.
+in Lean 4 with only the standard axioms. The tests are organised into an
+observable thermodynamic inference protocol and illustrated on a
+finite-affinity five-site ring, where \(R_{\mathrm{obs}}\) captures less
+than one percent of the true hidden dissipation while the protocol
+certifies a positive gap beyond \(R_{\mathrm{obs}}\).
 
 \textbf{Keywords:} stochastic thermodynamics, coarse-graining,
 semi-Markov process, phase-type distribution, complete monotonicity,
@@ -209,7 +213,9 @@ non-diagonal tight example, and a five-port counterexample to the full
 converse. Section 5 proves stability under parameter perturbations.
 Sections 6 and 7 present the canonical model and a new three-port
 example with completely monotone diagonal kernels but a negative
-two-port minor.
+two-port minor. Section 8 translates the criteria into a thermodynamic
+inference protocol and illustrates them on a finite-affinity five-site
+ring; Section 9 discusses limitations and open problems.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1484,7 +1490,161 @@ applies to broader observed semi-Markov laws.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{8. Discussion and
+\subsection{8. Physical interpretation and thermodynamic inference
+workflow}\label{physical-interpretation-and-thermodynamic-inference-workflow}
+
+\subsubsection{8.1 Thermodynamic meaning of the
+tests}\label{thermodynamic-meaning-of-the-tests}
+
+The identity
+\(\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}}\)
+splits dissipation into the part visible in observed semi-Markov path
+statistics and the part hidden inside blocks. The matrix \[
+M_{ac}(t)=\sqrt{H_{ac}(t)H_{ca}(t)}
+\] is the geometric mean of the forward and reverse channel kernels; it
+measures the maximal time-reversal overlap of the hidden bridge laws.
+Loewner complete monotonicity of \(M\) is the matrix
+Hausdorff--Bernstein--Widder condition: the hidden relaxation dynamics
+must be a positive superposition of exponential modes. A violation means
+that the observed dwell-time and transition-time statistics require a
+negative spectral weight and therefore cannot be produced by any finite
+Markov-renewal lift with \(\sigma_{\mathrm{cond}}\to0\).
+
+Complete positivity is the next physical layer: each spectral
+coefficient of \(M\) must be a Gram matrix of nonnegative hidden pathway
+weights, not merely a positive semidefinite matrix. The three five-port
+examples admit a direct physical reading:
+
+\begin{itemize}
+\tightlist
+\item
+  Theorem B4d is \textbf{static pathway frustration}: instantaneous
+  channel correlations cannot be decomposed into nonnegative hidden
+  pathways.
+\item
+  Theorem B4f is \textbf{time-dependent mode inversion}: the
+  instantaneous matrix is completely positive at short times but loses
+  this property at long times as a faster hidden mode changes the
+  balance.
+\item
+  Theorem B4h is \textbf{multi-window correlation frustration}: every
+  time slice is completely positive, but comparing two different
+  waiting-time windows exposes incompatible hidden pathway weights.
+\end{itemize}
+
+Thus the hierarchy \[
+\text{Loewner CM}\supsetneq \text{all-time CP}\supsetneq
+\text{multi-time CP moment}
+\] is a hierarchy of physically distinct observable signatures of hidden
+dissipation, not only a sequence of algebraic strengthenings. In
+particular, the observed currents alone can vanish while the obstruction
+still certifies hidden entropy production beyond \(R_{\mathrm{obs}}\).
+
+\subsubsection{8.2 Observable inference
+protocol}\label{observable-inference-protocol}
+
+The tests use only the stationary observed semi-Markov law: the
+transition-time kernels \(H_{ac}(t)\) between incident observed blocks
+and the stationary fluxes \(J_{a,D}\). No hidden dimension, hidden
+rates, or hidden steady state are assumed.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Estimate the observed block kernels.} From a stationary
+  trajectory (or from a fitted semi-Markov model), estimate
+  \(H_{ac}(t)\) for all incident channels and the fluxes \(J_{a,D}\). In
+  practice one fits phase-type or exponential mixtures on a finite time
+  grid.
+\item
+  \textbf{Test Loewner complete monotonicity.} Form \(M(t)\) from the
+  estimated kernels and check derivative matrices \((-1)^kM^{(k)}(t_0)\)
+  and block Hankel matrices of derivatives. A negative principal minor,
+  with a margin exceeding the statistical uncertainty, rejects
+  saturation. The stability Theorem B5 gives the required perturbation
+  margin.
+\item
+  \textbf{Test complete positivity at a fixed time.} Apply a copositive
+  witness (for example the Horn matrix on the five active ports) to
+  \(M(0)\) or to \(M(t)\) at a selected time. This detects static
+  frustration and is the cheapest test beyond Loewner positivity.
+\item
+  \textbf{Test the multi-time moment condition.} Choose a small number
+  of experimentally accessible nonnegative test windows
+  \(\phi_0,\dots,\phi_m\) and form the block moment matrix
+  \(\mathcal K(M)\) of Theorem B1e. A copositive witness with
+  \(\langle C,\mathcal K(M)\rangle<0\) certifies that the observed
+  dynamics cannot be a tight renewal limit even if every time slice
+  passes step 3.
+\item
+  \textbf{Convert the witness into a physical bound.} Apply Theorem B4i
+  (or Theorem B10 for a PSD witness) with the observed fluxes to obtain
+  \[
+  \sigma_{\mathrm{hidden}}(W')\ge R_{\mathrm{obs}}
+  +\frac{-\langle C,\mathcal K(M)\rangle}{\Gamma(C,\phi)}.
+  \] The bound is dimension-free and model-independent.
+\end{enumerate}
+
+If all tests pass, one cannot conclude that a tight realization exists:
+the converse fails (Theorem B4d) and positive-realization constraints
+may still obstruct saturation. Passing the tests is therefore a
+necessary condition, not a certificate of hidden Markovianity.
+
+\subsubsection{8.3 Finite-affinity five-site ring
+benchmark}\label{finite-affinity-five-site-ring-benchmark}
+
+To illustrate the protocol beyond the infinite-affinity counterexamples,
+we regularize the five-port block of Theorem B4d by assigning a positive
+reverse rate \(\varepsilon=0.05\) to every nonzero edge that previously
+had no reverse. The resulting ten-state hidden CTMC (five observed ports
+and five hidden mediator states) has finite affinity and finite entropy
+production, and the observed partition consists of the five singleton
+port states and the five-state hidden block \(D\).
+
+Exact evaluation of the embedded CTMC gives: \[
+\sigma_{\mathrm{hidden}}\approx0.64765,\qquad
+R_{\mathrm{obs}}\approx0.004046,\qquad
+\sigma_{\mathrm{cond}}\approx0.64360.
+\] Thus the observed semi-Markov rate captures less than \(1\%\) of the
+true hidden dissipation. The diagnostic already detects a strong
+incompatibility: \[
+M(0)\text{ has a negative eigenvalue }\approx-0.00207,
+\qquad
+\langle C_{\mathrm{Horn}},M(0)\rangle\approx-0.09015.
+\] Applying the quantitative CP-moment bound of Theorem B4i with the
+single window \(\phi_0=\mathbf 1_{[0,1]}\) gives \[
+\Delta=-\langle C_{\mathrm{Horn}},\mathcal K(M)\rangle\approx0.03069,
+\qquad
+\Gamma(C_{\mathrm{Horn}},\phi_0)\approx93.06,
+\] and hence \[
+\sigma_{\mathrm{cond}}(W')\ge3.30\cdot10^{-4},\qquad
+\sigma_{\mathrm{hidden}}(W')\ge
+R_{\mathrm{obs}}+3.30\cdot10^{-4}\approx0.004375.
+\] The obstruction therefore improves the guaranteed hidden lower bound
+over \(R_{\mathrm{obs}}\) by about \(8.2\%\) without any hidden-model
+assumption. The numbers above are a numerical evaluation of the protocol
+(Gaussian quadrature and a dense ratio grid); the rigorous interval
+version is obtained by the same rational Taylor method as in Theorems
+B4e and B4g. The script is
+\texttt{examples/project\_b\_physical\_ring.py} and the data are stored
+in \texttt{results/project\_b/physical\_ring.json}.
+
+\subsubsection{8.4 Practical limitations}\label{practical-limitations}
+
+Finite-sample estimation of continuous-time kernels introduces noise
+that can mimic a small negative minor; a violation should therefore be
+compared with null-model/bootstrap fluctuations and to the stability
+margin of Theorem B5. A detected violation falsifies saturation of the
+observed semi-Markov law by any finite Markov-renewal lift, but does not
+by itself identify the microscopic mechanism. Conversely, passing all
+finite tests does not prove existence of a tight lift. Finally, bounds
+are expressed in the physical time units of the observed fluxes and
+should be quoted together with \(R_{\mathrm{obs}}\), or as dimensionless
+fractions \(\sigma_{\mathrm{cond}}/\sigma_{\mathrm{hidden}}\).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Discussion and
 limitations}\label{discussion-and-limitations}
 
 The obstruction theorem is necessary, not a full classification: passing
@@ -1555,7 +1715,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.61.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.62.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by
@@ -1575,10 +1735,12 @@ complete-positivity counterexample of Theorem B4f and its explicit gap
 bound of Theorem B4g by
 \texttt{examples/project\_b\_alltime\_counterexample.py}; the multi-time
 CP counterexample of Theorem B4h by
-\texttt{examples/project\_b\_multitime\_cp\_counterexample.py}. Their
-outputs are stored in \texttt{results/project\_b/}. The manuscript
-source and arXiv LaTeX bundle (\texttt{paper/arxiv\_b/main.tex}) are
-included in the same repository.
+\texttt{examples/project\_b\_multitime\_cp\_counterexample.py}; the
+finite-affinity physical ring benchmark by
+\texttt{examples/project\_b\_physical\_ring.py}. Their outputs are
+stored in \texttt{results/project\_b/}. The manuscript source and arXiv
+LaTeX bundle (\texttt{paper/arxiv\_b/main.tex}) are included in the same
+repository.
 
 The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are
 additionally formalised in Lean 4/Mathlib in

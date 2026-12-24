@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.61.0
+Package: `sttools` v1.62.0
 
 ---
 
@@ -378,7 +378,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
 `(1-e^{-1})^2 > 289/729`, hence
 `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` (Theorem B4e).
 
-## 5. First computational observations (v1.40.0-v1.61.0 probe)
+## 5. First computational observations (v1.40.0-v1.62.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
@@ -420,7 +420,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
   evaluation gives \(R_{\mathrm{obs}}\approx0.04806\),
   \(\sigma_{\mathrm{hidden}}\approx0.11866\), residual \(\approx0.07060\).
 
-## 6. Low-port threshold investigation (v1.61.0)
+## 6. Low-port threshold investigation (v1.62.0)
 
 Several strategies were tried to lower the five-port counterexample of
 Theorem B4d:
@@ -443,7 +443,7 @@ Theorem B4d:
 * A valid two-port tight lift with a non-diagonal symmetric hidden generator
   already exists in Proposition B4c.
 
-### 6.1 All-time complete positivity and the all-time counterexample (v1.61.0)
+### 6.1 All-time complete positivity and the all-time counterexample (v1.62.0)
 
 Corollary B1f upgrades Theorem B1d from `M(0)` to `M(t)` for every time: the
 finite-lift matrices `S_n(t)=X_n(t)^T X_n(t)` with `X_n(t)>=0` are completely
@@ -472,7 +472,7 @@ pass. Theorem B4g uses the test function `1_[3,4]` and the stationary flux
 `J_{a,D}=800/6341` to obtain the explicit bound `sigma_cond >= 2e-6`
 (exact rational interval certificate: about `2.4784e-6`).
 
-### 6.2 Multi-time CP beyond all-time pointwise CP (v1.61.0)
+### 6.2 Multi-time CP beyond all-time pointwise CP (v1.62.0)
 
 Theorem B4h completes the strict hierarchy. With `A'=A+J/100`, `alpha=4/25`,
 `beta_a=1-r'_a/6250` and
@@ -496,7 +496,7 @@ rows `[4,8],[3],[2],[1,5,7],[0,6,9]` one obtains exactly
 form) rules out a tight sequence even though Corollary B1f holds at every
 time.
 
-### 6.3 Lean formalisation (v1.61.0)
+### 6.3 Lean formalisation (v1.62.0)
 
 `lean_l2/LeanL2/ProjectB.lean` formalises the finite certificate core of
 Project B: copositivity of the Horn form (`hornForm_nonneg`), nonnegativity of
@@ -510,7 +510,7 @@ rational certificates for B4d, B4e, B4f, B4g and B4h (`B4d_horn_AList`,
 `B4h_diag_dominance_remainders_positive`). The audit reports 164 declarations,
 all with the standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-### 6.4 General quantitative CP moment theorem (v1.61.0)
+### 6.4 General quantitative CP moment theorem (v1.62.0)
 
 Theorem B4i converts Theorem B1e into a general explicit estimate: for any
 symmetric copositive witness `C`, nonnegative compactly supported test
@@ -520,6 +520,25 @@ every finite lift satisfies
 `Gamma(C,phi)=max_a sup_{u>=0} J_{a,D}^{-1} sum_{b,i,j} |C_{(i,a),(j,b)}| r_ab (phi_i*phi_j)(u)`.
 The single-test-function bounds B4e and B4g are special cases. The same
 statement holds for finite compactly supported test measures.
+
+### 6.5 Physical inference workflow and finite-affinity benchmark (v1.62.0)
+
+Section 8 of the paper turns the obstruction hierarchy into an observable
+thermodynamic inference protocol: estimate `H_ac(t)` and `J_{a,D}`, test
+Loewner complete monotonicity, CP at fixed times, and multi-time CP moments,
+then convert any witness into `sigma_hidden >= R_obs + Delta/Gamma` via B4i.
+The physical reading is static pathway frustration (B4d), time-dependent mode
+inversion (B4f), and multi-window correlation frustration (B4h).
+
+The finite-affinity regularisation of the five-port ring (reverse rate
+`epsilon=0.05` on every active edge) is evaluated in
+`examples/project_b_physical_ring.py` and `results/project_b/physical_ring.json`:
+`sigma_hidden≈0.64765`, `R_obs≈0.004046`, true gap `≈0.64360`; the B4i
+certificate with `1_[0,1]` gives `Delta≈0.03069`, `Gamma≈93.06` and
+`sigma_cond >= 3.30e-4`, improving the guaranteed hidden lower bound over
+`R_obs` by about 8.2% without hidden-model assumptions. The numbers are a
+numerical illustration; rigorous interval bounds follow by the Taylor/rational
+method of B4e/B4g.
 
 Conclusion: the minimal port threshold remains open between four and five;
 five ports remain the first proven failure. Any lower-port counterexample must

@@ -310,3 +310,20 @@ def test_multitime_cp_counterexample_certificate():
     assert sum(sum(row) for row in P) == 10
     assert data["test_measures"]["moments_at_1"] == ["1", "1"]
     assert data["test_measures"]["moments_at_1000"] == ["9/10", "1/10"]
+
+
+def test_physical_ring_benchmark_certificate():
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "physical_ring.json")
+        .read_text(encoding="utf-8")
+    )
+    assert data["epsilon"] == 0.05
+    assert data["true_sigma_hidden"] > data["observed_R_obs"] > 0.0
+    assert data["true_sigma_cond"] > 0.6
+    assert data["observed_R_obs"] < 0.01
+    assert data["M0_min_eigenvalue"] < 0.0
+    assert data["Horn_inner_product_M0"] < 0.0
+    assert data["B4i_sigma_cond_lower_bound"] > 0.0003
+    assert data["certified_hidden_lower_bound"] > data["observed_R_obs"]
+    assert data["relative_improvement_over_R_obs"] > 0.05
+    assert all(x > 0 for x in data["fluxes_J_aD"])

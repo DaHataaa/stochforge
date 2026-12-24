@@ -1,0 +1,31 @@
+{
+  "description": "Finite-affinity five-site allosteric ring with reversible edges; physical numerical benchmark for the Project B diagnostic.",
+  "epsilon": 0.05,
+  "stationary_port_probabilities": [
+    0.11453150903258044,
+    0.10476943010594435,
+    0.05459087645394447,
+    0.13211276967609498,
+    0.13353708931615615
+  ],
+  "fluxes_J_aD": [
+    0.11453150903258043,
+    0.10476943010594435,
+    0.05459087645394446,
+    0.13211276967609498,
+    0.13353708931615615
+  ],
+  "true_sigma_hidden": 0.6476474321585488,
+  "observed_R_obs": 0.004045598266690538,
+  "observed_R_edge": 0.0038799096025462203,
+  "observed_R_time": 0.00016568866414431744,
+  "true_sigma_cond": 0.6436018338918583,
+  "M0_min_eigenvalue": -0.002070199754520502,
+  "Horn_inner_product_M0": -0.09015012137241318,
+  "B4i_delta": 0.030690999800896984,
+  "B4i_gamma": 93.0581038393931,
+  "B4i_sigma_cond_lower_bound": 0.0003298046976528331,
+  "certified_hidden_lower_bound": 0.004375402964343371,
+  "relative_improvement_over_R_obs": 0.08152186052883263,
+  "notes": "Numerical illustration: Gaussian quadrature and a dense ratio grid; rigorous interval certification is obtained by the same Taylor/rational method as Theorems B4e and B4g."
+}
