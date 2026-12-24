@@ -7,4 +7,4 @@ Compile locally with:
     pdflatex main.tex
 
 Metadata for the arXiv form is in metadata.txt.
-Source repository: https://github.com/DaHataaa/sttools (tag v1.72.0).
+Source repository: https://github.com/DaHataaa/sttools (tag v1.73.0).

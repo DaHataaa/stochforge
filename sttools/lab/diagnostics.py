@@ -249,13 +249,19 @@ def sweep_physical_ring(
     return {"window": list(window), "rows": rows}
 
 
-def scan_r4_threshold(n_trials: int = 200, seed: int = 0) -> dict[str, Any]:
-    """Quick numerical scan for a two-mode r=4 CP moment counterexample.
+def scan_r4_threshold(
+    n_trials: int = 200,
+    seed: int = 0,
+    modes: int = 2,
+) -> dict[str, Any]:
+    """Quick numerical scan for a multi-mode r=4 CP moment counterexample.
 
-    Random two-mode spectral measures with S1 and S1+S2 entrywise
-    nonnegative are generated; for each we test all principal 5x5 Horn
-    functionals of K.  A negative value would be an explicit certificate of
-    non-complete-positivity.
+    For two modes, random spectral measures with ``S1`` and ``S1+S2``
+    entrywise nonnegative are generated.  For ``modes >= 3``, signed PSD
+    faster modes are compensated by a minimal positive slow mode on a time
+    grid.  For every trial all principal 5x5 Horn functionals of K are
+    tested; a negative value would be an explicit non-complete-positivity
+    certificate.
     """
     rng = np.random.default_rng(int(seed))
     import itertools
@@ -264,22 +270,46 @@ def scan_r4_threshold(n_trials: int = 200, seed: int = 0) -> dict[str, Any]:
     subs = list(itertools.combinations(range(8), 5))
     idx = np.array([list(s) for s in subs])
     J4 = np.ones((4, 4))
+    modes = max(1, int(modes))
     best = 1e9
     best_trial = -1
     t0 = time.time()
+    lams = np.linspace(0.2, 2.5, modes) if modes >= 2 else np.array([0.2])
+    tg = np.geomspace(1e-4, 60.0, 40)
     for trial in range(int(n_trials)):
         X = np.abs(rng.normal(size=(4, 3)))
         S1_0 = X @ X.T
-        Y = rng.normal(size=(4, 3)) * rng.uniform(0.2, 1.5)
-        S2 = Y @ Y.T
-        mn = float(np.min(S1_0 + S2))
-        c = max(0.0, -mn) + float(rng.uniform(0.0, 0.05))
-        S1 = S1_0 + c * J4
-        a2 = rng.uniform(0.0, 1.0, size=2)
+        if modes == 2:
+            Y = rng.normal(size=(4, 3)) * rng.uniform(0.2, 1.5)
+            S2 = Y @ Y.T
+            mn = float(np.min(S1_0 + S2))
+            c = max(0.0, -mn) + float(rng.uniform(0.0, 0.05))
+            Ss = [S1_0 + c * J4, S2]
+            a2 = rng.uniform(0.0, 1.0, size=2)
+            a = np.array([[1.0, 1.0], a2])
+        else:
+            Ss = [S1_0]
+            for _ in range(modes - 1):
+                Y = rng.normal(size=(4, 3)) * rng.uniform(0.2, 1.5)
+                Ss.append(Y @ Y.T)
+            # minimal c for entrywise positivity of sum_k exp(-lam_k t) S_k
+            c = 0.0
+            for t in tg:
+                other = sum(np.exp(-lams[k] * t) * Ss[k] for k in range(1, modes))
+                mn = float(np.min(S1_0 + other))
+                if mn < 0:
+                    c = max(c, -mn / float(np.exp(-lams[0] * t)))
+            c += float(rng.uniform(0.0, 0.05))
+            Ss[0] = S1_0 + c * J4
+            s1, s2 = rng.uniform(0.0, 2.0, size=2)
+            a = np.array([[np.exp(-lam * s1), np.exp(-lam * s2)] for lam in lams])
         K = np.zeros((8, 8))
-        for i in range(2):
-            for j in range(2):
-                K[4 * i : 4 * i + 4, 4 * j : 4 * j + 4] = S1 + a2[i] * a2[j] * S2
+        for k in range(modes):
+            for i in range(2):
+                for j in range(2):
+                    K[4 * i : 4 * i + 4, 4 * j : 4 * j + 4] += a[k, i] * a[k, j] * Ss[k]
+        if float(np.min(K)) < -1e-7:
+            continue
         tot = float(np.sum(K))
         if tot <= 0:
             continue
@@ -292,9 +322,10 @@ def scan_r4_threshold(n_trials: int = 200, seed: int = 0) -> dict[str, Any]:
     return {
         "n_trials": int(n_trials),
         "seed": int(seed),
+        "modes": modes,
         "best_normalized_horn": best,
         "best_trial": best_trial,
         "counterexample_found": bool(best < -1e-8),
         "elapsed_seconds": time.time() - t0,
-        "note": "Two-mode r=4 scan; negative best would be a non-CP certificate.",
+        "note": f"{modes}-mode r=4 scan; negative best would be a non-CP certificate.",
     }

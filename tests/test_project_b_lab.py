@@ -5,6 +5,7 @@ import urllib.request
 
 from sttools.lab import evaluate_model, list_models, scan_r4_threshold
 from sttools.lab.server import create_server
+from sttools.lab.artifacts import list_runs, save_run
 from sttools.lab.diagnostics import sweep_physical_ring
 from sttools.lab.lean import lean_status
 from sttools.lab.models import model_from_dict
@@ -65,6 +66,18 @@ def test_lab_custom_model_and_lean_status():
     status = lean_status()
     assert status["project_b_lean_file"] is True
     assert status["forbidden_sorry_or_admit"] == []
+
+
+def test_lab_artifacts_and_multimode_scan(tmp_path):
+    path = save_run("test", {"x": 1}, name="unit", directory=tmp_path)
+    runs = list_runs(directory=tmp_path)
+    assert len(runs) == 1
+    assert runs[0]["kind"] == "test"
+    assert runs[0]["file"].endswith(".json")
+    assert path.endswith(".json")
+    out = scan_r4_threshold(n_trials=10, seed=5, modes=3)
+    assert out["modes"] == 3
+    assert out["counterexample_found"] is False
 
 
 def test_lab_http_server_smoke():

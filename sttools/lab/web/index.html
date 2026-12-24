@@ -61,6 +61,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
   </div>
 
   <section id="dashboard" class="section active">
+    <div class="row"><button id="saveBtn">Save current run</button><button id="downloadBtn" class="secondary">Download JSON</button><span id="saveStatus" class="note"></span></div>
     <div id="cards" class="grid cards"></div>
     <div class="grid panels">
       <div class="plot" id="plotEig"></div>
@@ -120,6 +121,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="row" style="margin-top:14px">
       <label>trials <input id="r4Trials" type="number" value="2000" style="width:110px"></label>
       <label>seed <input id="r4Seed" type="number" value="0" style="width:90px"></label>
+      <label>modes <input id="r4Modes" type="number" value="2" min="2" max="5" style="width:80px"></label>
       <button id="r4Btn">Run r=4 scan</button>
     </div>
     <div id="r4Cards" class="grid cards"></div>
@@ -161,8 +163,30 @@ async function init() {
   document.getElementById('showM').onclick = () => plotKernels('M');
   document.getElementById('sweepBtn').onclick = runSweep;
   document.getElementById('customBtn').onclick = runCustom;
+  document.getElementById('saveBtn').onclick = saveCurrentRun;
+  document.getElementById('downloadBtn').onclick = downloadCurrentRun;
   await loadTheorems();
   await evaluate();
+}
+async function saveCurrentRun() {
+  if (!currentData) return;
+  const status = document.getElementById('saveStatus');
+  status.textContent = 'saving...';
+  try {
+    const res = await fetch('/api/save_run', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+      kind: 'evaluation', name: currentData.model.id, payload: currentData
+    })});
+    const data = await res.json();
+    status.textContent = data.saved ? `saved: ${data.saved}` : `error: ${data.error}`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+function downloadCurrentRun() {
+  if (!currentData) return;
+  const blob = new Blob([JSON.stringify(currentData, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${currentData.model.id}_evaluation.json`; a.click();
+  URL.revokeObjectURL(url);
 }
 async function runCustom() {
   const status = document.getElementById('customStatus');
@@ -319,7 +343,8 @@ async function runSweep() {
 async function runR4() {
   const payload = {
     n_trials: parseInt(document.getElementById('r4Trials').value),
-    seed: parseInt(document.getElementById('r4Seed').value)
+    seed: parseInt(document.getElementById('r4Seed').value),
+    modes: parseInt(document.getElementById('r4Modes').value)
   };
   document.getElementById('r4Json').textContent = 'running...';
   try {

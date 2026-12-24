@@ -7,6 +7,7 @@ from .diagnostics import (
     scan_r4_threshold,
     sweep_physical_ring,
 )
+from .artifacts import list_runs, save_run
 
 __all__ = [
     "MODEL_REGISTRY",
@@ -18,4 +19,6 @@ __all__ = [
     "evaluate_model",
     "scan_r4_threshold",
     "sweep_physical_ring",
+    "save_run",
+    "list_runs",
 ]

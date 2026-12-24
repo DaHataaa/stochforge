@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from .artifacts import list_runs, save_run
 from .diagnostics import evaluate_model, scan_r4_threshold, sweep_physical_ring
 from .lean import lean_status
 from .models import get_model, list_models, model_from_dict
@@ -88,6 +89,9 @@ class LabHandler(BaseHTTPRequestHandler):
         if path == "/api/lean_status":
             self._json(lean_status())
             return
+        if path == "/api/runs":
+            self._json({"runs": list_runs()})
+            return
         if path.startswith("/api/model/"):
             model_id = path.split("/", 3)[3]
             try:
@@ -133,9 +137,18 @@ class LabHandler(BaseHTTPRequestHandler):
             if path == "/api/search_r4":
                 n_trials = int(body.get("n_trials", 500))
                 seed = int(body.get("seed", 0))
-                result = scan_r4_threshold(n_trials=n_trials, seed=seed)
-                _append_history("search_r4", {"n_trials": n_trials, "seed": seed, "best": result["best_normalized_horn"]})
+                modes = int(body.get("modes", 2))
+                result = scan_r4_threshold(n_trials=n_trials, seed=seed, modes=modes)
+                _append_history("search_r4", {"n_trials": n_trials, "seed": seed, "modes": modes, "best": result["best_normalized_horn"]})
                 self._json(result)
+                return
+            if path == "/api/save_run":
+                kind = str(body.get("kind", "evaluation"))
+                name = body.get("name", kind)
+                payload = body.get("payload", {})
+                path_saved = save_run(kind, payload, name=name)
+                _append_history("save_run", {"kind": kind, "path": path_saved})
+                self._json({"saved": path_saved})
                 return
             if path == "/api/sweep_ring":
                 eps_values = body.get("eps_values")
