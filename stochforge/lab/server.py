@@ -32,7 +32,7 @@ from .observables import (
     evaluate_dtmc,
     evaluate_first_passage,
 )
-from .r4_lab import evaluate_spectral_model, scan_r4_spectral
+from .r4_lab import evaluate_spectral_model, evaluate_spectral_values, scan_r4_spectral
 from .platform import (
     evaluate_custom_ctmc,
     evaluate_system,
@@ -255,6 +255,27 @@ class LabHandler(BaseHTTPRequestHandler):
                     {
                         "n_atoms": result.get("n_atoms"),
                         "negative": (result.get("horn") or {}).get("negative_witness"),
+                    },
+                )
+                self._json(result)
+                return
+            if path == "/api/r4/evaluate_values":
+                atoms = body.get("atoms")
+                values = body.get("test_values")
+                if not isinstance(atoms, list) or not atoms:
+                    raise ValueError("atoms must be a nonempty list")
+                if not isinstance(values, list) or not values:
+                    raise ValueError("test_values must be a nonempty 2D list")
+                result = evaluate_spectral_values(
+                    atoms,
+                    values,
+                    n_states=int(body.get("n_states", 4)),
+                )
+                _append_history(
+                    "r4_evaluate_values",
+                    {
+                        "cm_log_convex": result.get("cm_log_convex"),
+                        "counterexample": result.get("counterexample_certificate"),
                     },
                 )
                 self._json(result)

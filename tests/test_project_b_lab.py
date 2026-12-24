@@ -32,9 +32,11 @@ from stochforge.lab.observables import (
     evaluate_first_passage,
 )
 from stochforge.lab.r4_lab import (
+    cm_log_convexity_check,
     copositive_witness_analysis,
     cycle_copositive_witness,
     evaluate_spectral_model,
+    evaluate_spectral_values,
     horn_principal_analysis,
     scan_r4_spectral,
 )
@@ -313,6 +315,27 @@ def test_b4t_counterexample_artifact():
     assert data["min_entry_X"] == "4047/12500000"
     assert data["horn_inner"] == "-4814275623986347/1250000000000000"
     assert "B4t is false" in data["conclusion"]
+
+
+def test_lab_r4_cm_log_convexity_and_explicit_values():
+    good = cm_log_convexity_check([1.0, 2.0, 3.0], [1.0, 0.5, 0.3])
+    assert good["log_convex"] is True
+    # Violation: drops slowly, then drops much faster (non-convex log).
+    bad = cm_log_convexity_check([1.0, 2.0, 3.0], [1.0, 0.5, 0.01])
+    assert bad["log_convex"] is False
+    assert bad["max_violation"] > 0.0
+    # Explicit values from delta_0 and delta_1 test measures at lambda=1,2:
+    # a0=(1,1), a1=(e^-1,e^-2) are CM and log-convex.
+    out = evaluate_spectral_values(
+        [
+            {"lambda": 1.0, "v": [1.0, 0.2, 0.0, 0.0]},
+            {"lambda": 2.0, "v": [0.0, 0.5, 0.5, 0.0]},
+        ],
+        [[1.0, 1.0], [np.exp(-1.0), np.exp(-2.0)]],
+    )
+    assert out["cm_log_convex"] is True
+    assert out["counterexample_certificate"] is False
+    json.dumps(out, allow_nan=False)
 
 
 def test_lab_r4_spectral_analysis_and_structured_scan():

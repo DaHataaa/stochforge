@@ -70,6 +70,168 @@ def horn_principal_analysis(K: np.ndarray, tol: float = 1e-9) -> dict[str, Any]:
     }
 
 
+def cm_log_convexity_check(
+    lambdas: list[float] | np.ndarray,
+    values: list[float] | np.ndarray,
+    tol: float = 1e-7,
+) -> dict[str, Any]:
+    """Necessary log-convexity check for a completely monotone value sequence.
+
+    If ``v(lambda) = int exp(-lambda s) mu(ds)`` with a nonnegative measure
+    ``mu``, then ``log v(lambda)`` is convex.  We check the slopes
+    ``(log v_{k+1} - log v_k)/(lambda_{k+1} - lambda_k)`` are nondecreasing.
+    Zero values are treated as boundary values: a zero followed by a larger
+    lambda is allowed only if all later values are zero; otherwise the record
+    is flagged non-CM.
+    """
+    lam = np.asarray(lambdas, dtype=float)
+    val = np.asarray(values, dtype=float)
+    if lam.ndim != 1 or val.ndim != 1 or lam.size != val.size or lam.size < 2:
+        raise ValueError("lambdas and values must be 1D arrays of equal length >= 2")
+    if np.any(~np.isfinite(lam)) or np.any(lam <= 0) or np.any(np.diff(lam) <= 0):
+        raise ValueError("lambdas must be strictly increasing and positive")
+    if np.any(~np.isfinite(val)) or np.any(val < 0):
+        raise ValueError("values must be finite and nonnegative")
+    slopes: list[float | None] = []
+    zero_flag = False
+    for k in range(lam.size - 1):
+        v0, v1 = float(val[k]), float(val[k + 1])
+        if v1 == 0.0:
+            if v0 == 0.0:
+                slopes.append(0.0)
+            else:
+                slopes.append(None)  # boundary drop to zero
+            zero_flag = True
+        elif v0 == 0.0:
+            return {
+                "lambdas": lam.tolist(),
+                "values": val.tolist(),
+                "slopes": slopes,
+                "log_convex": False,
+                "max_violation": float("inf"),
+                "reason": "positive value after a zero value",
+            }
+        else:
+            if zero_flag:
+                return {
+                    "lambdas": lam.tolist(),
+                    "values": val.tolist(),
+                    "slopes": slopes,
+                    "log_convex": False,
+                    "max_violation": float("inf"),
+                    "reason": "positive value after a zero value",
+                }
+            slopes.append(float((np.log(v1) - np.log(v0)) / (lam[k + 1] - lam[k])))
+    finite_slopes = [s for s in slopes if s is not None]
+    max_violation = 0.0
+    for a, b in zip(finite_slopes, finite_slopes[1:]):
+        if a - b > max_violation:
+            max_violation = a - b
+    # A boundary drop to zero corresponds to slope -infinity and cannot be
+    # followed by a finite slope while preserving convexity.
+    boundary_violation = any(
+        slopes[k] is None and any(s is not None for s in slopes[k + 1 :])
+        for k in range(len(slopes))
+    )
+    ok = (max_violation <= tol) and not boundary_violation
+    return {
+        "lambdas": lam.tolist(),
+        "values": val.tolist(),
+        "slopes": slopes,
+        "log_convex": bool(ok),
+        "max_violation": float(max_violation),
+        "boundary_violation": bool(boundary_violation),
+    }
+
+
+def evaluate_spectral_values(
+    atoms: list[dict[str, Any]],
+    test_values: list[list[float]] | np.ndarray,
+    *,
+    n_states: int = 4,
+    n_time_check: int = 1200,
+    tol: float = 1e-8,
+) -> dict[str, Any]:
+    """Evaluate explicit spectral atoms with explicit test-function values.
+
+    ``test_values`` has shape ``(m+1, n_atoms)`` and gives ``a_i(lambda_k)``.
+    The routine checks nonnegativity, log-convexity in ``lambda`` for each test
+    index, dense ``M(t)>=0``, and copositive witnesses on the resulting K.
+    """
+    if not atoms:
+        raise ValueError("at least one spectral atom is required")
+    order = np.argsort([float(atom["lambda"]) for atom in atoms])
+    sorted_atoms = [atoms[int(k)] for k in order]
+    vals = np.asarray(test_values, dtype=float)
+    if vals.ndim != 2 or vals.shape[1] != len(sorted_atoms):
+        raise ValueError("test_values must have shape (m+1, n_atoms)")
+    if np.any(vals < -1e-12):
+        raise ValueError("test_values must be nonnegative")
+    vals = vals[:, order]
+    lams = np.array([float(atom["lambda"]) for atom in sorted_atoms], dtype=float)
+    if np.any(lams <= 0) or np.any(np.diff(lams) <= 0):
+        raise ValueError("atom lambdas must be distinct and positive")
+    mats = [_atom_matrix(atom, int(n_states)) for atom in sorted_atoms]
+    cm_checks = [
+        cm_log_convexity_check(lams, vals[row], tol=tol)
+        for row in range(vals.shape[0])
+    ]
+    # Build M and verify dense nonnegativity.
+    def M(t: float) -> np.ndarray:
+        out = np.zeros((int(n_states), int(n_states)), dtype=float)
+        for lam, S in zip(lams, mats):
+            out += np.exp(-lam * float(t)) * S
+        return out
+
+    t_max = max(20.0 / float(np.min(lams)), 20.0)
+    grid = np.unique(np.concatenate(([0.0], np.geomspace(1e-5, t_max, int(n_time_check)))))
+    min_entry = 1e9
+    worst_t = 0.0
+    for t in grid:
+        mt = M(float(t))
+        mn = float(np.min(mt))
+        if mn < min_entry:
+            min_entry = mn
+            worst_t = float(t)
+    slowest = [S for lam, S in zip(lams, mats) if abs(lam - float(np.min(lams))) <= 1e-12]
+    tail_min = float(np.min(sum(slowest, np.zeros((int(n_states), int(n_states))))))
+    m = vals.shape[0]
+    K = np.zeros((m * n_states, m * n_states), dtype=float)
+    for i in range(m):
+        for j in range(m):
+            blk = sum(vals[i, k] * vals[j, k] * mats[k] for k in range(len(mats)))
+            K[i * n_states : (i + 1) * n_states, j * n_states : (j + 1) * n_states] = blk
+    horn = horn_principal_analysis(K, tol=tol)
+    witnesses = copositive_witness_analysis(K, tol=tol)
+    cm_feasible = all(chk["log_convex"] for chk in cm_checks)
+    return _jsonable(
+        {
+            "n_states": int(n_states),
+            "n_atoms": len(sorted_atoms),
+            "n_tests": int(m),
+            "lambdas": lams,
+            "cm_checks": cm_checks,
+            "cm_log_convex": bool(cm_feasible),
+            "entrywise_min_on_grid": min_entry,
+            "worst_time": worst_t,
+            "entrywise_nonnegative_on_grid": bool(min_entry >= -tol),
+            "asymptotic_tail_min_entry": tail_min,
+            "asymptotic_nonnegative": bool(tail_min >= -tol),
+            "K": K,
+            "horn": horn,
+            "copositive_witnesses": witnesses,
+            "counterexample_certificate": bool(
+                cm_feasible
+                and min_entry >= -tol
+                and tail_min >= -tol
+                and witnesses["negative_witness"]
+                and horn["entrywise_nonnegative"]
+                and horn["psd"]
+            ),
+        }
+    )
+
+
 def cycle_copositive_witness(n: int) -> np.ndarray:
     """C_n = J_n - 2 A(C_n): diag 1, -1 on cycle edges, +1 elsewhere.
 
@@ -299,9 +461,11 @@ def scan_r4_spectral(
 
 
 __all__ = [
+    "cm_log_convexity_check",
     "copositive_witness_analysis",
     "cycle_copositive_witness",
     "evaluate_spectral_model",
+    "evaluate_spectral_values",
     "horn_principal_analysis",
     "scan_r4_spectral",
 ]

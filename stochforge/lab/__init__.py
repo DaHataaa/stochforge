@@ -20,9 +20,11 @@ from .observables import (
     evaluate_first_passage,
 )
 from .r4_lab import (
+    cm_log_convexity_check,
     copositive_witness_analysis,
     cycle_copositive_witness,
     evaluate_spectral_model,
+    evaluate_spectral_values,
     horn_principal_analysis,
     scan_r4_spectral,
 )
@@ -63,9 +65,11 @@ __all__ = [
     "evaluate_current_fluctuations",
     "evaluate_dtmc",
     "evaluate_first_passage",
+    "cm_log_convexity_check",
     "copositive_witness_analysis",
     "cycle_copositive_witness",
     "evaluate_spectral_model",
+    "evaluate_spectral_values",
     "horn_principal_analysis",
     "scan_r4_spectral",
     "evaluate_custom_ctmc",
