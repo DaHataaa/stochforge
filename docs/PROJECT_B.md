@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.60.0): Project B preprint v1.14 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 24 pages).
+Status (2026-12-21, `sttools` v1.61.0): Project B preprint v1.15 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 26 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -176,6 +176,11 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `10x10` moment matrix `K` with `P K P^T` violating the Horn inequality:
   `<Horn, P K P^T> = -4476/15625 < 0`; hence no tight sequence by Theorem
   B1e and the obstruction hierarchy B4d < B4f < B4h is strict;
+- **Theorem B4i (quantitative complete-positivity moment obstruction):** for
+  any symmetric copositive witness `C`, nonnegative test functions `phi_i` and
+  constants `r_ab>0` with `M_ab <= r_ab H_ab`, every finite lift satisfies
+  `sigma_cond >= max(0, -<C,K(M)>)/Gamma(C,phi)`, where `Gamma(C,phi)` is the
+  explicit convolution sup-norm; it generalises the bounds of B4e and B4g;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -221,10 +226,10 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.60.0)
-- preprint `paper/project_b.md` v1.14 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.61.0)
+- preprint `paper/project_b.md` v1.15 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.60.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.61.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),

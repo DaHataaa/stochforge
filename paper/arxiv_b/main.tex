@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.14} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.60.0\\
+\textbf{Preprint v1.15} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.61.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.60.0})
+\texttt{v1.61.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -139,10 +139,12 @@ and every lift satisfies the explicit bound
 has \(M(t)\) completely positive for every \(t\ge0\) and Loewner
 completely monotone, but violates the multi-time complete-positivity
 moment condition of Theorem B1e, so the three obstructions form a strict
-hierarchy. For the canonical blind-cycle model the criterion yields a
-scalar Hankel obstruction at order 1 for the default parameters and an
-explicit block-Hankel minor that is strictly negative for the entire
-canonical family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem A19 of
+hierarchy. The single-test-function bounds are special cases of a
+general quantitative complete-positivity moment theorem (Theorem B4i).
+For the canonical blind-cycle model the criterion yields a scalar Hankel
+obstruction at order 1 for the default parameters and an explicit
+block-Hankel minor that is strictly negative for the entire canonical
+family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem A19 of
 \cite{project_a} from one parameter point to the full family.
 Positive-time moment matrices yield explicit dimension-free bounds:
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\) at the default parameters
@@ -1041,6 +1043,66 @@ B4f); and all-time pointwise complete positivity does not imply the
 multi-time complete-positivity moment condition of Theorem B1e (Theorem
 B4h).
 
+\subsubsection{Theorem B4i (Quantitative complete-positivity moment
+obstruction)}\label{theorem-b4i-quantitative-complete-positivity-moment-obstruction}
+
+Let \(\phi_0,\dots,\phi_m\) be nonnegative compactly supported functions
+in \(L^1(0,\infty)\), and let \(C\) be a symmetric copositive matrix of
+order \((m+1)|I_D|\). Assume the phase-type kernels are positive on
+\((0,\infty)\) and there exist constants \(r_{ab}>0\) such that \[
+M_{ab}(t)\le r_{ab}H_{ab}(t)
+\qquad(a,b\in I_D,\ t>0),
+\] with \(r_{aa}=1\) (which is an identity). Define the convolutions \[
+W_{ij}(u):=(\phi_i*\phi_j)(u)
+=\int_0^u\phi_i(s)\phi_j(u-s)\,ds
+\] and \[
+\Gamma(C,\phi):=
+\max_{a\in I_D}\sup_{u\ge0}
+\frac{1}{J_{a,D}}
+\sum_{b\in I_D}\sum_{i,j=0}^m
+\bigl|C_{(i,a),(j,b)}\bigr|\,r_{ab}\,W_{ij}(u).
+\] Then every finite Markov-renewal lift \(W'\) satisfies \[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{\max\{0,-\langle C,\mathcal K(M)\rangle\}}{\Gamma(C,\phi)}.
+\] In particular, if \(\langle C,\mathcal K(M)\rangle<0\), then \[
+\sigma_{\mathrm{cond}}(W')\ge
+\frac{-\langle C,\mathcal K(M)\rangle}{\Gamma(C,\phi)}>0.
+\] If the kernels are symmetric, \(H_{ac}=H_{ca}\), then \(M=H\) and one
+may take \(r_{ab}=1\). The same statement holds for finite nonnegative
+compactly supported test measures, with \(W_{ij}\) the convolution
+measure.
+
+\textbf{Proof.} Put \(E=\mathcal K(M)-\mathcal K(S_n)\). From
+(3.8)-(3.9) and \(1-\mathrm{BC}\le\mathrm{KL}\) we have, for all
+\(a,b\), \[
+0\le M_{ab}(t)-S_{n,ab}(t)\le M_{ab}(t)\mathrm{KL}_{ab}(t).
+\] Therefore \[
+\bigl|\langle C,E\rangle\bigr|
+\le\sum_{i,j}\sum_{a,b}|C_{(i,a),(j,b)}|
+\int_0^\infty\!\!\int_0^\infty
+\phi_i(s)\phi_j(t)M_{ab}(s+t)\mathrm{KL}_{ab}(s+t)\,ds\,dt.
+\] Changing variables \(u=s+t\) and using \(M_{ab}\le r_{ab}H_{ab}\) and
+the residual bound (2.2), we obtain \[
+\bigl|\langle C,E\rangle\bigr|
+\le\sum_{a\in I_D}J_{a,D}
+\int_0^\infty\!\!\sum_{b\in I_D}
+H_{ab}(u)\mathrm{KL}_{ab}(u)
+\left(\frac{1}{J_{a,D}}
+\sum_{i,j}|C_{(i,a),(j,b)}|r_{ab}W_{ij}(u)\right)du
+\le\Gamma(C,\phi)\,\sigma_{\mathrm{cond}}(W').
+\] Since \(\mathcal K(S_n)\) is completely positive, copositivity of
+\(C\) gives \(0\le\langle C,\mathcal K(S_n)\rangle\). Writing
+\(\Delta:=-\langle C,\mathcal K(M)\rangle>0\) and
+\(\mathcal K(S_n)=\mathcal K(M)-E\), we get \[
+0\le-\Delta+\bigl|\langle C,E\rangle\bigr|
+\le-\Delta+\Gamma(C,\phi)\sigma_{\mathrm{cond}}(W'),
+\] which proves the claim. The measure version follows by approximating
+the measures with nonnegative \(L^1\) bumps and using closedness of the
+completely positive cone. \ensuremath{\blacksquare}
+
+The single-test-function bounds of Theorems B4e and B4g are instances of
+Theorem B4i with \(C=C_{\mathrm{Horn}}\) and \(W_{00}=\phi_0*\phi_0\).
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{5. Stability under
@@ -1470,8 +1532,12 @@ measures produce a moment matrix \(\mathcal K(M)\) that is not
 completely positive
 (\(\langle C_{\mathrm{Horn}},P\mathcal K(M)P^T\rangle=-4476/15625<0\)).
 Thus Theorem B1e is strictly stronger than Corollary B1f, which in turn
-is strictly stronger than Theorem B1d. An observable characterization of
-tight sequences must combine Loewner complete monotonicity with
+is strictly stronger than Theorem B1d. Theorem B4i turns Theorem B1e
+into a general quantitative gap bound for any copositive witness \(C\),
+arbitrary nonnegative test functions, and constants
+\(M_{ab}\le r_{ab}H_{ab}\); the explicit bounds of Theorems B4e and B4g
+are its single-test-function instances. An observable characterization
+of tight sequences must combine Loewner complete monotonicity with
 complete-positivity and positive-realization constraints; this remains
 the natural open classification problem beyond the counterexample.
 
@@ -1489,7 +1555,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.60.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.61.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by

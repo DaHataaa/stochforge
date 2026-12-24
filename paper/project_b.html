@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.14</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.60.0<br />
+<p><strong>Preprint v1.15</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.61.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.60.0</code>)</p>
+<code>v1.61.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -236,10 +236,12 @@ completely positive for every
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>
 and Loewner completely monotone, but violates the multi-time
 complete-positivity moment condition of Theorem B1e, so the three
-obstructions form a strict hierarchy. For the canonical blind-cycle
-model the criterion yields a scalar Hankel obstruction at order 1 for
-the default parameters and an explicit block-Hankel minor that is
-strictly negative for the entire canonical family
+obstructions form a strict hierarchy. The single-test-function bounds
+are special cases of a general quantitative complete-positivity moment
+theorem (Theorem B4i). For the canonical blind-cycle model the criterion
+yields a scalar Hankel obstruction at order 1 for the default parameters
+and an explicit block-Hankel minor that is strictly negative for the
+entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -1696,6 +1698,109 @@ does not imply complete positivity of
 at all times (Theorem B4f); and all-time pointwise complete positivity
 does not imply the multi-time complete-positivity moment condition of
 Theorem B1e (Theorem B4h).</p>
+<h3 id="theorem-b4i-quantitative-complete-positivity-moment-obstruction">Theorem
+B4i (Quantitative complete-positivity moment obstruction)</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ϕ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\phi_0,\dots,\phi_m</annotation></semantics></math>
+be nonnegative compactly supported functions in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>1</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L^1(0,\infty)</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+be a symmetric copositive matrix of order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>I</mi><mi>D</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">(m+1)|I_D|</annotation></semantics></math>.
+Assume the phase-type kernels are positive on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\infty)</annotation></semantics></math>
+and there exist constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_{ab}&gt;0</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>t</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+M_{ab}(t)\le r_{ab}H_{ab}(t)
+\qquad(a,b\in I_D,\ t&gt;0),
+</annotation></semantics></math> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r_{aa}=1</annotation></semantics></math>
+(which is an identity). Define the convolutions
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>:=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>*</mo><msub><mi>ϕ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>u</mi></msubsup><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ϕ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">
+W_{ij}(u):=(\phi_i*\phi_j)(u)
+=\int_0^u\phi_i(s)\phi_j(u-s)\,ds
+</annotation></semantics></math> and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>:=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>a</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></munder><munder><mi mathvariant="normal">sup</mi><mrow><mi>u</mi><mo>≥</mo><mn>0</mn></mrow></munder><mfrac><mn>1</mn><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub></mfrac><munder><mo>∑</mo><mrow><mi>b</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mspace width="0.167em"></mspace><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Gamma(C,\phi):=
+\max_{a\in I_D}\sup_{u\ge0}
+\frac{1}{J_{a,D}}
+\sum_{b\in I_D}\sum_{i,j=0}^m
+\bigl|C_{(i,a),(j,b)}\bigr|\,r_{ab}\,W_{ij}(u).
+</annotation></semantics></math> Then every finite Markov-renewal lift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mo>′</mo></msup><annotation encoding="application/x-tex">W&#39;</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mfrac><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{cond}}(W&#39;)\ge
+\frac{\max\{0,-\langle C,\mathcal K(M)\rangle\}}{\Gamma(C,\phi)}.
+</annotation></semantics></math> In particular, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C,\mathcal K(M)\rangle&lt;0</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mfrac><mrow><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{cond}}(W&#39;)\ge
+\frac{-\langle C,\mathcal K(M)\rangle}{\Gamma(C,\phi)}&gt;0.
+</annotation></semantics></math> If the kernels are symmetric,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mrow><mi>c</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{ac}=H_{ca}</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">M=H</annotation></semantics></math>
+and one may take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r_{ab}=1</annotation></semantics></math>.
+The same statement holds for finite nonnegative compactly supported test
+measures, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">W_{ij}</annotation></semantics></math>
+the convolution measure.</p>
+<p><strong>Proof.</strong> Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E=\mathcal K(M)-\mathcal K(S_n)</annotation></semantics></math>.
+From (3.8)-(3.9) and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">C</mi></mrow><mo>≤</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></mrow><annotation encoding="application/x-tex">1-\mathrm{BC}\le\mathrm{KL}</annotation></semantics></math>
+we have, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0\le M_{ab}(t)-S_{n,ab}(t)\le M_{ab}(t)\mathrm{KL}_{ab}(t).
+</annotation></semantics></math> Therefore
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">⟩</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo>≤</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">|</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mspace width="-0.167em"></mspace><mspace width="-0.167em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ϕ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bigl|\langle C,E\rangle\bigr|
+\le\sum_{i,j}\sum_{a,b}|C_{(i,a),(j,b)}|
+\int_0^\infty\!\!\int_0^\infty
+\phi_i(s)\phi_j(t)M_{ab}(s+t)\mathrm{KL}_{ab}(s+t)\,ds\,dt.
+</annotation></semantics></math> Changing variables
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>s</mi><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">u=s+t</annotation></semantics></math>
+and using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>≤</mo><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M_{ab}\le r_{ab}H_{ab}</annotation></semantics></math>
+and the residual bound (2.2), we obtain
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">⟩</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo>≤</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></munder><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mspace width="-0.167em"></mspace><mspace width="-0.167em"></mspace><munder><mo>∑</mo><mrow><mi>b</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></munder><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>D</mi></mrow></msub></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>u</mi><mo>≤</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bigl|\langle C,E\rangle\bigr|
+\le\sum_{a\in I_D}J_{a,D}
+\int_0^\infty\!\!\sum_{b\in I_D}
+H_{ab}(u)\mathrm{KL}_{ab}(u)
+\left(\frac{1}{J_{a,D}}
+\sum_{i,j}|C_{(i,a),(j,b)}|r_{ab}W_{ij}(u)\right)du
+\le\Gamma(C,\phi)\,\sigma_{\mathrm{cond}}(W&#39;).
+</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(S_n)</annotation></semantics></math>
+is completely positive, copositivity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">0\le\langle C,\mathcal K(S_n)\rangle</annotation></semantics></math>.
+Writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>:=</mo><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta:=-\langle C,\mathcal K(M)\rangle&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">\mathcal K(S_n)=\mathcal K(M)-E</annotation></semantics></math>,
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>−</mi><mi mathvariant="normal">Δ</mi><mo>+</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">⟩</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo>≤</mo><mi>−</mi><mi mathvariant="normal">Δ</mi><mo>+</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+0\le-\Delta+\bigl|\langle C,E\rangle\bigr|
+\le-\Delta+\Gamma(C,\phi)\sigma_{\mathrm{cond}}(W&#39;),
+</annotation></semantics></math> which proves the claim. The measure
+version follows by approximating the measures with nonnegative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>1</mn></msup><annotation encoding="application/x-tex">L^1</annotation></semantics></math>
+bumps and using closedness of the completely positive cone. ∎</p>
+<p>The single-test-function bounds of Theorems B4e and B4g are instances
+of Theorem B4i with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C=C_{\mathrm{Horn}}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>00</mn></msub><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>*</mo><msub><mi>ϕ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">W_{00}=\phi_0*\phi_0</annotation></semantics></math>.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -2367,10 +2472,16 @@ moment matrix
 that is not completely positive
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo><mi>P</mi><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>P</mi><mi>T</mi></msup><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>−</mi><mn>4476</mn><mi>/</mi><mn>15625</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C_{\mathrm{Horn}},P\mathcal K(M)P^T\rangle=-4476/15625&lt;0</annotation></semantics></math>).
 Thus Theorem B1e is strictly stronger than Corollary B1f, which in turn
-is strictly stronger than Theorem B1d. An observable characterization of
-tight sequences must combine Loewner complete monotonicity with
-complete-positivity and positive-realization constraints; this remains
-the natural open classification problem beyond the counterexample.</p>
+is strictly stronger than Theorem B1d. Theorem B4i turns Theorem B1e
+into a general quantitative gap bound for any copositive witness
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>,
+arbitrary nonnegative test functions, and constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>≤</mo><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M_{ab}\le r_{ab}H_{ab}</annotation></semantics></math>;
+the explicit bounds of Theorems B4e and B4g are its single-test-function
+instances. An observable characterization of tight sequences must
+combine Loewner complete monotonicity with complete-positivity and
+positive-realization constraints; this remains the natural open
+classification problem beyond the counterexample.</p>
 <p>The minimal port count at which the full converse fails is also open.
 Theorem B4d shows that five ports suffice, while for two ports and at
 most two test functions the complete-positivity constraint of Theorem
@@ -2383,7 +2494,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.60.0</code>. The exact symmetric-tilt derivative and
+<code>v1.61.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
