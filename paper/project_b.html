@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.19</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.65.0<br />
+<p><strong>Preprint v1.20</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.66.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.65.0</code>)</p>
+<code>v1.66.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -239,14 +239,16 @@ complete-positivity moment condition of Theorem B1e, so the three
 obstructions form a strict hierarchy; the failure of the converse
 extends to every port count
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>
-by a direct-sum construction. The single-test-function bounds are
-special cases of a general quantitative complete-positivity moment
-theorem (Theorem B4i), which is stable under kernel perturbations
-(Theorem B4j) and certifies hidden dissipation even when the observed
-entropy production vanishes (Corollary B4k). For the canonical
-blind-cycle model the criterion yields a scalar Hankel obstruction at
-order 1 for the default parameters and an explicit block-Hankel minor
-that is strictly negative for the entire canonical family
+by a direct-sum construction, while two rank-one spectral modes always
+satisfy the multi-time CP moment condition (Proposition B4m). The
+single-test-function bounds are special cases of a general quantitative
+complete-positivity moment theorem (Theorem B4i), which is stable under
+kernel perturbations (Theorem B4j) and certifies hidden dissipation even
+when the observed entropy production vanishes (Corollary B4k). For the
+canonical blind-cycle model the criterion yields a scalar Hankel
+obstruction at order 1 for the default parameters and an explicit
+block-Hankel minor that is strictly negative for the entire canonical
+family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -1916,6 +1918,69 @@ is not completely positive; Theorem B1c/B1d rules out any tight
 sequence. Adding the already completely positive scalar blocks does not
 repair the negative Horn witness, and the same principal-submatrix
 argument applies to the multi-time moment matrix of Theorem B4h. ∎</p>
+<h3 id="proposition-b4m-two-rank-one-spectral-atoms-always-pass-the-cp-moment-tests">Proposition
+B4m (Two rank-one spectral atoms always pass the CP moment tests)</h3>
+<p>Let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mn>1</mn></msub><mi>t</mi></mrow></msup><mi>u</mi><msup><mi>u</mi><mi>T</mi></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mn>2</mn></msub><mi>t</mi></mrow></msup><mi>v</mi><msup><mi>v</mi><mi>T</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>λ</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>u</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+M(t)=e^{-\lambda_1 t}u u^T+e^{-\lambda_2 t}v v^T,
+\qquad \lambda_1&lt;\lambda_2,\quad u_a\ge0,
+</annotation></semantics></math> and assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is entrywise nonnegative for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>.
+Then for every finite family of nonnegative compactly supported test
+measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ϕ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\phi_0,\dots,\phi_m</annotation></semantics></math>,
+the multi-time moment matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+of Theorem B1e is completely positive. In particular, a multi-time CP
+obstruction cannot be produced by two rank-one spectral modes, for any
+number of ports.</p>
+<p><strong>Proof.</strong> Entrywise nonnegativity at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><msub><mi>u</mi><mi>b</mi></msub><mo>+</mo><msub><mi>v</mi><mi>a</mi></msub><msub><mi>v</mi><mi>b</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_au_b+v_av_b\ge0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>.
+Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>
+and using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u_a\ge0</annotation></semantics></math>
+yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>u</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">|v_a|\le u_a</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+For each test index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>:=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_i^{(k)}:=\int_0^\infty e^{-\lambda_k s}\,d\phi_i(s)\ge0.
+</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>λ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\lambda_1&lt;\lambda_2</annotation></semantics></math>
+and the test measures are nonnegative,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>≥</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_i^{(1)}\ge a_i^{(2)}\ge0</annotation></semantics></math>.
+Define vectors
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>:=</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msub><mi>u</mi><mi>a</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>:=</mo><msubsup><mi>a</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msub><mi>v</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_{i,a}:=a_i^{(1)}u_a\ge0,\qquad q_{i,a}:=a_i^{(2)}v_a.
+</annotation></semantics></math> Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">|q_{i,a}|\le p_{i,a}</annotation></semantics></math>,
+so both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p+q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p-q</annotation></semantics></math>
+are entrywise nonnegative, and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mspace width="0.167em"></mspace><msup><mi>p</mi><mi>T</mi></msup><mo>+</mo><mi>q</mi><mspace width="0.167em"></mspace><msup><mi>q</mi><mi>T</mi></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\mathcal K(M)
+=p\,p^T+q\,q^T
+=\frac12\Bigl[(p+q)(p+q)^T+(p-q)(p-q)^T\Bigr]
+</annotation></semantics></math> is a completely positive Gram
+decomposition. ∎</p>
+<p>Proposition B4m shows that the simplest possible spectral mechanism
+for a multi-time CP violation is already impossible at any port count.
+In particular, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r=4</annotation></semantics></math>
+a counterexample, if it exists, must involve at least three spectral
+modes or genuinely non-rank-one signed spectral atoms.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -2804,7 +2869,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.65.0</code>. The exact symmetric-tilt derivative and
+<code>v1.66.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the

@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.19} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.65.0\\
+\textbf{Preprint v1.20} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.66.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.65.0})
+\texttt{v1.66.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -140,17 +140,18 @@ has \(M(t)\) completely positive for every \(t\ge0\) and Loewner
 completely monotone, but violates the multi-time complete-positivity
 moment condition of Theorem B1e, so the three obstructions form a strict
 hierarchy; the failure of the converse extends to every port count
-\(r\ge5\) by a direct-sum construction. The single-test-function bounds
-are special cases of a general quantitative complete-positivity moment
-theorem (Theorem B4i), which is stable under kernel perturbations
-(Theorem B4j) and certifies hidden dissipation even when the observed
-entropy production vanishes (Corollary B4k). For the canonical
-blind-cycle model the criterion yields a scalar Hankel obstruction at
-order 1 for the default parameters and an explicit block-Hankel minor
-that is strictly negative for the entire canonical family \(a,b,c,d>0\),
-\(\rho\ne1\), upgrading Theorem A19 of \cite{project_a} from one
-parameter point to the full family. Positive-time moment matrices yield
-explicit dimension-free bounds:
+\(r\ge5\) by a direct-sum construction, while two rank-one spectral
+modes always satisfy the multi-time CP moment condition (Proposition
+B4m). The single-test-function bounds are special cases of a general
+quantitative complete-positivity moment theorem (Theorem B4i), which is
+stable under kernel perturbations (Theorem B4j) and certifies hidden
+dissipation even when the observed entropy production vanishes
+(Corollary B4k). For the canonical blind-cycle model the criterion
+yields a scalar Hankel obstruction at order 1 for the default parameters
+and an explicit block-Hankel minor that is strictly negative for the
+entire canonical family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem
+A19 of \cite{project_a} from one parameter point to the full family.
+Positive-time moment matrices yield explicit dimension-free bounds:
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\) at the default parameters
 and \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at a non-default two-port
 point where both scalar diagonal tests pass and only the matrix
@@ -1185,6 +1186,41 @@ sequence. Adding the already completely positive scalar blocks does not
 repair the negative Horn witness, and the same principal-submatrix
 argument applies to the multi-time moment matrix of Theorem B4h. \ensuremath{\blacksquare}
 
+\subsubsection{Proposition B4m (Two rank-one spectral atoms always pass
+the CP moment
+tests)}\label{proposition-b4m-two-rank-one-spectral-atoms-always-pass-the-cp-moment-tests}
+
+Let \[
+M(t)=e^{-\lambda_1 t}u u^T+e^{-\lambda_2 t}v v^T,
+\qquad \lambda_1<\lambda_2,\quad u_a\ge0,
+\] and assume \(M(t)\) is entrywise nonnegative for all \(t\ge0\). Then
+for every finite family of nonnegative compactly supported test measures
+\(\phi_0,\dots,\phi_m\), the multi-time moment matrix \(\mathcal K(M)\)
+of Theorem B1e is completely positive. In particular, a multi-time CP
+obstruction cannot be produced by two rank-one spectral modes, for any
+number of ports.
+
+\textbf{Proof.} Entrywise nonnegativity at \(t=0\) gives
+\(u_au_b+v_av_b\ge0\) for all \(a,b\). Taking \(a=b\) and using
+\(u_a\ge0\) yields \(|v_a|\le u_a\) for every \(a\). For each test index
+\(i\) set \[
+a_i^{(k)}:=\int_0^\infty e^{-\lambda_k s}\,d\phi_i(s)\ge0.
+\] Since \(\lambda_1<\lambda_2\) and the test measures are nonnegative,
+\(a_i^{(1)}\ge a_i^{(2)}\ge0\). Define vectors \[
+p_{i,a}:=a_i^{(1)}u_a\ge0,\qquad q_{i,a}:=a_i^{(2)}v_a.
+\] Then \(|q_{i,a}|\le p_{i,a}\), so both \(p+q\) and \(p-q\) are
+entrywise nonnegative, and \[
+\mathcal K(M)
+=p\,p^T+q\,q^T
+=\frac12\Bigl[(p+q)(p+q)^T+(p-q)(p-q)^T\Bigr]
+\] is a completely positive Gram decomposition. \ensuremath{\blacksquare}
+
+Proposition B4m shows that the simplest possible spectral mechanism for
+a multi-time CP violation is already impossible at any port count. In
+particular, for \(r=4\) a counterexample, if it exists, must involve at
+least three spectral modes or genuinely non-rank-one signed spectral
+atoms.
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{5. Stability under
@@ -1810,7 +1846,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.65.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.66.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by

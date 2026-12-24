@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.19** — 21 December 2026  
-Code and certificates: `sttools` v1.65.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.65.0`)
+**Preprint v1.20** — 21 December 2026  
+Code and certificates: `sttools` v1.66.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.66.0`)
 
 ---
 
@@ -54,7 +54,8 @@ has \(M(t)\) completely positive for every \(t\ge0\) and Loewner completely
 monotone, but violates the multi-time complete-positivity moment condition of
 Theorem B1e, so the three obstructions form a strict hierarchy; the failure of
 the converse extends to every port count \(r\ge5\) by a direct-sum
-construction. The
+construction, while two rank-one spectral modes always satisfy the
+multi-time CP moment condition (Proposition B4m). The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1191,6 +1192,44 @@ positive scalar blocks does not repair the negative Horn witness, and the
 same principal-submatrix argument applies to the multi-time moment matrix of
 Theorem B4h. ∎
 
+### Proposition B4m (Two rank-one spectral atoms always pass the CP moment tests)
+
+Let
+\[
+M(t)=e^{-\lambda_1 t}u u^T+e^{-\lambda_2 t}v v^T,
+\qquad \lambda_1<\lambda_2,\quad u_a\ge0,
+\]
+and assume \(M(t)\) is entrywise nonnegative for all \(t\ge0\). Then for every
+finite family of nonnegative compactly supported test measures
+\(\phi_0,\dots,\phi_m\), the multi-time moment matrix \(\mathcal K(M)\) of
+Theorem B1e is completely positive. In particular, a multi-time CP obstruction
+cannot be produced by two rank-one spectral modes, for any number of ports.
+
+**Proof.** Entrywise nonnegativity at \(t=0\) gives
+\(u_au_b+v_av_b\ge0\) for all \(a,b\). Taking \(a=b\) and using \(u_a\ge0\)
+yields \(|v_a|\le u_a\) for every \(a\). For each test index \(i\) set
+\[
+a_i^{(k)}:=\int_0^\infty e^{-\lambda_k s}\,d\phi_i(s)\ge0.
+\]
+Since \(\lambda_1<\lambda_2\) and the test measures are nonnegative,
+\(a_i^{(1)}\ge a_i^{(2)}\ge0\). Define vectors
+\[
+p_{i,a}:=a_i^{(1)}u_a\ge0,\qquad q_{i,a}:=a_i^{(2)}v_a.
+\]
+Then \(|q_{i,a}|\le p_{i,a}\), so both \(p+q\) and \(p-q\) are entrywise
+nonnegative, and
+\[
+\mathcal K(M)
+=p\,p^T+q\,q^T
+=\frac12\Bigl[(p+q)(p+q)^T+(p-q)(p-q)^T\Bigr]
+\]
+is a completely positive Gram decomposition. ∎
+
+Proposition B4m shows that the simplest possible spectral mechanism for a
+multi-time CP violation is already impossible at any port count. In
+particular, for \(r=4\) a counterexample, if it exists, must involve at least
+three spectral modes or genuinely non-rank-one signed spectral atoms.
+
 ---
 
 ## 5. Stability under perturbations
@@ -1853,7 +1892,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.65.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.66.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.65.0): Project B preprint v1.19 is
+Status (2026-12-21, `sttools` v1.66.0): Project B preprint v1.20 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 30 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
@@ -192,6 +192,12 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - **Corollary B4l (failure for every port count r>=5):** direct sum with
   r-5 trivial scalar ports extends B4d/B4f/B4h to every r>=5; hence the
   converse fails for all r>=5 and the open threshold lies in {2,3,4} vs 5;
+- **Proposition B4m (two rank-one spectral atoms):** if
+  `M(t)=e^{-lambda1 t} u u^T + e^{-lambda2 t} v v^T` with `u>=0` and `M`
+  entrywise nonnegative, then `|v_a| <= u_a` and every multi-time moment
+  matrix is explicitly CP via `p±q >= 0`; this rules out the simplest
+  two-mode mechanism at every port count, so an `r=4` counterexample would
+  require at least three modes or non-rank-one signed atoms;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -237,17 +243,17 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.65.0)
-- preprint `paper/project_b.md` v1.19 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.66.0)
+- preprint `paper/project_b.md` v1.20 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.65.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.66.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.65.0):** Section 8
+- **Physical interpretation and inference section (v1.66.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
