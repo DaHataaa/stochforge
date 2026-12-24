@@ -245,6 +245,39 @@ def CPn (n : Nat) (A : Matrix (Fin n) (Fin n) Real) : Prop :=
   ∃ (m : Nat) (B : Matrix (Fin n) (Fin m) Real),
     (∀ i j, 0 <= B i j) ∧ A = B * B.transpose
 
+/-- If `|q_i| <= p_i`, then `p p^T + q q^T = 1/2[(p+q)(p+q)^T +
+(p-q)(p-q)^T]` is completely positive.  This is the algebraic core of
+Proposition B4m. -/
+lemma cp_of_abs_le {n : Nat} (p q : Fin n -> Real)
+    (hq : ∀ i, |q i| <= p i) :
+    CPn n (Matrix.of (fun i j => p i * p j + q i * q j)) := by
+  have hplus : ∀ i, 0 <= p i + q i := by
+    intro i
+    have hle := abs_le.mp (hq i)
+    linarith [hle.1]
+  have hminus : ∀ i, 0 <= p i - q i := by
+    intro i
+    have hle := abs_le.mp (hq i)
+    linarith [hle.2]
+  let s : Real := Real.sqrt 2
+  have hs2 : s ^ 2 = 2 := by
+    simp [s]
+  have hs_pos : 0 < s := by
+    apply Real.sqrt_pos.mpr
+    norm_num
+  let B : Matrix (Fin n) (Fin 2) Real :=
+    Matrix.of (fun i j => if j = 0 then (p i + q i) / s else (p i - q i) / s)
+  refine ⟨2, B, ?_, ?_⟩
+  · intro i j
+    fin_cases j
+    · simp [B, div_nonneg (hplus i) (le_of_lt hs_pos)]
+    · simp [B, div_nonneg (hminus i) (le_of_lt hs_pos)]
+  · ext i j
+    simp [B, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
+    field_simp [ne_of_gt hs_pos]
+    rw [hs2]
+    ring
+
 /-- Product of two entrywise nonnegative matrices is entrywise nonnegative. -/
 lemma matMul_nonneg {n m k : Nat} (P : Matrix (Fin n) (Fin m) Real)
     (B : Matrix (Fin m) (Fin k) Real)

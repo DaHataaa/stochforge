@@ -210,3 +210,4 @@ set_option linter.style.header false
 #print axioms BlindL3.horn_inner_APrime5
 #print axioms BlindL3.APrime5_not_completelyPositive
 #print axioms BlindL3.physicalRingGap_gt_1e4
+#print axioms BlindL3.cp_of_abs_le

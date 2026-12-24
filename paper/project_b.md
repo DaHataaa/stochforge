@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.20** — 21 December 2026  
-Code and certificates: `sttools` v1.66.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.66.0`)
+**Preprint v1.21** — 21 December 2026  
+Code and certificates: `sttools` v1.67.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.67.0`)
 
 ---
 
@@ -1892,7 +1892,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.66.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.67.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -1924,7 +1924,8 @@ five-port matrix \(A\) is not completely positive), the nonnegative
 compression lemma `horn_inner_compression_nonneg`, and the exact rational
 identities `B4d_horn_AList`, `B4d_horn_APrimeList`, `B4e_rational_gap`,
 `B4e_clean_bound`, `B4g_clean_bound`, `B4h_horn_compression` and
-`B4h_horn_compression_negative`. The axiom audit reports only the standard
+`B4h_horn_compression_negative`, and the algebraic core `cp_of_abs_le` of
+Proposition B4m. The axiom audit reports only the standard
 axioms `[propext, Classical.choice, Quot.sound]`.
 
 ---
