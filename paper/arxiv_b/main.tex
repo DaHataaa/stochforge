@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.17} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.63.0\\
+\textbf{Preprint v1.18} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.64.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.63.0})
+\texttt{v1.64.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -139,16 +139,18 @@ and every lift satisfies the explicit bound
 has \(M(t)\) completely positive for every \(t\ge0\) and Loewner
 completely monotone, but violates the multi-time complete-positivity
 moment condition of Theorem B1e, so the three obstructions form a strict
-hierarchy. The single-test-function bounds are special cases of a
-general quantitative complete-positivity moment theorem (Theorem B4i),
-which is stable under kernel perturbations (Theorem B4j) and certifies
-hidden dissipation even when the observed entropy production vanishes
-(Corollary B4k). For the canonical blind-cycle model the criterion
-yields a scalar Hankel obstruction at order 1 for the default parameters
-and an explicit block-Hankel minor that is strictly negative for the
-entire canonical family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem
-A19 of \cite{project_a} from one parameter point to the full family.
-Positive-time moment matrices yield explicit dimension-free bounds:
+hierarchy; the failure of the converse extends to every port count
+\(r\ge5\) by a direct-sum construction. The single-test-function bounds
+are special cases of a general quantitative complete-positivity moment
+theorem (Theorem B4i), which is stable under kernel perturbations
+(Theorem B4j) and certifies hidden dissipation even when the observed
+entropy production vanishes (Corollary B4k). For the canonical
+blind-cycle model the criterion yields a scalar Hankel obstruction at
+order 1 for the default parameters and an explicit block-Hankel minor
+that is strictly negative for the entire canonical family \(a,b,c,d>0\),
+\(\rho\ne1\), upgrading Theorem A19 of \cite{project_a} from one
+parameter point to the full family. Positive-time moment matrices yield
+explicit dimension-free bounds:
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\) at the default parameters
 and \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at a non-default two-port
 point where both scalar diagonal tests pass and only the matrix
@@ -1160,6 +1162,29 @@ certify strictly positive hidden entropy production from observed
 transition-time statistics alone, even though all observed currents and
 the observed path KL rate vanish.
 
+\subsubsection{\texorpdfstring{Corollary B4l (Failure of the converse
+for every port count
+\(r\ge5\))}{Corollary B4l (Failure of the converse for every port count r\textbackslash ge5)}}\label{corollary-b4l-failure-of-the-converse-for-every-port-count-rge5}
+
+For every integer \(r\ge5\) there exists an \(r\)-port observed block
+satisfying the support-symmetric assumptions of Theorem B1c for which
+\(M(t)\) is Loewner completely monotone but no tight sequence exists.
+The same direct-sum construction preserves the strict hierarchy of
+Theorems B4d, B4f and B4h for every \(r\ge5\).
+
+\textbf{Proof.} Take the five-port observed block of Theorem B4d on
+ports \(1,\dots,5\) and add \(r-5\) trivial ports \(a=6,\dots,r\) with
+kernels \(H_{aa}(t)=e^{-t}\) and \(H_{ac}\equiv0\) for \(c\ne a\). This
+is realized by the block-diagonal hidden sub-generator consisting of the
+five hidden states of Theorem B4d plus \(r-5\) diagonal states \(-1\),
+with unit entry and exit rates on the additional ports. The resulting
+\(M(t)\) is block diagonal with the five-port \(M_0e^{-t}\) in the first
+block. Since complete positivity is inherited by principal submatrices,
+\(M(0)\) is not completely positive; Theorem B1c/B1d rules out any tight
+sequence. Adding the already completely positive scalar blocks does not
+repair the negative Horn witness, and the same principal-submatrix
+argument applies to the multi-time moment matrix of Theorem B4h. \ensuremath{\blacksquare}
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{5. Stability under
@@ -1759,11 +1784,12 @@ positive-realization constraints; this remains the natural open
 classification problem beyond the counterexample.
 
 The minimal port count at which the full converse fails is also open.
-Theorem B4d shows that five ports suffice, while for two ports and at
-most two test functions the complete-positivity constraint of Theorem
-B1e is automatic (the moment matrix has size at most \(4\times4\) and is
-doubly nonnegative). Whether the multi-time obstruction can fail for
-two, three, or four ports remains an explicit open problem.
+Theorem B4d and Corollary B4l show that failure occurs for every
+\(r\ge5\), while for two ports and at most two test functions the
+complete-positivity constraint of Theorem B1e is automatic (the moment
+matrix has size at most \(4\times4\) and is doubly nonnegative). Whether
+the multi-time obstruction can fail for two, three, or four ports
+remains an explicit open problem.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1772,7 +1798,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.63.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.64.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by

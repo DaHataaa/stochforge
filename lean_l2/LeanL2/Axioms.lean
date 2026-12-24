@@ -207,3 +207,5 @@ set_option linter.style.header false
 #print axioms BlindL3.matMul_nonneg
 #print axioms BlindL3.completelyPositive_compress
 #print axioms BlindL3.horn_inner_compression_nonneg
+#print axioms BlindL3.horn_inner_APrime5
+#print axioms BlindL3.APrime5_not_completelyPositive

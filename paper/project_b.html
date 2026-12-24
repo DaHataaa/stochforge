@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.17</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.63.0<br />
+<p><strong>Preprint v1.18</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.64.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.63.0</code>)</p>
+<code>v1.64.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -236,8 +236,11 @@ completely positive for every
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>
 and Loewner completely monotone, but violates the multi-time
 complete-positivity moment condition of Theorem B1e, so the three
-obstructions form a strict hierarchy. The single-test-function bounds
-are special cases of a general quantitative complete-positivity moment
+obstructions form a strict hierarchy; the failure of the converse
+extends to every port count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>
+by a direct-sum construction. The single-test-function bounds are
+special cases of a general quantitative complete-positivity moment
 theorem (Theorem B4i), which is stable under kernel perturbations
 (Theorem B4j) and certifies hidden dissipation even when the observed
 entropy production vanishes (Corollary B4k). For the canonical
@@ -1870,6 +1873,49 @@ then every finite lift satisfies
 semi-Markov law can still certify strictly positive hidden entropy
 production from observed transition-time statistics alone, even though
 all observed currents and the observed path KL rate vanish.</p>
+<h3 id="corollary-b4l-failure-of-the-converse-for-every-port-count-rge5">Corollary
+B4l (Failure of the converse for every port count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>)</h3>
+<p>For every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>
+there exists an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>-port
+observed block satisfying the support-symmetric assumptions of Theorem
+B1c for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is Loewner completely monotone but no tight sequence exists. The same
+direct-sum construction preserves the strict hierarchy of Theorems B4d,
+B4f and B4h for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Take the five-port observed block of Theorem
+B4d on ports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1,\dots,5</annotation></semantics></math>
+and add
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r-5</annotation></semantics></math>
+trivial ports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>6</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">a=6,\dots,r</annotation></semantics></math>
+with kernels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">H_{aa}(t)=e^{-t}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo>≡</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{ac}\equiv0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≠</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">c\ne a</annotation></semantics></math>.
+This is realized by the block-diagonal hidden sub-generator consisting
+of the five hidden states of Theorem B4d plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r-5</annotation></semantics></math>
+diagonal states
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>,
+with unit entry and exit rates on the additional ports. The resulting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is block diagonal with the five-port
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">M_0e^{-t}</annotation></semantics></math>
+in the first block. Since complete positivity is inherited by principal
+submatrices,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+is not completely positive; Theorem B1c/B1d rules out any tight
+sequence. Adding the already completely positive scalar blocks does not
+repair the negative Horn witness, and the same principal-submatrix
+argument applies to the multi-time moment matrix of Theorem B4h. ∎</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -2731,9 +2777,11 @@ monotonicity with complete-positivity and positive-realization
 constraints; this remains the natural open classification problem beyond
 the counterexample.</p>
 <p>The minimal port count at which the full converse fails is also open.
-Theorem B4d shows that five ports suffice, while for two ports and at
-most two test functions the complete-positivity constraint of Theorem
-B1e is automatic (the moment matrix has size at most
+Theorem B4d and Corollary B4l show that failure occurs for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>,
+while for two ports and at most two test functions the
+complete-positivity constraint of Theorem B1e is automatic (the moment
+matrix has size at most
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>
 and is doubly nonnegative). Whether the multi-time obstruction can fail
 for two, three, or four ports remains an explicit open problem.</p>
@@ -2742,7 +2790,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.63.0</code>. The exact symmetric-tilt derivative and
+<code>v1.64.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the

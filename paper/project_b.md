@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.17** — 21 December 2026  
-Code and certificates: `sttools` v1.63.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.63.0`)
+**Preprint v1.18** — 21 December 2026  
+Code and certificates: `sttools` v1.64.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.64.0`)
 
 ---
 
@@ -52,7 +52,9 @@ to be completely positive at large time and every lift satisfies the explicit
 bound \(\sigma_{\mathrm{cond}}\ge2\cdot10^{-6}\). A third five-port example
 has \(M(t)\) completely positive for every \(t\ge0\) and Loewner completely
 monotone, but violates the multi-time complete-positivity moment condition of
-Theorem B1e, so the three obstructions form a strict hierarchy. The
+Theorem B1e, so the three obstructions form a strict hierarchy; the failure of
+the converse extends to every port count \(r\ge5\) by a direct-sum
+construction. The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1168,6 +1170,27 @@ strictly positive hidden entropy production from observed transition-time
 statistics alone, even though all observed currents and the observed path KL
 rate vanish.
 
+### Corollary B4l (Failure of the converse for every port count \(r\ge5\))
+
+For every integer \(r\ge5\) there exists an \(r\)-port observed block
+satisfying the support-symmetric assumptions of Theorem B1c for which
+\(M(t)\) is Loewner completely monotone but no tight sequence exists. The same
+direct-sum construction preserves the strict hierarchy of Theorems B4d, B4f
+and B4h for every \(r\ge5\).
+
+**Proof.** Take the five-port observed block of Theorem B4d on ports
+\(1,\dots,5\) and add \(r-5\) trivial ports \(a=6,\dots,r\) with kernels
+\(H_{aa}(t)=e^{-t}\) and \(H_{ac}\equiv0\) for \(c\ne a\). This is realized by
+the block-diagonal hidden sub-generator consisting of the five hidden states
+of Theorem B4d plus \(r-5\) diagonal states \(-1\), with unit entry and exit
+rates on the additional ports. The resulting \(M(t)\) is block diagonal with
+the five-port \(M_0e^{-t}\) in the first block. Since complete positivity is
+inherited by principal submatrices, \(M(0)\) is not completely positive;
+Theorem B1c/B1d rules out any tight sequence. Adding the already completely
+positive scalar blocks does not repair the negative Horn witness, and the
+same principal-submatrix argument applies to the multi-time moment matrix of
+Theorem B4h. ∎
+
 ---
 
 ## 5. Stability under perturbations
@@ -1805,11 +1828,11 @@ this remains the natural open classification problem beyond the
 counterexample.
 
 The minimal port count at which the full converse fails is also open.
-Theorem B4d shows that five ports suffice, while for two ports and at most two
-test functions the complete-positivity constraint of Theorem B1e is automatic
-(the moment matrix has size at most \(4\times4\) and is doubly nonnegative).
-Whether the multi-time obstruction can fail for two, three, or four ports
-remains an explicit open problem.
+Theorem B4d and Corollary B4l show that failure occurs for every \(r\ge5\),
+while for two ports and at most two test functions the complete-positivity
+constraint of Theorem B1e is automatic (the moment matrix has size at most
+\(4\times4\) and is doubly nonnegative). Whether the multi-time obstruction
+can fail for two, three, or four ports remains an explicit open problem.
 
 ---
 
@@ -1817,7 +1840,7 @@ remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.63.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.64.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

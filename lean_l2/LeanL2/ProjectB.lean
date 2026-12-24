@@ -210,8 +210,20 @@ def A5 : Matrix (Fin 5) (Fin 5) Real :=
      0, 0, 2, 12, 8;
      4, 2, 0, 8, 8]
 
+/-- The positive perturbation `A' = A + J/100` of Theorems B4f/B4h/B4i. -/
+noncomputable def APrime5 : Matrix (Fin 5) (Fin 5) Real :=
+  !![801/100, 601/100, 1/100, 1/100, 401/100;
+     601/100, 601/100, 201/100, 1/100, 201/100;
+     1/100, 201/100, 301/100, 201/100, 1/100;
+     1/100, 1/100, 201/100, 1201/100, 801/100;
+     401/100, 201/100, 1/100, 801/100, 801/100]
+
 lemma horn_inner_A5 : matInner hornMat A5 = -3 := by
   simp [matInner, hornMat, A5, Fin.sum_univ_five]
+  norm_num
+
+lemma horn_inner_APrime5 : matInner hornMat APrime5 = -59/20 := by
+  simp [matInner, hornMat, APrime5, Fin.sum_univ_five]
   norm_num
 
 /-- `A5` is not completely positive: the Horn functional gives -3. -/
@@ -219,6 +231,13 @@ theorem A5_not_completelyPositive : ¬ CompletelyPositive A5 := by
   intro h
   have hnonneg := horn_inner_cp_nonneg h
   rw [horn_inner_A5] at hnonneg
+  norm_num at hnonneg
+
+/-- `A'` is not completely positive: the Horn functional gives `-59/20`. -/
+theorem APrime5_not_completelyPositive : ¬ CompletelyPositive APrime5 := by
+  intro h
+  have hnonneg := horn_inner_cp_nonneg h
+  rw [horn_inner_APrime5] at hnonneg
   norm_num at hnonneg
 
 /-- General completely positive real matrix of size `n`. -/
