@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.16** — 21 December 2026  
-Code and certificates: `sttools` v1.62.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.62.0`)
+**Preprint v1.17** — 21 December 2026  
+Code and certificates: `sttools` v1.63.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.63.0`)
 
 ---
 
@@ -54,7 +54,9 @@ has \(M(t)\) completely positive for every \(t\ge0\) and Loewner completely
 monotone, but violates the multi-time complete-positivity moment condition of
 Theorem B1e, so the three obstructions form a strict hierarchy. The
 single-test-function bounds are special cases of a general quantitative
-complete-positivity moment theorem (Theorem B4i). For the
+complete-positivity moment theorem (Theorem B4i), which is stable under
+kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
+the observed entropy production vanishes (Corollary B4k). For the
 canonical
 blind-cycle model the criterion yields a scalar Hankel obstruction at order 1
 for the default parameters and an explicit block-Hankel minor that is
@@ -1110,6 +1112,62 @@ The single-test-function bounds of Theorems B4e and B4g are instances of
 Theorem B4i with \(C=C_{\mathrm{Horn}}\) and
 \(W_{00}=\phi_0*\phi_0\).
 
+### Theorem B4j (Stability of the CP moment bound under kernel perturbations)
+
+In the setting of Theorem B4i, let \(\widetilde H,\widetilde M,\widetilde J\)
+be perturbed observed data satisfying the same positivity assumptions, with
+the same test functions and the same copositive witness \(C\). Assume
+\[
+|\widetilde M_{ab}(t)-M_{ab}(t)|\le\eta
+\qquad(a,b\in I_D,\ t\ge0)
+\]
+on the supports of the convolutions \(W_{ij}\), and put
+\[
+\Lambda(C,\phi):=
+\sum_{i,j=0}^m\sum_{a,b\in I_D}
+\bigl|C_{(i,a),(j,b)}\bigr|
+\left(\int_0^\infty\phi_i(s)\,ds\right)
+\left(\int_0^\infty\phi_j(t)\,dt\right).
+\]
+Let \(\widetilde\Gamma\) be the constant of Theorem B4i computed from the
+perturbed data. If
+\[
+\Delta:=-\langle C,\mathcal K(M)\rangle>\Lambda(C,\phi)\eta,
+\]
+then every finite Markov-renewal lift \(\widetilde W'\) of the perturbed
+observed law satisfies
+\[
+\widetilde\sigma_{\mathrm{cond}}(\widetilde W')\ge
+\frac{\Delta-\Lambda(C,\phi)\eta}{\widetilde\Gamma}>0.
+\]
+
+**Proof.** The elementary estimate
+\[
+\bigl|\langle C,\mathcal K(\widetilde M)-\mathcal K(M)\rangle\bigr|
+\le\eta\Lambda(C,\phi)
+\]
+shows that
+\[
+-\langle C,\mathcal K(\widetilde M)\rangle
+\ge\Delta-\Lambda(C,\phi)\eta>0.
+\]
+Applying Theorem B4i to the perturbed data gives the claim. ∎
+
+### Corollary B4k (Hidden dissipation with zero observed entropy production)
+
+Under the assumptions of Theorem B4i, suppose that the observed process is
+time-reversal symmetric, so that \(R_{\mathrm{obs}}=0\). If
+\(\langle C,\mathcal K(M)\rangle<0\), then every finite lift satisfies
+\[
+\sigma_{\mathrm{hidden}}(W')
+=\sigma_{\mathrm{cond}}(W')\ge
+\frac{-\langle C,\mathcal K(M)\rangle}{\Gamma(C,\phi)}>0.
+\]
+Thus a time-reversal-symmetric observed semi-Markov law can still certify
+strictly positive hidden entropy production from observed transition-time
+statistics alone, even though all observed currents and the observed path KL
+rate vanish.
+
 ---
 
 ## 5. Stability under perturbations
@@ -1735,7 +1793,12 @@ strictly stronger than Theorem B1d. Theorem B4i turns Theorem B1e into a
 general quantitative gap bound for any copositive witness \(C\), arbitrary
 nonnegative test functions, and constants \(M_{ab}\le r_{ab}H_{ab}\); the
 explicit bounds of Theorems B4e and B4g are its single-test-function
-instances. An
+instances. Theorem B4j gives an explicit linear loss of the certified gap
+under kernel perturbations of size \(\eta\), with loss constant
+\(\Lambda(C,\phi)=O(\|\phi\|_1^2)\), making the workflow robust to estimation
+error; Corollary B4k shows that when \(R_{\mathrm{obs}}=0\) the same witness
+directly certifies strictly positive hidden entropy production even though
+all observed currents vanish. An
 observable characterization of tight sequences must combine Loewner complete
 monotonicity with complete-positivity and positive-realization constraints;
 this remains the natural open classification problem beyond the
@@ -1754,7 +1817,7 @@ remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.62.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.63.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -1772,7 +1835,8 @@ gap bound of Theorem B4g by `examples/project_b_alltime_counterexample.py`;
 the multi-time CP counterexample of Theorem B4h by
 `examples/project_b_multitime_cp_counterexample.py`; the finite-affinity
 physical ring benchmark by `examples/project_b_physical_ring.py`. Their
-outputs are stored in `results/project_b/`. The manuscript source and arXiv LaTeX bundle
+outputs are stored in `results/project_b/`. The reusable numerical diagnostic
+routines of Section 8 are implemented in `sttools/project_b_inference.py`. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
 
 The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are additionally

@@ -102,36 +102,20 @@ def analyse(eps: float = 0.05) -> dict:
     horn_M0 = float(np.sum(HORN * M0))
 
     # B4i witness: phi = 1_[0,1], K(M) = int_0^1 int_0^1 M(s+t) ds dt.
-    nodes, weights = np.polynomial.legendre.leggauss(60)
-    s = 0.5 * (nodes + 1.0)
-    ws = 0.5 * weights
-    K = np.zeros((5, 5))
-    for i, si in enumerate(s):
-        for j, tj in enumerate(s):
-            K += ws[i] * ws[j] * Mmat(si + tj)
-    delta = float(-np.sum(HORN * K))
+    from sttools.project_b_inference import b4i_single_window_bound
 
-    # Conservative sup of M_ab/H_ab on the support u in [0,2] of phi*phi.
-    grid = np.linspace(1e-7, 2.0, 4000)
-    sup_ratio = np.ones((5, 5))
-    for t in grid:
-        H = Hmat(float(t))
-        M = Mmat(float(t))
-        for a in range(5):
-            for b in range(5):
-                if a != b and H[a, b] > 1e-15:
-                    sup_ratio[a, b] = max(sup_ratio[a, b], M[a, b] / H[a, b])
-    gamma = float(
-        max(
-            sum(
-                abs(HORN[a, b]) * sup_ratio[a, b] * 1.0
-                for b in range(5)
-            )
-            / J[a]
-            for a in range(5)
-        )
+    cert = b4i_single_window_bound(
+        Mmat,
+        J,
+        window=(0.0, 1.0),
+        Hkernel=Hmat,
+        horn=HORN,
+        order=60,
+        n_grid=4000,
     )
-    bound = delta / gamma if gamma > 0 else float("nan")
+    delta = float(cert["Delta"])
+    gamma = float(cert["Gamma"])
+    bound = float(cert["bound"])
 
     return {
         "description": (

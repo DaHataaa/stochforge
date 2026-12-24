@@ -327,3 +327,28 @@ def test_physical_ring_benchmark_certificate():
     assert data["certified_hidden_lower_bound"] > data["observed_R_obs"]
     assert data["relative_improvement_over_R_obs"] > 0.05
     assert all(x > 0 for x in data["fluxes_J_aD"])
+
+
+def test_project_b_inference_module_basic():
+    import numpy as np
+
+    from sttools.project_b_inference import (
+        horn_functional,
+        min_eigenvalue,
+        b4i_single_window_bound,
+    )
+
+    eye = np.eye(5)
+    assert horn_functional(eye) == 5.0
+    assert min_eigenvalue(eye) == 1.0
+    M = lambda t: eye * np.exp(-t)
+    out = b4i_single_window_bound(
+        M,
+        [1.0] * 5,
+        window=(0.0, 1.0),
+        order=20,
+        n_grid=20,
+    )
+    assert out["Gamma"] > 0.0
+    assert np.isfinite(out["bound"])
+    assert out["K"].shape == (5, 5)

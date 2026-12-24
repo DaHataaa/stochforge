@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.16</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.62.0<br />
+<p><strong>Preprint v1.17</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.63.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.62.0</code>)</p>
+<code>v1.63.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -238,10 +238,12 @@ and Loewner completely monotone, but violates the multi-time
 complete-positivity moment condition of Theorem B1e, so the three
 obstructions form a strict hierarchy. The single-test-function bounds
 are special cases of a general quantitative complete-positivity moment
-theorem (Theorem B4i). For the canonical blind-cycle model the criterion
-yields a scalar Hankel obstruction at order 1 for the default parameters
-and an explicit block-Hankel minor that is strictly negative for the
-entire canonical family
+theorem (Theorem B4i), which is stable under kernel perturbations
+(Theorem B4j) and certifies hidden dissipation even when the observed
+entropy production vanishes (Corollary B4k). For the canonical
+blind-cycle model the criterion yields a scalar Hankel obstruction at
+order 1 for the default parameters and an explicit block-Hankel minor
+that is strictly negative for the entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -1810,6 +1812,64 @@ of Theorem B4i with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C=C_{\mathrm{Horn}}</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>00</mn></msub><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>*</mo><msub><mi>ϕ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">W_{00}=\phi_0*\phi_0</annotation></semantics></math>.</p>
+<h3 id="theorem-b4j-stability-of-the-cp-moment-bound-under-kernel-perturbations">Theorem
+B4j (Stability of the CP moment bound under kernel perturbations)</h3>
+<p>In the setting of Theorem B4i, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>H</mi><mo accent="true">̃</mo></mover><mo>,</mo><mover><mi>M</mi><mo accent="true">̃</mo></mover><mo>,</mo><mover><mi>J</mi><mo accent="true">̃</mo></mover></mrow><annotation encoding="application/x-tex">\widetilde H,\widetilde M,\widetilde J</annotation></semantics></math>
+be perturbed observed data satisfying the same positivity assumptions,
+with the same test functions and the same copositive witness
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+Assume
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>M</mi><mo accent="true">̃</mo></mover><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>η</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>t</mi><mo>≥</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+|\widetilde M_{ab}(t)-M_{ab}(t)|\le\eta
+\qquad(a,b\in I_D,\ t\ge0)
+</annotation></semantics></math> on the supports of the convolutions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">W_{ij}</annotation></semantics></math>,
+and put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>:=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><msub><mi>I</mi><mi>D</mi></msub></mrow></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Lambda(C,\phi):=
+\sum_{i,j=0}^m\sum_{a,b\in I_D}
+\bigl|C_{(i,a),(j,b)}\bigr|
+\left(\int_0^\infty\phi_i(s)\,ds\right)
+\left(\int_0^\infty\phi_j(t)\,dt\right).
+</annotation></semantics></math> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi mathvariant="normal">Γ</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\widetilde\Gamma</annotation></semantics></math>
+be the constant of Theorem B4i computed from the perturbed data. If
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>:=</mo><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>&gt;</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>η</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\Delta:=-\langle C,\mathcal K(M)\rangle&gt;\Lambda(C,\phi)\eta,
+</annotation></semantics></math> then every finite Markov-renewal lift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>W</mi><mo accent="true">̃</mo></mover><mo>′</mo></msup><annotation encoding="application/x-tex">\widetilde W&#39;</annotation></semantics></math>
+of the perturbed observed law satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>σ</mi><mo accent="true">̃</mo></mover><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mover><mi>W</mi><mo accent="true">̃</mo></mover><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>−</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>η</mi></mrow><mover><mi mathvariant="normal">Γ</mi><mo accent="true">̃</mo></mover></mfrac><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widetilde\sigma_{\mathrm{cond}}(\widetilde W&#39;)\ge
+\frac{\Delta-\Lambda(C,\phi)\eta}{\widetilde\Gamma}&gt;0.
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> The elementary estimate
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>M</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">|</mo><mo>≤</mo><mi>η</mi><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\bigl|\langle C,\mathcal K(\widetilde M)-\mathcal K(M)\rangle\bigr|
+\le\eta\Lambda(C,\phi)
+</annotation></semantics></math> shows that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>M</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mi mathvariant="normal">Δ</mi><mo>−</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>η</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+-\langle C,\mathcal K(\widetilde M)\rangle
+\ge\Delta-\Lambda(C,\phi)\eta&gt;0.
+</annotation></semantics></math> Applying Theorem B4i to the perturbed
+data gives the claim. ∎</p>
+<h3 id="corollary-b4k-hidden-dissipation-with-zero-observed-entropy-production">Corollary
+B4k (Hidden dissipation with zero observed entropy production)</h3>
+<p>Under the assumptions of Theorem B4i, suppose that the observed
+process is time-reversal symmetric, so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=0</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C,\mathcal K(M)\rangle&lt;0</annotation></semantics></math>,
+then every finite lift satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>W</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mfrac><mrow><mi>−</mi><mo stretchy="false" form="prefix">⟨</mo><mi>C</mi><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{hidden}}(W&#39;)
+=\sigma_{\mathrm{cond}}(W&#39;)\ge
+\frac{-\langle C,\mathcal K(M)\rangle}{\Gamma(C,\phi)}&gt;0.
+</annotation></semantics></math> Thus a time-reversal-symmetric observed
+semi-Markov law can still certify strictly positive hidden entropy
+production from observed transition-time statistics alone, even though
+all observed currents and the observed path KL rate vanish.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -2656,10 +2716,20 @@ into a general quantitative gap bound for any copositive witness
 arbitrary nonnegative test functions, and constants
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>≤</mo><msub><mi>r</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><msub><mi>H</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M_{ab}\le r_{ab}H_{ab}</annotation></semantics></math>;
 the explicit bounds of Theorems B4e and B4g are its single-test-function
-instances. An observable characterization of tight sequences must
-combine Loewner complete monotonicity with complete-positivity and
-positive-realization constraints; this remains the natural open
-classification problem beyond the counterexample.</p>
+instances. Theorem B4j gives an explicit linear loss of the certified
+gap under kernel perturbations of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>,
+with loss constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>ϕ</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>1</mn><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(C,\phi)=O(\|\phi\|_1^2)</annotation></semantics></math>,
+making the workflow robust to estimation error; Corollary B4k shows that
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=0</annotation></semantics></math>
+the same witness directly certifies strictly positive hidden entropy
+production even though all observed currents vanish. An observable
+characterization of tight sequences must combine Loewner complete
+monotonicity with complete-positivity and positive-realization
+constraints; this remains the natural open classification problem beyond
+the counterexample.</p>
 <p>The minimal port count at which the full converse fails is also open.
 Theorem B4d shows that five ports suffice, while for two ports and at
 most two test functions the complete-positivity constraint of Theorem
@@ -2672,7 +2742,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.62.0</code>. The exact symmetric-tilt derivative and
+<code>v1.63.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
@@ -2694,7 +2764,9 @@ multi-time CP counterexample of Theorem B4h by
 <code>examples/project_b_multitime_cp_counterexample.py</code>; the
 finite-affinity physical ring benchmark by
 <code>examples/project_b_physical_ring.py</code>. Their outputs are
-stored in <code>results/project_b/</code>. The manuscript source and
+stored in <code>results/project_b/</code>. The reusable numerical
+diagnostic routines of Section 8 are implemented in
+<code>sttools/project_b_inference.py</code>. The manuscript source and
 arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are included in
 the same repository.</p>
 <p>The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are

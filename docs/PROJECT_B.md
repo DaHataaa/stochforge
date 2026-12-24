@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.62.0): Project B preprint v1.16 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 28 pages).
+Status (2026-12-21, `sttools` v1.63.0): Project B preprint v1.17 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 29 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -181,6 +181,14 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   constants `r_ab>0` with `M_ab <= r_ab H_ab`, every finite lift satisfies
   `sigma_cond >= max(0, -<C,K(M)>)/Gamma(C,phi)`, where `Gamma(C,phi)` is the
   explicit convolution sup-norm; it generalises the bounds of B4e and B4g;
+- **Theorem B4j (stability of the CP moment bound):** under kernel
+  perturbations `|M_tilde - M| <= eta`, the certified gap decreases linearly,
+  `sigma_cond >= (Delta - Lambda(C,phi) eta)/Gamma_tilde`, with explicit
+  `Lambda(C,phi) = sum |C_...| ||phi_i||_1 ||phi_j||_1`;
+- **Corollary B4k (hidden dissipation at zero observed entropy production):**
+  if `R_obs = 0` and `<C,K(M)> < 0`, then
+  `sigma_hidden >= -<C,K(M)>/Gamma(C,phi) > 0` for every finite lift, even
+  though all observed currents and the observed path KL rate vanish;
 - **Theorem B1b (boundary-support version):** if `H_ac(t)>0` only for `t>0`
   (zeros allowed at `t=0`), tight sequences still force Loewner complete
   monotonicity of `M` on `(0,infty)` and positive-time derivative/Hankel
@@ -226,23 +234,26 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.62.0)
-- preprint `paper/project_b.md` v1.16 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.63.0)
+- preprint `paper/project_b.md` v1.17 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.62.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.63.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.62.0):** Section 8
+- **Physical interpretation and inference section (v1.63.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
   `results/project_b/physical_ring.json`): true `sigma_hidden≈0.64765`,
   `R_obs≈0.004046`, B4i certified extra gap `>=3.30e-4`, improving the
-  guaranteed hidden lower bound over `R_obs` by about 8.2%;
+  guaranteed hidden lower bound over `R_obs` by about 8.2%; Theorem B4j gives
+  explicit robustness to kernel perturbations and Corollary B4k certifies
+  hidden dissipation at `R_obs=0`; reusable diagnostics live in
+  `sttools/project_b_inference.py`;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 
