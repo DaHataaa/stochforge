@@ -40,7 +40,8 @@ MODULES = [
     "sttools.observation", "sttools.hidden", "sttools.benchmarks", "sttools.inference",
     "sttools.estimators", "sttools.trajectory_inference", "sttools.cthmm",
     "sttools.semimarkov", "sttools.symmetric_tilt", "sttools.blind_model",
-    "sttools.native", "sttools.visualize",
+    "sttools.native", "sttools.visualize", "sttools.lab",
+    "sttools.lab.models", "sttools.lab.diagnostics", "sttools.lab.server",
 ]
 
 ALLOWED_AXIOMS = "[propext, Classical.choice, Quot.sound]"

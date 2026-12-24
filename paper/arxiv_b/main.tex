@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.23} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.69.0\\
+\textbf{Preprint v1.24} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.70.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.69.0})
+\texttt{v1.70.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1946,7 +1946,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.69.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.70.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by
@@ -1973,9 +1973,12 @@ rational interval certificate produced by
 \texttt{examples/project\_b\_physical\_ring\_certificate.py}. Their
 outputs are stored in \texttt{results/project\_b/}. The reusable
 numerical diagnostic routines of Section 8 are implemented in
-\texttt{sttools/project\_b\_inference.py}. The manuscript source and
-arXiv LaTeX bundle (\texttt{paper/arxiv\_b/main.tex}) are included in
-the same repository.
+\texttt{sttools/project\_b\_inference.py}. An interactive local research
+environment with model presets, plots, exact certificates, Lean status
+and the r=4 scan is provided by \texttt{python\ -m\ sttools.lab\ serve}
+(package \texttt{sttools/lab/}). The manuscript source and arXiv LaTeX
+bundle (\texttt{paper/arxiv\_b/main.tex}) are included in the same
+repository.
 
 The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are
 additionally formalised in Lean 4/Mathlib in

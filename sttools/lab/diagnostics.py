@@ -1,0 +1,222 @@
+"""Diagnostic engine for the Project B Research Lab.
+
+The engine evaluates phase-type block kernels, the symmetric-tilt matrix M(t),
+exact Loewner derivatives/Hankel certificates (when rational arithmetic is
+available), Horn CP witnesses, the quantitative B4i bound, and a small
+interactive r=4 search.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from scipy.linalg import expm
+
+from sttools.project_b_inference import (
+    HORN_5,
+    b4i_single_window_bound,
+    horn_functional,
+    min_eigenvalue,
+)
+from sttools.symmetric_tilt import build_symmetric_tilt_certificate
+
+from .models import ROOT, ModelSpec, get_model
+
+
+class KernelEvaluator:
+    """Fast evaluator of H(t) and M(t) for a ModelSpec."""
+
+    def __init__(self, model: ModelSpec):
+        self.model = model
+        self.Q = np.array([[float(x) for x in row] for row in model.Q], dtype=float)
+        self.V = np.array([[float(x) for x in row] for row in model.V], dtype=float)
+        self.R = np.array([[float(x) for x in row] for row in model.R], dtype=float)
+        try:
+            vals, vecs = np.linalg.eig(self.Q)
+            self._diag = True
+            self._lam = vals
+            self._A = self.V @ vecs
+            self._B = np.linalg.inv(vecs) @ self.R
+        except Exception:
+            self._diag = False
+
+    def H(self, t: float) -> np.ndarray:
+        t = float(max(0.0, t))
+        if self._diag:
+            ex = np.exp(self._lam * t)
+            return np.real(self._A @ (ex[:, None] * self._B))
+        return self.V @ expm(self.Q * t) @ self.R
+
+    def M(self, t: float) -> np.ndarray:
+        H = self.H(t)
+        M = H.copy()
+        r = H.shape[0]
+        for a in range(r):
+            for b in range(a + 1, r):
+                val = float(np.sqrt(max(H[a, b] * H[b, a], 0.0)))
+                M[a, b] = M[b, a] = val
+        return M
+
+
+def _exact_loewner_summary(model: ModelSpec, max_order: int = 3, block_order: int = 1) -> dict:
+    try:
+        cert = build_symmetric_tilt_certificate(
+            model.Q,
+            model.V,
+            model.R,
+            max_order=max(2, int(max_order)),
+            block_order=max(1, int(block_order)),
+            include_derivatives=True,
+        )
+        return {
+            "available": True,
+            "certified_uniform_gap": bool(cert.get("certified_uniform_gap")),
+            "exact_arithmetic": bool(cert.get("exact_arithmetic")),
+            "status": cert.get("status"),
+            "witness": cert.get("witness"),
+            "derivative_checks": cert.get("derivative_checks"),
+            "hankel_checks": cert.get("block_hankel_checks", cert.get("hankel_checks")),
+        }
+    except Exception as exc:  # pragma: no cover - depends on exact square roots
+        return {"available": False, "error": str(exc)}
+
+
+def _reshape_square(values: list[list[float]]) -> list[list[float]]:
+    return values
+
+
+def evaluate_model(
+    model_id: str,
+    t_max: float = 10.0,
+    n_times: int = 120,
+    window: tuple[float, float] = (0.0, 1.0),
+    *,
+    max_order: int = 3,
+    block_order: int = 1,
+    compute_loewner: bool = True,
+) -> dict[str, Any]:
+    model = get_model(model_id)
+    ev = KernelEvaluator(model)
+    times = np.linspace(0.0, float(t_max), int(n_times))
+    H_list = [ev.H(float(t)) for t in times]
+    M_list = [ev.M(float(t)) for t in times]
+    r = model.n_ports
+
+    # Matrix-valued curves: diagonal entries and max off-diagonal magnitude.
+    curves = []
+    for a in range(r):
+        for b in range(a, r):
+            curves.append(
+                {
+                    "a": a,
+                    "b": b,
+                    "label": f"H{a+1}{b+1}",
+                    "values": [float(H[a, b]) for H in H_list],
+                    "M_values": [float(M_ab[a, b]) for M_ab in M_list],
+                }
+            )
+    M0 = M_list[0]
+    eigs_curve = [float(np.linalg.eigvalsh(Mk)[0]) for Mk in M_list]
+    min_entry_curve = [float(np.min(Mk)) for Mk in M_list]
+    horn_M0 = float(horn_functional(M0)) if r == 5 else None
+    min_eig_M0 = float(min_eigenvalue(M0))
+
+    exact = _exact_loewner_summary(model, max_order=max_order, block_order=block_order) if compute_loewner and r <= 5 else {"available": False}
+
+    b4i = None
+    if r == 5 and model.fluxes is not None:
+        try:
+            cert = b4i_single_window_bound(
+                ev.M,
+                model.fluxes,
+                window=window,
+                Hkernel=ev.H,
+                horn=HORN_5,
+                n_grid=600,
+                order=30,
+            )
+            cert.pop("K", None)
+            cert["sup_ratio"] = np.asarray(cert["sup_ratio"]).tolist()
+            b4i = cert
+        except Exception as exc:
+            b4i = {"error": str(exc)}
+
+    return {
+        "model": {
+            "id": model.id,
+            "name": model.name,
+            "description": model.description,
+            "n_ports": r,
+            "n_hidden": model.n_hidden,
+            "port_labels": model.port_labels,
+            "metadata": model.metadata,
+        },
+        "times": [float(t) for t in times],
+        "curves": curves,
+        "M0": M0.tolist(),
+        "min_eigenvalue_M0": min_eig_M0,
+        "Horn_M0": horn_M0,
+        "min_entry_M_curve": min_entry_curve,
+        "min_eigenvalue_M_curve": eigs_curve,
+        "loewner_exact": exact,
+        "b4i": b4i,
+        "window": list(window),
+        "t_max": float(t_max),
+        "n_times": int(n_times),
+    }
+
+
+def scan_r4_threshold(n_trials: int = 200, seed: int = 0) -> dict[str, Any]:
+    """Quick numerical scan for a two-mode r=4 CP moment counterexample.
+
+    Random two-mode spectral measures with S1 and S1+S2 entrywise
+    nonnegative are generated; for each we test all principal 5x5 Horn
+    functionals of K.  A negative value would be an explicit certificate of
+    non-complete-positivity.
+    """
+    rng = np.random.default_rng(int(seed))
+    import itertools
+
+    horn = HORN_5
+    subs = list(itertools.combinations(range(8), 5))
+    idx = np.array([list(s) for s in subs])
+    J4 = np.ones((4, 4))
+    best = 1e9
+    best_trial = -1
+    t0 = time.time()
+    for trial in range(int(n_trials)):
+        X = np.abs(rng.normal(size=(4, 3)))
+        S1_0 = X @ X.T
+        Y = rng.normal(size=(4, 3)) * rng.uniform(0.2, 1.5)
+        S2 = Y @ Y.T
+        mn = float(np.min(S1_0 + S2))
+        c = max(0.0, -mn) + float(rng.uniform(0.0, 0.05))
+        S1 = S1_0 + c * J4
+        a2 = rng.uniform(0.0, 1.0, size=2)
+        K = np.zeros((8, 8))
+        for i in range(2):
+            for j in range(2):
+                K[4 * i : 4 * i + 4, 4 * j : 4 * j + 4] = S1 + a2[i] * a2[j] * S2
+        tot = float(np.sum(K))
+        if tot <= 0:
+            continue
+        Ksel = K[idx[:, :, None], idx[:, None, :]]
+        vals = np.einsum("ij,sij->s", horn, Ksel) / tot
+        val = float(np.min(vals))
+        if val < best:
+            best = val
+            best_trial = trial
+    return {
+        "n_trials": int(n_trials),
+        "seed": int(seed),
+        "best_normalized_horn": best,
+        "best_trial": best_trial,
+        "counterexample_found": bool(best < -1e-8),
+        "elapsed_seconds": time.time() - t0,
+        "note": "Two-mode r=4 scan; negative best would be a non-CP certificate.",
+    }

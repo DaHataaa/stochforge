@@ -1,0 +1,163 @@
+"""Local HTTP server for the Project B Research Lab.
+
+Run:
+    python -m sttools.lab serve --port 8765
+
+The server uses only the Python standard library plus the already installed
+scientific stack.  It exposes a small JSON API and serves a browser UI from
+``sttools/lab/web``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+from .diagnostics import evaluate_model, scan_r4_threshold
+from .models import get_model, list_models
+
+WEB_DIR = Path(__file__).resolve().parent / "web"
+ROOT = Path(__file__).resolve().parents[2]
+HISTORY_PATH = ROOT / "results" / "lab" / "history.jsonl"
+HISTORY_LOCK = threading.Lock()
+_PLOTLY_JS: str | None = None
+
+
+def _plotly_js() -> str:
+    global _PLOTLY_JS
+    if _PLOTLY_JS is None:
+        import plotly.offline as po
+
+        _PLOTLY_JS = po.get_plotlyjs()
+    return _PLOTLY_JS
+
+
+def _append_history(kind: str, payload: dict[str, Any]) -> None:
+    HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    record = {"timestamp": time.time(), "kind": kind, "payload": payload}
+    with HISTORY_LOCK:
+        with HISTORY_PATH.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+class LabHandler(BaseHTTPRequestHandler):
+    server_version = "ProjectBLab/1.0"
+
+    def log_message(self, fmt, *args):  # quieter console
+        return
+
+    def _send(self, status: int, body: bytes, content_type: str) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _json(self, obj: Any, status: int = 200) -> None:
+        self._send(status, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+
+    def _read_json(self) -> dict[str, Any]:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length) if length else b"{}"
+        return json.loads(raw.decode("utf-8"))
+
+    def do_GET(self) -> None:  # noqa: N802
+        path = urlparse(self.path).path
+        if path in ("/", "/index.html"):
+            html = (WEB_DIR / "index.html").read_bytes()
+            self._send(200, html, "text/html; charset=utf-8")
+            return
+        if path == "/static/plotly.min.js":
+            self._send(200, _plotly_js().encode("utf-8"), "application/javascript; charset=utf-8")
+            return
+        if path == "/api/models":
+            self._json({"models": list_models()})
+            return
+        if path.startswith("/api/model/"):
+            model_id = path.split("/", 3)[3]
+            try:
+                self._json({"model": get_model(model_id).to_public_dict()})
+            except KeyError as exc:
+                self._json({"error": str(exc)}, status=404)
+            return
+        if path == "/api/history":
+            if not HISTORY_PATH.exists():
+                self._json({"history": []})
+                return
+            lines = HISTORY_PATH.read_text(encoding="utf-8").splitlines()[-100:]
+            self._json({"history": [json.loads(line) for line in lines if line.strip()]})
+            return
+        self._json({"error": "not found"}, status=404)
+
+    def do_POST(self) -> None:  # noqa: N802
+        path = urlparse(self.path).path
+        try:
+            body = self._read_json()
+        except Exception as exc:
+            self._json({"error": f"invalid JSON: {exc}"}, status=400)
+            return
+        try:
+            if path == "/api/evaluate":
+                model_id = body.get("model", "physical_ring")
+                t_max = float(body.get("t_max", 10.0))
+                n_times = int(body.get("n_times", 120))
+                window = body.get("window", [0.0, 1.0])
+                max_order = int(body.get("max_order", 3))
+                block_order = int(body.get("block_order", 1))
+                result = evaluate_model(
+                    model_id,
+                    t_max=t_max,
+                    n_times=n_times,
+                    window=(float(window[0]), float(window[1])),
+                    max_order=max_order,
+                    block_order=block_order,
+                )
+                _append_history("evaluate", {"model": model_id, "t_max": t_max, "n_times": n_times})
+                self._json(result)
+                return
+            if path == "/api/search_r4":
+                n_trials = int(body.get("n_trials", 500))
+                seed = int(body.get("seed", 0))
+                result = scan_r4_threshold(n_trials=n_trials, seed=seed)
+                _append_history("search_r4", {"n_trials": n_trials, "seed": seed, "best": result["best_normalized_horn"]})
+                self._json(result)
+                return
+            self._json({"error": "not found"}, status=404)
+        except Exception as exc:
+            self._json({"error": f"{type(exc).__name__}: {exc}"}, status=500)
+
+
+def create_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, int(port)), LabHandler)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Project B Research Lab local server")
+    sub = parser.add_subparsers(dest="command")
+    serve = sub.add_parser("serve", help="start the local web interface")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args(argv)
+    if args.command != "serve":
+        parser.print_help()
+        return
+    server = create_server(args.host, args.port)
+    print(f"Project B Research Lab running at http://{args.host}:{args.port}")
+    print("Press Ctrl+C to stop.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

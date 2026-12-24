@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.23** — 21 December 2026  
-Code and certificates: `sttools` v1.69.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.69.0`)
+**Preprint v1.24** — 21 December 2026  
+Code and certificates: `sttools` v1.70.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.70.0`)
 
 ---
 
@@ -2019,7 +2019,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.69.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.70.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2040,7 +2040,10 @@ physical ring benchmark by `examples/project_b_physical_ring.py`, with its
 rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their
 outputs are stored in `results/project_b/`. The reusable numerical diagnostic
-routines of Section 8 are implemented in `sttools/project_b_inference.py`. The manuscript source and arXiv LaTeX bundle
+routines of Section 8 are implemented in `sttools/project_b_inference.py`.
+An interactive local research environment with model presets, plots, exact
+certificates, Lean status and the r=4 scan is provided by
+`python -m sttools.lab serve` (package `sttools/lab/`). The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
 
 The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are additionally
