@@ -30,7 +30,7 @@ THEOREM_LEDGER = [
     {"id": "B4q", "kind": "Proposition", "title": "Entrywise nonnegative atomic decompositions pass CP tests", "status": "proved", "certified": "paper"},
     {"id": "B4r", "kind": "Proposition", "title": "Decomposition-independent Diananda positivity is false", "status": "proved", "certified": "paper+exact rational"},
     {"id": "B4s", "kind": "Proposition", "title": "Block-Diananda sufficient condition for corrected B4o", "status": "proved", "certified": "paper"},
-    {"id": "B4t", "kind": "Conjecture", "title": "Every copositive C admits a block-Diananda decomposition", "status": "open", "certified": "open"},
+    {"id": "B4t", "kind": "Proposition", "title": "Block-Diananda decomposition fails in general (exact rational dual certificate)", "status": "proved", "certified": "paper+exact rational"},
     {"id": "B5", "kind": "Theorem", "title": "Uniform gap on a parameter neighborhood", "status": "proved", "certified": "paper"},
     {"id": "B7", "kind": "Theorem", "title": "Entire canonical family Hankel minor", "status": "proved", "certified": "paper"},
     {"id": "B9", "kind": "Theorem", "title": "Explicit default dimension-free bound", "status": "proved", "certified": "paper"},

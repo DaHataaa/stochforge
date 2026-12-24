@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.35</strong> — 21 December 2026<br />
-Code and certificates: <code>stochforge</code> v1.81.0<br />
+<p><strong>Preprint v1.36</strong> — 21 December 2026<br />
+Code and certificates: <code>stochforge</code> v1.82.0<br />
 Repository: <code>https://github.com/DaHataaa/stochforge</code> (tag
-<code>v1.81.0</code>)</p>
+<code>v1.82.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -2534,23 +2534,98 @@ for this chosen decomposition is nonnegative for every admissible
 even though other Diananda decompositions can have negative
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>-integral
 as shown in Proposition B4r.</p>
-<h3 id="conjecture-b4t-block-diananda-decomposition">Conjecture B4t
-(Block-Diananda decomposition)</h3>
-<p>Every symmetric copositive matrix
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
-of order
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">4(m+1)</annotation></semantics></math>
-admits a decomposition
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">C=P+N</annotation></semantics></math>
-as in Proposition B4s:
+<h3 id="proposition-b4t-block-diananda-decomposition-fails-in-general">Proposition
+B4t (Block-Diananda decomposition fails in general)</h3>
+<p>The block-Diananda decomposition of Proposition B4s does
+<strong>not</strong> exist for every copositive matrix. In particular,
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>r</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=1,r=4</annotation></semantics></math>
+there is a copositive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">8\times8</annotation></semantics></math>
+matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+which admits no decomposition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mi>P</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">C_0=P+N</annotation></semantics></math>
+with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N\ge0</annotation></semantics></math>
-entrywise and
+and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_P(a)\succeq0</annotation></semantics></math>
 for all
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">a\in\mathbb R_+^{m+1}</annotation></semantics></math>.
-If this holds, Proposition B4s proves the decomposition-free Conjecture
-B4o and hence that the minimal port threshold is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a\in\mathbb R_+^2</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+be the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">5\times5</annotation></semantics></math>
+Horn matrix padded by zeros to order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+(indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0,\dots,4</annotation></semantics></math>).
+Since the Horn matrix is copositive and principal embedding preserves
+copositivity,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+is copositive. Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1.5815</mn><mo>,</mo><mi>−</mi><mn>0.0557</mn><mo>,</mo><mi>−</mi><mn>0.0700</mn><mo>,</mo><mi>−</mi><mn>0.8483</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>r</mi><mn>0</mn></msub><mo>=</mo><mn>1.1438</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+z_0=(-1.5815,-0.0557,-0.0700,-0.8483),\quad r_0=1.1438,
+</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1.3163</mn><mo>,</mo><mn>1.7341</mn><mo>,</mo><mn>0.6172</mn><mo>,</mo><mi>−</mi><mn>0.5636</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+z_1=(1.3163,1.7341,0.6172,-0.5636),\quad r_1=0,
+</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.4802</mn><mo>,</mo><mi>−</mi><mn>0.7463</mn><mo>,</mo><mi>−</mi><mn>1.9187</mn><mo>,</mo><mi>−</mi><mn>1.2467</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mn>0.1341</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+z_2=(0.4802,-0.7463,-1.9187,-1.2467),\quad r_2=0.1341,
+</annotation></semantics></math> and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msubsup><mi mathvariant="double-struck">ℝ</mi><mo>+</mo><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a_k=(1,r_k)\in\mathbb R_+^2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>:=</mo><msub><mi>a</mi><mi>k</mi></msub><mo>⊗</mo><msub><mi>z</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>k</mi></msub><mo>,</mo><msub><mi>r</mi><mi>k</mi></msub><msub><mi>z</mi><mi>k</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>8</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>X</mi><mo>:=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><msub><mi>w</mi><mi>k</mi></msub><msubsup><mi>w</mi><mi>k</mi><mi>T</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+w_k:=a_k\otimes z_k=(z_k,r_kz_k)^T\in\mathbb R^8,\qquad
+X:=\sum_{k=0}^2 w_kw_k^T .
+</annotation></semantics></math> Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi>K</mi><mo>*</mo></msup><mo>∩</mo><msub><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">N</mi></mrow><mn>8</mn></msub></mrow><annotation encoding="application/x-tex">X\in K^*\cap\mathrm{NN}_8</annotation></semantics></math>:
+it is in the dual cone of block-PSD matrices and it is entrywise
+nonnegative. Exact rational arithmetic (all entries have denominator a
+power of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>)
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mfrac><mn>4047</mn><mn>12500000</mn></mfrac><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>−</mi><mfrac><mn>4814275623986347</mn><mn>1250000000000000</mn></mfrac><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X_{ij}\ge \frac{4047}{12500000}&gt;0,
+\qquad
+\langle C_0,X\rangle
+=-\frac{4814275623986347}{1250000000000000}&lt;0.
+</annotation></semantics></math> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mi>P</mi><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">C_0=P+N</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N\ge0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_P(a)\succeq0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a\ge0</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>P</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mo>⊗</mo><msub><mi>z</mi><mi>k</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mo>⊗</mo><msub><mi>z</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><msubsup><mi>z</mi><mi>k</mi><mi>T</mi></msubsup><msub><mi>D</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>z</mi><mi>k</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\langle P,X\rangle
+=\sum_{k=0}^2(a_k\otimes z_k)^TP(a_k\otimes z_k)
+=\sum_{k=0}^2 z_k^TD_P(a_k)z_k\ge0,
+</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>N</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle N,X\rangle\ge0</annotation></semantics></math>
+because both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">N,X</annotation></semantics></math>
+are entrywise nonnegative. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>P</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mi>N</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">⟩</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C_0,X\rangle=\langle P,X\rangle+\langle N,X\rangle\ge0</annotation></semantics></math>,
+contradicting the negative exact value above. Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+has no such block-Diananda decomposition. ∎</p>
+<p>This refutes the universal block-Diananda route B4t, but it does not
+refute the decomposition-free Conjecture B4o: the certificate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+belongs to the larger dual cone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>*</mo></msup><mo>∩</mo><msub><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">N</mi></mrow><mn>8</mn></msub></mrow><annotation encoding="application/x-tex">K^*\cap\mathrm{NN}_8</annotation></semantics></math>,
+whereas B4o requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+to come from a completely monotone test-value vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(\lambda)</annotation></semantics></math>
+and an entrywise nonnegative Laplace transform
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>.
+Proposition B4s remains a valid sufficient criterion for individual
+matrices such as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>;
+the threshold question stays open.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -3439,7 +3514,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>stochforge</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/stochforge</code> under tag
-<code>v1.81.0</code>. The exact symmetric-tilt derivative and
+<code>v1.82.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>stochforge/symmetric_tilt.py</code>; the canonical parameter probe
 is produced by <code>examples/project_b_symmetric_tilt_probe.py</code>;
@@ -3463,7 +3538,11 @@ exact rational decomposition-dependence counterexample of Proposition
 B4r by
 <code>examples/project_b_b4o_decomposition_counterexample.py</code>
 (<code>results/project_b/b4o_decomposition_counterexample.json</code>);
-the finite-affinity physical ring benchmark by
+the exact rational refutation of block-Diananda universality
+(Proposition B4t) by
+<code>examples/project_b_b4t_counterexample.py</code>
+(<code>results/project_b/b4t_counterexample.json</code>); the
+finite-affinity physical ring benchmark by
 <code>examples/project_b_physical_ring.py</code>, with its rigorous
 rational interval certificate produced by
 <code>examples/project_b_physical_ring_certificate.py</code>. Their

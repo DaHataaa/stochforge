@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.35** — 21 December 2026  
-Code and certificates: `stochforge` v1.81.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.81.0`)
+**Preprint v1.36** — 21 December 2026  
+Code and certificates: `stochforge` v1.82.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.82.0`)
 
 ---
 
@@ -1578,13 +1578,57 @@ this chosen decomposition is nonnegative for every admissible \(\Sigma\),
 even though other Diananda decompositions can have negative \(N\)-integral as
 shown in Proposition B4r.
 
-### Conjecture B4t (Block-Diananda decomposition)
+### Proposition B4t (Block-Diananda decomposition fails in general)
 
-Every symmetric copositive matrix \(C\) of order \(4(m+1)\) admits a
-decomposition \(C=P+N\) as in Proposition B4s:
-\(N\ge0\) entrywise and \(D_P(a)\succeq0\) for all \(a\in\mathbb R_+^{m+1}\).
-If this holds, Proposition B4s proves the decomposition-free Conjecture B4o
-and hence that the minimal port threshold is \(5\).
+The block-Diananda decomposition of Proposition B4s does **not** exist for
+every copositive matrix. In particular, for \(m=1,r=4\) there is a copositive
+\(8\times8\) matrix \(C_0\) which admits no decomposition \(C_0=P+N\) with
+\(N\ge0\) and \(D_P(a)\succeq0\) for all \(a\in\mathbb R_+^2\).
+
+**Proof.** Let \(C_0\) be the \(5\times5\) Horn matrix padded by zeros to
+order \(8\) (indices \(0,\dots,4\)). Since the Horn matrix is copositive and
+principal embedding preserves copositivity, \(C_0\) is copositive. Define
+\[
+z_0=(-1.5815,-0.0557,-0.0700,-0.8483),\quad r_0=1.1438,
+\]
+\[
+z_1=(1.3163,1.7341,0.6172,-0.5636),\quad r_1=0,
+\]
+\[
+z_2=(0.4802,-0.7463,-1.9187,-1.2467),\quad r_2=0.1341,
+\]
+and set \(a_k=(1,r_k)\in\mathbb R_+^2\),
+\[
+w_k:=a_k\otimes z_k=(z_k,r_kz_k)^T\in\mathbb R^8,\qquad
+X:=\sum_{k=0}^2 w_kw_k^T .
+\]
+Thus \(X\in K^*\cap\mathrm{NN}_8\): it is in the dual cone of block-PSD
+matrices and it is entrywise nonnegative. Exact rational arithmetic (all
+entries have denominator a power of \(10\)) gives
+\[
+X_{ij}\ge \frac{4047}{12500000}>0,
+\qquad
+\langle C_0,X\rangle
+=-\frac{4814275623986347}{1250000000000000}<0.
+\]
+If \(C_0=P+N\) with \(N\ge0\) and \(D_P(a)\succeq0\) for all \(a\ge0\), then
+\[
+\langle P,X\rangle
+=\sum_{k=0}^2(a_k\otimes z_k)^TP(a_k\otimes z_k)
+=\sum_{k=0}^2 z_k^TD_P(a_k)z_k\ge0,
+\]
+and \(\langle N,X\rangle\ge0\) because both \(N,X\) are entrywise
+nonnegative. Hence \(\langle C_0,X\rangle=\langle P,X\rangle+\langle N,X\rangle\ge0\),
+contradicting the negative exact value above. Therefore \(C_0\) has no such
+block-Diananda decomposition. ∎
+
+This refutes the universal block-Diananda route B4t, but it does not refute
+the decomposition-free Conjecture B4o: the certificate \(X\) belongs to the
+larger dual cone \(K^*\cap\mathrm{NN}_8\), whereas B4o requires \(K\) to come
+from a completely monotone test-value vector \(a(\lambda)\) and an entrywise
+nonnegative Laplace transform \(M(t)\). Proposition B4s remains a valid
+sufficient criterion for individual matrices such as \(C_8\); the threshold
+question stays open.
 
 ---
 
@@ -2248,7 +2292,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.81.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.82.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2267,7 +2311,10 @@ the multi-time CP counterexample of Theorem B4h by
 `examples/project_b_multitime_cp_counterexample.py`; the exact rational
 decomposition-dependence counterexample of Proposition B4r by
 `examples/project_b_b4o_decomposition_counterexample.py`
-(`results/project_b/b4o_decomposition_counterexample.json`); the finite-affinity
+(`results/project_b/b4o_decomposition_counterexample.json`); the exact rational
+refutation of block-Diananda universality (Proposition B4t) by
+`examples/project_b_b4t_counterexample.py`
+(`results/project_b/b4t_counterexample.json`); the finite-affinity
 physical ring benchmark by `examples/project_b_physical_ring.py`, with its
 rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their

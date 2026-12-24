@@ -307,6 +307,14 @@ def test_b4o_decomposition_counterexample_artifact():
     assert "CP by B4m" in data["statement"]
 
 
+def test_b4t_counterexample_artifact():
+    path = REPO_ROOT / "results" / "project_b" / "b4t_counterexample.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["min_entry_X"] == "4047/12500000"
+    assert data["horn_inner"] == "-4814275623986347/1250000000000000"
+    assert "B4t is false" in data["conclusion"]
+
+
 def test_lab_r4_spectral_analysis_and_structured_scan():
     # Known rank-3 DNN non-CP 5x5 block (C5 pattern) detects a Horn witness.
     n = 5

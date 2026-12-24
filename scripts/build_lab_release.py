@@ -88,8 +88,11 @@ dedicated module.
     Conjecture B4o is corrected to its decomposition-free form;
   - Proposition B4s: block-Diananda sufficient condition (N>=0 and D_P(a)
     PSD for all a>=0); Corollary B4s.1 gives an explicit good decomposition
-    for C8; Conjecture B4t says every copositive C admits such a
-    decomposition and would imply threshold 5;
+    for C8;
+  - Proposition B4t: block-Diananda decomposition fails in general; exact
+    rational dual certificate X in K* ∩ NN_8 with min entry 4047/12500000
+    and <C0,X> = -4814275623986347/1250000000000000 < 0 relative to the
+    zero-padded Horn matrix C0;
   - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn
     functionals, explicit spectral-model JSON analysis and structured
