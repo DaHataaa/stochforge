@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.13** — 21 December 2026  
-Code and certificates: `sttools` v1.59.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.59.0`)
+**Preprint v1.14** — 21 December 2026  
+Code and certificates: `sttools` v1.60.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.60.0`)
 
 ---
 
@@ -64,7 +64,10 @@ parameters and \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at a non-default
 two-port point where both scalar diagonal tests pass and only the matrix
 criterion detects the gap. A concrete three-port example shows that diagonal
 complete-monotonicity tests are not sufficient and that the full matrix
-criterion is genuinely stronger.
+criterion is genuinely stronger. The finite rational certificates, the
+copositivity of the Horn form, the resulting non-complete-positivity theorem
+for the five-port matrix \(A\), and the nonnegative-compression lemma used in
+Theorem B4h are formally verified in Lean 4 with only the standard axioms.
 
 **Keywords:** stochastic thermodynamics, coarse-graining, semi-Markov
 process, phase-type distribution, complete monotonicity, Loewner order,
@@ -1519,7 +1522,7 @@ remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.59.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.60.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -1538,6 +1541,17 @@ the multi-time CP counterexample of Theorem B4h by
 `examples/project_b_multitime_cp_counterexample.py`. Their outputs are stored
 in `results/project_b/`. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
+
+The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are additionally
+formalised in Lean 4/Mathlib in `lean_l2/LeanL2/ProjectB.lean` and audited in
+`lean_l2/LeanL2/Axioms.lean`. This includes `hornForm_nonneg` (copositivity of
+the Horn form), `horn_inner_cp_nonneg`, `A5_not_completelyPositive` (the
+five-port matrix \(A\) is not completely positive), the nonnegative
+compression lemma `horn_inner_compression_nonneg`, and the exact rational
+identities `B4d_horn_AList`, `B4d_horn_APrimeList`, `B4e_rational_gap`,
+`B4e_clean_bound`, `B4g_clean_bound`, `B4h_horn_compression` and
+`B4h_horn_compression_negative`. The axiom audit reports only the standard
+axioms `[propext, Classical.choice, Quot.sound]`.
 
 ---
 

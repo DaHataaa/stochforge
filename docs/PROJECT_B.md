@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.59.0): Project B preprint v1.13 is
+Status (2026-12-21, `sttools` v1.60.0): Project B preprint v1.14 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 24 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
@@ -221,9 +221,16 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.59.0)
-- preprint `paper/project_b.md` v1.13 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.60.0)
+- preprint `paper/project_b.md` v1.14 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.60.0):** copositivity of
+  the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
+  completely positive matrices (`horn_inner_cp_nonneg`),
+  non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
+  the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
+  exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
+  `LeanL2/Axioms.lean` with standard axioms only;
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 

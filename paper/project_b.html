@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.13</strong> — 21 December 2026<br />
-Code and certificates: <code>sttools</code> v1.59.0<br />
+<p><strong>Preprint v1.14</strong> — 21 December 2026<br />
+Code and certificates: <code>sttools</code> v1.60.0<br />
 Repository: <code>https://github.com/DaHataaa/sttools</code> (tag
-<code>v1.59.0</code>)</p>
+<code>v1.60.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -251,7 +251,12 @@ at the default parameters and
 at a non-default two-port point where both scalar diagonal tests pass
 and only the matrix criterion detects the gap. A concrete three-port
 example shows that diagonal complete-monotonicity tests are not
-sufficient and that the full matrix criterion is genuinely stronger.</p>
+sufficient and that the full matrix criterion is genuinely stronger. The
+finite rational certificates, the copositivity of the Horn form, the
+resulting non-complete-positivity theorem for the five-port matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+and the nonnegative-compression lemma used in Theorem B4h are formally
+verified in Lean 4 with only the standard axioms.</p>
 <p><strong>Keywords:</strong> stochastic thermodynamics,
 coarse-graining, semi-Markov process, phase-type distribution, complete
 monotonicity, Loewner order, positive realization.</p>
@@ -2378,7 +2383,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>sttools</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/sttools</code> under tag
-<code>v1.59.0</code>. The exact symmetric-tilt derivative and
+<code>v1.60.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>sttools/symmetric_tilt.py</code>; the canonical parameter probe is
 produced by <code>examples/project_b_symmetric_tilt_probe.py</code>; the
@@ -2401,6 +2406,23 @@ multi-time CP counterexample of Theorem B4h by
 outputs are stored in <code>results/project_b/</code>. The manuscript
 source and arXiv LaTeX bundle (<code>paper/arxiv_b/main.tex</code>) are
 included in the same repository.</p>
+<p>The finite certificates of Theorems B4d, B4e, B4f, B4g and B4h are
+additionally formalised in Lean 4/Mathlib in
+<code>lean_l2/LeanL2/ProjectB.lean</code> and audited in
+<code>lean_l2/LeanL2/Axioms.lean</code>. This includes
+<code>hornForm_nonneg</code> (copositivity of the Horn form),
+<code>horn_inner_cp_nonneg</code>,
+<code>A5_not_completelyPositive</code> (the five-port matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is not completely positive), the nonnegative compression lemma
+<code>horn_inner_compression_nonneg</code>, and the exact rational
+identities <code>B4d_horn_AList</code>,
+<code>B4d_horn_APrimeList</code>, <code>B4e_rational_gap</code>,
+<code>B4e_clean_bound</code>, <code>B4g_clean_bound</code>,
+<code>B4h_horn_compression</code> and
+<code>B4h_horn_compression_negative</code>. The axiom audit reports only
+the standard axioms
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <hr />
 <h2 id="references">References</h2>
 <ol type="1">

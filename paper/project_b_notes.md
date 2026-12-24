@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `sttools` v1.59.0
+Package: `sttools` v1.60.0
 
 ---
 
@@ -378,7 +378,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
 `(1-e^{-1})^2 > 289/729`, hence
 `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` (Theorem B4e).
 
-## 5. First computational observations (v1.40.0-v1.59.0 probe)
+## 5. First computational observations (v1.40.0-v1.60.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
@@ -420,7 +420,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
   evaluation gives \(R_{\mathrm{obs}}\approx0.04806\),
   \(\sigma_{\mathrm{hidden}}\approx0.11866\), residual \(\approx0.07060\).
 
-## 6. Low-port threshold investigation (v1.59.0)
+## 6. Low-port threshold investigation (v1.60.0)
 
 Several strategies were tried to lower the five-port counterexample of
 Theorem B4d:
@@ -443,7 +443,7 @@ Theorem B4d:
 * A valid two-port tight lift with a non-diagonal symmetric hidden generator
   already exists in Proposition B4c.
 
-### 6.1 All-time complete positivity and the all-time counterexample (v1.59.0)
+### 6.1 All-time complete positivity and the all-time counterexample (v1.60.0)
 
 Corollary B1f upgrades Theorem B1d from `M(0)` to `M(t)` for every time: the
 finite-lift matrices `S_n(t)=X_n(t)^T X_n(t)` with `X_n(t)>=0` are completely
@@ -472,7 +472,7 @@ pass. Theorem B4g uses the test function `1_[3,4]` and the stationary flux
 `J_{a,D}=800/6341` to obtain the explicit bound `sigma_cond >= 2e-6`
 (exact rational interval certificate: about `2.4784e-6`).
 
-### 6.2 Multi-time CP beyond all-time pointwise CP (v1.59.0)
+### 6.2 Multi-time CP beyond all-time pointwise CP (v1.60.0)
 
 Theorem B4h completes the strict hierarchy. With `A'=A+J/100`, `alpha=4/25`,
 `beta_a=1-r'_a/6250` and
@@ -495,6 +495,20 @@ rows `[4,8],[3],[2],[1,5,7],[0,6,9]` one obtains exactly
 `<Horn, P K P^T> = -4476/15625 < 0`. Thus Theorem B1e (in its finite-measure
 form) rules out a tight sequence even though Corollary B1f holds at every
 time.
+
+### 6.3 Lean formalisation (v1.60.0)
+
+`lean_l2/LeanL2/ProjectB.lean` formalises the finite certificate core of
+Project B: copositivity of the Horn form (`hornForm_nonneg`), nonnegativity of
+the Horn functional on completely positive matrices (`horn_inner_cp_nonneg`),
+non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`), the
+nonnegative compression lemma (`horn_inner_compression_nonneg`), and exact
+rational certificates for B4d, B4e, B4f, B4g and B4h (`B4d_horn_AList`,
+`B4d_horn_APrimeList`, `B4e_rational_gap`, `B4e_clean_bound`,
+`B4f_beta_positive`, `B4f_M0_remainders_positive`, `B4g_clean_bound`,
+`B4h_horn_compression`, `B4h_horn_compression_negative`,
+`B4h_diag_dominance_remainders_positive`). The audit reports 164 declarations,
+all with the standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 Conclusion: the minimal port threshold remains open between four and five;
 five ports remain the first proven failure. Any lower-port counterexample must

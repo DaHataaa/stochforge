@@ -198,7 +198,9 @@ def check_lean() -> dict:
                      "canonicalPsi_revKernel_row_integral", "canonicalRObs",
                      "canonicalStationary_tendsto_pi0", "sigmaCTMC_canonical_asymptotic",
                      "canonicalRObs_eq_split", "canonicalRObs_div_log_tendsto",
-                     "canonicalRObs_div_sigma_tendsto"]
+                     "canonicalRObs_div_sigma_tendsto",
+                     "hornForm_nonneg", "A5_not_completelyPositive",
+                     "B4h_horn_compression", "horn_inner_compression_nonneg"]
     )
     return report
 

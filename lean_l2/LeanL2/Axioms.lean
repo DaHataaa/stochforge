@@ -20,6 +20,7 @@ public import LeanL2.ProjectATiming
 public import LeanL2.ProjectATransparent
 public import LeanL2.ProjectAStrictGap
 public import LeanL2.ProjectATightness
+public import LeanL2.ProjectB
 
 /-! Axiom audit for the main L2/L3 declarations. -/
 
@@ -187,3 +188,22 @@ set_option linter.style.header false
 #print axioms BlindL3.prod_shift_mul
 #print axioms BlindL3.gamma_terminal_mul_revRateProduct
 #print axioms BlindL3.path_weight_ratio_of_detailed_balance
+
+
+/-! Project B finite certificates -/
+#print axioms BlindL3.hornForm_nonneg
+#print axioms BlindL3.horn_inner_cp_nonneg
+#print axioms BlindL3.A5_not_completelyPositive
+#print axioms BlindL3.B4d_horn_AList
+#print axioms BlindL3.B4d_horn_APrimeList
+#print axioms BlindL3.B4e_rational_gap
+#print axioms BlindL3.B4e_clean_bound
+#print axioms BlindL3.B4h_horn_compression
+#print axioms BlindL3.B4h_horn_compression_negative
+#print axioms BlindL3.B4h_diag_dominance_remainders_positive
+#print axioms BlindL3.B4f_beta_positive
+#print axioms BlindL3.B4f_M0_remainders_positive
+#print axioms BlindL3.B4g_clean_bound
+#print axioms BlindL3.matMul_nonneg
+#print axioms BlindL3.completelyPositive_compress
+#print axioms BlindL3.horn_inner_compression_nonneg
