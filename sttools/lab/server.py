@@ -20,7 +20,8 @@ from typing import Any
 from urllib.parse import urlparse
 
 from .diagnostics import evaluate_model, scan_r4_threshold, sweep_physical_ring
-from .models import get_model, list_models
+from .lean import lean_status
+from .models import get_model, list_models, model_from_dict
 from .theorems import list_theorems
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -84,6 +85,9 @@ class LabHandler(BaseHTTPRequestHandler):
         if path == "/api/theorems":
             self._json({"theorems": list_theorems()})
             return
+        if path == "/api/lean_status":
+            self._json(lean_status())
+            return
         if path.startswith("/api/model/"):
             model_id = path.split("/", 3)[3]
             try:
@@ -143,6 +147,22 @@ class LabHandler(BaseHTTPRequestHandler):
                     window=(float(window[0]), float(window[1])),
                 )
                 _append_history("sweep_ring", {"n": len(eps_values)})
+                self._json(result)
+                return
+            if path == "/api/evaluate_custom":
+                model = model_from_dict(body.get("model", {}))
+                t_max = float(body.get("t_max", 10.0))
+                n_times = int(body.get("n_times", 100))
+                window = body.get("window", [0.0, 1.0])
+                result = evaluate_model(
+                    model,
+                    t_max=t_max,
+                    n_times=n_times,
+                    window=(float(window[0]), float(window[1])),
+                    max_order=int(body.get("max_order", 2)),
+                    block_order=int(body.get("block_order", 1)),
+                )
+                _append_history("evaluate_custom", {"n_ports": model.n_ports, "n_hidden": model.n_hidden})
                 self._json(result)
                 return
             self._json({"error": "not found"}, status=404)

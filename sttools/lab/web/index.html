@@ -55,6 +55,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="tab" data-tab="kernels">Kernels</div>
     <div class="tab" data-tab="certificates">Certificates</div>
     <div class="tab" data-tab="experiments">Experiments</div>
+    <div class="tab" data-tab="custom">Custom model</div>
     <div class="tab" data-tab="open">Open problem r=4</div>
     <div class="tab" data-tab="theorems">Theorems</div>
   </div>
@@ -89,7 +90,22 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
   </section>
 
   <section id="theorems" class="section">
+    <div id="leanCard" class="grid cards" style="margin-bottom:14px"></div>
     <div id="theoremsList" class="grid cards"></div>
+  </section>
+
+  <section id="custom" class="section">
+    <div class="note" style="margin-bottom:8px">
+      Paste a model JSON with arrays <code>Q</code>, <code>V</code>, <code>R</code>
+      (optional <code>fluxes</code>, <code>port_labels</code>). Evaluation uses only local Python.
+    </div>
+    <textarea id="customJson" style="width:100%;height:220px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:12px;font-family:Consolas,monospace;font-size:12px">{
+  "Q": [[-2, 1], [1, -2]],
+  "V": [[1, 0], [0, 1]],
+  "R": [[1, 0], [0, 1]],
+  "port_labels": ["A", "B"]
+}</textarea>
+    <div class="row" style="margin-top:10px"><button id="customBtn">Evaluate custom model</button><span id="customStatus" class="note"></span></div>
   </section>
 
   <section id="open" class="section">
@@ -144,8 +160,33 @@ async function init() {
   document.getElementById('showH').onclick = () => plotKernels('H');
   document.getElementById('showM').onclick = () => plotKernels('M');
   document.getElementById('sweepBtn').onclick = runSweep;
+  document.getElementById('customBtn').onclick = runCustom;
   await loadTheorems();
   await evaluate();
+}
+async function runCustom() {
+  const status = document.getElementById('customStatus');
+  status.textContent = 'evaluating...';
+  let model;
+  try { model = JSON.parse(document.getElementById('customJson').value); }
+  catch (e) { status.textContent = `JSON error: ${e.message}`; return; }
+  try {
+    const res = await fetch('/api/evaluate_custom', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+      model,
+      t_max: parseFloat(document.getElementById('tMax').value),
+      n_times: parseInt(document.getElementById('nTimes').value),
+      window: [parseFloat(document.getElementById('winA').value), parseFloat(document.getElementById('winB').value)],
+      max_order: 2
+    })});
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    currentData = data;
+    renderDashboard(data);
+    plotKernels('M');
+    renderCertificates(data);
+    status.textContent = `custom model evaluated (${model.id || 'custom'})`;
+    selectTab('dashboard');
+  } catch (e) { status.textContent = `error: ${e.message}`; }
 }
 async function loadTheorems() {
   const res = await fetch('/api/theorems');
@@ -155,6 +196,15 @@ async function loadTheorems() {
     return `<div class="card"><div class="k">${t.kind} ${t.id}</div><div class="v" style="font-size:13px">${t.title}</div><div class="s"><span class="${cls}">${t.status}</span> · ${t.certified}</div></div>`;
   });
   document.getElementById('theoremsList').innerHTML = cards.join('');
+  try {
+    const lr = await fetch('/api/lean_status');
+    const l = await lr.json();
+    const ok = l.lean_l2_l3_build === 'ok' && (!l.forbidden_sorry_or_admit || l.forbidden_sorry_or_admit.length === 0);
+    document.getElementById('leanCard').innerHTML = [
+      card('Lean audit', ok ? '<span class="ok">verified</span>' : '<span class="warn">check needed</span>', `axioms=${l.axioms_checked}, sources=${l.lean_sources_checked}`),
+      card('Axioms', l.axioms || '—', `Lean L1: ${l.lean_l1 || '—'}, L2/L3: ${l.lean_l2_l3_build || '—'}`)
+    ].join('');
+  } catch (e) { document.getElementById('leanCard').innerHTML = ''; }
 }
 function selectTab(name) {
   for (const t of document.querySelectorAll('.tab')) t.classList.toggle('active', t.dataset.tab === name);

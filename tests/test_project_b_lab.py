@@ -6,6 +6,8 @@ import urllib.request
 from sttools.lab import evaluate_model, list_models, scan_r4_threshold
 from sttools.lab.server import create_server
 from sttools.lab.diagnostics import sweep_physical_ring
+from sttools.lab.lean import lean_status
+from sttools.lab.models import model_from_dict
 from sttools.lab.theorems import list_theorems
 
 
@@ -48,6 +50,23 @@ def test_lab_ring_sweep_and_theorem_ledger():
     assert next(t for t in ledger if t["id"] == "B4o")["status"] == "open"
 
 
+def test_lab_custom_model_and_lean_status():
+    spec = model_from_dict(
+        {
+            "Q": [[-2, 1], [1, -2]],
+            "V": [[1, 0], [0, 1]],
+            "R": [[1, 0], [0, 1]],
+            "port_labels": ["A", "B"],
+        }
+    )
+    out = evaluate_model(spec, t_max=1.0, n_times=5, max_order=2)
+    assert out["model"]["id"] == "custom"
+    assert len(out["curves"]) == 3
+    status = lean_status()
+    assert status["project_b_lean_file"] is True
+    assert status["forbidden_sorry_or_admit"] == []
+
+
 def test_lab_http_server_smoke():
     server = create_server("127.0.0.1", 0)
     port = server.server_address[1]
@@ -60,6 +79,9 @@ def test_lab_http_server_smoke():
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/theorems", timeout=10) as fh:
             theorems = json.loads(fh.read().decode("utf-8"))
         assert any(t["id"] == "B4o" for t in theorems["theorems"])
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/lean_status", timeout=10) as fh:
+            lean = json.loads(fh.read().decode("utf-8"))
+        assert lean["project_b_lean_file"] is True
         req = urllib.request.Request(
             f"http://127.0.0.1:{port}/api/evaluate",
             data=json.dumps({"model": "three_port", "t_max": 1.0, "n_times": 5, "max_order": 1}).encode("utf-8"),

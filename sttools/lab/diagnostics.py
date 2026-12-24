@@ -91,7 +91,7 @@ def _reshape_square(values: list[list[float]]) -> list[list[float]]:
 
 
 def evaluate_model(
-    model_id: str,
+    model_id: str | ModelSpec,
     t_max: float = 10.0,
     n_times: int = 120,
     window: tuple[float, float] = (0.0, 1.0),
@@ -100,7 +100,7 @@ def evaluate_model(
     block_order: int = 1,
     compute_loewner: bool = True,
 ) -> dict[str, Any]:
-    model = get_model(model_id)
+    model = get_model(model_id) if isinstance(model_id, str) else model_id
     ev = KernelEvaluator(model)
     times = np.linspace(0.0, float(t_max), int(n_times))
     H_list = [ev.H(float(t)) for t in times]

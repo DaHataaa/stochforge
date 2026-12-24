@@ -250,3 +250,40 @@ def get_model(model_id: str) -> ModelSpec:
     if model_id not in MODEL_REGISTRY:
         raise KeyError(f"unknown model: {model_id}")
     return MODEL_REGISTRY[model_id]
+
+
+def model_from_dict(payload: dict[str, Any], model_id: str = "custom") -> ModelSpec:
+    """Build a ModelSpec from a user-supplied JSON dictionary.
+
+    Expected keys: ``Q``, ``V``, ``R`` (rectangular numeric arrays), optional
+    ``port_labels``, ``fluxes``, ``name``, ``description``.
+    """
+    Q = [[_frac(x) for x in row] for row in payload["Q"]]
+    V = [[_frac(x) for x in row] for row in payload["V"]]
+    R = [[_frac(x) for x in row] for row in payload["R"]]
+    n = len(Q)
+    if n == 0 or any(len(row) != n for row in Q):
+        raise ValueError("Q must be a nonempty square matrix")
+    if any(len(row) != n for row in V):
+        raise ValueError("V must have one column per hidden state")
+    if len(R) != n:
+        raise ValueError("R must have one row per hidden state")
+    r = len(V)
+    if any(len(row) != r for row in R):
+        raise ValueError("R must have one column per port")
+    fluxes = payload.get("fluxes")
+    if fluxes is not None:
+        fluxes = [float(x) for x in fluxes]
+        if len(fluxes) != r:
+            raise ValueError("fluxes length must equal number of ports")
+    return ModelSpec(
+        id=str(payload.get("id", model_id)),
+        name=str(payload.get("name", "Custom model")),
+        description=str(payload.get("description", "User-supplied Q, V, R model")),
+        Q=Q,
+        V=V,
+        R=R,
+        port_labels=[str(x) for x in payload.get("port_labels", [str(i + 1) for i in range(r)])],
+        fluxes=fluxes,
+        metadata={"family": "custom", **payload.get("metadata", {})},
+    )

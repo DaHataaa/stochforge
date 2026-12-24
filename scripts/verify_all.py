@@ -42,6 +42,7 @@ MODULES = [
     "sttools.semimarkov", "sttools.symmetric_tilt", "sttools.blind_model",
     "sttools.native", "sttools.visualize", "sttools.lab",
     "sttools.lab.models", "sttools.lab.diagnostics", "sttools.lab.server",
+    "sttools.lab.theorems", "sttools.lab.lean",
 ]
 
 ALLOWED_AXIOMS = "[propext, Classical.choice, Quot.sound]"
