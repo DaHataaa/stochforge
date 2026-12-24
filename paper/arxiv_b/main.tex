@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.18} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.64.0\\
+\textbf{Preprint v1.19} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.65.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.64.0})
+\texttt{v1.65.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1699,11 +1699,23 @@ R_{\mathrm{obs}}+3.30\cdot10^{-4}\approx0.004375.
 \] The obstruction therefore improves the guaranteed hidden lower bound
 over \(R_{\mathrm{obs}}\) by about \(8.2\%\) without any hidden-model
 assumption. The numbers above are a numerical evaluation of the protocol
-(Gaussian quadrature and a dense ratio grid); the rigorous interval
-version is obtained by the same rational Taylor method as in Theorems
-B4e and B4g. The script is
+(Gaussian quadrature and a dense ratio grid); the script is
 \texttt{examples/project\_b\_physical\_ring.py} and the data are stored
 in \texttt{results/project\_b/physical\_ring.json}.
+
+A fully rigorous rational interval certificate for the same window is
+produced by \texttt{examples/project\_b\_physical\_ring\_certificate.py}
+and stored in
+\texttt{results/project\_b/physical\_ring\_certificate.json}. Using
+alternating Taylor enclosures of the two exponentials, rational
+square-root intervals for \(M_{ab}\), and a monotone Riemann enclosure
+of the triangle integral, it proves \[
+\sigma_{\mathrm{cond}}(W')\ge1.1448\cdot10^{-4}>10^{-4},
+\qquad
+\sigma_{\mathrm{hidden}}(W')\ge R_{\mathrm{obs}}+10^{-4}.
+\] The final rational inequality is also formalized in Lean 4 as
+\texttt{BlindL3.physicalRingGap\_gt\_1e4} (audited in
+\texttt{LeanL2/Axioms.lean}).
 
 \subsubsection{8.4 Practical limitations}\label{practical-limitations}
 
@@ -1798,7 +1810,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.64.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.65.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by
@@ -1820,9 +1832,11 @@ bound of Theorem B4g by
 CP counterexample of Theorem B4h by
 \texttt{examples/project\_b\_multitime\_cp\_counterexample.py}; the
 finite-affinity physical ring benchmark by
-\texttt{examples/project\_b\_physical\_ring.py}. Their outputs are
-stored in \texttt{results/project\_b/}. The reusable numerical
-diagnostic routines of Section 8 are implemented in
+\texttt{examples/project\_b\_physical\_ring.py}, with its rigorous
+rational interval certificate produced by
+\texttt{examples/project\_b\_physical\_ring\_certificate.py}. Their
+outputs are stored in \texttt{results/project\_b/}. The reusable
+numerical diagnostic routines of Section 8 are implemented in
 \texttt{sttools/project\_b\_inference.py}. The manuscript source and
 arXiv LaTeX bundle (\texttt{paper/arxiv\_b/main.tex}) are included in
 the same repository.

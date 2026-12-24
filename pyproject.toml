@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sttools"
-version = "1.64.0"
+version = "1.65.0"
 description = "Tools for stochastic thermodynamics: TUR/MTUR, Mpemba effect, partial observation, analytical blind-cycle inference, Lean L1/L2/L3 certificates"
 requires-python = ">=3.10"
 dependencies = [

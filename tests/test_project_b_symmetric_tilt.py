@@ -352,3 +352,22 @@ def test_project_b_inference_module_basic():
     assert out["Gamma"] > 0.0
     assert np.isfinite(out["bound"])
     assert out["K"].shape == (5, 5)
+
+
+def test_physical_ring_rigorous_certificate():
+    from fractions import Fraction
+
+    data = json.loads(
+        (ROOT / "results" / "project_b" / "physical_ring_certificate.json")
+        .read_text(encoding="utf-8")
+    )
+    assert Fraction(data["Delta_lower"]) > 0
+    assert Fraction(data["Delta_lower"]) < Fraction(data["Delta_upper"])
+    assert Fraction(data["Gamma_upper"]) > 0
+    gap = Fraction(data["sigma_cond_lower_bound"])
+    clean = Fraction(data["clean_lower_bound"])
+    assert gap > clean == Fraction(1, 10000)
+    assert all(
+        Fraction(x) >= 1 for row in data["ratio_upper_bounds"] for x in row
+    )
+    assert len(data["fluxes_J_aD"]) == 5

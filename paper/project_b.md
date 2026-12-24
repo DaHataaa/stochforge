@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.18** — 21 December 2026  
-Code and certificates: `sttools` v1.64.0  
-Repository: `https://github.com/DaHataaa/sttools` (tag `v1.64.0`)
+**Preprint v1.19** — 21 December 2026  
+Code and certificates: `sttools` v1.65.0  
+Repository: `https://github.com/DaHataaa/sttools` (tag `v1.65.0`)
 
 ---
 
@@ -1750,10 +1750,23 @@ R_{\mathrm{obs}}+3.30\cdot10^{-4}\approx0.004375.
 The obstruction therefore improves the guaranteed hidden lower bound over
 \(R_{\mathrm{obs}}\) by about \(8.2\%\) without any hidden-model assumption.
 The numbers above are a numerical evaluation of the protocol (Gaussian
-quadrature and a dense ratio grid); the rigorous interval version is obtained
-by the same rational Taylor method as in Theorems B4e and B4g. The script is
+quadrature and a dense ratio grid); the script is
 `examples/project_b_physical_ring.py` and the data are stored in
 `results/project_b/physical_ring.json`.
+
+A fully rigorous rational interval certificate for the same window is produced
+by `examples/project_b_physical_ring_certificate.py` and stored in
+`results/project_b/physical_ring_certificate.json`. Using alternating Taylor
+enclosures of the two exponentials, rational square-root intervals for
+\(M_{ab}\), and a monotone Riemann enclosure of the triangle integral, it
+proves
+\[
+\sigma_{\mathrm{cond}}(W')\ge1.1448\cdot10^{-4}>10^{-4},
+\qquad
+\sigma_{\mathrm{hidden}}(W')\ge R_{\mathrm{obs}}+10^{-4}.
+\]
+The final rational inequality is also formalized in Lean 4 as
+`BlindL3.physicalRingGap_gt_1e4` (audited in `LeanL2/Axioms.lean`).
 
 ### 8.4 Practical limitations
 
@@ -1840,7 +1853,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `sttools`, and the
 manuscript sources are available at `https://github.com/DaHataaa/sttools`
-under tag `v1.64.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.65.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `sttools/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -1857,7 +1870,9 @@ all-time complete-positivity counterexample of Theorem B4f and its explicit
 gap bound of Theorem B4g by `examples/project_b_alltime_counterexample.py`;
 the multi-time CP counterexample of Theorem B4h by
 `examples/project_b_multitime_cp_counterexample.py`; the finite-affinity
-physical ring benchmark by `examples/project_b_physical_ring.py`. Their
+physical ring benchmark by `examples/project_b_physical_ring.py`, with its
+rigorous rational interval certificate produced by
+`examples/project_b_physical_ring_certificate.py`. Their
 outputs are stored in `results/project_b/`. The reusable numerical diagnostic
 routines of Section 8 are implemented in `sttools/project_b_inference.py`. The manuscript source and arXiv LaTeX bundle
 (`paper/arxiv_b/main.tex`) are included in the same repository.
