@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.33</strong> — 21 December 2026<br />
-Code and certificates: <code>stochforge</code> v1.79.0<br />
+<p><strong>Preprint v1.34</strong> — 21 December 2026<br />
+Code and certificates: <code>stochforge</code> v1.80.0<br />
 Repository: <code>https://github.com/DaHataaa/stochforge</code> (tag
-<code>v1.79.0</code>)</p>
+<code>v1.80.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -2166,8 +2166,8 @@ positive semidefinite matrix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>C</mi></msub><annotation encoding="application/x-tex">N_C</annotation></semantics></math>-term
 is precisely the four-port threshold problem. It can be isolated as the
 following clean conjecture.</p>
-<h3 id="conjecture-b4o-diananda-positivity">Conjecture B4o (Diananda
-positivity)</h3>
+<h3 id="conjecture-b4o-diananda-positivity-corrected-decomposition-free-form">Conjecture
+B4o (Diananda positivity, corrected decomposition-free form)</h3>
 <p>For every
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math>,
 every symmetric copositive matrix
@@ -2183,18 +2183,26 @@ on
 whose Laplace transform
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
 is entrywise nonnegative, one has
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
 \int_{(0,\infty)}
-\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0,
+\operatorname{tr}\!\bigl(D_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0,
 </annotation></semantics></math> where
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>P</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_C(a)=P_C(a)+N_C(a)</annotation></semantics></math>
-is any Diananda decomposition with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P_C(a)\succeq0</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N_C(a)\ge0</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></msubsup><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">D_C(a)_{ab}=\sum_{i,j=0}^m a_i(\lambda)a_j(\lambda)C_{(i,a),(j,b)}</annotation></semantics></math>.
 Equivalently, the multi-time CP moment condition is automatic for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\le4</annotation></semantics></math>,
 and the minimal port threshold is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.</p>
+<p>A decomposition-independent strengthening, namely
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int\operatorname{tr}(N_C(a(\lambda))\Sigma(d\lambda))\ge0</annotation></semantics></math>
+for <strong>every</strong> choice of Diananda decomposition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>P</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_C(a)=P_C(a)+N_C(a)</annotation></semantics></math>,
+is false: Proposition B4r below gives an explicit rational
+counterexample in which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+is completely positive but a Diananda decomposition has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>143</mn><mi>/</mi><mn>100</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int\operatorname{tr}(N_C(a)\Sigma)=-143/100&lt;0</annotation></semantics></math>.
+Thus the decomposition-free form above is the correct statement of the
+four-port threshold conjecture.</p>
 <h3 id="proposition-b4p-one-arbitrary-rank-spectral-atom">Proposition
 B4p (One arbitrary-rank spectral atom)</h3>
 <p>Let
@@ -2288,6 +2296,137 @@ yet its Horn functional equals
 so it is not completely positive. A proof of Conjecture B4o therefore
 has to exploit the completely monotone/Laplace structure, not merely
 double nonnegativity or low rank.</p>
+<h3 id="proposition-b4r-diananda-decomposition-dependence">Proposition
+B4r (Diananda decomposition dependence)</h3>
+<p>The statement
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mspace width="1.0em"></mspace><mtext mathvariant="normal">for every choice of Diananda decomposition</mtext></mrow><annotation encoding="application/x-tex">
+\int\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0
+\quad\text{for every choice of Diananda decomposition}
+</annotation></semantics></math> is false, even though
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+is completely positive in the counterexample below.</p>
+<p><strong>Proof and explicit certificate.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>8</mn></msub><mo>:=</mo><msub><mi>J</mi><mn>8</mn></msub><mo>−</mo><mn>2</mn><mi>A</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mn>8</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_8:=J_8-2A(C_8)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mn>8</mn></msub><annotation encoding="application/x-tex">J_8</annotation></semantics></math>
+is the all-ones matrix and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mn>8</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(C_8)</annotation></semantics></math>
+is the adjacency matrix of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>-cycle:
+diagonal entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+on cycle edges, entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+on all other off-diagonal positions. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> even</mtext></mrow></mrow></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">E=\sum_{i\text{ even}}x_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> odd</mtext></mrow></mrow></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">O=\sum_{i\text{ odd}}x_i</annotation></semantics></math>,
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>T</mi></msup><msub><mi>C</mi><mn>8</mn></msub><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>+</mo><mi>O</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mn>4</mn><munder><mo>∑</mo><mrow><mi>i</mi><mo>∼</mo><mi>j</mi></mrow></munder><msub><mi>x</mi><mi>i</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>≥</mo><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>+</mo><mi>O</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>E</mi><mi>O</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>−</mo><mi>O</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+x^TC_8x=(E+O)^2-4\sum_{i\sim j}x_ix_j
+\ge (E+O)^2-4EO=(E-O)^2\ge0,
+</annotation></semantics></math> because the cycle is bipartite. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>
+is copositive.</p>
+<p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>,
+test measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\phi_0=\delta_0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>δ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\phi_1=\delta_1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_1=\ln(4/3)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_2=\ln(8/3)</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a(\lambda_1)=(1,3/4),\qquad a(\lambda_2)=(1,3/8).
+</annotation></semantics></math> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">u=(1,1,1,1)^T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">v=(1,1,-1,-1)^T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>=</mo><mi>u</mi><msup><mi>u</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">S_1=uu^T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mi>v</mi><msup><mi>v</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">S_2=vv^T</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><msub><mi>δ</mi><msub><mi>λ</mi><mn>1</mn></msub></msub><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msub><mi>δ</mi><msub><mi>λ</mi><mn>2</mn></msub></msub><msub><mi>S</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>t</mi></mrow></msup><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>t</mi></mrow></msup><msub><mi>S</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Sigma=\delta_{\lambda_1}S_1+\delta_{\lambda_2}S_2,\qquad
+M(t)=(4/3)^{-t}S_1+(8/3)^{-t}S_2 .
+</annotation></semantics></math> Every entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is nonnegative for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>:
+diagonal and same-sign entries are positive, while cross entries equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>/</mi><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(4/3)^{-t}-(8/3)^{-t}\ge0</annotation></semantics></math>.
+Clearly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M(t)\succeq0</annotation></semantics></math>.
+Moreover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is a sum of two rank-one atoms with one nonnegative vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u\ge0</annotation></semantics></math>,
+so Proposition B4m gives that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+is completely positive.</p>
+<p>For the two values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>
+matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>:=</mo><msub><mi>D</mi><msub><mi>C</mi><mn>8</mn></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_i:=D_{C_8}(a(\lambda_i))</annotation></semantics></math>
+are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>16</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>16</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn><mi>/</mi><mn>16</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>49</mn><mi>/</mi><mn>16</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>D</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>25</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>25</mn><mi>/</mi><mn>64</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>25</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>25</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>25</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>25</mn><mi>/</mi><mn>64</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>25</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>25</mn><mi>/</mi><mn>64</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>121</mn><mi>/</mi><mn>64</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_1=\begin{pmatrix}
+49/16&amp;-1/16&amp;49/16&amp;1/16\\
+-1/16&amp;49/16&amp;-1/16&amp;49/16\\
+49/16&amp;-1/16&amp;49/16&amp;-1/16\\
+1/16&amp;49/16&amp;-1/16&amp;49/16
+\end{pmatrix},\quad
+D_2=\begin{pmatrix}
+121/64&amp;-25/64&amp;121/64&amp;25/64\\
+-25/64&amp;121/64&amp;-25/64&amp;121/64\\
+121/64&amp;-25/64&amp;121/64&amp;-25/64\\
+25/64&amp;121/64&amp;-25/64&amp;121/64
+\end{pmatrix}.
+</annotation></semantics></math> Set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>1000</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>32</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>32</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>31</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>32</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>32</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>31</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>32</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>32</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>1000</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>209</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>248</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>176</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>209</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>209</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>176</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>248</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>209</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+N_1=\frac1{1000}\begin{pmatrix}
+0&amp;0&amp;32&amp;32\\0&amp;0&amp;31&amp;32\\32&amp;31&amp;0&amp;0\\32&amp;32&amp;0&amp;0
+\end{pmatrix},\quad
+N_2=\frac1{1000}\begin{pmatrix}
+0&amp;0&amp;209&amp;248\\0&amp;0&amp;176&amp;209\\209&amp;176&amp;0&amp;0\\248&amp;209&amp;0&amp;0
+\end{pmatrix},
+</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>:=</mo><msub><mi>D</mi><mi>i</mi></msub><mo>−</mo><msub><mi>N</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_i:=D_i-N_i</annotation></semantics></math>.
+Entrywise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N_i\ge0</annotation></semantics></math>.
+Moreover all principal minors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>2</mn></msub><annotation encoding="application/x-tex">P_2</annotation></semantics></math>
+are nonnegative (the smallest are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>876499899</mn><mi>/</mi><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">876499899/10^{12}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8636968337</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>⋅</mo><msup><mn>10</mn><mn>12</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">8636968337/(8\cdot10^{12})</annotation></semantics></math>,
+respectively; verified in exact rational arithmetic), so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>,</mo><msub><mi>P</mi><mn>2</mn></msub><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P_1,P_2\succeq0</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><msub><mi>P</mi><mi>i</mi></msub><mo>+</mo><msub><mi>N</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D_i=P_i+N_i</annotation></semantics></math>
+are valid Diananda decompositions. Yet
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><msub><mi>S</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>127</mn><mn>500</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>2</mn></msub><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mfrac><mn>421</mn><mn>250</mn></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{tr}(N_1S_1)=\frac{127}{500},\qquad
+\operatorname{tr}(N_2S_2)=-\frac{421}{250},
+</annotation></semantics></math> and therefore
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><msub><mi>S</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>2</mn></msub><msub><mi>S</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mfrac><mn>143</mn><mn>100</mn></mfrac><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)
+=\operatorname{tr}(N_1S_1)+\operatorname{tr}(N_2S_2)
+=-\frac{143}{100}&lt;0.
+</annotation></semantics></math> The PSD parts compensate this negative
+contribution, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mn>8</mn></msub><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>i</mi></msub><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C_8,\mathcal K(M)\rangle=\int\operatorname{tr}(D_i\Sigma)\ge0</annotation></semantics></math>,
+consistent with complete positivity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>.
+Thus only the decomposition-independent strengthening fails; the
+decomposition-free Conjecture B4o and the threshold question remain
+open. ∎</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -3176,7 +3315,7 @@ for two, three, or four ports remains an explicit open problem.</p>
 <p>All exact-arithmetic certificates, the Python package
 <code>stochforge</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/stochforge</code> under tag
-<code>v1.79.0</code>. The exact symmetric-tilt derivative and
+<code>v1.80.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>stochforge/symmetric_tilt.py</code>; the canonical parameter probe
 is produced by <code>examples/project_b_symmetric_tilt_probe.py</code>;
@@ -3196,7 +3335,11 @@ bound of Theorem B4g by
 <code>examples/project_b_alltime_counterexample.py</code>; the
 multi-time CP counterexample of Theorem B4h by
 <code>examples/project_b_multitime_cp_counterexample.py</code>; the
-finite-affinity physical ring benchmark by
+exact rational decomposition-dependence counterexample of Proposition
+B4r by
+<code>examples/project_b_b4o_decomposition_counterexample.py</code>
+(<code>results/project_b/b4o_decomposition_counterexample.json</code>);
+the finite-affinity physical ring benchmark by
 <code>examples/project_b_physical_ring.py</code>, with its rigorous
 rational interval certificate produced by
 <code>examples/project_b_physical_ring_certificate.py</code>. Their

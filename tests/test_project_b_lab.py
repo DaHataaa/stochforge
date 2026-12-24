@@ -296,6 +296,15 @@ def test_lab_platform_sweep_and_custom_ctmc():
     assert abs(custom_sweep["entropy_production"]) < 1e-12
 
 
+def test_b4o_decomposition_counterexample_artifact():
+    path = REPO_ROOT / "results" / "project_b" / "b4o_decomposition_counterexample.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["integral_N"] == "-143/100"
+    assert data["tr_N1_S1"] == "127/500"
+    assert data["tr_N2_S2"] == "-421/250"
+    assert "CP by B4m" in data["statement"]
+
+
 def test_lab_r4_spectral_analysis_and_structured_scan():
     # Known rank-3 DNN non-CP 5x5 block (C5 pattern) detects a Horn witness.
     n = 5

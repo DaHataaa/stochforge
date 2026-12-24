@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.33** — 21 December 2026  
-Code and certificates: `stochforge` v1.79.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.79.0`)
+**Preprint v1.34** — 21 December 2026  
+Code and certificates: `stochforge` v1.80.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.80.0`)
 
 ---
 
@@ -1343,7 +1343,7 @@ each positive semidefinite matrix \(\Sigma(d\lambda)\). ∎
 The unresolved positivity of the \(N_C\)-term is precisely the four-port
 threshold problem. It can be isolated as the following clean conjecture.
 
-### Conjecture B4o (Diananda positivity)
+### Conjecture B4o (Diananda positivity, corrected decomposition-free form)
 
 For every \(m\ge1\), every symmetric copositive matrix \(C\) of order
 \(4(m+1)\), every vector \(a(\lambda)\in\mathbb R_+^{m+1}\) of completely
@@ -1351,11 +1351,19 @@ monotone functions, and every PSD matrix measure \(\Sigma\) on \((0,\infty)\)
 whose Laplace transform \(M(t)\) is entrywise nonnegative, one has
 \[
 \int_{(0,\infty)}
-\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0,
+\operatorname{tr}\!\bigl(D_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0,
 \]
-where \(D_C(a)=P_C(a)+N_C(a)\) is any Diananda decomposition with
-\(P_C(a)\succeq0\), \(N_C(a)\ge0\). Equivalently, the multi-time CP moment
-condition is automatic for \(r\le4\), and the minimal port threshold is \(5\).
+where \(D_C(a)_{ab}=\sum_{i,j=0}^m a_i(\lambda)a_j(\lambda)C_{(i,a),(j,b)}\).
+Equivalently, the multi-time CP moment condition is automatic for \(r\le4\),
+and the minimal port threshold is \(5\).
+
+A decomposition-independent strengthening, namely
+\(\int\operatorname{tr}(N_C(a(\lambda))\Sigma(d\lambda))\ge0\) for **every**
+choice of Diananda decomposition \(D_C(a)=P_C(a)+N_C(a)\), is false:
+Proposition B4r below gives an explicit rational counterexample in which
+\(\mathcal K(M)\) is completely positive but a Diananda decomposition has
+\(\int\operatorname{tr}(N_C(a)\Sigma)=-143/100<0\). Thus the decomposition-free
+form above is the correct statement of the four-port threshold conjecture.
 
 ### Proposition B4p (One arbitrary-rank spectral atom)
 
@@ -1417,6 +1425,89 @@ is doubly nonnegative of rank \(3\), yet its Horn functional equals
 \(5\varphi-10<0\), so it is not completely positive. A proof of Conjecture B4o
 therefore has to exploit the completely monotone/Laplace structure, not merely
 double nonnegativity or low rank.
+
+### Proposition B4r (Diananda decomposition dependence)
+
+The statement
+\[
+\int\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0
+\quad\text{for every choice of Diananda decomposition}
+\]
+is false, even though \(\mathcal K(M)\) is completely positive in the
+counterexample below.
+
+**Proof and explicit certificate.** Let \(C_8:=J_8-2A(C_8)\), where \(J_8\) is
+the all-ones matrix and \(A(C_8)\) is the adjacency matrix of the \(8\)-cycle:
+diagonal entries \(1\), entries \(-1\) on cycle edges, entries \(+1\) on all
+other off-diagonal positions. With \(E=\sum_{i\text{ even}}x_i\) and
+\(O=\sum_{i\text{ odd}}x_i\), for \(x\ge0\),
+\[
+x^TC_8x=(E+O)^2-4\sum_{i\sim j}x_ix_j
+\ge (E+O)^2-4EO=(E-O)^2\ge0,
+\]
+because the cycle is bipartite. Thus \(C_8\) is copositive.
+
+Take \(m=1\), test measures \(\phi_0=\delta_0\), \(\phi_1=\delta_1\), and
+\(\lambda_1=\ln(4/3)\), \(\lambda_2=\ln(8/3)\). Then
+\[
+a(\lambda_1)=(1,3/4),\qquad a(\lambda_2)=(1,3/8).
+\]
+Let \(u=(1,1,1,1)^T\), \(v=(1,1,-1,-1)^T\), \(S_1=uu^T\), \(S_2=vv^T\), and
+\[
+\Sigma=\delta_{\lambda_1}S_1+\delta_{\lambda_2}S_2,\qquad
+M(t)=(4/3)^{-t}S_1+(8/3)^{-t}S_2 .
+\]
+Every entry of \(M(t)\) is nonnegative for \(t\ge0\): diagonal and same-sign
+entries are positive, while cross entries equal
+\((4/3)^{-t}-(8/3)^{-t}\ge0\). Clearly \(M(t)\succeq0\). Moreover \(M\) is a
+sum of two rank-one atoms with one nonnegative vector \(u\ge0\), so
+Proposition B4m gives that \(\mathcal K(M)\) is completely positive.
+
+For the two values of \(a\), the \(4\times4\) matrices
+\(D_i:=D_{C_8}(a(\lambda_i))\) are
+\[
+D_1=\begin{pmatrix}
+49/16&-1/16&49/16&1/16\\
+-1/16&49/16&-1/16&49/16\\
+49/16&-1/16&49/16&-1/16\\
+1/16&49/16&-1/16&49/16
+\end{pmatrix},\quad
+D_2=\begin{pmatrix}
+121/64&-25/64&121/64&25/64\\
+-25/64&121/64&-25/64&121/64\\
+121/64&-25/64&121/64&-25/64\\
+25/64&121/64&-25/64&121/64
+\end{pmatrix}.
+\]
+Set
+\[
+N_1=\frac1{1000}\begin{pmatrix}
+0&0&32&32\\0&0&31&32\\32&31&0&0\\32&32&0&0
+\end{pmatrix},\quad
+N_2=\frac1{1000}\begin{pmatrix}
+0&0&209&248\\0&0&176&209\\209&176&0&0\\248&209&0&0
+\end{pmatrix},
+\]
+and \(P_i:=D_i-N_i\). Entrywise \(N_i\ge0\). Moreover all principal minors of
+\(P_1\) and \(P_2\) are nonnegative (the smallest are
+\(876499899/10^{12}\) and \(8636968337/(8\cdot10^{12})\), respectively;
+verified in exact rational arithmetic), so \(P_1,P_2\succeq0\). Hence
+\(D_i=P_i+N_i\) are valid Diananda decompositions. Yet
+\[
+\operatorname{tr}(N_1S_1)=\frac{127}{500},\qquad
+\operatorname{tr}(N_2S_2)=-\frac{421}{250},
+\]
+and therefore
+\[
+\int\operatorname{tr}\!\bigl(N_C(a(\lambda))\Sigma(d\lambda)\bigr)
+=\operatorname{tr}(N_1S_1)+\operatorname{tr}(N_2S_2)
+=-\frac{143}{100}<0.
+\]
+The PSD parts compensate this negative contribution, so
+\(\langle C_8,\mathcal K(M)\rangle=\int\operatorname{tr}(D_i\Sigma)\ge0\),
+consistent with complete positivity of \(\mathcal K(M)\). Thus only the
+decomposition-independent strengthening fails; the decomposition-free
+Conjecture B4o and the threshold question remain open. ∎
 
 ---
 
@@ -2080,7 +2171,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.79.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.80.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2096,7 +2187,10 @@ of Theorem B4e) by `examples/project_b_converse_counterexample.py`; the
 all-time complete-positivity counterexample of Theorem B4f and its explicit
 gap bound of Theorem B4g by `examples/project_b_alltime_counterexample.py`;
 the multi-time CP counterexample of Theorem B4h by
-`examples/project_b_multitime_cp_counterexample.py`; the finite-affinity
+`examples/project_b_multitime_cp_counterexample.py`; the exact rational
+decomposition-dependence counterexample of Proposition B4r by
+`examples/project_b_b4o_decomposition_counterexample.py`
+(`results/project_b/b4o_decomposition_counterexample.json`); the finite-affinity
 physical ring benchmark by `examples/project_b_physical_ring.py`, with its
 rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their

@@ -82,6 +82,10 @@ dedicated module.
     CP for `r<=4` by Diananda + Kronecker factorization;
   - Proposition B4q: any decomposition into entrywise-nonnegative PSD atoms
     gives a sum of CP matrices, hence CP for `r<=4`;
+  - Proposition B4r: exact rational counterexample to the
+    decomposition-independent strengthening of B4o
+    (`tr(N1 S1)+tr(N2 S2) = -143/100 < 0` while K is CP by B4m);
+    Conjecture B4o is corrected to its decomposition-free form;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn
     functionals, explicit spectral-model JSON analysis and structured
     3+-mode search; new API `/api/r4/analyze`, `/api/r4/scan_spectral`
