@@ -1,15 +1,22 @@
+import hashlib
 import json
+import subprocess
+import sys
 import threading
-import time
 import urllib.request
+import zipfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 from sttools.lab import evaluate_model, list_models, scan_r4_threshold
 from sttools.lab.server import create_server
 from sttools.lab.artifacts import list_runs, save_run
 from sttools.lab.diagnostics import sweep_physical_ring
 from sttools.lab.lean import lean_status
-from sttools.lab.models import model_from_dict
+from sttools.lab.models import DATA_DIR, artifact_path, get_model, model_from_dict
 from sttools.lab.theorems import list_theorems
+from sttools.lab import updater
 
 
 def test_lab_registry_and_physical_ring_evaluation():
@@ -78,6 +85,167 @@ def test_lab_artifacts_and_multimode_scan(tmp_path):
     out = scan_r4_threshold(n_trials=10, seed=5, modes=3)
     assert out["modes"] == 3
     assert out["counterexample_found"] is False
+
+
+def _write_manifest(path, version, asset_path=None, sha256=None, notes="Test release"):
+    assets = []
+    if asset_path is not None:
+        assets.append(
+            {
+                "name": f"sttools-lab-{version}.zip",
+                "url": str(asset_path),
+                "size": asset_path.stat().st_size,
+                "sha256": sha256,
+            }
+        )
+    data = {
+        "version": version,
+        "name": f"Project B Research Lab {version}",
+        "notes": notes,
+        "release_url": f"https://example.invalid/releases/v{version}",
+        "published_at": "2026-12-24T00:00:00Z",
+        "assets": assets,
+    }
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+def test_lab_embedded_artifacts_and_version_compare():
+    assert (DATA_DIR / "physical_ring.json").exists()
+    assert artifact_path("physical_ring.json").exists()
+    assert get_model("b4h").n_ports == 5
+    assert updater.is_newer("v1.74.0", "1.73.0") is True
+    assert updater.is_newer("v1.73.0", "1.73.0") is False
+    assert updater.parse_version("v2.3") == (2, 3, 0)
+
+
+def test_lab_updater_local_manifest_check_download_and_preferences(tmp_path):
+    current = updater.current_version()
+    newer = "999.0.0"
+    asset = tmp_path / f"sttools-lab-{newer}.zip"
+    asset.write_bytes(b"fake release asset payload")
+    digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+    manifest = _write_manifest(tmp_path / "manifest.json", newer, asset, digest)
+    state = tmp_path / "state"
+
+    result = updater.check_for_update(source=str(manifest), directory=state)
+    assert result["status"] == "update_available"
+    assert result["update_available"] is True
+    assert result["latest_version"] == newer
+    assert result["recommended_asset"]["name"] == f"sttools-lab-{newer}.zip"
+
+    entry = updater.download_update(directory=state)
+    assert entry["verified"] is True
+    assert entry["sha256"] == digest
+    assert (state / "downloads" / f"sttools-lab-{newer}.zip").exists()
+    payload = updater.status_payload(directory=state)
+    assert payload["current_version"] == current
+    assert len(payload["staged"]) == 1
+    assert payload["last_check"]["latest_version"] == newer
+
+    prefs = updater.set_preferences(auto_check=False, auto_download=True, directory=state)
+    assert prefs["auto_check"] is False and prefs["auto_download"] is True
+
+    old_manifest = _write_manifest(tmp_path / "old.json", "0.0.1")
+    old = updater.check_for_update(source=str(old_manifest), directory=state)
+    assert old["status"] == "up_to_date"
+    assert old["update_available"] is False
+
+    bad_manifest = _write_manifest(
+        tmp_path / "bad.json", newer, asset, "0" * 64
+    )
+    updater.check_for_update(source=str(bad_manifest), directory=state)
+    try:
+        updater.download_update(directory=state)
+    except ValueError as exc:
+        assert "sha256 mismatch" in str(exc)
+    else:
+        raise AssertionError("checksum mismatch must raise")
+
+
+def test_lab_update_http_api(tmp_path, monkeypatch):
+    monkeypatch.setenv("STTOOLS_LAB_STATE_DIR", str(tmp_path / "state"))
+    newer = "999.0.0"
+    asset = tmp_path / f"sttools-lab-{newer}.zip"
+    asset.write_bytes(b"http release payload")
+    digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+    manifest = _write_manifest(tmp_path / "manifest.json", newer, asset, digest)
+    server = create_server("127.0.0.1", 0)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/update/status", timeout=10) as fh:
+            status = json.loads(fh.read().decode("utf-8"))
+        assert status["current_version"] == updater.current_version()
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/update/check",
+            data=json.dumps({"source": str(manifest), "allow_network": False}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as fh:
+            checked = json.loads(fh.read().decode("utf-8"))
+        assert checked["status"] == "update_available"
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/update/download",
+            data=json.dumps({"version": newer}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as fh:
+            downloaded = json.loads(fh.read().decode("utf-8"))
+        assert downloaded["verified"] is True
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/update/preferences",
+            data=json.dumps({"auto_check": False, "auto_download": True}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as fh:
+            prefs = json.loads(fh.read().decode("utf-8"))
+        assert prefs["preferences"]["auto_check"] is False
+        assert prefs["preferences"]["auto_download"] is True
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def test_lab_release_builder_creates_portable_assets(tmp_path):
+    out = tmp_path / "dist"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "build_lab_release.py"),
+            "--output",
+            str(out),
+            "--skip-wheel",
+        ],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    info = json.loads(result.stdout)
+    version = updater.current_version()
+    zip_path = out / f"sttools-lab-{version}.zip"
+    assert zip_path.exists()
+    assert info["version"] == version
+    with zipfile.ZipFile(zip_path) as zf:
+        names = set(zf.namelist())
+        assert "sttools/lab/web/index.html" in names
+        assert "sttools/lab/data/physical_ring.json" in names
+        assert "sttools/lab/updater.py" in names
+        assert "start_lab.cmd" in names
+        assert "README_LAB.md" in names
+    manifest = json.loads((out / "update_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["version"] == version
+    assert manifest["assets"][0]["name"] == zip_path.name
+    assert manifest["assets"][0]["sha256"]
+    checksums = (out / "SHA256SUMS.txt").read_text(encoding="utf-8")
+    assert zip_path.name in checksums
+    assert (out / "RELEASE_NOTES.md").exists()
 
 
 def test_lab_http_server_smoke():

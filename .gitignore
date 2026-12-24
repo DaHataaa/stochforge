@@ -8,6 +8,8 @@ paper/_project_*_header.tex
 .venv/
 
 .tools/
+dist/
+build/
 *.pdb
 *.lib
 csrc/*.s

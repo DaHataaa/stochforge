@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `sttools` v1.73.0): Project B preprint v1.27 is
+Status (2026-12-21, `sttools` v1.74.0): Project B preprint v1.28 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 32 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `sttools/symmetric_tilt.py`; probe artifact is
@@ -255,17 +255,17 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.73.0)
-- preprint `paper/project_b.md` v1.27 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.74.0)
+- preprint `paper/project_b.md` v1.28 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.73.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.74.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.73.0):** Section 8
+- **Physical interpretation and inference section (v1.74.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
@@ -282,7 +282,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 
-### Phase 5 - Project B Research Lab (done, v1.73.0)
+### Phase 5 - Project B Research Lab (done, v1.74.0)
 
 - interactive local environment `sttools/lab/`:
   - `models.py`: presets `physical_ring`, `b4h`, `b4f`, `canonical_default`,
@@ -292,11 +292,21 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   - `server.py`: local JSON API and static UI on `python -m sttools.lab serve`;
   - `theorems.py`: theorem ledger with proved/open statuses (B1–B11, B4o);
   - `artifacts.py`: local run saving/listing under `results/lab/runs/`;
+  - `updater.py`: local-first update checker with local/GitHub manifest,
+    preferences, SHA-256 verification and staged downloads under
+    `results/lab/updates/downloads/`;
+  - `data/`: embedded copies of Project B JSON artifacts so the lab also works
+    from an installed wheel or portable bundle;
   - `web/index.html`: dashboard, kernel plots, certificates panel, physical ring
     epsilon sweep, theorem ledger, custom `Q,V,R` model editor, local Lean
-    audit card, run save/download, and open-problem r=4 multi-mode scan;
+    audit card, run save/download, open-problem r=4 multi-mode scan, update
+    banner and **Updates** tab with release notes/assets/settings;
 - tests: `tests/test_project_b_lab.py` (API, evaluator, sweep, custom model,
-  theorem ledger, Lean status, artifacts, multi-mode scan, HTTP smoke).
+  theorem ledger, Lean status, artifacts, multi-mode scan, updater local
+  manifest/download/HTTP, embedded data, HTTP smoke);
+- release tooling: `scripts/build_lab_release.py` builds `sttools-lab-*.zip`,
+  wheel, `update_manifest.json`, `SHA256SUMS.txt` and `RELEASE_NOTES.md`;
+  `python -m sttools.lab update ...` exposes status/check/download/config CLI.
 
 ## Risk register
 

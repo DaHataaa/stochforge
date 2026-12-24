@@ -15,6 +15,18 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+
+def artifact_path(name: str) -> Path:
+    """Locate a Project B artifact in the repository or packaged data."""
+    repo_path = ROOT / "results" / "project_b" / name
+    if repo_path.exists():
+        return repo_path
+    data_path = DATA_DIR / name
+    if data_path.exists():
+        return data_path
+    raise FileNotFoundError(f"Project B artifact not found: {name}")
 
 
 def _frac(x: Any) -> Fraction:
@@ -83,10 +95,10 @@ def _physical_ring(eps: Fraction = Fraction(1, 20)) -> ModelSpec:
                 R[k][a] = Fraction(1) + eps if k == a else eps
     q = [sum(R[k]) for k in range(5)]
     Q = [[-q[i] if i == j else Fraction(0) for j in range(5)] for i in range(5)]
-    art = ROOT / "results" / "project_b" / "physical_ring.json"
     fluxes = None
     metrics = {}
-    if art.exists():
+    try:
+        art = artifact_path("physical_ring.json")
         data = json.loads(art.read_text(encoding="utf-8"))
         fluxes = [float(x) for x in data.get("fluxes_J_aD", [])]
         metrics = {
@@ -96,6 +108,8 @@ def _physical_ring(eps: Fraction = Fraction(1, 20)) -> ModelSpec:
             "true_sigma_cond": data.get("true_sigma_cond"),
             "B4i_sigma_cond_lower_bound": data.get("B4i_sigma_cond_lower_bound"),
         }
+    except FileNotFoundError:
+        pass
     return ModelSpec(
         id="physical_ring",
         name="Finite-affinity five-site ring",
@@ -124,7 +138,7 @@ def _load_artifact_model(
     *,
     family: str,
 ) -> ModelSpec:
-    data = json.loads((ROOT / "results" / "project_b" / artifact).read_text(encoding="utf-8"))
+    data = json.loads(artifact_path(artifact).read_text(encoding="utf-8"))
     qdiag = [_frac(x) for x in data["Q_diagonal"]]
     n = len(qdiag)
     Q = [[qdiag[i] if i == j else Fraction(0) for j in range(n)] for i in range(n)]
@@ -144,6 +158,7 @@ def _load_artifact_model(
         metadata={
             "family": family,
             "artifact": f"results/project_b/{artifact}",
+            "embedded_artifact": f"sttools/lab/data/{artifact}",
             "note": "fluxes shown as uniform placeholder; use physical_ring for true fluxes",
         },
     )

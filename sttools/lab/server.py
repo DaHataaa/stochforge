@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +20,9 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from sttools import __version__ as PACKAGE_VERSION
+
+from . import updater
 from .artifacts import list_runs, save_run
 from .diagnostics import evaluate_model, scan_r4_threshold, sweep_physical_ring
 from .lean import lean_status
@@ -50,7 +54,7 @@ def _append_history(kind: str, payload: dict[str, Any]) -> None:
 
 
 class LabHandler(BaseHTTPRequestHandler):
-    server_version = "ProjectBLab/1.0"
+    server_version = f"ProjectBLab/{PACKAGE_VERSION}"
 
     def log_message(self, fmt, *args):  # quieter console
         return
@@ -91,6 +95,9 @@ class LabHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/runs":
             self._json({"runs": list_runs()})
+            return
+        if path == "/api/update/status":
+            self._json(updater.status_payload())
             return
         if path.startswith("/api/model/"):
             model_id = path.split("/", 3)[3]
@@ -150,6 +157,45 @@ class LabHandler(BaseHTTPRequestHandler):
                 _append_history("save_run", {"kind": kind, "path": path_saved})
                 self._json({"saved": path_saved})
                 return
+            if path == "/api/update/check":
+                result = updater.check_for_update(
+                    source=body.get("source"),
+                    allow_network=bool(body.get("allow_network", True)),
+                )
+                _append_history(
+                    "update_check",
+                    {
+                        "status": result.get("status"),
+                        "latest_version": result.get("latest_version"),
+                        "source": result.get("source"),
+                    },
+                )
+                self._json(result)
+                return
+            if path == "/api/update/preferences":
+                prefs = updater.set_preferences(
+                    auto_check=body.get("auto_check"),
+                    auto_download=body.get("auto_download"),
+                    feed_url=body.get("feed_url"),
+                )
+                _append_history("update_preferences", prefs)
+                self._json({"preferences": prefs, **updater.status_payload()})
+                return
+            if path == "/api/update/download":
+                entry = updater.download_update(
+                    asset_name=body.get("asset_name"),
+                    version=body.get("version"),
+                )
+                _append_history(
+                    "update_download",
+                    {
+                        "asset": entry.get("asset"),
+                        "version": entry.get("version"),
+                        "verified": entry.get("verified"),
+                    },
+                )
+                self._json(entry)
+                return
             if path == "/api/sweep_ring":
                 eps_values = body.get("eps_values")
                 if eps_values is None:
@@ -187,18 +233,109 @@ def create_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPSer
     return ThreadingHTTPServer((host, int(port)), LabHandler)
 
 
+def _cmd_update(args: argparse.Namespace) -> int:
+    action = args.action or "status"
+    if action == "config":
+        try:
+            prefs = updater.set_preferences(
+                auto_check=None if args.auto_check is None else args.auto_check == "on",
+                auto_download=None if args.auto_download is None else args.auto_download == "on",
+                feed_url=args.feed,
+            )
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(prefs, ensure_ascii=False, indent=2))
+        else:
+            print(f"auto_check={prefs['auto_check']} auto_download={prefs['auto_download']}")
+            print(f"feed_url={prefs['feed_url']}")
+        return 0
+    if action == "status":
+        payload = updater.status_payload()
+        if args.json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            print(f"current_version: {payload['current_version']}")
+            print(f"auto_check: {payload['preferences']['auto_check']}")
+            print(f"auto_download: {payload['preferences']['auto_download']}")
+            print(f"feed_url: {payload['preferences']['feed_url']}")
+            last = payload.get("last_check")
+            if last:
+                print(f"last_check: {last.get('status')} (latest={last.get('latest_version')})")
+            else:
+                print("last_check: never")
+            for item in payload.get("staged", []):
+                print(f"staged: {item.get('asset')} at {item.get('path')}")
+        return 0
+    if action == "check":
+        result = updater.check_for_update(
+            source=args.source,
+            allow_network=not args.no_network,
+        )
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            print(f"current {result.get('current_version')} -> latest {result.get('latest_version')}")
+            print(f"status: {result.get('status')}")
+            if result.get("update_available"):
+                print(f"release: {result.get('release_url')}")
+                recommended = result.get("recommended_asset")
+                if recommended:
+                    print(f"asset: {recommended.get('name')} ({recommended.get('url')})")
+            if result.get("error"):
+                print(f"error: {result['error']}")
+                return 1
+        return 0 if result.get("status") != "error" else 1
+    if action == "download":
+        try:
+            entry = updater.download_update(asset_name=args.asset, version=args.version)
+        except Exception as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(entry, ensure_ascii=False, indent=2))
+        else:
+            print(f"downloaded {entry['asset']} ({entry['size']} bytes)")
+            print(f"saved: {entry['path']}")
+            if entry.get("verified"):
+                print(f"sha256 verified: {entry['sha256']}")
+            else:
+                print(f"sha256: {entry['sha256']} (no checksum published)")
+        return 0
+    print(f"unknown update action: {action}", file=sys.stderr)
+    return 2
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Project B Research Lab local server")
     sub = parser.add_subparsers(dest="command")
     serve = sub.add_parser("serve", help="start the local web interface")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
+    update = sub.add_parser("update", help="status, check, download or configure updates")
+    update.add_argument(
+        "action",
+        nargs="?",
+        default="status",
+        choices=["status", "check", "download", "config"],
+    )
+    update.add_argument("--source", help="override feed URL or local manifest path")
+    update.add_argument("--no-network", action="store_true", help="forbid network access during check")
+    update.add_argument("--asset", help="asset name to download from the last check")
+    update.add_argument("--version", help="expected latest version for download")
+    update.add_argument("--feed", help="set the feed URL or local manifest path")
+    update.add_argument("--auto-check", choices=["on", "off"])
+    update.add_argument("--auto-download", choices=["on", "off"])
+    update.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if args.command == "update":
+        raise SystemExit(_cmd_update(args))
     if args.command != "serve":
         parser.print_help()
         return
     server = create_server(args.host, args.port)
-    print(f"Project B Research Lab running at http://{args.host}:{args.port}")
+    print(f"Project B Research Lab {PACKAGE_VERSION} running at http://{args.host}:{args.port}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()

@@ -36,6 +36,16 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
 .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:12px; }
 .note { color:var(--muted); font-size:12px; line-height:1.5; }
 .pill { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid var(--line); font-size:11px; color:var(--muted); }
+.banner { display:flex; gap:14px; align-items:center; flex-wrap:wrap; background:#132238; border:1px solid #2f81f7; border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+.banner .title { font-weight:600; color:var(--text); }
+.banner .notes { color:var(--muted); font-size:12px; flex:1; min-width:220px; white-space:pre-wrap; }
+.banner a { color:var(--accent); }
+.checkbox { flex-direction:row; align-items:center; gap:8px; font-size:12px; color:var(--text); }
+.checkbox input { width:auto; }
+.wide { min-width:min(620px, 80vw); }
+.asset-row { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:12px; }
+.asset-row:last-child { border-bottom:none; }
+.asset-row code { color:#b6c7d8; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -48,8 +58,17 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
   <label>window b <input id="winB" type="number" value="1" step="0.1" style="width:80px"></label>
   <button id="evalBtn">Evaluate</button>
   <span id="status" class="note"></span>
+  <span id="versionPill" class="pill" style="margin-left:auto">local</span>
+  <button id="checkUpdateBtn" class="secondary">Check updates</button>
 </header>
 <main>
+  <div id="updateBanner" class="banner" style="display:none">
+    <div class="title" id="bannerTitle"></div>
+    <div class="notes" id="bannerNotes"></div>
+    <a id="bannerRelease" href="#" target="_blank" rel="noopener" style="display:none">Release page</a>
+    <button id="bannerDownloadBtn" style="display:none">Download update</button>
+    <button id="bannerDismissBtn" class="secondary">Dismiss</button>
+  </div>
   <div class="tabs">
     <div class="tab active" data-tab="dashboard">Dashboard</div>
     <div class="tab" data-tab="kernels">Kernels</div>
@@ -58,6 +77,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="tab" data-tab="custom">Custom model</div>
     <div class="tab" data-tab="open">Open problem r=4</div>
     <div class="tab" data-tab="theorems">Theorems</div>
+    <div class="tab" data-tab="updates">Updates</div>
   </div>
 
   <section id="dashboard" class="section active">
@@ -109,6 +129,43 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="row" style="margin-top:10px"><button id="customBtn">Evaluate custom model</button><span id="customStatus" class="note"></span></div>
   </section>
 
+  <section id="updates" class="section">
+    <div id="updateCards" class="grid cards"></div>
+    <div class="row">
+      <label class="checkbox"><input id="autoCheckBox" type="checkbox"> Auto-check for updates on launch</label>
+      <label class="checkbox"><input id="autoDownloadBox" type="checkbox"> Automatically download recommended update</label>
+    </div>
+    <div class="row">
+      <label style="flex:1;min-width:280px">Update feed (GitHub API URL or local manifest path)
+        <input id="feedUrlInput" type="text" style="min-width:280px">
+      </label>
+      <button id="savePrefsBtn" class="secondary">Save update settings</button>
+      <button id="checkUpdateNowBtn">Check now</button>
+      <span id="updateStatus" class="note"></span>
+    </div>
+    <div class="grid panels">
+      <div class="card">
+        <h2>Release notes</h2>
+        <pre id="updateNotes"></pre>
+        <div id="updateReleaseLink" class="note"></div>
+      </div>
+      <div class="card">
+        <h2>Release assets</h2>
+        <div id="updateAssets" class="note">No update check yet.</div>
+        <h2 style="margin-top:16px">Staged downloads</h2>
+        <pre id="updateStaged"></pre>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="note">
+        Update checking is local-first: the lab never phones home in the background unless auto-check is enabled.
+        Downloads are saved under <code>results/lab/updates/downloads/</code>, the SHA-256 checksum is verified when
+        published, and the running package is never replaced silently. Offline installations can use a local manifest
+        path or <code>file://</code> URL.
+      </div>
+    </div>
+  </section>
+
   <section id="open" class="section">
     <div class="card">
       <div class="k">Open problem</div>
@@ -130,6 +187,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
 </main>
 <script>
 let currentData = null;
+let updateState = null;
 const models = [];
 
 function fmt(x, digits=4) {
@@ -165,8 +223,175 @@ async function init() {
   document.getElementById('customBtn').onclick = runCustom;
   document.getElementById('saveBtn').onclick = saveCurrentRun;
   document.getElementById('downloadBtn').onclick = downloadCurrentRun;
+  document.getElementById('checkUpdateBtn').onclick = () => { selectTab('updates'); checkUpdates(false); };
+  document.getElementById('checkUpdateNowBtn').onclick = () => checkUpdates(false);
+  document.getElementById('savePrefsBtn').onclick = saveUpdatePrefs;
+  document.getElementById('bannerDismissBtn').onclick = dismissUpdateBanner;
+  document.getElementById('bannerDownloadBtn').onclick = () => downloadUpdate(null, false);
   await loadTheorems();
   await evaluate();
+  await initUpdates();
+}
+async function initUpdates() {
+  try {
+    const res = await fetch('/api/update/status');
+    updateState = await res.json();
+    renderUpdates();
+    renderUpdateBanner();
+    const prefs = updateState.preferences || {};
+    const last = updateState.last_check;
+    const now = Date.now() / 1000;
+    const stale = !last || (now - (last.checked_at || 0)) > 6 * 3600;
+    if (prefs.auto_check && stale) checkUpdates(true);
+  } catch (e) {
+    document.getElementById('versionPill').textContent = 'local';
+  }
+}
+function renderUpdates() {
+  if (!updateState) return;
+  const prefs = updateState.preferences || {};
+  const last = updateState.last_check;
+  document.getElementById('versionPill').textContent = `v${updateState.current_version}`;
+  document.getElementById('autoCheckBox').checked = !!prefs.auto_check;
+  document.getElementById('autoDownloadBox').checked = !!prefs.auto_download;
+  const feedInput = document.getElementById('feedUrlInput');
+  if (document.activeElement !== feedInput) feedInput.value = prefs.feed_url || '';
+  const staged = updateState.staged || [];
+  const cards = [
+    card('Installed version', `v${updateState.current_version}`, 'local Python package'),
+    card('Latest release', last && last.latest_version ? `v${last.latest_version}` : '—', last ? `status: ${last.status}` : 'not checked yet'),
+    card('Auto-check', prefs.auto_check ? '<span class="ok">on</span>' : '<span class="warn">off</span>', 'on launch, when a check is due'),
+    card('Auto-download', prefs.auto_download ? '<span class="ok">on</span>' : '<span class="warn">off</span>', 'downloads recommended asset after check'),
+    card('Staged downloads', String(staged.length), 'saved under results/lab/updates')
+  ];
+  document.getElementById('updateCards').innerHTML = cards.join('');
+  document.getElementById('updateNotes').textContent = last
+    ? (last.release_notes || last.error || `status: ${last.status}`)
+    : 'No update check yet. Click "Check now" or enable auto-check.';
+  const releaseBox = document.getElementById('updateReleaseLink');
+  releaseBox.textContent = '';
+  if (last && /^https?:\/\//i.test(last.release_url || '')) {
+    const a = document.createElement('a');
+    a.href = last.release_url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = last.release_url;
+    releaseBox.appendChild(a);
+  }
+  const assetsBox = document.getElementById('updateAssets');
+  assetsBox.textContent = '';
+  assetsBox.className = '';
+  const assets = (last && last.assets) || [];
+  if (!assets.length) {
+    assetsBox.className = 'note';
+    assetsBox.textContent = last ? 'No assets published in this release.' : 'No update check yet.';
+  } else {
+    for (const asset of assets) {
+      const row = document.createElement('div');
+      row.className = 'asset-row';
+      const info = document.createElement('div');
+      const code = document.createElement('code');
+      code.textContent = asset.name;
+      info.appendChild(code);
+      const meta = document.createElement('div');
+      meta.className = 'note';
+      meta.textContent = asset.size ? `${asset.size} bytes` : '';
+      info.appendChild(meta);
+      const btn = document.createElement('button');
+      btn.className = 'secondary';
+      btn.textContent = 'Download';
+      btn.onclick = () => downloadUpdate(asset.name, false);
+      row.appendChild(info); row.appendChild(btn);
+      assetsBox.appendChild(row);
+    }
+  }
+  document.getElementById('updateStaged').textContent = JSON.stringify(staged, null, 2);
+}
+function renderUpdateBanner() {
+  const banner = document.getElementById('updateBanner');
+  if (!updateState) { banner.style.display = 'none'; return; }
+  const last = updateState.last_check;
+  if (!last || !last.update_available) { banner.style.display = 'none'; return; }
+  const dismissed = localStorage.getItem('sttools_dismissed_update');
+  if (dismissed === String(last.latest_version)) { banner.style.display = 'none'; return; }
+  banner.style.display = 'flex';
+  document.getElementById('bannerTitle').textContent = `Update available: v${last.latest_version} (installed v${last.current_version})`;
+  document.getElementById('bannerNotes').textContent = (last.release_notes || '').slice(0, 420);
+  const rel = document.getElementById('bannerRelease');
+  if (/^https?:\/\//i.test(last.release_url || '')) {
+    rel.href = last.release_url; rel.style.display = 'inline';
+  } else { rel.style.display = 'none'; }
+  document.getElementById('bannerDownloadBtn').style.display = last.recommended_asset ? 'inline-block' : 'none';
+}
+function dismissUpdateBanner() {
+  const last = updateState && updateState.last_check;
+  if (last && last.latest_version) localStorage.setItem('sttools_dismissed_update', String(last.latest_version));
+  document.getElementById('updateBanner').style.display = 'none';
+}
+async function checkUpdates(silent=false, source=null) {
+  const st = document.getElementById('updateStatus');
+  if (!silent) st.textContent = 'checking...';
+  try {
+    const payload = {allow_network: true};
+    if (source) payload.source = source;
+    const res = await fetch('/api/update/check', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    if (!updateState) updateState = {preferences: {}, staged: []};
+    updateState.last_check = data;
+    renderUpdates();
+    renderUpdateBanner();
+    if (data.update_available) {
+      if (!silent) st.textContent = `update available: v${data.latest_version}`;
+      const prefs = updateState.preferences || {};
+      if (prefs.auto_download && data.recommended_asset) {
+        const already = (updateState.staged || []).some(x => x.asset === data.recommended_asset.name && x.version === data.latest_version);
+        if (!already) downloadUpdate(null, true);
+      }
+    } else if (data.status === 'up_to_date') {
+      if (!silent) st.textContent = `up to date (v${data.current_version})`;
+    } else {
+      if (!silent) st.textContent = `check failed: ${data.error || data.status}`;
+    }
+  } catch (e) {
+    if (!silent) st.textContent = `error: ${e.message}`;
+  }
+}
+async function downloadUpdate(assetName=null, silent=false) {
+  const st = document.getElementById('updateStatus');
+  if (!silent) st.textContent = 'downloading...';
+  const last = updateState && updateState.last_check;
+  const payload = {};
+  if (assetName) payload.asset_name = assetName;
+  if (last && last.latest_version) payload.version = last.latest_version;
+  try {
+    const res = await fetch('/api/update/download', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    const entry = await res.json();
+    if (!res.ok || entry.error) throw new Error(entry.error || `HTTP ${res.status}`);
+    if (updateState) {
+      updateState.staged = [entry, ...(updateState.staged || []).filter(x => x.asset !== entry.asset)];
+      renderUpdates();
+    }
+    if (!silent) st.textContent = entry.verified ? `downloaded and verified: ${entry.asset}` : `downloaded: ${entry.asset}`;
+  } catch (e) {
+    if (!silent) st.textContent = `download error: ${e.message}`;
+  }
+}
+async function saveUpdatePrefs() {
+  const st = document.getElementById('updateStatus');
+  st.textContent = 'saving...';
+  const payload = {
+    auto_check: document.getElementById('autoCheckBox').checked,
+    auto_download: document.getElementById('autoDownloadBox').checked,
+    feed_url: document.getElementById('feedUrlInput').value.trim()
+  };
+  try {
+    const res = await fetch('/api/update/preferences', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    updateState = data;
+    renderUpdates();
+    renderUpdateBanner();
+    st.textContent = 'update settings saved';
+  } catch (e) { st.textContent = `error: ${e.message}`; }
 }
 async function saveCurrentRun() {
   if (!currentData) return;

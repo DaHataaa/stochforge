@@ -8,6 +8,12 @@ from .diagnostics import (
     sweep_physical_ring,
 )
 from .artifacts import list_runs, save_run
+from .updater import (
+    check_for_update,
+    current_version,
+    download_update,
+    status_payload,
+)
 
 __all__ = [
     "MODEL_REGISTRY",
@@ -21,4 +27,8 @@ __all__ = [
     "sweep_physical_ring",
     "save_run",
     "list_runs",
+    "check_for_update",
+    "current_version",
+    "download_update",
+    "status_payload",
 ]

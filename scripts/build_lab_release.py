@@ -1,0 +1,299 @@
+"""Build local release assets for the Project B Research Lab.
+
+Outputs into ``dist/`` by default:
+  * sttools-lab-<version>.zip       portable lab bundle (source + UI + data)
+  * sttools-<version>-py3-none-any.whl  installable wheel
+  * update_manifest.json            local/GitHub-compatible update manifest
+  * SHA256SUMS.txt                  checksums for published assets
+  * RELEASE_NOTES.md                human-readable release notes
+
+The script is local-only and does not access the network.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+REPO = "DaHataaa/sttools"
+FEED_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
+
+
+def _version() -> str:
+    from sttools import __version__
+
+    return str(__version__)
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _release_notes(version: str) -> str:
+    return f"""# Project B Research Lab v{version}
+
+Local-first research software accompanying the Project B preprint.
+
+## Highlights
+
+- Fully local web UI on `python -m sttools.lab serve`: model presets, kernel
+  plots, exact Loewner certificates, Horn/B4i diagnostics, finite-affinity
+  ring sweep, custom `Q,V,R` editor, theorem ledger, Lean audit, run
+  save/download and the open r=4 multi-mode scan.
+- New local-first auto-updater:
+  - checks the latest GitHub release or a local JSON manifest;
+  - shows an update banner and an Updates tab with release notes and assets;
+  - optional auto-check on launch and optional automatic asset download;
+  - SHA-256 verification from release digests or `SHA256SUMS.txt`;
+  - downloads are staged under `results/lab/updates/downloads/` and never
+    replace the running package silently.
+- No telemetry, no external CDN, no cloud backend. Plotly JS is served
+  locally; updates work offline with a local manifest or `file://` URL.
+- Portable bundle includes embedded Project B artifacts; wheel includes the
+  lab web UI and data for installed use.
+
+## Update usage
+
+```powershell
+python -m sttools.lab update status
+python -m sttools.lab update check
+python -m sttools.lab update download
+python -m sttools.lab update config --auto-check on --auto-download off
+```
+
+In the UI open the **Updates** tab or click **Check updates** in the header.
+"""
+
+
+def _portable_readme(version: str, tag: str) -> str:
+    return f"""# Project B Research Lab v{version}
+
+Portable local research environment. Requires Python 3.10+ with the packages
+listed in `requirements.txt` (numpy, scipy, sympy, plotly, matplotlib, numba,
+networkx).
+
+## Run
+
+Windows: double-click `start_lab.cmd` (or run `start_lab.ps1` in PowerShell).
+
+```powershell
+python -m sttools.lab serve --port 8765
+```
+
+Then open <http://127.0.0.1:8765>.
+
+## Updates
+
+The lab checks updates only locally unless auto-check is enabled in the
+**Updates** tab. The default feed is the public GitHub release API; an
+offline manifest path or `file://` URL can be configured instead:
+
+```powershell
+python -m sttools.lab update check
+python -m sttools.lab update download
+python -m sttools.lab update config --auto-check on --auto-download off
+```
+
+Downloaded release assets are staged in `results/lab/updates/downloads/` and
+checksum-verified when a digest or `SHA256SUMS.txt` is published. The running
+installation is never modified silently.
+
+Release: https://github.com/{REPO}/releases/tag/{tag}
+"""
+
+
+def _launcher_cmd(version: str) -> str:
+    return (
+        "@echo off\r\n"
+        "setlocal\r\n"
+        "cd /d \"%~dp0\"\r\n"
+        "set PYTHONPATH=%~dp0\r\n"
+        "set PORT=8765\r\n"
+        "if not \"%~1\"==\"\" set PORT=%~1\r\n"
+        f"echo Project B Research Lab v{version}\r\n"
+        "echo Starting at http://127.0.0.1:%PORT%\r\n"
+        "python -m sttools.lab serve --host 127.0.0.1 --port %PORT%\r\n"
+    ).encode("utf-8")
+
+
+def _launcher_ps1(version: str) -> str:
+    return (
+        "param([int]$Port = 8765)\n"
+        "$ErrorActionPreference = 'Stop'\n"
+        "Set-Location -LiteralPath $PSScriptRoot\n"
+        "$env:PYTHONPATH = $PSScriptRoot\n"
+        f"Write-Host 'Project B Research Lab v{version}'\n"
+        "Write-Host \"Starting at http://127.0.0.1:$Port\"\n"
+        "python -m sttools.lab serve --host 127.0.0.1 --port $Port\n"
+    ).encode("utf-8")
+
+
+def _iter_package_files() -> list[Path]:
+    files: list[Path] = []
+    for path in sorted((ROOT / "sttools").rglob("*")):
+        if not path.is_file():
+            continue
+        if "__pycache__" in path.parts or path.suffix in (".pyc", ".pyo"):
+            continue
+        files.append(path)
+    return files
+
+
+def build_portable_zip(version: str, output: Path) -> Path:
+    tag = f"v{version}"
+    archive = output / f"sttools-lab-{version}.zip"
+    entries: list[tuple[str, bytes]] = []
+    for path in _iter_package_files():
+        entries.append((path.relative_to(ROOT).as_posix(), path.read_bytes()))
+    for directory in ("results/project_b",):
+        for path in sorted((ROOT / directory).glob("*.json")):
+            entries.append((path.relative_to(ROOT).as_posix(), path.read_bytes()))
+    summary = ROOT / "results" / "verification" / "summary.json"
+    if summary.exists():
+        entries.append(("results/verification/summary.json", summary.read_bytes()))
+    for name in ("LICENSE", "requirements.txt"):
+        path = ROOT / name
+        if path.exists():
+            entries.append((name, path.read_bytes()))
+    entries.extend(
+        [
+            ("README_LAB.md", _portable_readme(version, tag).encode("utf-8")),
+            ("VERSION", (version + "\n").encode("utf-8")),
+            (
+                "release_info.json",
+                json.dumps(
+                    {
+                        "version": version,
+                        "tag": tag,
+                        "release_url": f"https://github.com/{REPO}/releases/tag/{tag}",
+                        "feed_url": FEED_URL,
+                        "built_at": time.time(),
+                    },
+                    indent=2,
+                ).encode("utf-8"),
+            ),
+            ("start_lab.cmd", _launcher_cmd(version)),
+            ("start_lab.ps1", _launcher_ps1(version)),
+        ]
+    )
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for arcname, data in entries:
+            zf.writestr(arcname, data)
+    return archive
+
+
+def build_wheel(output: Path) -> Path | None:
+    try:
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "wheel",
+                str(ROOT),
+                "--no-deps",
+                "--no-build-isolation",
+                "-w",
+                str(output),
+            ],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except Exception as exc:  # pragma: no cover
+        print(f"warning: wheel build failed: {exc}", file=sys.stderr)
+        return None
+    finally:
+        for extra in (ROOT / "build", ROOT / "sttools.egg-info"):
+            if extra.exists():
+                shutil.rmtree(extra, ignore_errors=True)
+    if result.returncode != 0:
+        print("warning: wheel build failed:", result.stderr[-1000:], file=sys.stderr)
+        return None
+    wheels = sorted(output.glob("sttools-*.whl"))
+    return wheels[-1] if wheels else None
+
+
+def build_release(output: Path | None = None, *, skip_wheel: bool = False) -> dict:
+    version = _version()
+    tag = f"v{version}"
+    out = output or (ROOT / "dist")
+    out.mkdir(parents=True, exist_ok=True)
+    notes = _release_notes(version)
+    zip_path = build_portable_zip(version, out)
+    wheel_path = None if skip_wheel else build_wheel(out)
+
+    assets = []
+    for path in (zip_path, wheel_path):
+        if path is None:
+            continue
+        assets.append(
+            {
+                "name": path.name,
+                "url": f"https://github.com/{REPO}/releases/download/{tag}/{path.name}",
+                "size": path.stat().st_size,
+                "sha256": _sha256(path),
+            }
+        )
+    manifest = {
+        "version": version,
+        "tag": tag,
+        "name": f"Project B Research Lab v{version}",
+        "notes": notes,
+        "release_url": f"https://github.com/{REPO}/releases/tag/{tag}",
+        "feed_url": FEED_URL,
+        "published_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "assets": assets,
+    }
+    manifest_path = out / "update_manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    notes_path = out / "RELEASE_NOTES.md"
+    notes_path.write_text(notes, encoding="utf-8")
+    checksum_lines = []
+    for path in [zip_path, wheel_path, manifest_path]:
+        if path is not None:
+            checksum_lines.append(f"{_sha256(path)}  {path.name}")
+    sums_path = out / "SHA256SUMS.txt"
+    sums_path.write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+    return {
+        "version": version,
+        "tag": tag,
+        "output": str(out),
+        "portable_zip": str(zip_path),
+        "wheel": str(wheel_path) if wheel_path else None,
+        "manifest": str(manifest_path),
+        "checksums": str(sums_path),
+        "notes": str(notes_path),
+        "assets": assets,
+    }
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Build local lab release assets")
+    parser.add_argument("--output", default=str(ROOT / "dist"))
+    parser.add_argument("--skip-wheel", action="store_true")
+    args = parser.parse_args(argv)
+    result = build_release(Path(args.output), skip_wheel=args.skip_wheel)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
