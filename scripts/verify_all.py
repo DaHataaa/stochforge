@@ -43,7 +43,8 @@ MODULES = [
     "sttools.native", "sttools.visualize", "sttools.lab",
     "sttools.lab.models", "sttools.lab.diagnostics", "sttools.lab.server",
     "sttools.lab.theorems", "sttools.lab.lean", "sttools.lab.artifacts",
-    "sttools.lab.updater", "sttools.lab.platform",
+    "sttools.lab.updater", "sttools.lab.platform", "sttools.lab.studio",
+    "sttools.lab.desktop",
 ]
 
 ALLOWED_AXIOMS = "[propext, Classical.choice, Quot.sound]"

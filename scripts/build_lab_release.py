@@ -47,11 +47,27 @@ def _sha256(path: Path) -> str:
 def _release_notes(version: str) -> str:
     return f"""# Stochastic Thermodynamics Research Lab v{version}
 
-Local-first research platform for stochastic thermodynamics, with Project B
-phase-type certificates and the open r=4 threshold problem as a dedicated module.
+Local-first **desktop** research platform for stochastic thermodynamics, with
+Project B phase-type certificates and the open r=4 threshold problem as a
+dedicated module.
 
 ## Highlights
 
+- Desktop application shell (`python -m sttools.lab desktop`): starts a
+  loopback-only local server and opens a dedicated Chrome/Edge app window with
+  a local profile; close the window to stop the server. Launchers:
+  `start_lab.cmd`, `StochasticThermodynamicsLab.cmd`,
+  `StochasticThermodynamicsLab.pyw`.
+- **Experiment Studio** for creating rather than only viewing:
+  - multi-step experiment pipelines saved as named workspaces in
+    `results/lab/workspaces/`;
+  - built-in templates for sweeps, blind cycle, Fokker-Planck, Ising/Mpemba,
+    Project B r=4, custom CTMC and comparisons;
+  - JSON experiment editor, run persistence, and standalone Python script
+    export;
+  - network builder from directed rates or reversible energies;
+  - custom CTMC generator editor;
+  - system comparison endpoint and UI integration.
 - Universal stochastic-thermodynamics platform, fully local:
   - model catalog covering CTMC networks, Project A's blind-cycle hidden Markov
     model, overdamped Fokker-Planck double wells and Ising/Glauber spin chains;
@@ -94,25 +110,31 @@ In the UI open the **Platform** tab for the universal workspace, or the
 def _portable_readme(version: str, tag: str) -> str:
     return f"""# Stochastic Thermodynamics Research Lab v{version}
 
-Portable local research environment for stochastic thermodynamics (CTMC
-networks, hidden Markov / Project A blind cycle, Fokker-Planck relaxation,
-Ising/Glauber spin chains) with the Project B phase-type module and local-first
-auto-updates.
+Portable local desktop research environment for stochastic thermodynamics
+(CTMC networks, hidden Markov / Project A blind cycle, Fokker-Planck
+relaxation, Ising/Glauber spin chains), with an Experiment Studio, custom
+network builder, Project B phase-type module and local-first auto-updates.
 
 Requires Python 3.10+ with the packages listed in `requirements.txt` (numpy,
-scipy, sympy, plotly, matplotlib, numba, networkx).
+scipy, sympy, plotly, matplotlib, numba, networkx) and an installed
+Chrome/Edge for the desktop window (or a system browser fallback).
 
-## Run
+## Run (desktop)
 
-Windows: double-click `start_lab.cmd` (or run `start_lab.ps1` in PowerShell).
+Windows: double-click `start_lab.cmd`, `start_lab.ps1`, or
+`StochasticThermodynamicsLab.pyw`. The launcher starts a loopback-only local
+server and opens a native-looking application window with a dedicated local
+profile.
 
 ```powershell
-python -m sttools.lab serve --port 8765
+python -m sttools.lab desktop
+# optional server-only mode: python -m sttools.lab serve --port 8765
 ```
 
-Then open <http://127.0.0.1:8765> and use the **Platform** tab for the
-universal workspace; **Project B** tabs contain phase-type kernels, exact
-Loewner certificates, the theorem ledger and the open r=4 scan.
+Use the **Platform** tab for the universal workspace, **Experiment Studio**
+for pipelines/workspaces/network building/script export, and the **Project B**
+tabs for phase-type kernels, exact Loewner certificates, theorem ledger and
+the open r=4 scan. Everything runs locally; no telemetry or external CDN.
 
 ## Updates
 
@@ -140,23 +162,37 @@ def _launcher_cmd(version: str) -> str:
         "setlocal\r\n"
         "cd /d \"%~dp0\"\r\n"
         "set PYTHONPATH=%~dp0\r\n"
-        "set PORT=8765\r\n"
+        "set PORT=0\r\n"
         "if not \"%~1\"==\"\" set PORT=%~1\r\n"
         f"echo Stochastic Thermodynamics Research Lab v{version}\r\n"
-        "echo Starting at http://127.0.0.1:%PORT%\r\n"
-        "python -m sttools.lab serve --host 127.0.0.1 --port %PORT%\r\n"
+        "echo Opening desktop window (close it to stop the local server)...\r\n"
+        "python -m sttools.lab desktop --host 127.0.0.1 --port %PORT%\r\n"
     ).encode("utf-8")
 
 
 def _launcher_ps1(version: str) -> str:
     return (
-        "param([int]$Port = 8765)\n"
+        "param([int]$Port = 0)\n"
         "$ErrorActionPreference = 'Stop'\n"
         "Set-Location -LiteralPath $PSScriptRoot\n"
         "$env:PYTHONPATH = $PSScriptRoot\n"
         f"Write-Host 'Stochastic Thermodynamics Research Lab v{version}'\n"
-        "Write-Host \"Starting at http://127.0.0.1:$Port\"\n"
-        "python -m sttools.lab serve --host 127.0.0.1 --port $Port\n"
+        "Write-Host 'Opening desktop window (close it to stop the local server)...'\n"
+        "python -m sttools.lab desktop --host 127.0.0.1 --port $Port\n"
+    ).encode("utf-8")
+
+
+def _pyw_launcher() -> str:
+    return (
+        "\"\"\"Double-click desktop launcher for the Stochastic Thermodynamics Research Lab.\"\"\"\n"
+        "import sys\n"
+        "from pathlib import Path\n\n"
+        "root = Path(__file__).resolve().parent\n"
+        "if str(root) not in sys.path:\n"
+        "    sys.path.insert(0, str(root))\n\n"
+        "from sttools.lab.desktop import run_desktop\n\n"
+        "if __name__ == \"__main__\":\n"
+        "    raise SystemExit(run_desktop())\n"
     ).encode("utf-8")
 
 
@@ -205,7 +241,9 @@ def build_portable_zip(version: str, output: Path) -> Path:
                 ).encode("utf-8"),
             ),
             ("start_lab.cmd", _launcher_cmd(version)),
+            ("StochasticThermodynamicsLab.cmd", _launcher_cmd(version)),
             ("start_lab.ps1", _launcher_ps1(version)),
+            ("StochasticThermodynamicsLab.pyw", _pyw_launcher()),
         ]
     )
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:

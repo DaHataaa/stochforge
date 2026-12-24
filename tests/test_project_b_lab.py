@@ -24,6 +24,7 @@ from sttools.lab.platform import (
     list_systems,
     sweep_system,
 )
+from sttools.lab import desktop, studio
 
 
 def test_lab_registry_and_physical_ring_evaluation():
@@ -284,6 +285,193 @@ def test_lab_platform_sweep_and_custom_ctmc():
     assert abs(custom_sweep["entropy_production"]) < 1e-12
 
 
+def test_lab_studio_network_builder_pipeline_and_workspaces(tmp_path):
+    net = studio.build_network(
+        {"states": 3, "edges_text": "0-1:1.5\n1 2 2.0\n2 1 0.5\n1 0 0.5\n2 0 0.5\n0 2 0.5"}
+    )
+    assert len(net["W"]) == 3
+    evaluated = studio.evaluate_network(
+        {"states": 3, "edges_text": "0-1:1.5\n1 2 2.0\n2 1 0.5\n1 0 0.5\n2 0 0.5\n0 2 0.5"}
+    )
+    assert evaluated["n_states"] == 3
+    assert evaluated["entropy_production"] > 0.0
+    assert evaluated["built_model"]["n_states"] == 3
+
+    energy_net = studio.build_network(
+        {
+            "states": 4,
+            "undirected_edges": [[0, 1], [1, 2], [2, 3]],
+            "energies": [0.0, 1.0, 0.5, 1.5],
+            "beta": 1.2,
+            "kind": "metropolis",
+        }
+    )
+    assert len(energy_net["W"]) == 4
+    assert max(abs(sum(row)) for row in energy_net["W"]) < 1e-10
+
+    comp = studio.compare_systems(
+        [
+            {"label": "ring", "system": "three_state_ring"},
+            {"label": "blind", "system": "blind_cycle"},
+        ]
+    )
+    assert len(comp["rows"]) == 2
+    assert comp["rows"][0]["entropy_production"] > 0.0
+
+    ws_dir = tmp_path / "workspaces"
+    saved = studio.save_workspace(
+        "My test workspace",
+        studio.get_template("affinity_sweep"),
+        directory=ws_dir,
+    )
+    assert saved["id"] == "My_test_workspace"
+    listed = studio.list_workspaces(ws_dir)
+    assert listed and listed[0]["name"] == "My test workspace"
+    loaded = studio.load_workspace(saved["id"], ws_dir)
+    assert loaded["definition"]["steps"][0]["type"] == "platform_evaluate"
+    assert studio.delete_workspace(saved["id"], ws_dir) is True
+    assert studio.list_workspaces(ws_dir) == []
+
+    exp_dir = tmp_path / "experiments"
+    run = studio.run_experiment(
+        studio.get_template("compare_presets"),
+        save_result=True,
+        experiments_directory=exp_dir,
+    )
+    assert run["ok"] is True
+    assert run["saved_path"] and Path(run["saved_path"]).exists()
+    assert run["steps"][0]["summary"]["n_rows"] == 3
+    exported = studio.export_experiment_script(studio.get_template("affinity_sweep"))
+    assert exported["filename"].endswith(".py")
+    assert "run_experiment" in exported["script"]
+
+
+def test_lab_studio_http_api(tmp_path, monkeypatch):
+    monkeypatch.setenv("STTOOLS_LAB_WORKSPACES_DIR", str(tmp_path / "ws"))
+    monkeypatch.setenv("STTOOLS_LAB_EXPERIMENTS_DIR", str(tmp_path / "exp"))
+    server = create_server("127.0.0.1", 0)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/studio/templates", timeout=10) as fh:
+            templates = json.loads(fh.read().decode("utf-8"))
+        assert any(t["id"] == "affinity_sweep" for t in templates["templates"])
+        assert len(templates["step_types"]) >= 6
+
+        definition = templates["templates"][0]["definition"]
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/studio/workspaces/save",
+            data=json.dumps({"name": "http workspace", "definition": definition}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as fh:
+            saved = json.loads(fh.read().decode("utf-8"))
+        assert saved["id"] == "http_workspace"
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/studio/workspaces", timeout=10) as fh:
+            listed = json.loads(fh.read().decode("utf-8"))
+        assert listed["workspaces"][0]["id"] == "http_workspace"
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/studio/run",
+            data=json.dumps({"definition": definition, "save_result": True}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=30) as fh:
+            run = json.loads(fh.read().decode("utf-8"))
+        assert run["ok"] is True
+        assert len(run["steps"]) == 2
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/platform/build_network",
+            data=json.dumps(
+                {
+                    "states": 3,
+                    "edges_text": "0 1 1.5\n1 0 0.5\n1 2 2.0\n2 1 0.4\n2 0 1.0\n0 2 0.2",
+                }
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            network = json.loads(fh.read().decode("utf-8"))
+        assert network["n_states"] == 3
+        assert network["entropy_production"] > 0.0
+
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/platform/compare",
+            data=json.dumps(
+                {
+                    "items": [
+                        {"label": "ring", "system": "three_state_ring"},
+                        {"label": "eq", "system": "two_state_equilibrium"},
+                    ]
+                }
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            compared = json.loads(fh.read().decode("utf-8"))
+        assert len(compared["rows"]) == 2
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def test_lab_desktop_browser_args_and_launcher(tmp_path, monkeypatch):
+    args = desktop.build_browser_args(
+        Path("chrome.exe"),
+        "http://127.0.0.1:9999/",
+        profile=tmp_path / "profile",
+        width=1280,
+        height=800,
+    )
+    assert any(a.startswith("--app=http://127.0.0.1:9999/") for a in args)
+    assert "--window-size=1280,800" in args
+    assert any(str(tmp_path / "profile") in a for a in args)
+
+    class FakeProc:
+        def __init__(self, cmd, cwd=None):
+            self.cmd = cmd
+            self.cwd = cwd
+            self.waited = False
+
+        def wait(self):
+            self.waited = True
+            return 0
+
+        def poll(self):
+            return 0
+
+        def terminate(self):
+            pass
+
+    captured = {}
+
+    def fake_popen(cmd, cwd=None):
+        proc = FakeProc(cmd, cwd=cwd)
+        captured["proc"] = proc
+        return proc
+
+    monkeypatch.setattr(
+        desktop,
+        "find_app_browser",
+        lambda engine: ("chrome", Path("chrome.exe")),
+    )
+    code = desktop.run_desktop(
+        port=0,
+        profile=tmp_path / "profile",
+        _popen=fake_popen,
+    )
+    assert code == 0
+    assert captured["proc"].waited is True
+    assert any(a.startswith("--app=http://127.0.0.1:") for a in captured["proc"].cmd)
+
+
 def test_lab_release_builder_creates_portable_assets(tmp_path):
     out = tmp_path / "dist"
     result = subprocess.run(
@@ -309,7 +497,12 @@ def test_lab_release_builder_creates_portable_assets(tmp_path):
         assert "sttools/lab/web/index.html" in names
         assert "sttools/lab/data/physical_ring.json" in names
         assert "sttools/lab/updater.py" in names
+        assert "sttools/lab/platform.py" in names
+        assert "sttools/lab/studio.py" in names
+        assert "sttools/lab/desktop.py" in names
         assert "start_lab.cmd" in names
+        assert "StochasticThermodynamicsLab.cmd" in names
+        assert "StochasticThermodynamicsLab.pyw" in names
         assert "README_LAB.md" in names
     manifest = json.loads((out / "update_manifest.json").read_text(encoding="utf-8"))
     assert manifest["version"] == version

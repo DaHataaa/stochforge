@@ -21,6 +21,16 @@ from .platform import (
     list_systems,
     sweep_system,
 )
+from .studio import (
+    build_network,
+    compare_systems,
+    evaluate_network,
+    list_templates,
+    list_workspaces,
+    load_workspace,
+    run_experiment,
+    save_workspace,
+)
 
 __all__ = [
     "MODEL_REGISTRY",
@@ -43,4 +53,12 @@ __all__ = [
     "list_methods",
     "list_systems",
     "sweep_system",
+    "build_network",
+    "compare_systems",
+    "evaluate_network",
+    "list_templates",
+    "list_workspaces",
+    "load_workspace",
+    "run_experiment",
+    "save_workspace",
 ]

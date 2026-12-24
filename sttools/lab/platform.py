@@ -707,7 +707,12 @@ def _evaluate_built(
         else None
     )
     currents = _currents_summary(W, built.get("currents")) if include_bounds else None
-    if observation is not None and "observed_kl_rate" in observation and sigma > 0:
+    if (
+        observation is not None
+        and "observed_kl_rate" in observation
+        and math.isfinite(sigma)
+        and sigma > 0
+    ):
         observation["observed_to_hidden_ratio"] = float(observation["observed_kl_rate"]) / sigma
 
     return _jsonable(
@@ -719,6 +724,7 @@ def _evaluate_built(
             "stationary": pi,
             "labels": labels,
             "entropy_production": sigma,
+            "entropy_production_infinite": not math.isfinite(sigma),
             "activity": activity,
             "top_current_edges": top_edges[:12],
             "spectral": spectral,

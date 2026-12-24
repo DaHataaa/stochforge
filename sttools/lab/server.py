@@ -34,6 +34,18 @@ from .platform import (
     list_systems,
     sweep_system,
 )
+from .studio import (
+    STEP_TYPES,
+    compare_systems,
+    delete_workspace,
+    evaluate_network,
+    export_experiment_script,
+    list_templates,
+    list_workspaces,
+    load_workspace,
+    run_experiment,
+    save_workspace,
+)
 from .theorems import list_theorems
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -112,6 +124,19 @@ class LabHandler(BaseHTTPRequestHandler):
         if path == "/api/platform/methods":
             self._json({"methods": list_methods()})
             return
+        if path == "/api/studio/templates":
+            self._json({"templates": list_templates(), "step_types": STEP_TYPES})
+            return
+        if path == "/api/studio/workspaces":
+            self._json({"workspaces": list_workspaces()})
+            return
+        if path.startswith("/api/studio/workspace/"):
+            workspace_id = path.split("/", 4)[4]
+            try:
+                self._json(load_workspace(workspace_id))
+            except Exception as exc:
+                self._json({"error": f"{type(exc).__name__}: {exc}"}, status=404)
+            return
         if path.startswith("/api/model/"):
             model_id = path.split("/", 3)[3]
             try:
@@ -160,6 +185,65 @@ class LabHandler(BaseHTTPRequestHandler):
                 )
                 _append_history("platform_evaluate_custom", {"n_states": result.get("n_states")})
                 self._json(result)
+                return
+            if path == "/api/platform/build_network":
+                payload = body.get("network", body)
+                result = evaluate_network(
+                    payload,
+                    include_bounds=bool(body.get("include_bounds", True)),
+                    include_relaxation=bool(body.get("include_relaxation", True)),
+                    n_times=int(body.get("n_times", 120)),
+                )
+                _append_history(
+                    "platform_build_network",
+                    {"n_states": result.get("n_states"), "sigma": result.get("entropy_production")},
+                )
+                self._json(result)
+                return
+            if path == "/api/platform/compare":
+                result = compare_systems(body.get("items") or [])
+                _append_history("platform_compare", {"n_rows": len(result.get("rows", []))})
+                self._json(result)
+                return
+            if path == "/api/studio/run":
+                definition = body.get("definition") or body
+                result = run_experiment(
+                    definition,
+                    save_result=bool(body.get("save_result", True)),
+                )
+                _append_history(
+                    "studio_run",
+                    {
+                        "name": result.get("name"),
+                        "ok": result.get("ok"),
+                        "steps": len(result.get("steps", [])),
+                    },
+                )
+                self._json(result)
+                return
+            if path == "/api/studio/workspaces/save":
+                result = save_workspace(
+                    str(body.get("name", "")),
+                    body.get("definition", {}),
+                    description=str(body.get("description", "")),
+                )
+                _append_history("studio_workspace_save", {"id": result.get("id")})
+                self._json(result)
+                return
+            if path == "/api/studio/workspaces/load":
+                try:
+                    self._json(load_workspace(str(body.get("id", ""))))
+                except Exception as exc:
+                    self._json({"error": f"{type(exc).__name__}: {exc}"}, status=404)
+                return
+            if path == "/api/studio/workspaces/delete":
+                removed = delete_workspace(str(body.get("id", "")))
+                _append_history("studio_workspace_delete", {"id": body.get("id"), "removed": removed})
+                self._json({"removed": removed})
+                return
+            if path == "/api/studio/export":
+                definition = body.get("definition") or body
+                self._json(export_experiment_script(definition))
                 return
             if path == "/api/platform/sweep":
                 values = body.get("values")
@@ -393,9 +477,27 @@ def main(argv: list[str] | None = None) -> None:
     update.add_argument("--auto-check", choices=["on", "off"])
     update.add_argument("--auto-download", choices=["on", "off"])
     update.add_argument("--json", action="store_true")
+    desktop = sub.add_parser("desktop", help="launch the local desktop application window")
+    desktop.add_argument("--host", default="127.0.0.1")
+    desktop.add_argument("--port", type=int, default=0)
+    desktop.add_argument("--engine", choices=["auto", "chrome", "edge", "browser"], default="auto")
+    desktop.add_argument("--width", type=int, default=1500)
+    desktop.add_argument("--height", type=int, default=960)
     args = parser.parse_args(argv)
     if args.command == "update":
         raise SystemExit(_cmd_update(args))
+    if args.command == "desktop":
+        from .desktop import run_desktop
+
+        raise SystemExit(
+            run_desktop(
+                args.host,
+                args.port,
+                engine=args.engine,
+                width=args.width,
+                height=args.height,
+            )
+        )
     if args.command != "serve":
         parser.print_help()
         return

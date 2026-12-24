@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.29} --- 21 December 2026\\
-Code and certificates: \texttt{sttools} v1.75.0\\
+\textbf{Preprint v1.30} --- 21 December 2026\\
+Code and certificates: \texttt{sttools} v1.76.0\\
 Repository: \texttt{https://github.com/DaHataaa/sttools} (tag
-\texttt{v1.75.0})
+\texttt{v1.76.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1946,7 +1946,7 @@ availability}\label{data-and-code-availability}
 
 All exact-arithmetic certificates, the Python package \texttt{sttools},
 and the manuscript sources are available at
-\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.75.0}.
+\texttt{https://github.com/DaHataaa/sttools} under tag \texttt{v1.76.0}.
 The exact symmetric-tilt derivative and block-Hankel certificates are
 implemented in \texttt{sttools/symmetric\_tilt.py}; the canonical
 parameter probe is produced by
@@ -1974,12 +1974,15 @@ rational interval certificate produced by
 outputs are stored in \texttt{results/project\_b/}. The reusable
 numerical diagnostic routines of Section 8 are implemented in
 \texttt{sttools/project\_b\_inference.py}. An interactive local
-stochastic-thermodynamics research platform with model presets (CTMC
-rings, hidden Markov / blind cycle, Fokker-Planck, spin chains), project
-B plots, exact certificates, Lean status, the r=4 scan and a local-first
-update checker is provided by \texttt{python\ -m\ sttools.lab\ serve}
-(package \texttt{sttools/lab/}, universal engine in
-\texttt{sttools/lab/platform.py}); the CLI
+\textbf{desktop} stochastic-thermodynamics research platform with model
+presets (CTMC rings, hidden Markov / blind cycle, Fokker-Planck, spin
+chains), project B plots, exact certificates, Lean status, the r=4 scan,
+a local-first update checker and an Experiment Studio for workspaces,
+custom networks and reproducible pipelines is provided by
+\texttt{python\ -m\ sttools.lab\ desktop} (package
+\texttt{sttools/lab/}, universal engine in
+\texttt{sttools/lab/platform.py}, studio in
+\texttt{sttools/lab/studio.py}); the CLI
 \texttt{python\ -m\ sttools.lab\ update} offers local/GitHub release
 checks and checksum-verified staged downloads. The manuscript source and
 arXiv LaTeX bundle (\texttt{paper/arxiv\_b/main.tex}) are included in

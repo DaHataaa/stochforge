@@ -72,6 +72,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
   </div>
   <div class="tabs">
     <div class="tab active" data-tab="platform">Platform</div>
+    <div class="tab" data-tab="studio">Experiment Studio</div>
     <div class="tab" data-tab="dashboard">Project B dashboard</div>
     <div class="tab" data-tab="kernels">Project B kernels</div>
     <div class="tab" data-tab="certificates">Project B certificates</div>
@@ -136,6 +137,87 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="card" style="margin-top:14px">
       <h2>Method toolbox in <code>sttools</code></h2>
       <div id="methodCards" class="grid cards"></div>
+    </div>
+  </section>
+
+  <section id="studio" class="section">
+    <div class="card" style="margin-bottom:14px">
+      <div class="k">Experiment Studio</div>
+      <div class="s" style="margin-top:8px;color:var(--text)">
+        Compose multi-step experiments, build custom CTMC networks, run them locally, save named
+        workspaces under <code>results/lab/workspaces/</code>, and export a standalone Python script.
+        Templates are starting points — edit the JSON freely to create your own protocol.
+      </div>
+    </div>
+    <div class="grid panels">
+      <div class="card">
+        <h2>Workspace</h2>
+        <div class="row">
+          <label>Name <input id="workspaceName" type="text" value="My experiment" style="min-width:220px"></label>
+          <label>Saved <select id="workspaceSelect" style="min-width:220px"></select></label>
+        </div>
+        <div class="row">
+          <button id="workspaceSaveBtn">Save workspace</button>
+          <button id="workspaceLoadBtn" class="secondary">Load</button>
+          <button id="workspaceDeleteBtn" class="secondary">Delete</button>
+          <span id="workspaceStatus" class="note"></span>
+        </div>
+        <h2 style="margin-top:14px">Templates</h2>
+        <div class="row">
+          <label>Template <select id="templateSelect" style="min-width:260px"></select></label>
+          <button id="templateLoadBtn" class="secondary">Load template into editor</button>
+          <span id="templateStatus" class="note"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Network builder</h2>
+        <div class="note" style="margin-bottom:8px">
+          Directed rates: one line <code>from to rate</code> (or <code>0-1:1.5</code>).
+          If energies are supplied, edges are treated as undirected and a reversible
+          generator is built with <code>beta</code>.
+        </div>
+        <div class="row">
+          <label style="flex:1;min-width:200px">Edges
+            <textarea id="networkEdges" style="width:100%;height:82px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:Consolas,monospace;font-size:12px">0 1 1.5
+1 0 0.5
+1 2 2.0
+2 1 0.4
+2 0 1.0
+0 2 0.2</textarea>
+          </label>
+          <label>Energies (optional) <input id="networkEnergies" type="text" placeholder="0, 1, 0.5" style="min-width:150px"></label>
+          <label>beta <input id="networkBeta" type="number" value="1" step="0.1" style="width:80px"></label>
+        </div>
+        <div class="row">
+          <label>states (optional) <input id="networkStates" type="number" min="2" placeholder="auto" style="width:90px"></label>
+          <label>mapping (optional) <input id="networkMapping" type="text" placeholder="0,0,1" style="min-width:120px"></label>
+          <label>labels (optional) <input id="networkLabels" type="text" placeholder="A,B,C" style="min-width:120px"></label>
+          <button id="networkBuildBtn">Build &amp; evaluate</button>
+          <span id="networkStatus" class="note"></span>
+        </div>
+        <div id="networkCards" class="grid cards"></div>
+        <pre id="networkJson"></pre>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>Experiment definition (JSON)</h2>
+      <div class="note" style="margin-bottom:8px">
+        Step types: <code>platform_evaluate</code>, <code>platform_sweep</code>, <code>custom_ctmc</code>,
+        <code>network_build</code>, <code>compare_systems</code>, <code>project_b_evaluate</code>,
+        <code>project_b_r4_scan</code>, <code>ring_sweep</code>.
+      </div>
+      <textarea id="experimentJson" style="width:100%;height:300px;background:#0b1016;color:#b6c7d8;border:1px solid var(--line);border-radius:8px;padding:12px;font-family:Consolas,monospace;font-size:12px"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="studioRunBtn">Run experiment</button>
+        <button id="studioExportBtn" class="secondary">Export Python script</button>
+        <span id="studioStatus" class="note"></span>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>Run result</h2>
+      <div id="studioCards" class="grid cards"></div>
+      <div id="studioSteps" class="grid" style="margin-top:12px"></div>
+      <pre id="studioJson"></pre>
     </div>
   </section>
 
@@ -250,6 +332,8 @@ let updateState = null;
 let platformSystems = [];
 let platformMethods = [];
 let currentSystemData = null;
+let studioTemplates = [];
+let studioWorkspaces = [];
 const models = [];
 
 function fmt(x, digits=4) {
@@ -292,8 +376,217 @@ async function init() {
   document.getElementById('bannerDownloadBtn').onclick = () => downloadUpdate(null, false);
   await loadTheorems();
   await initPlatform();
+  await initStudio();
   await evaluate();
   await initUpdates();
+}
+async function initStudio() {
+  const res = await fetch('/api/studio/templates');
+  const data = await res.json();
+  studioTemplates = data.templates || [];
+  const tsel = document.getElementById('templateSelect');
+  tsel.textContent = '';
+  for (const t of studioTemplates) {
+    const opt = document.createElement('option');
+    opt.value = t.id; opt.textContent = t.name;
+    tsel.appendChild(opt);
+  }
+  document.getElementById('templateLoadBtn').onclick = loadSelectedTemplate;
+  document.getElementById('studioRunBtn').onclick = runStudioExperiment;
+  document.getElementById('studioExportBtn').onclick = exportStudioScript;
+  document.getElementById('workspaceSaveBtn').onclick = saveCurrentWorkspace;
+  document.getElementById('workspaceLoadBtn').onclick = loadSelectedWorkspace;
+  document.getElementById('workspaceDeleteBtn').onclick = deleteSelectedWorkspace;
+  document.getElementById('networkBuildBtn').onclick = buildNetworkFromUI;
+  await refreshWorkspaces();
+  if (studioTemplates.length) {
+    tsel.value = studioTemplates[0].id;
+    applyTemplate(studioTemplates[0]);
+  }
+}
+async function refreshWorkspaces() {
+  const res = await fetch('/api/studio/workspaces');
+  const data = await res.json();
+  studioWorkspaces = data.workspaces || [];
+  const sel = document.getElementById('workspaceSelect');
+  sel.textContent = '';
+  if (!studioWorkspaces.length) {
+    const opt = document.createElement('option');
+    opt.value = ''; opt.textContent = '(no saved workspaces)';
+    sel.appendChild(opt);
+    return;
+  }
+  for (const w of studioWorkspaces) {
+    const opt = document.createElement('option');
+    opt.value = w.id; opt.textContent = `${w.name} · ${w.n_steps} step(s)`;
+    sel.appendChild(opt);
+  }
+}
+function applyTemplate(template) {
+  document.getElementById('experimentJson').value = JSON.stringify(template.definition, null, 2);
+  document.getElementById('workspaceName').value = template.definition.name || template.name;
+  document.getElementById('templateStatus').textContent = template.description || template.name;
+  document.getElementById('studioStatus').textContent = 'template loaded into editor';
+}
+function loadSelectedTemplate() {
+  const id = document.getElementById('templateSelect').value;
+  const t = studioTemplates.find(x => x.id === id);
+  if (t) applyTemplate(t);
+}
+function parseExperimentEditor() {
+  let def;
+  try { def = JSON.parse(document.getElementById('experimentJson').value); }
+  catch (e) { throw new Error(`JSON error: ${e.message}`); }
+  if (!def || !Array.isArray(def.steps) || !def.steps.length) throw new Error('definition must contain a nonempty steps list');
+  return def;
+}
+async function runStudioExperiment() {
+  const status = document.getElementById('studioStatus');
+  status.textContent = 'running...';
+  let def;
+  try { def = parseExperimentEditor(); } catch (e) { status.textContent = e.message; return; }
+  try {
+    const res = await fetch('/api/studio/run', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({definition: def, save_result: true})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const cards = [
+      card('Experiment', data.name, data.ok ? '<span class="ok">all steps OK</span>' : '<span class="bad">failed</span>'),
+      card('Steps', `${data.steps.length}/${def.steps.length}`, `${data.elapsed_seconds.toFixed(3)} s`),
+      card('Saved', data.saved_path ? 'yes' : 'no', data.saved_path || '')
+    ];
+    document.getElementById('studioCards').innerHTML = cards.join('');
+    const box = document.getElementById('studioSteps');
+    box.textContent = '';
+    for (const step of data.steps) {
+      const c = document.createElement('div');
+      c.className = 'card';
+      const h = document.createElement('div');
+      h.className = 'k';
+      h.textContent = `${(step.index || 0) + 1}. ${step.label} [${step.type}]`;
+      const st = document.createElement('div');
+      st.className = step.status === 'ok' ? 'v ok' : 'v bad';
+      st.style.fontSize = '14px';
+      st.textContent = `${step.status.toUpperCase()} · ${step.elapsed_seconds.toFixed(3)} s`;
+      const pre = document.createElement('pre');
+      pre.style.maxHeight = '180px';
+      pre.textContent = JSON.stringify(step.status === 'ok' ? step.summary : {error: step.error}, null, 2);
+      c.appendChild(h); c.appendChild(st); c.appendChild(pre);
+      box.appendChild(c);
+    }
+    document.getElementById('studioJson').textContent = JSON.stringify(data, null, 2);
+    status.textContent = data.ok ? `done in ${data.elapsed_seconds.toFixed(2)} s` : 'experiment failed';
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function saveCurrentWorkspace() {
+  const status = document.getElementById('workspaceStatus');
+  let def;
+  try { def = parseExperimentEditor(); } catch (e) { status.textContent = e.message; return; }
+  const name = document.getElementById('workspaceName').value.trim() || def.name || 'My experiment';
+  status.textContent = 'saving...';
+  try {
+    const res = await fetch('/api/studio/workspaces/save', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, definition: def, description: def.description || ''})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    await refreshWorkspaces();
+    document.getElementById('workspaceSelect').value = data.id;
+    status.textContent = `saved: ${data.id}`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function loadSelectedWorkspace() {
+  const status = document.getElementById('workspaceStatus');
+  const id = document.getElementById('workspaceSelect').value;
+  if (!id) { status.textContent = 'no workspace selected'; return; }
+  try {
+    const res = await fetch(`/api/studio/workspace/${encodeURIComponent(id)}`);
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    document.getElementById('experimentJson').value = JSON.stringify(data.definition, null, 2);
+    document.getElementById('workspaceName').value = data.name || id;
+    status.textContent = `loaded: ${id}`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function deleteSelectedWorkspace() {
+  const status = document.getElementById('workspaceStatus');
+  const id = document.getElementById('workspaceSelect').value;
+  if (!id) { status.textContent = 'no workspace selected'; return; }
+  try {
+    const res = await fetch('/api/studio/workspaces/delete', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    await refreshWorkspaces();
+    status.textContent = data.removed ? `deleted: ${id}` : 'not found';
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function exportStudioScript() {
+  const status = document.getElementById('studioStatus');
+  let def;
+  try { def = parseExperimentEditor(); } catch (e) { status.textContent = e.message; return; }
+  try {
+    const res = await fetch('/api/studio/export', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({definition: def})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    const blob = new Blob([data.script], {type: 'text/x-python'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = data.filename; a.click();
+    URL.revokeObjectURL(url);
+    status.textContent = `exported ${data.filename}`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
+}
+async function buildNetworkFromUI() {
+  const status = document.getElementById('networkStatus');
+  const edgesText = document.getElementById('networkEdges').value;
+  const energiesText = document.getElementById('networkEnergies').value.trim();
+  const statesText = document.getElementById('networkStates').value.trim();
+  const mappingText = document.getElementById('networkMapping').value.trim();
+  const labelsText = document.getElementById('networkLabels').value.trim();
+  const payload = {};
+  status.textContent = 'building...';
+  try {
+    if (statesText) payload.states = parseInt(statesText);
+    const lines = edgesText.split(/[\n;]+/).map(x => x.trim()).filter(Boolean);
+    if (energiesText) {
+      payload.energies = energiesText.split(/[,;\s]+/).map(x => parseFloat(x)).filter(x => Number.isFinite(x));
+      payload.beta = parseFloat(document.getElementById('networkBeta').value) || 1.0;
+      payload.kind = 'metropolis';
+      payload.undirected_edges = lines.map(line => {
+        const nums = line.match(/\d+/g) || [];
+        if (nums.length < 2) throw new Error(`bad edge line: ${line}`);
+        return [parseInt(nums[0]), parseInt(nums[1])];
+      });
+    } else {
+      payload.edges_text = edgesText;
+    }
+    if (mappingText) payload.mapping = mappingText.split(/[,\s]+/).filter(Boolean).map(Number);
+    if (labelsText) payload.labels = labelsText.split(/[,\s]+/).filter(Boolean);
+    const res = await fetch('/api/platform/build_network', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    currentSystemData = data;
+    renderUniversal(data);
+    const sigma = data.entropy_production_infinite ? '∞' : fmt(data.entropy_production, 4);
+    document.getElementById('networkCards').innerHTML = [
+      card('States', String(data.n_states), data.system && data.system.name ? data.system.name : 'custom CTMC'),
+      card('EPR σ', sigma, data.entropy_production_infinite ? 'irreversible transition' : 'entropy production'),
+      card('Activity', fmt(data.activity, 4), 'mean jump rate'),
+      card('Gap', fmt(data.spectral ? data.spectral.relaxation_gap : null, 4), 'relaxation gap')
+    ].join('');
+    document.getElementById('networkJson').textContent = JSON.stringify(data, null, 2);
+    status.textContent = `built ${data.n_states}-state network; loaded into Platform plots and custom CTMC`;
+  } catch (e) { status.textContent = `error: ${e.message}`; }
 }
 async function initPlatform() {
   const res = await fetch('/api/platform/systems');
@@ -440,7 +733,8 @@ function renderUniversal(data) {
   const spec = data.system || {};
   const cards = [];
   cards.push(card('System', data.n_states === undefined ? '—' : String(data.n_states), `${spec.name || spec.id || 'custom'} · ${data.n_states} states`));
-  cards.push(card('Entropy production σ', fmt(data.entropy_production, 4), data.entropy_production > 1e-12 ? '<span class="ok">nonequilibrium</span>' : '<span class="warn">equilibrium / reversible</span>'));
+  const sigmaText = data.entropy_production_infinite ? '∞' : fmt(data.entropy_production, 4);
+  cards.push(card('Entropy production σ', sigmaText, data.entropy_production_infinite ? '<span class="bad">irreversible transition (infinite EPR)</span>' : (data.entropy_production > 1e-12 ? '<span class="ok">nonequilibrium</span>' : '<span class="warn">equilibrium / reversible</span>')));
   cards.push(card('Activity', fmt(data.activity, 4), 'mean jump rate'));
   cards.push(card('Relaxation gap', fmt(data.spectral ? data.spectral.relaxation_gap : null, 4), `mixing time ≈ ${fmt(data.spectral ? data.spectral.mixing_time_estimate : null, 3)}`));
   if (obs.observed_kl_rate !== null && obs.observed_kl_rate !== undefined) {
