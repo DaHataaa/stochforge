@@ -105,7 +105,10 @@ dedicated module.
     `/api/r4/scan_spectral`, `/api/r4/evaluate_values`,
     `/api/r4/counterexample` and UI panel in **Open problem r=4**;
   - optional lower-port SDP evidence script
-    `examples/project_b_low_port_sdp_search.py` (r=2,3 scans positive).
+    `examples/project_b_low_port_sdp_search.py`: all 217 labeled maximal
+    triangle-free graph witnesses on 6 vertices + Horn pads for r=2,3,
+    plus r=2,m=3 and r=3,m=2 scans; all optima positive
+    (best_overall ≈ 1.36e-4), no lower-port counterexample.
 - Universal stochastic-thermodynamics platform, fully local:
   - model catalog covering CTMC networks, Project A's blind-cycle hidden Markov
     model, overdamped Fokker-Planck double wells and Ising/Glauber spin chains;

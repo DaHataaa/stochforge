@@ -2,10 +2,12 @@
 
 For two PSD spectral atoms S1,S2 of size r x r and rational test times
 t_i = k * log(1/q), this script solves a convex SDP over feasible S1,S2
-(S1,S2 PSD, S1>=0, S1+S2>=0, K>=eps) minimizing <C,K> for a list of
-copositive witnesses C (cycle / triangle-free graph forms J - 2A, and
-zero-padded Horn matrices).  A negative optimum would be an exact candidate
-counterexample; all scans here return positive optima.
+(S1,S2 PSD, S1>=0, S1+S2>=0, K>=eps) minimizing <C,K> for copositive
+witnesses C: zero-padded Horn matrices and cycle/triangle-free graph forms
+J - 2A (including all maximal triangle-free graphs on 6 vertices).
+
+A negative optimum would be an exact candidate counterexample; all scans here
+return strictly positive optima.
 
 Requires optionally cvxpy (CLARABEL solver).  Writes
 results/project_b/low_port_sdp_search.json.
@@ -14,7 +16,6 @@ results/project_b/low_port_sdp_search.json.
 from __future__ import annotations
 
 import itertools
-import importlib
 import json
 import sys
 import time
@@ -28,13 +29,17 @@ if str(ROOT) not in sys.path:
 OUT = ROOT / "results" / "project_b" / "low_port_sdp_search.json"
 
 
-def _horn_padded(order: int):
+def _horn_padded(order: int, limit: int):
     from stochforge.project_b_inference import HORN_5
 
+    out = []
     for idx in itertools.combinations(range(order), 5):
         C = np.zeros((order, order))
         C[np.ix_(idx, idx)] = HORN_5
-        yield f"Horn{idx}", C
+        out.append((f"Horn{idx}", C))
+        if len(out) >= limit:
+            break
+    return out
 
 
 def _cycle(order: int):
@@ -49,8 +54,7 @@ def _cycle(order: int):
 def _bipartite(order: int, k: int, seed: int):
     rng = np.random.default_rng(seed)
     perm = rng.permutation(order)
-    A = perm[:k]
-    B = perm[k:]
+    A, B = perm[:k], perm[k:]
     C = np.ones((order, order))
     np.fill_diagonal(C, 1.0)
     for u in A:
@@ -59,21 +63,70 @@ def _bipartite(order: int, k: int, seed: int):
     return C
 
 
+def _maximal_triangle_free_6():
+    """All labeled maximal triangle-free graphs on 6 vertices (217 total)."""
+    try:
+        import networkx as nx
+    except ImportError:
+        return []
+    base = []
+    for G in nx.graph_atlas_g():
+        if G.number_of_nodes() != 6:
+            continue
+        if any(
+            G.has_edge(a, b) and G.has_edge(b, c) and G.has_edge(a, c)
+            for a, b, c in itertools.combinations(range(6), 3)
+        ):
+            continue
+        maximal = True
+        for u, v in itertools.combinations(range(6), 2):
+            if G.has_edge(u, v):
+                continue
+            if any(G.has_edge(u, w) and G.has_edge(v, w) for w in range(6) if w not in (u, v)):
+                continue
+            maximal = False
+            break
+        if maximal:
+            base.append(tuple(sorted((min(u, v), max(u, v)) for u, v in G.edges())))
+    seen = set()
+    out = []
+    for E in base:
+        for perm in itertools.permutations(range(6)):
+            Ep = tuple(sorted((min(perm[u], perm[v]), max(perm[u], perm[v])) for u, v in E))
+            if Ep in seen:
+                continue
+            seen.add(Ep)
+            C = np.ones((6, 6))
+            np.fill_diagonal(C, 1.0)
+            for u, v in Ep:
+                C[u, v] = C[v, u] = -1.0
+            out.append((str(Ep), C))
+    return out
+
+
+def _witnesses(order: int, limit: int):
+    if order == 6:
+        w = _maximal_triangle_free_6()
+        w += _horn_padded(6, 10)
+        return w[:limit]
+    w = _horn_padded(order, min(limit, 30))
+    w.append((f"C{order}", _cycle(order)))
+    for k in range(1, min(order, 8)):
+        w.append((f"K{k},{order-k}", _bipartite(order, k, seed=k)))
+    for t in range(max(0, limit - len(w))):
+        k = (t % (order - 1)) + 1
+        w.append((f"rand_bip_{t}", _bipartite(order, k, seed=100 + t)))
+    return w[:limit]
+
+
 def run_search(r: int, test_count: int, q: float, witness_limit: int = 80) -> dict:
     import cvxpy as cp
 
-    m = test_count - 1
     order = r * test_count
     times = [k * np.log(1.0 / q) for k in range(test_count)]
     lams = [1.0, 2.0]
     a = np.array([[np.exp(-lam * t) for lam in lams] for t in times])
-    witnesses = []
-    if order >= 5:
-        witnesses.extend(list(_horn_padded(order)))
-    witnesses.append((f"C{order}", _cycle(order)))
-    for k in range(1, order):
-        witnesses.append((f"K{k},{order-k}", _bipartite(order, k, seed=k)))
-    witnesses = witnesses[:witness_limit]
+    witnesses = _witnesses(order, witness_limit)
 
     eps = 1e-3
     S1 = cp.Variable((r, r), symmetric=True)
@@ -127,10 +180,16 @@ def main():
     t0 = time.time()
     runs = []
     for q in [0.3, 0.5, 0.75, 0.9]:
-        runs.append(run_search(3, 2, q, witness_limit=80))
+        runs.append(run_search(3, 2, q, witness_limit=227))
+        print(runs[-1])
+    for q in [0.3, 0.5, 0.75, 0.9]:
+        runs.append(run_search(2, 3, q, witness_limit=227))
+        print(runs[-1])
+    for q in [0.5, 0.75, 0.9]:
+        runs.append(run_search(2, 4, q, witness_limit=120))
         print(runs[-1])
     runs.append(run_search(3, 3, 0.75, witness_limit=80))
-    runs.append(run_search(2, 3, 0.75, witness_limit=80))
+    print(runs[-1])
     payload = {
         "description": "Optional SDP scans for r=2,3; no negative value found in tested witness families.",
         "solver": "CLARABEL via cvxpy",

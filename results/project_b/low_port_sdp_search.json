@@ -7,9 +7,9 @@
       "test_count": 2,
       "order": 6,
       "q": 0.3,
-      "n_witnesses": 12,
-      "best_value": 0.007074299854971298,
-      "best_witness": "K5,1",
+      "n_witnesses": 217,
+      "best_value": 0.003954299801610547,
+      "best_witness": "((0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5))",
       "counterexample_found": false
     },
     {
@@ -17,9 +17,9 @@
       "test_count": 2,
       "order": 6,
       "q": 0.5,
-      "n_witnesses": 12,
-      "best_value": 0.00843749994386884,
-      "best_witness": "K5,1",
+      "n_witnesses": 217,
+      "best_value": 0.0024374998327302555,
+      "best_witness": "((0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5))",
       "counterexample_found": false
     },
     {
@@ -27,9 +27,9 @@
       "test_count": 2,
       "order": 6,
       "q": 0.75,
-      "n_witnesses": 12,
-      "best_value": 0.011261704048224797,
-      "best_witness": "K3,3",
+      "n_witnesses": 217,
+      "best_value": 0.0007617187860142205,
+      "best_witness": "((0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 5), (3, 5), (4, 5))",
       "counterexample_found": false
     },
     {
@@ -37,9 +37,79 @@
       "test_count": 2,
       "order": 6,
       "q": 0.9,
-      "n_witnesses": 12,
-      "best_value": 0.013818282487712469,
-      "best_witness": "K3,3",
+      "n_witnesses": 217,
+      "best_value": 0.0001383006975740897,
+      "best_witness": "((0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 5), (3, 5), (4, 5))",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 3,
+      "order": 6,
+      "q": 0.3,
+      "n_witnesses": 217,
+      "best_value": 0.002371047207345956,
+      "best_witness": "((0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 5), (3, 4), (4, 5))",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 3,
+      "order": 6,
+      "q": 0.5,
+      "n_witnesses": 217,
+      "best_value": 0.0010703124988285864,
+      "best_witness": "((0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 5), (3, 4), (4, 5))",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 3,
+      "order": 6,
+      "q": 0.75,
+      "n_witnesses": 217,
+      "best_value": 0.0002246399002447802,
+      "best_witness": "((0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 5), (3, 4), (4, 5))",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 3,
+      "order": 6,
+      "q": 0.9,
+      "n_witnesses": 217,
+      "best_value": 0.001442698438944623,
+      "best_witness": "((0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 5), (3, 4), (4, 5))",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 4,
+      "order": 8,
+      "q": 0.5,
+      "n_witnesses": 120,
+      "best_value": 0.0009340820641000102,
+      "best_witness": "rand_bip_10",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 4,
+      "order": 8,
+      "q": 0.75,
+      "n_witnesses": 120,
+      "best_value": 0.0005856877767676516,
+      "best_witness": "rand_bip_38",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 4,
+      "order": 8,
+      "q": 0.9,
+      "n_witnesses": 120,
+      "best_value": 0.00013640178845645418,
+      "best_witness": "rand_bip_38",
       "counterexample_found": false
     },
     {
@@ -48,22 +118,12 @@
       "order": 9,
       "q": 0.75,
       "n_witnesses": 80,
-      "best_value": 0.006898088882696302,
-      "best_witness": "Horn(0, 3, 4, 7, 8)",
-      "counterexample_found": false
-    },
-    {
-      "r": 2,
-      "test_count": 3,
-      "order": 6,
-      "q": 0.75,
-      "n_witnesses": 12,
-      "best_value": 0.003075225816863491,
-      "best_witness": "K3,3",
+      "best_value": 0.0014531708586032269,
+      "best_witness": "K4,5",
       "counterexample_found": false
     }
   ],
-  "best_overall": 0.003075225816863491,
+  "best_overall": 0.00013640178845645418,
   "counterexample_found": false,
-  "elapsed_seconds": 3.903369426727295
+  "elapsed_seconds": 41.20549488067627
 }
