@@ -7,7 +7,7 @@ derivations, examples, limitations, and open extensions; the boundary-support
 extension and multi-port converse remain open research questions.
 
 Date: 2026-12-21
-Package: `stochforge` v1.87.0
+Package: `stochforge` v1.88.0
 
 ---
 
@@ -378,7 +378,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
 `(1-e^{-1})^2 > 289/729`, hence
 `sigma_cond >= 23987/12028500 > 19/10000 = 0.0019` (Theorem B4e).
 
-## 5. First computational observations (v1.40.0-v1.87.0 probe)
+## 5. First computational observations (v1.40.0-v1.88.0 probe)
 
 * The generic API reproduces the A19 fourth-derivative determinant exactly
   (`matches_A19_certificate: true`).
@@ -420,7 +420,7 @@ full converse. Evaluating the Horn functional on that moment matrix gives
   evaluation gives \(R_{\mathrm{obs}}\approx0.04806\),
   \(\sigma_{\mathrm{hidden}}\approx0.11866\), residual \(\approx0.07060\).
 
-## 6. Low-port threshold investigation (v1.87.0)
+## 6. Low-port threshold investigation (v1.88.0)
 
 Several strategies were tried to lower the five-port counterexample of
 Theorem B4d:
@@ -443,7 +443,7 @@ Theorem B4d:
 * A valid two-port tight lift with a non-diagonal symmetric hidden generator
   already exists in Proposition B4c.
 
-### 6.1 All-time complete positivity and the all-time counterexample (v1.87.0)
+### 6.1 All-time complete positivity and the all-time counterexample (v1.88.0)
 
 Corollary B1f upgrades Theorem B1d from `M(0)` to `M(t)` for every time: the
 finite-lift matrices `S_n(t)=X_n(t)^T X_n(t)` with `X_n(t)>=0` are completely
@@ -472,7 +472,7 @@ pass. Theorem B4g uses the test function `1_[3,4]` and the stationary flux
 `J_{a,D}=800/6341` to obtain the explicit bound `sigma_cond >= 2e-6`
 (exact rational interval certificate: about `2.4784e-6`).
 
-### 6.2 Multi-time CP beyond all-time pointwise CP (v1.87.0)
+### 6.2 Multi-time CP beyond all-time pointwise CP (v1.88.0)
 
 Theorem B4h completes the strict hierarchy. With `A'=A+J/100`, `alpha=4/25`,
 `beta_a=1-r'_a/6250` and
@@ -496,7 +496,7 @@ rows `[4,8],[3],[2],[1,5,7],[0,6,9]` one obtains exactly
 form) rules out a tight sequence even though Corollary B1f holds at every
 time.
 
-### 6.3 Lean formalisation (v1.87.0)
+### 6.3 Lean formalisation (v1.88.0)
 
 `lean_l2/LeanL2/ProjectB.lean` formalises the finite certificate core of
 Project B: copositivity of the Horn form (`hornForm_nonneg`), nonnegativity of
@@ -510,7 +510,7 @@ rational certificates for B4d, B4e, B4f, B4g and B4h (`B4d_horn_AList`,
 `B4h_diag_dominance_remainders_positive`). The audit reports 168 declarations,
 all with the standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-### 6.4 General quantitative CP moment theorem (v1.87.0)
+### 6.4 General quantitative CP moment theorem (v1.88.0)
 
 Theorem B4i converts Theorem B1e into a general explicit estimate: for any
 symmetric copositive witness `C`, nonnegative compactly supported test
@@ -521,7 +521,7 @@ every finite lift satisfies
 The single-test-function bounds B4e and B4g are special cases. The same
 statement holds for finite compactly supported test measures.
 
-### 6.5 Physical inference workflow and finite-affinity benchmark (v1.87.0)
+### 6.5 Physical inference workflow and finite-affinity benchmark (v1.88.0)
 
 Section 8 of the paper turns the obstruction hierarchy into an observable
 thermodynamic inference protocol: estimate `H_ac(t)` and `J_{a,D}`, test
@@ -540,7 +540,7 @@ certificate with `1_[0,1]` gives `Delta≈0.03069`, `Gamma≈93.06` and
 numerical illustration; rigorous interval bounds follow by the Taylor/rational
 method of B4e/B4g.
 
-### 6.6 Robustness, zero observed entropy production, reusable diagnostics (v1.87.0)
+### 6.6 Robustness, zero observed entropy production, reusable diagnostics (v1.88.0)
 
 Theorem B4j bounds the loss of the B4i certified gap under kernel errors
 `|M_tilde - M| <= eta`: the margin drops linearly by `Lambda(C,phi) eta`,
@@ -553,7 +553,7 @@ currents and observed path KL vanish. The numerical protocol is packaged as
 `gauss_legendre_pair_integral`, `b4i_single_window_bound`) and tested; the
 physical-ring benchmark now calls this reusable module.
 
-### 6.7 All port counts r>=5 and extra Lean certificate (v1.87.0)
+### 6.7 All port counts r>=5 and extra Lean certificate (v1.88.0)
 
 Corollary B4l extends the five-port counterexamples to every `r>=5` by a
 direct sum with `r-5` trivial scalar ports (`H_aa=e^{-t}`, zero cross
@@ -566,7 +566,7 @@ witness; the threshold remains in `{2,3,4}` vs `5`. Lean
 positive perturbation `A'=A+J/100` of B4f/B4h is not CP because
 `<Horn,A'>=-59/20`).
 
-### 6.8 Rigorous physical ring certificate and Lean final inequality (v1.87.0)
+### 6.8 Rigorous physical ring certificate and Lean final inequality (v1.88.0)
 
 `examples/project_b_physical_ring_certificate.py` turns the finite-affinity
 ring benchmark into a fully rigorous rational interval proof. Because the
@@ -578,7 +578,7 @@ and a monotone Riemann enclosure of the triangle integral give
 inequality is formalized in Lean as `BlindL3.physicalRingGap_gt_1e4`, bringing
 the axiom audit to 168 declarations (standard axioms only).
 
-### 6.9 Attack on the r=4 threshold question (v1.87.0)
+### 6.9 Attack on the r=4 threshold question (v1.88.0)
 
 Targeted searches for an `r=4` multi-time CP counterexample were negative:
 300 random two-atom PSD measures with `m=2` (CP residual ~1e-13), 80 random
@@ -599,7 +599,7 @@ An `r=4` counterexample, if it exists, must use at least three modes or
 genuinely non-rank-one signed spectral atoms. The threshold remains in
 `{2,3,4}` vs `5`.
 
-### 6.10 Lean formalisation of the two-atom core (v1.87.0)
+### 6.10 Lean formalisation of the two-atom core (v1.88.0)
 
 The elementary special case of Proposition B4m is formalised in Lean as
 `BlindL3.cp_of_abs_le`: for any `p q : Fin n -> Real` with `|q_i| <= p_i`,
@@ -610,7 +610,7 @@ product `m_* s_* >= 1`); the Lean statement covers the elementary sufficient
 case. The audit has 168 declarations, all with standard axioms only. The
 threshold question remains open between `{2,3,4}` and `5`.
 
-### 6.11 Diananda reduction and the four-port conjecture (v1.87.0)
+### 6.11 Diananda reduction and the four-port conjecture (v1.88.0)
 
 Proposition B4n makes the four-port threshold question a statement about
 the `4x4` copositive cone. For a copositive witness `C` of order `4(m+1)`
@@ -624,7 +624,7 @@ Conjecture B4o: the `N_C` integral is negative-free for all CM test vectors
 and PSD measures whose Laplace transform is entrywise nonnegative. This is
 the clean proof target for the `r=4` threshold.
 
-### 6.11b Further partial results and r=4 spectral workbench (v1.87.0)
+### 6.11b Further partial results and r=4 spectral workbench (v1.88.0)
 
 Two additional partial cases of the four-port conjecture are now proved:
 
@@ -651,7 +651,7 @@ models with dense positivity penalties found no feasible counterexample;
 optimization always drifted to models violating `M(t)>=0` or to the
 Horn boundary. The threshold remains open between `{2,3,4}` and `5`.
 
-### 6.11c Decomposition dependence and correction of B4o (v1.87.0)
+### 6.11c Decomposition dependence and correction of B4o (v1.88.0)
 
 A concrete exact rational counterexample refutes the decomposition-independent
 strengthening of Conjecture B4o:
@@ -673,7 +673,7 @@ Thus B4o must be stated in decomposition-free form:
 decomposition" is false. The threshold question remains open. No counterexample
 to the decomposition-free statement or to CP of K was found.
 
-### 6.11d Block-Diananda criterion and C8 good decomposition (v1.87.0)
+### 6.11d Block-Diananda criterion and C8 good decomposition (v1.88.0)
 
 **Proposition B4s (block-Diananda sufficient condition).** If a copositive
 matrix `C` of order `4(m+1)` admits `C=P+N` with `N>=0` entrywise and
@@ -704,7 +704,7 @@ block-Diananda decomposition. If true, corrected B4o and threshold 5 follow.
 Software: `r4_lab.py` now also includes cycle copositive witnesses
 `C_n=J_n-2A(C_n)` (n=5..8) and `copositive_witness_analysis`.
 
-### 6.11e B4t is false (v1.87.0)
+### 6.11e B4t is false (v1.88.0)
 
 The block-Diananda decomposition conjecture B4t is refuted at order 8
 (`m=1,r=4`) by an exact rational dual certificate:
@@ -725,7 +725,7 @@ sufficient criterion B4s remains valid for individual matrices such as C8.
 Artifact: `examples/project_b_b4t_counterexample.py`,
 `results/project_b/b4t_counterexample.json`.
 
-### 6.11f CM-log-convexity filter for candidate counterexamples (v1.87.0)
+### 6.11f CM-log-convexity filter for candidate counterexamples (v1.88.0)
 
 The unconstrained dual cone `K* ∩ NN_8` contains non-CP matrices (this refutes
 B4t), but a valid r=4 counterexample must also come from completely monotone
@@ -743,7 +743,7 @@ negative certificate. The earlier `m=2` scan likewise ended at
 `cm_log_convexity_check`, `evaluate_spectral_values` and API
 `/api/r4/evaluate_values`.
 
-### 6.11g Four-port counterexample: B4o is false and threshold <= 4 (v1.87.0)
+### 6.11g Four-port counterexample: B4o is false and threshold <= 4 (v1.88.0)
 
 The main open claim B4o is false. Exact rational SDP construction:
 
@@ -777,12 +777,12 @@ in `{2,3,4}`, with `r=2,3` still open. Artifact/script:
 `examples/project_b_b4o_r4_counterexample.py`,
 `results/project_b/b4o_r4_counterexample.json`.
 
-### 6.11h Lower-port SDP scans and certificate API (v1.87.0)
+### 6.11h Lower-port SDP scans and certificate API (v1.88.0)
 
 Optional cvxpy/CLARABEL SDP scans for lower ports `r=2,3` used two PSD atoms
 `S1,S2` of size `r x r`, rational test times, and copositive witnesses from
 cycle/triangle-free graph forms `C=J-2A` and zero-padded Horn matrices.
-The expanded v1.87.0 scan includes all 217 labeled maximal triangle-free
+The expanded v1.88.0 scan includes all 217 labeled maximal triangle-free
 graphs on 6 vertices plus Horn pads, and tests:
 - `r=3, m=1` (`q=0.3,0.5,0.75,0.9`), order 6, 217 witnesses;
 - `r=2, m=2` (`q=0.3,0.5,0.75,0.9`), order 6, 217 witnesses;
@@ -800,7 +800,7 @@ StochForge now exposes the exact Proposition B4u certificate:
 - UI button **Verify B4u four-port exact certificate** in Open problem r=4.
 The embedded certificate JSON is also included in `stochforge/lab/data/`.
 
-### 6.11i Sharpness of B4u and extended r=2,3 scans (v1.87.0)
+### 6.11i Sharpness of B4u and extended r=2,3 scans (v1.88.0)
 
 Corollary B4u.1 records minimality at r=4: one test measure gives a 4x4
 DNN K hence CP; one arbitrary-rank atom is CP by B4p; two rank-one atoms are
@@ -815,7 +815,34 @@ triangle-free graph witnesses plus Horn pads; all minima remained positive
 (best overall ≈ 1.01e-4 at r=2 with 6 test measures, q=0.98), so no
 lower-port counterexample was found.
 
-### 6.12 StochForge (v1.87.0)
+### 6.11j Three-port counterexample: threshold <= 3 (v1.88.0)
+
+A second exact rational construction lowers the full-converse failure to
+`r=3`:
+
+- `S1 = 1/1000 [[306,1,56],[1,454,83],[56,83,26]]`,
+- `S2 = 1/1000 [[45,66,-55],[66,100,-82],[-55,-82,69]]`;
+  `S1,S2,S1+S2` PSD, `S1>=0`, `S1+S2>=0`, so
+  `M(t)=exp(-t)S1+exp(-2t)S2` is Loewner CM and entrywise nonnegative.
+- Three test measures with `a_i(1)=1`, `a_i(2)=q_i`,
+  `q=(1,1/2,1/10)`: possible choices are
+  `phi0=delta_0`,
+  `phi1=(1/3)delta_0+(8/3)delta_{ln4}`,
+  `phi2=(1/19)delta_0+(360/19)delta_{ln20}`.
+- `K_{ij}=S1+q_i q_j S2` (9x9), min entry `1/1000`; with the Horn 5x5
+  embedded on indices `(0,1,4,5,6)`, exact `<C0,K>=-7/250<0`, so `K` is not CP.
+- Same phase-type realization construction with `alpha=1/1000`,
+  `Q=[[-I3,B],[0,-2I3]]` (6 hidden states), `V`, `R`, normalized `V'`
+  gives valid 3-port kernels `H'`, symmetric tilt `M'=D_s M D_s`, and
+  non-CP `K'` with copositive witness `C0'`, same value `-7/250`.
+- Therefore full converse fails at `r=3`; minimal port threshold lies in
+  `{2,3}`; only `r=2` remains open. r=2 SDP scans with maximal
+  triangle-free/Horn witnesses remained positive (best ~1e-4 to 1e-6), with
+  no counterexample found.
+Artifacts: `examples/project_b_b4o_r3_counterexample.py`,
+`results/project_b/b4o_r3_counterexample.json`.
+
+### 6.12 StochForge (v1.88.0)
 
 Added an interactive local environment under `stochforge/lab/`:
 
@@ -850,7 +877,7 @@ as `python -m stochforge.lab update status|check|download|config`. Tested in
 `tests/test_project_b_lab.py` (including HTTP smoke and updater tests). The
 software develops in parallel with the theoretical open-question work.
 
-### 6.13 Universal stochastic-thermodynamics platform (v1.87.0)
+### 6.13 Universal stochastic-thermodynamics platform (v1.88.0)
 
 The lab is now a general stochastic-thermodynamics workspace with Project B
 as one module. The new `stochforge/lab/platform.py` and `/api/platform/*`
@@ -872,7 +899,7 @@ The UI now opens on the **Platform** tab, while all Project B tabs (kernels,
 exact certificates, ring sweep, custom `Q,V,R`, theorem ledger, Lean audit,
 r=4 multi-mode scan) remain available separately.
 
-### 6.14 Desktop application and Experiment Studio (v1.87.0)
+### 6.14 Desktop application and Experiment Studio (v1.88.0)
 
 The full lab is now packaged as a local desktop application:
 
@@ -903,7 +930,7 @@ The full lab is now packaged as a local desktop application:
 - Tests cover desktop launcher arguments (mocked process), studio pipelines,
   network builder, workspaces, comparison, export and HTTP endpoints.
 
-### 6.15 Observables Lab and discrete-time chains (v1.87.0)
+### 6.15 Observables Lab and discrete-time chains (v1.88.0)
 
 `stochforge/lab/observables.py` and the **Currents & DTMC** tab add:
 

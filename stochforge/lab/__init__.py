@@ -28,6 +28,7 @@ from .r4_lab import (
     horn_principal_analysis,
     load_r4_counterexample_certificate,
     scan_r4_spectral,
+    verify_r3_counterexample,
     verify_r4_counterexample,
 )
 from .platform import (
@@ -75,6 +76,7 @@ __all__ = [
     "horn_principal_analysis",
     "load_r4_counterexample_certificate",
     "scan_r4_spectral",
+    "verify_r3_counterexample",
     "verify_r4_counterexample",
     "evaluate_custom_ctmc",
     "evaluate_system",

@@ -125,6 +125,48 @@ def verify_r4_counterexample() -> dict[str, Any]:
     }
 
 
+def verify_r3_counterexample() -> dict[str, Any]:
+    """Recompute exact rational invariants of the three-port counterexample."""
+    from fractions import Fraction as F
+
+    data = load_r4_counterexample_certificate("b4o_r3_counterexample")
+    K = [[F(x) for x in row] for row in data["K"]]
+    idx = tuple(data["horn_witness_indices"])
+    H = [
+        [F(1), F(-1), F(1), F(1), F(-1)],
+        [F(-1), F(1), F(-1), F(1), F(1)],
+        [F(1), F(-1), F(1), F(-1), F(1)],
+        [F(1), F(1), F(-1), F(1), F(-1)],
+        [F(-1), F(1), F(1), F(-1), F(1)],
+    ]
+    horn = sum(
+        H[a][b] * K[idx[a]][idx[b]] for a in range(5) for b in range(5)
+    )
+    min_entry = min(x for row in K for x in row)
+    Q = [[F(x) for x in row] for row in data["Q"]]
+    R = [[F(x) for x in row] for row in data["R"]]
+    compat = [sum(Q[i]) + sum(R[i]) for i in range(len(Q))]
+    Vn = [[F(x) for x in row] for row in data["V_normalized"]]
+    row_sums = [sum(row) for row in Vn]
+    verified = (
+        horn == F(-7, 250)
+        and min_entry == F(1, 1000)
+        and all(x == 0 for x in compat)
+        and all(x == 1 for x in row_sums)
+        and all(Q[i][j] >= 0 for i in range(len(Q)) for j in range(len(Q)) if i != j)
+    )
+    return {
+        "verified": bool(verified),
+        "horn_C0_K": str(horn),
+        "min_entry_K": str(min_entry),
+        "Q1_plus_R1_zero": bool(all(x == 0 for x in compat)),
+        "V_normalized_row_sums_one": bool(all(x == 1 for x in row_sums)),
+        "statement": data.get("statement", ""),
+        "conclusion": data.get("conclusion", ""),
+        "artifact": data,
+    }
+
+
 def cm_log_convexity_check(
     lambdas: list[float] | np.ndarray,
     values: list[float] | np.ndarray,
@@ -524,5 +566,6 @@ __all__ = [
     "horn_principal_analysis",
     "load_r4_counterexample_certificate",
     "scan_r4_spectral",
+    "verify_r3_counterexample",
     "verify_r4_counterexample",
 ]

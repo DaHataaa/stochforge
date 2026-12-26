@@ -36,6 +36,7 @@ from .r4_lab import (
     evaluate_spectral_model,
     evaluate_spectral_values,
     scan_r4_spectral,
+    verify_r3_counterexample,
     verify_r4_counterexample,
 )
 from .platform import (
@@ -138,6 +139,12 @@ class LabHandler(BaseHTTPRequestHandler):
         if path == "/api/r4/counterexample":
             try:
                 self._json(verify_r4_counterexample())
+            except Exception as exc:
+                self._json({"error": f"{type(exc).__name__}: {exc}"}, status=404)
+            return
+        if path == "/api/r4/counterexample_r3":
+            try:
+                self._json(verify_r3_counterexample())
             except Exception as exc:
                 self._json({"error": f"{type(exc).__name__}: {exc}"}, status=404)
             return

@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-21, `stochforge` v1.87.0): Project B preprint v1.41 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 39 pages).
+Status (2026-12-21, `stochforge` v1.88.0): Project B preprint v1.42 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 40 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -48,7 +48,7 @@ a uniform positive gap above \(R_{\mathrm{obs}}\).
    (multi-port blocks, other cycles, parameter families), beyond the Wronskian
    mechanism of Theorem A15.
 
-## Already observed (v1.41.0 probe)
+## Already observed (v1.42.0 probe)
 
 The general certificate reproduces the original A19 determinant at order 4.
 It also detects a strictly earlier scalar obstruction for the canonical block:
@@ -119,7 +119,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 
 ## Roadmap
 
-### Phase 0 - infrastructure (done, v1.41.0)
+### Phase 0 - infrastructure (done, v1.42.0)
 - exact derivative/Hankel certificate module;
 - canonical reproduction and rational parameter probe;
 - 15-point exact rational neighborhood grid;
@@ -255,17 +255,17 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `sigma_hidden`, residual;
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
-### Phase 4 - paper B (done, v1.87.0)
-- preprint `paper/project_b.md` v1.41 built into `project_b.tex/.html/.docx/.pdf`
+### Phase 4 - paper B (done, v1.88.0)
+- preprint `paper/project_b.md` v1.42 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
-- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.87.0):** copositivity of
+- **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.88.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
   completely positive matrices (`horn_inner_cp_nonneg`),
   non-complete-positivity of the B4d matrix (`A5_not_completelyPositive`),
   the nonnegative compression lemma (`horn_inner_compression_nonneg`), and
   exact rational certificates for B4d/B4e/B4f/B4g/B4h; audited in
   `LeanL2/Axioms.lean` with standard axioms only;
-- **Physical interpretation and inference section (v1.87.0):** Section 8
+- **Physical interpretation and inference section (v1.88.0):** Section 8
   translates the tests into an observable thermodynamic protocol, explains
   static/dynamic/multi-window physical meanings of the three CP layers, and
   gives a finite-affinity five-site ring benchmark (`examples/project_b_physical_ring.py`,
@@ -282,7 +282,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - remaining optional research extensions: boundary supports, partial converse
   in multi-port classes, and deeper positive-realization connections.
 
-### Phase 5 - StochForge (done, v1.87.0)
+### Phase 5 - StochForge (done, v1.88.0)
 
 - interactive local environment `stochforge/lab/`:
   - `models.py`: presets `physical_ring`, `b4h`, `b4f`, `canonical_default`,
@@ -308,7 +308,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   wheel, `update_manifest.json`, `SHA256SUMS.txt` and `RELEASE_NOTES.md`;
   `python -m stochforge.lab update ...` exposes status/check/download/config CLI.
 
-### Phase 6 - Universal stochastic-thermodynamics platform (done, v1.87.0)
+### Phase 6 - Universal stochastic-thermodynamics platform (done, v1.88.0)
 
 - new `stochforge/lab/platform.py` with a system catalog and unified diagnostics:
   - CTMC networks: two-state equilibrium switch, driven three-/four-state rings;
@@ -328,7 +328,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - tests: platform catalog, all preset evaluations, sweep, custom CTMC and
   HTTP endpoints in `tests/test_project_b_lab.py`.
 
-### Phase 7 - Desktop application and Experiment Studio (done, v1.87.0)
+### Phase 7 - Desktop application and Experiment Studio (done, v1.88.0)
 
 - `stochforge/lab/desktop.py`: loopback server + dedicated Chrome/Edge app window
   with isolated local profile; system-browser fallback; `python -m stochforge.lab
@@ -348,7 +348,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - tests: desktop launcher args/mocked session, studio pipelines, network
   builder, workspaces, comparison, export and HTTP endpoints.
 
-### Phase 8 - Observables Lab: currents, first passage, DTMC (done, v1.87.0)
+### Phase 8 - Observables Lab: currents, first passage, DTMC (done, v1.88.0)
 
 - `stochforge/lab/observables.py`:
   - arbitrary current increment matrices on presets or custom CTMC;
@@ -362,7 +362,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - API: `/api/observables/{currents,first_passage,dtmc}`;
 - tests cover observables, DTMC, first passage, HTTP endpoints and templates.
 
-### Phase 9 - Open r=4 problem: partial results and workbench (done, v1.87.0)
+### Phase 9 - Open r=4 problem: partial results and workbench (done, v1.88.0)
 
 - new paper propositions:
   - **B4p**: single arbitrary-rank spectral atom gives
@@ -379,7 +379,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - tests: known non-CP C5 block, valid single-atom model, structured scan,
   HTTP endpoints.
 
-### Phase 10 - Decomposition dependence and corrected B4o (done, v1.87.0)
+### Phase 10 - Decomposition dependence and corrected B4o (done, v1.88.0)
 
 - **Proposition B4r**: the decomposition-independent B4o statement
   "nonnegative integral for every Diananda decomposition" is false;
@@ -395,7 +395,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `results/project_b/b4o_decomposition_counterexample.json`;
 - theorem ledger: B4o updated, B4r added; tests verify artifact values.
 
-### Phase 11 - Block-Diananda criterion and C8 decomposition (done, v1.87.0)
+### Phase 11 - Block-Diananda criterion and C8 decomposition (done, v1.88.0)
 
 - new **Proposition B4s**: any decomposition `C=P+N` with `N>=0` and
   `D_P(a)` PSD for all `a>=0` implies the corrected B4o integral is
@@ -408,7 +408,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - `r4_lab.py` extended with cycle copositive witnesses `C_n=J_n-2A(C_n)`
   and `copositive_witness_analysis`; theorem ledger updated.
 
-### Phase 12 - Conjecture B4t refuted by exact dual certificate (done, v1.87.0)
+### Phase 12 - Conjecture B4t refuted by exact dual certificate (done, v1.88.0)
 
 - **Proposition B4t**: block-Diananda decomposition fails in general.
   - `C0 =` zero-padded 5x5 Horn matrix (copositive order 8).
@@ -424,7 +424,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - theorem ledger B4t changed from open conjecture to proved proposition;
 - test verifies exact rational values.
 
-### Phase 13 - CM log-convexity filter for r=4 candidates (done, v1.87.0)
+### Phase 13 - CM log-convexity filter for r=4 candidates (done, v1.88.0)
 
 - `cm_log_convexity_check`: necessary log-convexity test for scalar completely
   monotone value sequences at distinct decay rates;
@@ -436,7 +436,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   log-convexity; CM-constrained 3-atom search and earlier m=2 scan converged
   to the Horn boundary with no feasible negative certificate.
 
-### Phase 14 - B4o refuted; four-port phase-type counterexample (done, v1.87.0)
+### Phase 14 - B4o refuted; four-port phase-type counterexample (done, v1.88.0)
 
 - exact rational `S1,S2` with `M(t)=e^{-t}S1+e^{-2t}S2` Loewner CM and
   entrywise nonnegative; test measures `delta_0`, `delta_{ln(4/3)}`;
@@ -452,7 +452,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `results/project_b/b4o_r4_counterexample.json`;
 - theorem ledger: B4o marked refuted, B4u added; paper/preprint updated.
 
-### Phase 15 - Lower-port SDP evidence and B4u certificate API (done, v1.87.0)
+### Phase 15 - Lower-port SDP evidence and B4u certificate API (done, v1.88.0)
 
 - optional SDP scan `examples/project_b_low_port_sdp_search.py` using
   cvxpy/CLARABEL, expanded to all 217 labeled maximal triangle-free graphs on
@@ -466,6 +466,22 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   certificate (K, Horn value, Q1+R1=0, V-normalized row sums);
 - `GET /api/r4/counterexample`; UI button in Open problem r=4;
 - embedded certificate `stochforge/lab/data/b4o_r4_counterexample.json`.
+
+### Phase 16 - Three-port counterexample; threshold in {2,3} (done, v1.88.0)
+
+- exact rational `S1,S2` (3x3), `M(t)=e^{-t}S1+e^{-2t}S2`, three test
+  measures with `q=(1,1/2,1/10)`, `K_{ij}=S1+q_iq_jS2` (9x9), Horn witness on
+  indices (0,1,4,5,6), exact `<C0,K>=-7/250<0`;
+- valid 6-hidden-state phase-type realization `Q=[[-I3,B],[0,-2I3]]`,
+  `V`, `R`, normalized `V'`; non-CP `K'` with copositive `C0'` and same
+  negative inner product;
+- full converse fails at r=3; minimal port threshold lies in {2,3}, only
+  r=2 remains open; r=2 SDP scans with triangle-free/Horn witnesses positive;
+- script/artifact: `examples/project_b_b4o_r3_counterexample.py`,
+  `results/project_b/b4o_r3_counterexample.json`;
+- embedded artifact in `stochforge/lab/data/`, verification
+  `verify_r3_counterexample()` and API `GET /api/r4/counterexample_r3`; theorem
+  ledger adds B4v.
 
 ## Risk register
 

@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.41** — 21 December 2026  
-Code and certificates: `stochforge` v1.87.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.87.0`)
+**Preprint v1.42** — 21 December 2026  
+Code and certificates: `stochforge` v1.88.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.88.0`)
 
 ---
 
@@ -57,10 +57,11 @@ the converse extends to every port count \(r\ge5\) by a direct-sum
 construction, while two rank-one spectral modes always satisfy the
 multi-time CP moment condition (Proposition B4m). For four ports Proposition
 B4n reduces the question to \(4\times4\) copositive matrices; the proposed
-Diananda positivity conjecture B4o is false, and Proposition B4u gives an
-explicit rational four-port counterexample using two arbitrary-rank PSD
-spectral atoms (with a valid eight-state phase-type realization), so the full
-converse also fails at \(r=4\). The
+Diananda positivity conjecture B4o is false, Proposition B4u gives an
+explicit rational four-port counterexample, and Proposition B4v strengthens it
+to a valid three-port phase-type counterexample using two arbitrary-rank PSD
+spectral atoms (with a six-state realization); the full converse therefore
+fails already at \(r=3\), and the minimal port threshold lies in \(\{2,3\}\). The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1715,9 +1716,9 @@ finite lifts exists for this observed four-port semi-Markov law. Thus the full
 converse fails already at \(r=4\), and the minimal port threshold is at most
 \(4\). ∎
 
-Consequently the open threshold question is now between one port (automatic)
-and four ports: failure is proved for \(r\ge4\), while the cases \(r=2\) and
-\(r=3\) remain open.
+Consequently the open threshold question is now between two and three ports:
+failure is proved for \(r\ge3\) by Proposition B4v below, while the case
+\(r=2\) remains open.
 
 ### Corollary B4u.1 (Sharpness of the four-port counterexample)
 
@@ -1739,7 +1740,69 @@ independent senses:
 Thus the minimal number of spectral atoms and the minimal number of test
 measures for an \(r=4\) counterexample are both exactly two.
 
----
+### Proposition B4v (Exact rational three-port counterexample)
+
+The full converse fails already for three ports. There exist rational PSD
+matrices
+\[
+S_1=\frac1{1000}\begin{pmatrix}
+306&1&56\\1&454&83\\56&83&26
+\end{pmatrix},\qquad
+S_2=\frac1{1000}\begin{pmatrix}
+45&66&-55\\66&100&-82\\-55&-82&69
+\end{pmatrix},
+\]
+with \(S_1\ge0\) and \(S_1+S_2\ge0\) entrywise, such that
+\(M(t)=e^{-t}S_1+e^{-2t}S_2\) is Loewner completely monotone and entrywise
+nonnegative for all \(t\ge0\). Take three nonnegative test measures with
+Laplace values at \(\lambda_1=1,\lambda_2=2\):
+\[
+a_i(1)=1,\qquad a_i(2)=q_i,\qquad q=(1,1/2,1/10).
+\]
+For example, take
+\[
+\phi_0=\delta_0,\qquad
+\phi_1=\tfrac13\delta_0+\tfrac83\delta_{\ln4},\qquad
+\phi_2=\tfrac1{19}\delta_0+\tfrac{360}{19}\delta_{\ln20}.
+\]
+Then \(K_{ij}=S_1+q_iq_jS_2\) for \(i,j=0,1,2\) has order \(9\), all entries
+positive and \(\min K_{rs}=1/1000\). For \(C_0\) equal to the \(5\times5\)
+Horn matrix embedded on the five index positions \((0,1,4,5,6)\) of \(K\)
+(and zero elsewhere), exact rational arithmetic gives
+\[
+\langle C_0,K\rangle=-\frac7{250}<0,
+\]
+so \(K\) is not completely positive.
+
+**Valid three-port phase-type realization.** Set \(\alpha=1/1000\),
+\(P_1=\alpha(S_1+S_2)\), \(P_2=(1-\alpha)(S_1+S_2)\), \(D=S_1-P_1\ge0\),
+\[
+c_i=(P_1\mathbf1)_i+\frac12(D\mathbf1)_i>0,\qquad
+B_{ij}=\frac{D_{ij}}{2c_i},
+\]
+and define the \(6\times6\) sub-generator, \(3\times6\) entry matrix and
+\(6\times3\) exit matrix
+\[
+Q=\begin{pmatrix}-I_3&B\\0&-2I_3\end{pmatrix},\quad
+V=\begin{pmatrix}\operatorname{diag}(c)&\frac12P_2\end{pmatrix},\quad
+R=\begin{pmatrix}\operatorname{diag}(c)^{-1}P_1\\2I_3\end{pmatrix}.
+\]
+Then \(Q\mathbf1+R\mathbf1=0\), \(Q\) has nonnegative off-diagonal entries,
+and \(Ve^{tQ}R=M(t)\). Normalizing rows of \(V\) by \(s_a=(V\mathbf1)_a>0\)
+gives valid phase-type kernels \(H'_{ac}(t)=M_{ac}(t)/s_a\), a three-port
+observed law, and a symmetric tilt \(M'=D_sMD_s\) with
+\(D_s=\operatorname{diag}(s_a^{-1/2})\). The corresponding moment matrix
+\[
+K'=(I_3\otimes D_s)\,K\,(I_3\otimes D_s)
+\]
+is non-completely-positive: for the copositive positive-diagonal congruence
+\(C_0'=(I_3\otimes D_s)^{-1}C_0(I_3\otimes D_s)^{-1}\) one has
+\[
+\langle C_0',K'\rangle=\langle C_0,K\rangle=-\frac7{250}<0.
+\]
+By Theorem B1e no tight sequence exists for this three-port law. Hence the
+full converse fails at \(r=3\), and the minimal port threshold lies in
+\(\{2,3\}\), with \(r=2\) the only remaining open case. ∎
 
 ## 5. Stability under perturbations
 
@@ -2393,15 +2456,13 @@ this remains the natural open classification problem beyond the
 counterexample.
 
 The minimal port count at which the full converse fails is now bounded above
-by four: Proposition B4u gives a valid four-port phase-type block whose
-multi-time moment matrix is not completely positive, while Theorem B4d and
-Corollary B4l give failure for every \(r\ge5\). One port is always automatic
-(a scalar completely monotone kernel has a positive representing measure),
-and for two ports and at most two test functions the moment matrix is
-\(4\times4\) doubly nonnegative hence completely positive. Whether the
-multi-time obstruction can already fail for two or three ports remains the
-remaining explicit open problem: the minimal port threshold lies in
-\(\{2,3,4\}\).
+by three: Proposition B4v gives a valid three-port phase-type block whose
+multi-time moment matrix is not completely positive, and Proposition B4u gives
+a minimal four-port counterexample; Theorem B4d and Corollary B4l give failure
+for every \(r\ge5\). One port is always automatic (a scalar completely
+monotone kernel has a positive representing measure). For two ports the
+remaining question is whether the multi-time obstruction can fail; the minimal
+port threshold lies in \(\{2,3\}\), with \(r=2\) the only remaining open case.
 
 ---
 
@@ -2409,7 +2470,7 @@ remaining explicit open problem: the minimal port threshold lies in
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.87.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.88.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2434,7 +2495,10 @@ refutation of block-Diananda universality (Proposition B4t) by
 (`results/project_b/b4t_counterexample.json`); the four-port rational
 counterexample and phase-type realization of Proposition B4u by
 `examples/project_b_b4o_r4_counterexample.py`
-(`results/project_b/b4o_r4_counterexample.json`); the finite-affinity
+(`results/project_b/b4o_r4_counterexample.json`); the three-port rational
+counterexample and phase-type realization of Proposition B4v by
+`examples/project_b_b4o_r3_counterexample.py`
+(`results/project_b/b4o_r3_counterexample.json`); the finite-affinity
 physical ring benchmark by `examples/project_b_physical_ring.py`, with its
 rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their
