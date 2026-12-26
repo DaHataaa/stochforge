@@ -104,11 +104,13 @@ dedicated module.
     B4u four-port certificate; APIs `/api/r4/analyze`,
     `/api/r4/scan_spectral`, `/api/r4/evaluate_values`,
     `/api/r4/counterexample` and UI panel in **Open problem r=4**;
+  - Corollary B4u.1: the four-port counterexample is minimal (2 atoms,
+    2 test measures, sign-indefinite atom necessary);
   - optional lower-port SDP evidence script
     `examples/project_b_low_port_sdp_search.py`: all 217 labeled maximal
     triangle-free graph witnesses on 6 vertices + Horn pads for r=2,3,
-    plus r=2,m=3 and r=3,m=2 scans; all optima positive
-    (best_overall ≈ 1.36e-4), no lower-port counterexample.
+    expanded to r=2,m=4,5 and r=3,m=3; all optima positive
+    (best_overall ≈ 1.01e-4), no lower-port counterexample.
 - Universal stochastic-thermodynamics platform, fully local:
   - model catalog covering CTMC networks, Project A's blind-cycle hidden Markov
     model, overdamped Fokker-Planck double wells and Ising/Glauber spin chains;

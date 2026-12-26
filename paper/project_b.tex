@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.40} --- 21 December 2026\\
-Code and certificates: \texttt{stochforge} v1.86.0\\
+\textbf{Preprint v1.41} --- 21 December 2026\\
+Code and certificates: \texttt{stochforge} v1.87.0\\
 Repository: \texttt{https://github.com/DaHataaa/stochforge} (tag
-\texttt{v1.86.0})
+\texttt{v1.87.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1640,6 +1640,35 @@ Consequently the open threshold question is now between one port
 (automatic) and four ports: failure is proved for \(r\ge4\), while the
 cases \(r=2\) and \(r=3\) remain open.
 
+\subsubsection{Corollary B4u.1 (Sharpness of the four-port
+counterexample)}\label{corollary-b4u.1-sharpness-of-the-four-port-counterexample}
+
+At \(r=4\) the counterexample of Proposition B4u is minimal in several
+independent senses:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  with one test measure (\(m=0\)), \(\mathcal K=M(0)\) is a \(4\times4\)
+  doubly nonnegative matrix, hence completely positive by Diananda's
+  theorem; thus at least two test measures are needed, and B4u uses
+  exactly two;
+\item
+  with one arbitrary-rank spectral atom, \(\mathcal K\) is completely
+  positive by Proposition B4p; thus at least two atoms are needed, and
+  B4u uses exactly two;
+\item
+  with two rank-one atoms, \(\mathcal K\) is completely positive by
+  Proposition B4m; with two entrywise-nonnegative PSD atoms it is
+  completely positive by Proposition B4q. Hence at least one atom in B4u
+  must be sign-indefinite (indeed \(S_2\) has negative off-diagonal
+  entries).
+\end{enumerate}
+
+Thus the minimal number of spectral atoms and the minimal number of test
+measures for an \(r=4\) counterexample are both exactly two.
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{5. Stability under
@@ -2273,7 +2302,7 @@ availability}\label{data-and-code-availability}
 All exact-arithmetic certificates, the Python package
 \texttt{stochforge}, and the manuscript sources are available at
 \texttt{https://github.com/DaHataaa/stochforge} under tag
-\texttt{v1.86.0}. The exact symmetric-tilt derivative and block-Hankel
+\texttt{v1.87.0}. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in \texttt{stochforge/symmetric\_tilt.py};
 the canonical parameter probe is produced by
 \texttt{examples/project\_b\_symmetric\_tilt\_probe.py}; the explicit

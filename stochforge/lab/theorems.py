@@ -27,6 +27,7 @@ THEOREM_LEDGER = [
     {"id": "B4n", "kind": "Proposition", "title": "Diananda reduction for four ports", "status": "proved", "certified": "paper"},
     {"id": "B4o", "kind": "Conjecture", "title": "Diananda positivity / threshold r=4 (refuted by B4u)", "status": "refuted", "certified": "by B4u"},
     {"id": "B4u", "kind": "Proposition", "title": "Exact rational four-port counterexample; threshold <= 4", "status": "proved", "certified": "paper+exact rational+phase-type"},
+    {"id": "B4u.1", "kind": "Corollary", "title": "Four-port counterexample is minimal: 2 atoms, 2 test measures, sign-indefinite atom", "status": "proved", "certified": "paper"},
     {"id": "B4p", "kind": "Proposition", "title": "One arbitrary-rank spectral atom passes CP tests", "status": "proved", "certified": "paper"},
     {"id": "B4q", "kind": "Proposition", "title": "Entrywise nonnegative atomic decompositions pass CP tests", "status": "proved", "certified": "paper"},
     {"id": "B4r", "kind": "Proposition", "title": "Decomposition-independent Diananda positivity is false", "status": "proved", "certified": "paper+exact rational"},

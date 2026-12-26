@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.40** — 21 December 2026  
-Code and certificates: `stochforge` v1.86.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.86.0`)
+**Preprint v1.41** — 21 December 2026  
+Code and certificates: `stochforge` v1.87.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.87.0`)
 
 ---
 
@@ -1719,6 +1719,26 @@ Consequently the open threshold question is now between one port (automatic)
 and four ports: failure is proved for \(r\ge4\), while the cases \(r=2\) and
 \(r=3\) remain open.
 
+### Corollary B4u.1 (Sharpness of the four-port counterexample)
+
+At \(r=4\) the counterexample of Proposition B4u is minimal in several
+independent senses:
+
+1. with one test measure (\(m=0\)), \(\mathcal K=M(0)\) is a \(4\times4\)
+   doubly nonnegative matrix, hence completely positive by Diananda's
+   theorem; thus at least two test measures are needed, and B4u uses exactly
+   two;
+2. with one arbitrary-rank spectral atom, \(\mathcal K\) is completely
+   positive by Proposition B4p; thus at least two atoms are needed, and B4u
+   uses exactly two;
+3. with two rank-one atoms, \(\mathcal K\) is completely positive by
+   Proposition B4m; with two entrywise-nonnegative PSD atoms it is completely
+   positive by Proposition B4q. Hence at least one atom in B4u must be
+   sign-indefinite (indeed \(S_2\) has negative off-diagonal entries).
+
+Thus the minimal number of spectral atoms and the minimal number of test
+measures for an \(r=4\) counterexample are both exactly two.
+
 ---
 
 ## 5. Stability under perturbations
@@ -2389,7 +2409,7 @@ remaining explicit open problem: the minimal port threshold lies in
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.86.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.87.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

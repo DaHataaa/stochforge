@@ -188,7 +188,13 @@ def main():
     for q in [0.5, 0.75, 0.9]:
         runs.append(run_search(2, 4, q, witness_limit=120))
         print(runs[-1])
+    for tests in [5, 6]:
+        for q in [0.9, 0.98]:
+            runs.append(run_search(2, tests, q, witness_limit=70))
+            print(runs[-1])
     runs.append(run_search(3, 3, 0.75, witness_limit=80))
+    print(runs[-1])
+    runs.append(run_search(3, 4, 0.9, witness_limit=50))
     print(runs[-1])
     payload = {
         "description": "Optional SDP scans for r=2,3; no negative value found in tested witness families.",
