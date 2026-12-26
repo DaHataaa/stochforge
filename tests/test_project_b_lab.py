@@ -39,6 +39,7 @@ from stochforge.lab.r4_lab import (
     evaluate_spectral_values,
     horn_principal_analysis,
     scan_r4_spectral,
+    verify_r4_counterexample,
 )
 
 
@@ -316,6 +317,20 @@ def test_b4o_r4_counterexample_artifact():
     assert data["min_entry_K"] == "1/1000"
     assert data["horn_C0_K"] == "-93/2000"
     assert "threshold is at most 4" in data["conclusion"]
+    verified = verify_r4_counterexample()
+    assert verified["verified"] is True
+    assert verified["horn_C0_K"] == "-93/2000"
+    assert verified["Q1_plus_R1_zero"] is True
+    assert verified["V_normalized_row_sums_one"] is True
+
+
+def test_b4o_low_port_sdp_search_artifact():
+    path = REPO_ROOT / "results" / "project_b" / "low_port_sdp_search.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["counterexample_found"] is False
+    assert data["best_overall"] > 0.0
+    assert any(r["r"] == 3 for r in data["runs"])
+    assert any(r["r"] == 2 for r in data["runs"])
 
 
 def test_b4t_counterexample_artifact():

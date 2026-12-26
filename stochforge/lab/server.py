@@ -32,7 +32,12 @@ from .observables import (
     evaluate_dtmc,
     evaluate_first_passage,
 )
-from .r4_lab import evaluate_spectral_model, evaluate_spectral_values, scan_r4_spectral
+from .r4_lab import (
+    evaluate_spectral_model,
+    evaluate_spectral_values,
+    scan_r4_spectral,
+    verify_r4_counterexample,
+)
 from .platform import (
     evaluate_custom_ctmc,
     evaluate_system,
@@ -129,6 +134,12 @@ class LabHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/platform/methods":
             self._json({"methods": list_methods()})
+            return
+        if path == "/api/r4/counterexample":
+            try:
+                self._json(verify_r4_counterexample())
+            except Exception as exc:
+                self._json({"error": f"{type(exc).__name__}: {exc}"}, status=404)
             return
         if path == "/api/studio/templates":
             self._json({"templates": list_templates(), "step_types": STEP_TYPES})

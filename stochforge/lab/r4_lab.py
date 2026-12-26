@@ -18,6 +18,7 @@ counterexample, while a nonnegative scan is only evidence.
 from __future__ import annotations
 
 import itertools
+import json
 import time
 from typing import Any
 
@@ -67,6 +68,60 @@ def horn_principal_analysis(K: np.ndarray, tol: float = 1e-9) -> dict[str, Any]:
         "negative_witness": bool(negative),
         "n_negative_witnesses": len(negative),
         "negative_witnesses": negative[:8],
+    }
+
+
+def load_r4_counterexample_certificate(name: str = "b4o_r4_counterexample") -> dict[str, Any]:
+    """Load the exact rational four-port counterexample artifact."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    candidates = [
+        root / "results" / "project_b" / f"{name}.json",
+        Path(__file__).resolve().parent / "data" / f"{name}.json",
+    ]
+    for path in candidates:
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+    raise FileNotFoundError(f"counterexample artifact not found: {name}")
+
+
+def verify_r4_counterexample() -> dict[str, Any]:
+    """Recompute the key exact rational invariants of Proposition B4u."""
+    from fractions import Fraction as F
+
+    data = load_r4_counterexample_certificate()
+    K = [[F(x) for x in row] for row in data["K"]]
+    H = [
+        [F(1), F(-1), F(1), F(1), F(-1)],
+        [F(-1), F(1), F(-1), F(1), F(1)],
+        [F(1), F(-1), F(1), F(-1), F(1)],
+        [F(1), F(1), F(-1), F(1), F(-1)],
+        [F(-1), F(1), F(1), F(-1), F(1)],
+    ]
+    horn = sum(H[i][j] * K[i][j] for i in range(5) for j in range(5))
+    min_entry = min(x for row in K for x in row)
+    Q = [[F(x) for x in row] for row in data["Q"]]
+    R = [[F(x) for x in row] for row in data["R"]]
+    compat = [sum(Q[i]) + sum(R[i]) for i in range(len(Q))]
+    Vn = [[F(x) for x in row] for row in data["V_normalized"]]
+    row_sums = [sum(row) for row in Vn]
+    verified = (
+        horn == F(-93, 2000)
+        and min_entry == F(1, 1000)
+        and all(x == 0 for x in compat)
+        and all(x == 1 for x in row_sums)
+        and all(Q[i][j] >= 0 for i in range(len(Q)) for j in range(len(Q)) if i != j)
+    )
+    return {
+        "verified": bool(verified),
+        "horn_C0_K": str(horn),
+        "min_entry_K": str(min_entry),
+        "Q1_plus_R1_zero": bool(all(x == 0 for x in compat)),
+        "V_normalized_row_sums_one": bool(all(x == 1 for x in row_sums)),
+        "statement": data.get("statement", ""),
+        "conclusion": data.get("conclusion", ""),
+        "artifact": data,
     }
 
 
@@ -467,5 +522,7 @@ __all__ = [
     "evaluate_spectral_model",
     "evaluate_spectral_values",
     "horn_principal_analysis",
+    "load_r4_counterexample_certificate",
     "scan_r4_spectral",
+    "verify_r4_counterexample",
 ]

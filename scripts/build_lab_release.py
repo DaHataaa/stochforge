@@ -99,10 +99,13 @@ dedicated module.
   - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn
     functionals, cycle copositive witnesses `C_n`, explicit spectral-model
-    JSON analysis, structured 3+-mode search, CM log-convexity checker and
-    explicit test-value evaluation; APIs `/api/r4/analyze`,
-    `/api/r4/scan_spectral`, `/api/r4/evaluate_values` and UI panel in
-    **Open problem r=4**.
+    JSON analysis, structured 3+-mode search, CM log-convexity checker,
+    explicit test-value evaluation, and exact rational verification of the
+    B4u four-port certificate; APIs `/api/r4/analyze`,
+    `/api/r4/scan_spectral`, `/api/r4/evaluate_values`,
+    `/api/r4/counterexample` and UI panel in **Open problem r=4**;
+  - optional lower-port SDP evidence script
+    `examples/project_b_low_port_sdp_search.py` (r=2,3 scans positive).
 - Universal stochastic-thermodynamics platform, fully local:
   - model catalog covering CTMC networks, Project A's blind-cycle hidden Markov
     model, overdamped Fokker-Planck double wells and Ising/Glauber spin chains;

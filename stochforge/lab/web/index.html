@@ -439,6 +439,11 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
         <span id="r4AnalyzeStatus" class="note"></span>
       </div>
       <pre id="r4AnalyzeJson"></pre>
+      <div class="row" style="margin-top:14px">
+        <button id="r4CertBtn" class="secondary">Verify B4u four-port exact certificate</button>
+        <span id="r4CertStatus" class="note"></span>
+      </div>
+      <pre id="r4CertJson"></pre>
     </div>
   </section>
 </main>
@@ -478,6 +483,7 @@ async function init() {
   document.getElementById('r4Btn').onclick = runR4;
   document.getElementById('r4SpecScanBtn').onclick = runR4SpectralScan;
   document.getElementById('r4AnalyzeBtn').onclick = analyzeR4Model;
+  document.getElementById('r4CertBtn').onclick = loadR4Certificate;
   for (const tab of document.querySelectorAll('.tab')) {
     tab.onclick = () => selectTab(tab.dataset.tab);
   }
@@ -1424,6 +1430,19 @@ async function runSweep() {
     }, {responsive:true, displaylogo:false});
     document.getElementById('sweepJson').textContent = JSON.stringify(data, null, 2);
   } catch (e) { document.getElementById('sweepJson').textContent = `error: ${e.message}`; }
+}
+async function loadR4Certificate() {
+  const status = document.getElementById('r4CertStatus');
+  status.textContent = 'verifying...';
+  try {
+    const res = await fetch('/api/r4/counterexample');
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    document.getElementById('r4CertJson').textContent = JSON.stringify(data, null, 2);
+    status.innerHTML = data.verified
+      ? '<span class="ok">verified: &lt;C0,K&gt; = -93/2000, Q1+R1=0, V\'1=1; threshold ≤ 4</span>'
+      : '<span class="bad">verification failed</span>';
+  } catch (e) { status.textContent = `error: ${e.message}`; }
 }
 async function runR4SpectralScan() {
   const status = document.getElementById('r4SpecStatus');

@@ -1,0 +1,69 @@
+{
+  "description": "Optional SDP scans for r=2,3; no negative value found in tested witness families.",
+  "solver": "CLARABEL via cvxpy",
+  "runs": [
+    {
+      "r": 3,
+      "test_count": 2,
+      "order": 6,
+      "q": 0.3,
+      "n_witnesses": 12,
+      "best_value": 0.007074299854971298,
+      "best_witness": "K5,1",
+      "counterexample_found": false
+    },
+    {
+      "r": 3,
+      "test_count": 2,
+      "order": 6,
+      "q": 0.5,
+      "n_witnesses": 12,
+      "best_value": 0.00843749994386884,
+      "best_witness": "K5,1",
+      "counterexample_found": false
+    },
+    {
+      "r": 3,
+      "test_count": 2,
+      "order": 6,
+      "q": 0.75,
+      "n_witnesses": 12,
+      "best_value": 0.011261704048224797,
+      "best_witness": "K3,3",
+      "counterexample_found": false
+    },
+    {
+      "r": 3,
+      "test_count": 2,
+      "order": 6,
+      "q": 0.9,
+      "n_witnesses": 12,
+      "best_value": 0.013818282487712469,
+      "best_witness": "K3,3",
+      "counterexample_found": false
+    },
+    {
+      "r": 3,
+      "test_count": 3,
+      "order": 9,
+      "q": 0.75,
+      "n_witnesses": 80,
+      "best_value": 0.006898088882696302,
+      "best_witness": "Horn(0, 3, 4, 7, 8)",
+      "counterexample_found": false
+    },
+    {
+      "r": 2,
+      "test_count": 3,
+      "order": 6,
+      "q": 0.75,
+      "n_witnesses": 12,
+      "best_value": 0.003075225816863491,
+      "best_witness": "K3,3",
+      "counterexample_found": false
+    }
+  ],
+  "best_overall": 0.003075225816863491,
+  "counterexample_found": false,
+  "elapsed_seconds": 3.903369426727295
+}

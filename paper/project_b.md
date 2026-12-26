@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.38** — 21 December 2026  
-Code and certificates: `stochforge` v1.84.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.84.0`)
+**Preprint v1.39** — 21 December 2026  
+Code and certificates: `stochforge` v1.85.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.85.0`)
 
 ---
 
@@ -2389,7 +2389,7 @@ remaining explicit open problem: the minimal port threshold lies in
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.84.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.85.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

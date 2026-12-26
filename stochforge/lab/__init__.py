@@ -26,7 +26,9 @@ from .r4_lab import (
     evaluate_spectral_model,
     evaluate_spectral_values,
     horn_principal_analysis,
+    load_r4_counterexample_certificate,
     scan_r4_spectral,
+    verify_r4_counterexample,
 )
 from .platform import (
     evaluate_custom_ctmc,
@@ -71,7 +73,9 @@ __all__ = [
     "evaluate_spectral_model",
     "evaluate_spectral_values",
     "horn_principal_analysis",
+    "load_r4_counterexample_certificate",
     "scan_r4_spectral",
+    "verify_r4_counterexample",
     "evaluate_custom_ctmc",
     "evaluate_system",
     "list_methods",
