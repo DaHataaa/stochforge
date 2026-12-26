@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.37</strong> — 21 December 2026<br />
-Code and certificates: <code>stochforge</code> v1.83.0<br />
+<p><strong>Preprint v1.38</strong> — 21 December 2026<br />
+Code and certificates: <code>stochforge</code> v1.84.0<br />
 Repository: <code>https://github.com/DaHataaa/stochforge</code> (tag
-<code>v1.83.0</code>)</p>
+<code>v1.84.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -241,18 +241,21 @@ extends to every port count
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>
 by a direct-sum construction, while two rank-one spectral modes always
 satisfy the multi-time CP moment condition (Proposition B4m). For four
-ports the remaining CP threshold question is reduced to an explicit
-Diananda decomposition problem for
+ports Proposition B4n reduces the question to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>
-copositive matrices (Proposition B4n and Conjecture B4o). The
-single-test-function bounds are special cases of a general quantitative
-complete-positivity moment theorem (Theorem B4i), which is stable under
-kernel perturbations (Theorem B4j) and certifies hidden dissipation even
-when the observed entropy production vanishes (Corollary B4k). For the
-canonical blind-cycle model the criterion yields a scalar Hankel
-obstruction at order 1 for the default parameters and an explicit
-block-Hankel minor that is strictly negative for the entire canonical
-family
+copositive matrices; the proposed Diananda positivity conjecture B4o is
+false, and Proposition B4u gives an explicit rational four-port
+counterexample using two arbitrary-rank PSD spectral atoms (with a valid
+eight-state phase-type realization), so the full converse also fails at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r=4</annotation></semantics></math>.
+The single-test-function bounds are special cases of a general
+quantitative complete-positivity moment theorem (Theorem B4i), which is
+stable under kernel perturbations (Theorem B4j) and certifies hidden
+dissipation even when the observed entropy production vanishes
+(Corollary B4k). For the canonical blind-cycle model the criterion
+yields a scalar Hankel obstruction at order 1 for the default parameters
+and an explicit block-Hankel minor that is strictly negative for the
+entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -325,14 +328,14 @@ obstruction, its boundary and support-general versions, and the
 complete-positivity obstruction at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>.
 Section 4 develops finite algebraic tests, sharpness in the one-port and
-diagonal-rate classes, a non-diagonal tight example, and a five-port
-counterexample to the full converse. Section 5 proves stability under
-parameter perturbations. Sections 6 and 7 present the canonical model
-and a new three-port example with completely monotone diagonal kernels
-but a negative two-port minor. Section 8 translates the criteria into a
-thermodynamic inference protocol and illustrates them on a
-finite-affinity five-site ring; Section 9 discusses limitations and open
-problems.</p>
+diagonal-rate classes, a non-diagonal tight example, and four- and
+five-port counterexamples to the full converse. Section 5 proves
+stability under parameter perturbations. Sections 6 and 7 present the
+canonical model and a new three-port example with completely monotone
+diagonal kernels but a negative two-port minor. Section 8 translates the
+criteria into a thermodynamic inference protocol and illustrates them on
+a finite-affinity five-site ring; Section 9 discusses limitations and
+open problems.</p>
 <hr />
 <h2 id="setup-and-residual-weights">2. Setup and residual weights</h2>
 <p>Consider a stationary hidden CTMC with finite state space and a
@@ -2162,13 +2165,16 @@ nonnegative matrix. The PSD term gives a nonnegative trace against each
 positive semidefinite matrix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Sigma(d\lambda)</annotation></semantics></math>.
 ∎</p>
-<p>The unresolved positivity of the
+<p>The positivity of the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>C</mi></msub><annotation encoding="application/x-tex">N_C</annotation></semantics></math>-term
-is precisely the four-port threshold problem. It can be isolated as the
-following clean conjecture.</p>
-<h3 id="conjecture-b4o-diananda-positivity-corrected-decomposition-free-form">Conjecture
-B4o (Diananda positivity, corrected decomposition-free form)</h3>
-<p>For every
+motivated Conjecture B4o. Both the decomposition-independent
+strengthening below and the decomposition-free form are false:
+Proposition B4u gives an explicit rational four-port counterexample to
+the corrected decomposition-free form, and also supplies a valid
+phase-type realization.</p>
+<h3 id="conjecture-b4o-diananda-positivity-refuted-by-proposition-b4u">Conjecture
+B4o (Diananda positivity; refuted by Proposition B4u)</h3>
+<p>The proposed statement was: for every
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math>,
 every symmetric copositive matrix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
@@ -2182,27 +2188,22 @@ on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\infty)</annotation></semantics></math>
 whose Laplace transform
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
-is entrywise nonnegative, one has
+is entrywise nonnegative,
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
 \int_{(0,\infty)}
 \operatorname{tr}\!\bigl(D_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0,
 </annotation></semantics></math> where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></msubsup><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>C</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">D_C(a)_{ab}=\sum_{i,j=0}^m a_i(\lambda)a_j(\lambda)C_{(i,a),(j,b)}</annotation></semantics></math>.
-Equivalently, the multi-time CP moment condition is automatic for
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\le4</annotation></semantics></math>,
-and the minimal port threshold is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.</p>
-<p>A decomposition-independent strengthening, namely
+The claim that this would make the multi-time CP moment condition
+automatic for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\le4</annotation></semantics></math>
+and force the minimal port threshold to be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+is <strong>false</strong> (Proposition B4u). A decomposition-independent
+strengthening, namely
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int\operatorname{tr}(N_C(a(\lambda))\Sigma(d\lambda))\ge0</annotation></semantics></math>
-for <strong>every</strong> choice of Diananda decomposition
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>P</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_C(a)=P_C(a)+N_C(a)</annotation></semantics></math>,
-is false: Proposition B4r below gives an explicit rational
-counterexample in which
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
-is completely positive but a Diananda decomposition has
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>143</mn><mi>/</mi><mn>100</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int\operatorname{tr}(N_C(a)\Sigma)=-143/100&lt;0</annotation></semantics></math>.
-Thus the decomposition-free form above is the correct statement of the
-four-port threshold conjecture.</p>
+for every Diananda decomposition, is also false (Proposition B4r
+below).</p>
 <h3 id="proposition-b4p-one-arbitrary-rank-spectral-atom">Proposition
 B4p (One arbitrary-rank spectral atom)</h3>
 <p>Let
@@ -2424,9 +2425,9 @@ contribution, so
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mn>8</mn></msub><mo>,</mo><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo>∫</mo><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>i</mi></msub><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle C_8,\mathcal K(M)\rangle=\int\operatorname{tr}(D_i\Sigma)\ge0</annotation></semantics></math>,
 consistent with complete positivity of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>.
-Thus only the decomposition-independent strengthening fails; the
-decomposition-free Conjecture B4o and the threshold question remain
-open. ∎</p>
+Thus only the decomposition-independent strengthening fails in this
+example; the decomposition-free Conjecture B4o was still open at this
+point and is later refuted by Proposition B4u. ∎</p>
 <h3 id="proposition-b4s-block-diananda-sufficient-condition">Proposition
 B4s (Block-Diananda sufficient condition)</h3>
 <p>Let
@@ -2487,10 +2488,10 @@ term is nonnegative because
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Sigma(d\lambda)\succeq0</annotation></semantics></math>,
 and the trace of a product of PSD matrices is nonnegative. Summing
 proves the claim. ∎</p>
-<h3 id="corollary-b4s.1-the-c_8-witness-passes-the-corrected-b4o">Corollary
+<h3 id="corollary-b4s.1-the-c_8-witness-satisfies-the-decomposition-free-positivity">Corollary
 B4s.1 (The
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>
-witness passes the corrected B4o)</h3>
+witness satisfies the decomposition-free positivity)</h3>
 <p>For
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>
 of Proposition B4r there is a block-Diananda decomposition satisfying
@@ -2611,21 +2612,159 @@ are entrywise nonnegative. Hence
 contradicting the negative exact value above. Therefore
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
 has no such block-Diananda decomposition. ∎</p>
-<p>This refutes the universal block-Diananda route B4t, but it does not
-refute the decomposition-free Conjecture B4o: the certificate
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
-belongs to the larger dual cone
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>*</mo></msup><mo>∩</mo><msub><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">N</mi></mrow><mn>8</mn></msub></mrow><annotation encoding="application/x-tex">K^*\cap\mathrm{NN}_8</annotation></semantics></math>,
-whereas B4o requires
+<p>This refutes the universal block-Diananda route B4t. Proposition B4s
+remains a valid sufficient criterion for individual matrices such as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>,
+but it is not necessary: Proposition B4u below gives a valid CM/Laplace
+moment matrix with negative Horn functional and no block-Diananda
+witness.</p>
+<h3 id="proposition-b4u-exact-rational-counterexample-at-four-ports">Proposition
+B4u (Exact rational counterexample at four ports)</h3>
+<p>Both the decomposition-free Conjecture B4o and the claim that the
+full converse holds for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\le4</annotation></semantics></math>
+are false. There is a valid four-port phase-type block with a
+non-completely-positive multi-time moment matrix.</p>
+<p><strong>Explicit rational matrix certificate.</strong> Set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>1000</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>253</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>87</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>62</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>115</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>61</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>115</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>218</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>116</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>87</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>61</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>116</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>92</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>1000</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>208</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>151</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>86</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>151</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>115</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>60</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>86</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>60</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>40</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S_1=\frac1{1000}\begin{pmatrix}
+253&amp;1&amp;3&amp;87\\ 1&amp;62&amp;115&amp;61\\ 3&amp;115&amp;218&amp;116\\ 87&amp;61&amp;116&amp;92
+\end{pmatrix},\quad
+S_2=\frac1{1000}\begin{pmatrix}
+208&amp;151&amp;-2&amp;-86\\ 151&amp;115&amp;4&amp;-60\\ -2&amp;4&amp;11&amp;6\\ -86&amp;-60&amp;6&amp;40
+\end{pmatrix}.
+</annotation></semantics></math> Exact rational arithmetic verifies that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>,</mo><msub><mi>S</mi><mn>2</mn></msub><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_1,S_2\succeq0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_1\ge0</annotation></semantics></math>
+entrywise, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>:=</mo><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msub><mi>S</mi><mn>2</mn></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M_0:=S_1+S_2\ge0</annotation></semantics></math>
+entrywise with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msub><mi>S</mi><mn>2</mn></msub><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>1000</mn></mrow><annotation encoding="application/x-tex">\min_{i,j}(S_1+S_2)_{ij}=1/1000</annotation></semantics></math>.
+Let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><msub><mi>S</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M(t)=e^{-t}S_1+e^{-2t}S_2 .
+</annotation></semantics></math> Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M(t)\succeq0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M(t)\ge0</annotation></semantics></math>
+entrywise for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>:
+this is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_1\ge0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msub><mi>S</mi><mn>2</mn></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_1+S_2\ge0</annotation></semantics></math>
+entrywise because every entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is an affine function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">q=e^{-t}\in(0,1]</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is Loewner completely monotone with PSD measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><msub><mi>δ</mi><mn>1</mn></msub><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msub><mi>δ</mi><mn>2</mn></msub><msub><mi>S</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma=\delta_{1}S_1+\delta_{2}S_2</annotation></semantics></math>
+and is entrywise nonnegative.</p>
+<p>Take test measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\phi_0=\delta_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>δ</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\phi_1=\delta_s</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=\ln(4/3)</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>9</mn><mi>/</mi><mn>16</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+a(\lambda_1)=(1,3/4),\qquad a(\lambda_2)=(1,9/16),
+</annotation></semantics></math> so the multi-time moment matrix is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><mfrac><mn>9</mn><mn>16</mn></mfrac><msub><mi>S</mi><mn>2</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>9</mn><mn>16</mn></mfrac><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><mfrac><mn>81</mn><mn>256</mn></mfrac><msub><mi>S</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K=\begin{pmatrix}
+M(0)&amp;M(s)\\ M(s)&amp;M(2s)
+\end{pmatrix},\qquad
+M(s)=\frac34S_1+\frac9{16}S_2,\quad
+M(2s)=\frac9{16}S_1+\frac{81}{256}S_2 .
+</annotation></semantics></math> Every entry of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
-to come from a completely monotone test-value vector
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(\lambda)</annotation></semantics></math>
-and an entrywise nonnegative Laplace transform
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>.
-Proposition B4s remains a valid sufficient criterion for individual
-matrices such as
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>8</mn></msub><annotation encoding="application/x-tex">C_8</annotation></semantics></math>;
-the threshold question stays open.</p>
+is positive and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>1000</mn></mrow><annotation encoding="application/x-tex">\min K_{ij}=1/1000</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+be the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">5\times5</annotation></semantics></math>
+Horn matrix padded by zeros to order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>.
+Exact rational arithmetic gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><mi>K</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>−</mi><mfrac><mn>93</mn><mn>2000</mn></mfrac><mo>&lt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\langle C_0,K\rangle=-\frac{93}{2000}&lt;0,
+</annotation></semantics></math> so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+is not completely positive. This already refutes Conjecture B4o.</p>
+<p><strong>Valid four-port phase-type realization.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>1000</mn></mrow><annotation encoding="application/x-tex">\alpha=1/1000</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mi>α</mi><msub><mi>M</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P_1=\alpha M_0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>M</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P_2=(1-\alpha)M_0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>S</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=S_1-P_1\ge0</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>:=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mn>1</mn></msub><mn mathvariant="bold">𝟏</mn><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mn mathvariant="bold">𝟏</mn><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>:=</mo><mfrac><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mn>2</mn><msub><mi>c</mi><mi>i</mi></msub></mrow></mfrac><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_i:=(P_1\mathbf1)_i+\frac12(D\mathbf1)_i&gt;0,\qquad
+B_{ij}:=\frac{D_{ij}}{2c_i}\ge0 .
+</annotation></semantics></math> Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><msub><mi>I</mi><mn>4</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><mi>B</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn><msub><mi>I</mi><mn>4</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>V</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>P</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>R</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>P</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><msub><mi>I</mi><mn>4</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q=\begin{pmatrix}-I_4&amp;B\\0&amp;-2I_4\end{pmatrix},\quad
+V=\begin{pmatrix}\operatorname{diag}(c)&amp;\frac12P_2\end{pmatrix},\quad
+R=\begin{pmatrix}\operatorname{diag}(c)^{-1}P_1\\2I_4\end{pmatrix}.
+</annotation></semantics></math> Direct computation gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><msup><mi>e</mi><mrow><mi>t</mi><mi>Q</mi></mrow></msup><mi>R</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V e^{tQ}R=e^{-t}S_1+e^{-2t}S_2=M(t)</annotation></semantics></math>,
+all entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">V,R</annotation></semantics></math>
+are nonnegative,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+has nonnegative off-diagonal entries, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mn mathvariant="bold">𝟏</mn><mo>+</mo><mi>R</mi><mn mathvariant="bold">𝟏</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q\mathbf1+R\mathbf1=0</annotation></semantics></math>
+by the definition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>i</mi></msub><annotation encoding="application/x-tex">c_i</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>a</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mn mathvariant="bold">𝟏</mn><msub><mo stretchy="false" form="postfix">)</mo><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s_a=(V\mathbf1)_a&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mrow><mi>a</mi><mo>⋅</mo></mrow><mo>′</mo></msubsup><mo>=</mo><msub><mi>V</mi><mrow><mi>a</mi><mo>⋅</mo></mrow></msub><mi>/</mi><msub><mi>s</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">V&#39;_{a\cdot}=V_{a\cdot}/s_a</annotation></semantics></math>,
+so the entry vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>v</mi><mi>a</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">v&#39;_a</annotation></semantics></math>
+sum to one. Then the valid phase-type kernels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>v</mi><mi>a</mi><mo>′</mo></msubsup><msup><mi>e</mi><mrow><mi>t</mi><mi>Q</mi></mrow></msup><msub><mi>r</mi><mi>c</mi></msub><mo>=</mo><msub><mi>M</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>s</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">H&#39;_{ac}(t)=v&#39;_a e^{tQ}r_c=M_{ac}(t)/s_a</annotation></semantics></math>
+satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H&#39;_{ac}(t)&gt;0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mrow><mi>a</mi><mi>a</mi></mrow><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H&#39;_{aa}(0)&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mrow><mi>a</mi><mi>c</mi></mrow><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mi>H</mi><mrow><mi>c</mi><mi>a</mi></mrow><mo>′</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H&#39;_{ac}(0)H&#39;_{ca}(0)&gt;0</annotation></semantics></math>.
+Their symmetric tilt is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>D</mi><mi>s</mi></msub><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>D</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mi>s</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>s</mi><mi>a</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+M&#39;(t)=D_sM(t)D_s,\qquad D_s=\operatorname{diag}(s_a^{-1/2}),
+</annotation></semantics></math> and the moment matrix for the same two
+test measures is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>′</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mn>2</mn></msub><mo>⊗</mo><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>K</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mn>2</mn></msub><mo>⊗</mo><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K&#39;=(I_2\otimes D_s)\,K\,(I_2\otimes D_s).
+</annotation></semantics></math> For the positive diagonal matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>:=</mo><msub><mi>I</mi><mn>2</mn></msub><mo>⊗</mo><msub><mi>D</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">D_{\mathrm{tot}}:=I_2\otimes D_s</annotation></semantics></math>,
+the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>C</mi><mn>0</mn><mo>′</mo></msubsup><mo>:=</mo><msubsup><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>C</mi><mn>0</mn></msub><msubsup><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">C_0&#39;:=D_{\mathrm{tot}}^{-1}C_0D_{\mathrm{tot}}^{-1}</annotation></semantics></math>
+is copositive (positive diagonal congruence preserves copositivity) and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msubsup><mi>C</mi><mn>0</mn><mo>′</mo></msubsup><mo>,</mo><msup><mi>K</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>C</mi><mn>0</mn></msub><mo>,</mo><mi>K</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mi>−</mi><mfrac><mn>93</mn><mn>2000</mn></mfrac><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\langle C_0&#39;,K&#39;\rangle
+=\langle C_0,K\rangle=-\frac{93}{2000}&lt;0.
+</annotation></semantics></math> Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>K</mi><mo>′</mo></msup><annotation encoding="application/x-tex">K&#39;</annotation></semantics></math>
+is not completely positive. By Theorem B1e no tight sequence of finite
+lifts exists for this observed four-port semi-Markov law. Thus the full
+converse fails already at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r=4</annotation></semantics></math>,
+and the minimal port threshold is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>.
+∎</p>
+<p>Consequently the open threshold question is now between one port
+(automatic) and four ports: failure is proved for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\ge4</annotation></semantics></math>,
+while the cases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=3</annotation></semantics></math>
+remain open.</p>
 <hr />
 <h2 id="stability-under-perturbations">5. Stability under
 perturbations</h2>
@@ -3438,8 +3577,15 @@ class is completely characterized by Theorem B4b, showing that the
 obstruction tests are sharp there. The non-diagonal tight example of
 Proposition B4c shows that diagonal rates do not exhaust even the exact
 tight lifts.</p>
-<p>The full converse is false: Theorem B4d gives an explicit five-port
-phase-type block for which
+<p>The full converse is false already for four ports by Proposition B4u,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+is Loewner completely monotone and entrywise nonnegative for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+and a multi-time moment matrix is not completely positive; a valid
+eight-state phase-type realization is included. The simpler five-port
+counterexample of Theorem B4d gives a five-port phase-type block for
+which
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
 is Loewner completely monotone for all
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>
@@ -3500,21 +3646,25 @@ characterization of tight sequences must combine Loewner complete
 monotonicity with complete-positivity and positive-realization
 constraints; this remains the natural open classification problem beyond
 the counterexample.</p>
-<p>The minimal port count at which the full converse fails is also open.
-Theorem B4d and Corollary B4l show that failure occurs for every
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>,
-while for two ports and at most two test functions the
-complete-positivity constraint of Theorem B1e is automatic (the moment
-matrix has size at most
+<p>The minimal port count at which the full converse fails is now
+bounded above by four: Proposition B4u gives a valid four-port
+phase-type block whose multi-time moment matrix is not completely
+positive, while Theorem B4d and Corollary B4l give failure for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\ge5</annotation></semantics></math>.
+One port is always automatic (a scalar completely monotone kernel has a
+positive representing measure), and for two ports and at most two test
+functions the moment matrix is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>
-and is doubly nonnegative). Whether the multi-time obstruction can fail
-for two, three, or four ports remains an explicit open problem.</p>
+doubly nonnegative hence completely positive. Whether the multi-time
+obstruction can already fail for two or three ports remains the
+remaining explicit open problem: the minimal port threshold lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,3,4\}</annotation></semantics></math>.</p>
 <hr />
 <h2 id="data-and-code-availability">Data and code availability</h2>
 <p>All exact-arithmetic certificates, the Python package
 <code>stochforge</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/stochforge</code> under tag
-<code>v1.83.0</code>. The exact symmetric-tilt derivative and
+<code>v1.84.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>stochforge/symmetric_tilt.py</code>; the canonical parameter probe
 is produced by <code>examples/project_b_symmetric_tilt_probe.py</code>;
@@ -3541,7 +3691,10 @@ B4r by
 the exact rational refutation of block-Diananda universality
 (Proposition B4t) by
 <code>examples/project_b_b4t_counterexample.py</code>
-(<code>results/project_b/b4t_counterexample.json</code>); the
+(<code>results/project_b/b4t_counterexample.json</code>); the four-port
+rational counterexample and phase-type realization of Proposition B4u by
+<code>examples/project_b_b4o_r4_counterexample.py</code>
+(<code>results/project_b/b4o_r4_counterexample.json</code>); the
 finite-affinity physical ring benchmark by
 <code>examples/project_b_physical_ring.py</code>, with its rigorous
 rational interval certificate produced by

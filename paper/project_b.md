@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.37** — 21 December 2026  
-Code and certificates: `stochforge` v1.83.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.83.0`)
+**Preprint v1.38** — 21 December 2026  
+Code and certificates: `stochforge` v1.84.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.84.0`)
 
 ---
 
@@ -55,10 +55,12 @@ monotone, but violates the multi-time complete-positivity moment condition of
 Theorem B1e, so the three obstructions form a strict hierarchy; the failure of
 the converse extends to every port count \(r\ge5\) by a direct-sum
 construction, while two rank-one spectral modes always satisfy the
-multi-time CP moment condition (Proposition B4m). For four ports the
-remaining CP threshold question is reduced to an explicit Diananda
-decomposition problem for \(4\times4\) copositive matrices (Proposition B4n
-and Conjecture B4o). The
+multi-time CP moment condition (Proposition B4m). For four ports Proposition
+B4n reduces the question to \(4\times4\) copositive matrices; the proposed
+Diananda positivity conjecture B4o is false, and Proposition B4u gives an
+explicit rational four-port counterexample using two arbitrary-rank PSD
+spectral atoms (with a valid eight-state phase-type realization), so the full
+converse also fails at \(r=4\). The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -127,8 +129,8 @@ The paper is organized as follows. Section 2 recalls the semi-Markov setup and
 the residual weights. Section 3 proves the general obstruction, its boundary
 and support-general versions, and the complete-positivity obstruction at
 \(t=0\). Section 4 develops finite algebraic tests, sharpness in the one-port
-and diagonal-rate classes, a non-diagonal tight example, and a five-port
-counterexample to the full converse. Section 5 proves stability under
+and diagonal-rate classes, a non-diagonal tight example, and four- and
+five-port counterexamples to the full converse. Section 5 proves stability under
 parameter perturbations. Sections 6 and 7 present the canonical model and a
 new three-port example with completely monotone diagonal kernels but a
 negative two-port minor. Section 8 translates the criteria into a
@@ -1340,30 +1342,28 @@ Thus \(D_C(a)\) is \(4\times4\) copositive. By Diananda's theorem every
 entrywise nonnegative matrix. The PSD term gives a nonnegative trace against
 each positive semidefinite matrix \(\Sigma(d\lambda)\). ∎
 
-The unresolved positivity of the \(N_C\)-term is precisely the four-port
-threshold problem. It can be isolated as the following clean conjecture.
+The positivity of the \(N_C\)-term motivated Conjecture B4o. Both the
+decomposition-independent strengthening below and the decomposition-free
+form are false: Proposition B4u gives an explicit rational four-port
+counterexample to the corrected decomposition-free form, and also supplies a
+valid phase-type realization.
 
-### Conjecture B4o (Diananda positivity, corrected decomposition-free form)
+### Conjecture B4o (Diananda positivity; refuted by Proposition B4u)
 
-For every \(m\ge1\), every symmetric copositive matrix \(C\) of order
-\(4(m+1)\), every vector \(a(\lambda)\in\mathbb R_+^{m+1}\) of completely
-monotone functions, and every PSD matrix measure \(\Sigma\) on \((0,\infty)\)
-whose Laplace transform \(M(t)\) is entrywise nonnegative, one has
+The proposed statement was: for every \(m\ge1\), every symmetric copositive
+matrix \(C\) of order \(4(m+1)\), every vector \(a(\lambda)\in\mathbb R_+^{m+1}\)
+of completely monotone functions, and every PSD matrix measure \(\Sigma\) on
+\((0,\infty)\) whose Laplace transform \(M(t)\) is entrywise nonnegative,
 \[
 \int_{(0,\infty)}
 \operatorname{tr}\!\bigl(D_C(a(\lambda))\Sigma(d\lambda)\bigr)\ge0,
 \]
 where \(D_C(a)_{ab}=\sum_{i,j=0}^m a_i(\lambda)a_j(\lambda)C_{(i,a),(j,b)}\).
-Equivalently, the multi-time CP moment condition is automatic for \(r\le4\),
-and the minimal port threshold is \(5\).
-
-A decomposition-independent strengthening, namely
-\(\int\operatorname{tr}(N_C(a(\lambda))\Sigma(d\lambda))\ge0\) for **every**
-choice of Diananda decomposition \(D_C(a)=P_C(a)+N_C(a)\), is false:
-Proposition B4r below gives an explicit rational counterexample in which
-\(\mathcal K(M)\) is completely positive but a Diananda decomposition has
-\(\int\operatorname{tr}(N_C(a)\Sigma)=-143/100<0\). Thus the decomposition-free
-form above is the correct statement of the four-port threshold conjecture.
+The claim that this would make the multi-time CP moment condition automatic
+for \(r\le4\) and force the minimal port threshold to be \(5\) is **false**
+(Proposition B4u). A decomposition-independent strengthening, namely
+\(\int\operatorname{tr}(N_C(a(\lambda))\Sigma(d\lambda))\ge0\) for every
+Diananda decomposition, is also false (Proposition B4r below).
 
 ### Proposition B4p (One arbitrary-rank spectral atom)
 
@@ -1506,8 +1506,9 @@ and therefore
 The PSD parts compensate this negative contribution, so
 \(\langle C_8,\mathcal K(M)\rangle=\int\operatorname{tr}(D_i\Sigma)\ge0\),
 consistent with complete positivity of \(\mathcal K(M)\). Thus only the
-decomposition-independent strengthening fails; the decomposition-free
-Conjecture B4o and the threshold question remain open. ∎
+decomposition-independent strengthening fails in this example; the
+decomposition-free Conjecture B4o was still open at this point and is later
+refuted by Proposition B4u. ∎
 
 ### Proposition B4s (Block-Diananda sufficient condition)
 
@@ -1548,7 +1549,7 @@ The \(D_P\) term is nonnegative because \(D_P(a(\lambda))\succeq0\),
 \(\Sigma(d\lambda)\succeq0\), and the trace of a product of PSD matrices is
 nonnegative. Summing proves the claim. ∎
 
-### Corollary B4s.1 (The \(C_8\) witness passes the corrected B4o)
+### Corollary B4s.1 (The \(C_8\) witness satisfies the decomposition-free positivity)
 
 For \(C_8\) of Proposition B4r there is a block-Diananda decomposition
 satisfying Proposition B4s. With \(a=(x,y)\in\mathbb R_+^2\), define \(N(a)\)
@@ -1622,13 +1623,101 @@ nonnegative. Hence \(\langle C_0,X\rangle=\langle P,X\rangle+\langle N,X\rangle\
 contradicting the negative exact value above. Therefore \(C_0\) has no such
 block-Diananda decomposition. ∎
 
-This refutes the universal block-Diananda route B4t, but it does not refute
-the decomposition-free Conjecture B4o: the certificate \(X\) belongs to the
-larger dual cone \(K^*\cap\mathrm{NN}_8\), whereas B4o requires \(K\) to come
-from a completely monotone test-value vector \(a(\lambda)\) and an entrywise
-nonnegative Laplace transform \(M(t)\). Proposition B4s remains a valid
-sufficient criterion for individual matrices such as \(C_8\); the threshold
-question stays open.
+This refutes the universal block-Diananda route B4t. Proposition B4s remains a
+valid sufficient criterion for individual matrices such as \(C_8\), but it is
+not necessary: Proposition B4u below gives a valid CM/Laplace moment matrix
+with negative Horn functional and no block-Diananda witness.
+
+### Proposition B4u (Exact rational counterexample at four ports)
+
+Both the decomposition-free Conjecture B4o and the claim that the full
+converse holds for \(r\le4\) are false. There is a valid four-port
+phase-type block with a non-completely-positive multi-time moment matrix.
+
+**Explicit rational matrix certificate.** Set
+\[
+S_1=\frac1{1000}\begin{pmatrix}
+253&1&3&87\\ 1&62&115&61\\ 3&115&218&116\\ 87&61&116&92
+\end{pmatrix},\quad
+S_2=\frac1{1000}\begin{pmatrix}
+208&151&-2&-86\\ 151&115&4&-60\\ -2&4&11&6\\ -86&-60&6&40
+\end{pmatrix}.
+\]
+Exact rational arithmetic verifies that \(S_1,S_2\succeq0\),
+\(S_1\ge0\) entrywise, and \(M_0:=S_1+S_2\ge0\) entrywise with
+\(\min_{i,j}(S_1+S_2)_{ij}=1/1000\). Let
+\[
+M(t)=e^{-t}S_1+e^{-2t}S_2 .
+\]
+Then \(M(t)\succeq0\) and \(M(t)\ge0\) entrywise for all \(t\ge0\): this is
+equivalent to \(S_1\ge0\) and \(S_1+S_2\ge0\) entrywise because every entry
+of \(M(t)\) is an affine function of \(q=e^{-t}\in(0,1]\). Thus \(M\) is
+Loewner completely monotone with PSD measure
+\(\Sigma=\delta_{1}S_1+\delta_{2}S_2\) and is entrywise nonnegative.
+
+Take test measures \(\phi_0=\delta_0\) and \(\phi_1=\delta_s\) with
+\(s=\ln(4/3)\). Then
+\[
+a(\lambda_1)=(1,3/4),\qquad a(\lambda_2)=(1,9/16),
+\]
+so the multi-time moment matrix is
+\[
+K=\begin{pmatrix}
+M(0)&M(s)\\ M(s)&M(2s)
+\end{pmatrix},\qquad
+M(s)=\frac34S_1+\frac9{16}S_2,\quad
+M(2s)=\frac9{16}S_1+\frac{81}{256}S_2 .
+\]
+Every entry of \(K\) is positive and \(\min K_{ij}=1/1000\). Let \(C_0\) be
+the \(5\times5\) Horn matrix padded by zeros to order \(8\). Exact rational
+arithmetic gives
+\[
+\langle C_0,K\rangle=-\frac{93}{2000}<0,
+\]
+so \(K\) is not completely positive. This already refutes Conjecture B4o.
+
+**Valid four-port phase-type realization.** Let \(\alpha=1/1000\),
+\(P_1=\alpha M_0\), \(P_2=(1-\alpha)M_0\), \(D=S_1-P_1\ge0\), and
+\[
+c_i:=(P_1\mathbf1)_i+\frac12(D\mathbf1)_i>0,\qquad
+B_{ij}:=\frac{D_{ij}}{2c_i}\ge0 .
+\]
+Define
+\[
+Q=\begin{pmatrix}-I_4&B\\0&-2I_4\end{pmatrix},\quad
+V=\begin{pmatrix}\operatorname{diag}(c)&\frac12P_2\end{pmatrix},\quad
+R=\begin{pmatrix}\operatorname{diag}(c)^{-1}P_1\\2I_4\end{pmatrix}.
+\]
+Direct computation gives \(V e^{tQ}R=e^{-t}S_1+e^{-2t}S_2=M(t)\), all
+entries of \(V,R\) are nonnegative, \(Q\) has nonnegative off-diagonal
+entries, and \(Q\mathbf1+R\mathbf1=0\) by the definition of \(c_i\).
+Let \(s_a=(V\mathbf1)_a>0\) and \(V'_{a\cdot}=V_{a\cdot}/s_a\), so the
+entry vectors \(v'_a\) sum to one. Then the valid phase-type kernels
+\(H'_{ac}(t)=v'_a e^{tQ}r_c=M_{ac}(t)/s_a\) satisfy
+\(H'_{ac}(t)>0\) for \(t>0\), \(H'_{aa}(0)>0\) and
+\(H'_{ac}(0)H'_{ca}(0)>0\). Their symmetric tilt is
+\[
+M'(t)=D_sM(t)D_s,\qquad D_s=\operatorname{diag}(s_a^{-1/2}),
+\]
+and the moment matrix for the same two test measures is
+\[
+K'=(I_2\otimes D_s)\,K\,(I_2\otimes D_s).
+\]
+For the positive diagonal matrix \(D_{\mathrm{tot}}:=I_2\otimes D_s\), the
+matrix \(C_0':=D_{\mathrm{tot}}^{-1}C_0D_{\mathrm{tot}}^{-1}\) is copositive
+(positive diagonal congruence preserves copositivity) and
+\[
+\langle C_0',K'\rangle
+=\langle C_0,K\rangle=-\frac{93}{2000}<0.
+\]
+Hence \(K'\) is not completely positive. By Theorem B1e no tight sequence of
+finite lifts exists for this observed four-port semi-Markov law. Thus the full
+converse fails already at \(r=4\), and the minimal port threshold is at most
+\(4\). ∎
+
+Consequently the open threshold question is now between one port (automatic)
+and four ports: failure is proved for \(r\ge4\), while the cases \(r=2\) and
+\(r=3\) remain open.
 
 ---
 
@@ -2243,7 +2332,11 @@ characterized by Theorem B4b, showing that the obstruction tests are sharp
 there. The non-diagonal tight example of Proposition B4c shows that diagonal
 rates do not exhaust even the exact tight lifts.
 
-The full converse is false: Theorem B4d gives an explicit five-port phase-type
+The full converse is false already for four ports by Proposition B4u, where
+\(M(t)\) is Loewner completely monotone and entrywise nonnegative for all
+\(t\ge0\), and a multi-time moment matrix is not completely positive; a valid
+eight-state phase-type realization is included. The simpler five-port
+counterexample of Theorem B4d gives a five-port phase-type
 block for which \(M(t)\) is Loewner completely monotone for all \(t\ge0\)
 and every derivative/block-Hankel test passes, yet no tight sequence exists.
 The additional obstruction is complete positivity of \(M(0)\) (Theorem
@@ -2279,12 +2372,16 @@ monotonicity with complete-positivity and positive-realization constraints;
 this remains the natural open classification problem beyond the
 counterexample.
 
-The minimal port count at which the full converse fails is also open.
-Theorem B4d and Corollary B4l show that failure occurs for every \(r\ge5\),
-while for two ports and at most two test functions the complete-positivity
-constraint of Theorem B1e is automatic (the moment matrix has size at most
-\(4\times4\) and is doubly nonnegative). Whether the multi-time obstruction
-can fail for two, three, or four ports remains an explicit open problem.
+The minimal port count at which the full converse fails is now bounded above
+by four: Proposition B4u gives a valid four-port phase-type block whose
+multi-time moment matrix is not completely positive, while Theorem B4d and
+Corollary B4l give failure for every \(r\ge5\). One port is always automatic
+(a scalar completely monotone kernel has a positive representing measure),
+and for two ports and at most two test functions the moment matrix is
+\(4\times4\) doubly nonnegative hence completely positive. Whether the
+multi-time obstruction can already fail for two or three ports remains the
+remaining explicit open problem: the minimal port threshold lies in
+\(\{2,3,4\}\).
 
 ---
 
@@ -2292,7 +2389,7 @@ can fail for two, three, or four ports remains an explicit open problem.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.83.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.84.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2314,7 +2411,10 @@ decomposition-dependence counterexample of Proposition B4r by
 (`results/project_b/b4o_decomposition_counterexample.json`); the exact rational
 refutation of block-Diananda universality (Proposition B4t) by
 `examples/project_b_b4t_counterexample.py`
-(`results/project_b/b4t_counterexample.json`); the finite-affinity
+(`results/project_b/b4t_counterexample.json`); the four-port rational
+counterexample and phase-type realization of Proposition B4u by
+`examples/project_b_b4o_r4_counterexample.py`
+(`results/project_b/b4o_r4_counterexample.json`); the finite-affinity
 physical ring benchmark by `examples/project_b_physical_ring.py`, with its
 rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their

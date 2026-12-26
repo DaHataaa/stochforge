@@ -77,8 +77,9 @@ def test_lab_ring_sweep_and_theorem_ledger():
         assert row["certified_hidden_lower_bound"] >= row["observed_R_obs"]
     ledger = list_theorems()
     ids = {t["id"] for t in ledger}
-    assert {"B1", "B4h", "B4n", "B4o"} <= ids
-    assert next(t for t in ledger if t["id"] == "B4o")["status"] == "open"
+    assert {"B1", "B4h", "B4n", "B4o", "B4u"} <= ids
+    assert next(t for t in ledger if t["id"] == "B4o")["status"] == "refuted"
+    assert next(t for t in ledger if t["id"] == "B4u")["status"] == "proved"
 
 
 def test_lab_custom_model_and_lean_status():
@@ -307,6 +308,14 @@ def test_b4o_decomposition_counterexample_artifact():
     assert data["tr_N1_S1"] == "127/500"
     assert data["tr_N2_S2"] == "-421/250"
     assert "CP by B4m" in data["statement"]
+
+
+def test_b4o_r4_counterexample_artifact():
+    path = REPO_ROOT / "results" / "project_b" / "b4o_r4_counterexample.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["min_entry_K"] == "1/1000"
+    assert data["horn_C0_K"] == "-93/2000"
+    assert "threshold is at most 4" in data["conclusion"]
 
 
 def test_b4t_counterexample_artifact():

@@ -1301,7 +1301,7 @@ async function loadTheorems() {
   const res = await fetch('/api/theorems');
   const data = await res.json();
   const cards = data.theorems.map(t => {
-    const cls = t.status === 'open' ? 'warn' : 'ok';
+    const cls = t.status === 'open' ? 'warn' : (t.status === 'refuted' ? 'bad' : 'ok');
     return `<div class="card"><div class="k">${t.kind} ${t.id}</div><div class="v" style="font-size:13px">${t.title}</div><div class="s"><span class="${cls}">${t.status}</span> · ${t.certified}</div></div>`;
   });
   document.getElementById('theoremsList').innerHTML = cards.join('');

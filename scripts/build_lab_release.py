@@ -93,6 +93,9 @@ dedicated module.
     rational dual certificate X in K* ∩ NN_8 with min entry 4047/12500000
     and <C0,X> = -4814275623986347/1250000000000000 < 0 relative to the
     zero-padded Horn matrix C0;
+  - Proposition B4u: exact rational four-port counterexample refutes B4o
+    (`<C0,K> = -93/2000 < 0`) and gives a valid 8-state phase-type
+    realization; full converse fails at r=4, threshold <= 4;
   - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn
     functionals, cycle copositive witnesses `C_n`, explicit spectral-model
