@@ -42,6 +42,11 @@ def _horn_padded(order: int, limit: int):
     return out
 
 
+def _nontrivial(C: np.ndarray) -> bool:
+    """Complete-bipartite J-2A witnesses are PSD and trivial for PSD K."""
+    return float(np.linalg.eigvalsh(0.5 * (C + C.T))[0]) < -1e-8
+
+
 def _cycle(order: int):
     C = np.ones((order, order))
     np.fill_diagonal(C, 1.0)
@@ -51,15 +56,19 @@ def _cycle(order: int):
     return C
 
 
-def _bipartite(order: int, k: int, seed: int):
-    rng = np.random.default_rng(seed)
-    perm = rng.permutation(order)
-    A, B = perm[:k], perm[k:]
+def _random_max_tf(order: int, rng) -> np.ndarray:
+    """Random maximal triangle-free graph witness C=J-2A."""
+    pairs = list(itertools.combinations(range(order), 2))
+    rng.shuffle(pairs)
+    adj = [set() for _ in range(order)]
     C = np.ones((order, order))
     np.fill_diagonal(C, 1.0)
-    for u in A:
-        for v in B:
-            C[u, v] = C[v, u] = -1.0
+    for u, v in pairs:
+        if adj[u] & adj[v]:
+            continue
+        adj[u].add(v)
+        adj[v].add(u)
+        C[u, v] = C[v, u] = -1.0
     return C
 
 
@@ -100,7 +109,8 @@ def _maximal_triangle_free_6():
             np.fill_diagonal(C, 1.0)
             for u, v in Ep:
                 C[u, v] = C[v, u] = -1.0
-            out.append((str(Ep), C))
+            if _nontrivial(C):
+                out.append((str(Ep), C))
     return out
 
 
@@ -110,12 +120,14 @@ def _witnesses(order: int, limit: int):
         w += _horn_padded(6, 10)
         return w[:limit]
     w = _horn_padded(order, min(limit, 30))
-    w.append((f"C{order}", _cycle(order)))
-    for k in range(1, min(order, 8)):
-        w.append((f"K{k},{order-k}", _bipartite(order, k, seed=k)))
-    for t in range(max(0, limit - len(w))):
-        k = (t % (order - 1)) + 1
-        w.append((f"rand_bip_{t}", _bipartite(order, k, seed=100 + t)))
+    cyc = _cycle(order)
+    if _nontrivial(cyc):
+        w.append((f"C{order}", cyc))
+    rng = __import__("random").Random(1000 + order)
+    while len(w) < limit:
+        C = _random_max_tf(order, rng)
+        if _nontrivial(C):
+            w.append((f"rand_tf_{len(w)}", C))
     return w[:limit]
 
 
@@ -180,24 +192,21 @@ def main():
     t0 = time.time()
     runs = []
     for q in [0.3, 0.5, 0.75, 0.9]:
-        runs.append(run_search(3, 2, q, witness_limit=227))
-        print(runs[-1])
-    for q in [0.3, 0.5, 0.75, 0.9]:
         runs.append(run_search(2, 3, q, witness_limit=227))
         print(runs[-1])
     for q in [0.5, 0.75, 0.9]:
-        runs.append(run_search(2, 4, q, witness_limit=120))
+        runs.append(run_search(2, 4, q, witness_limit=100))
         print(runs[-1])
     for tests in [5, 6]:
         for q in [0.9, 0.98]:
-            runs.append(run_search(2, tests, q, witness_limit=70))
+            runs.append(run_search(2, tests, q, witness_limit=60))
             print(runs[-1])
-    runs.append(run_search(3, 3, 0.75, witness_limit=80))
-    print(runs[-1])
-    runs.append(run_search(3, 4, 0.9, witness_limit=50))
-    print(runs[-1])
     payload = {
-        "description": "Optional SDP scans for r=2,3; no negative value found in tested witness families.",
+        "description": (
+            "Optional nontrivial-witness SDP scans for r=2 only; r=3 is "
+            "resolved by Proposition B4v. Complete-bipartite PSD witnesses "
+            "are filtered out. No r=2 counterexample found."
+        ),
         "solver": "CLARABEL via cvxpy",
         "runs": runs,
         "best_overall": min(r["best_value"] for r in runs if r["best_value"] is not None),

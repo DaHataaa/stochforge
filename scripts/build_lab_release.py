@@ -98,8 +98,10 @@ dedicated module.
     realization; full converse fails at r=4;
   - Proposition B4v: exact rational three-port counterexample
     (`<C0,K> = -7/250 < 0`, valid 6-state phase-type realization);
-    full converse fails at r=3, minimal threshold in {2,3}, only r=2 open;
-    B4u.1 minimality and lower-port r=2 SDP scans included;
+    full converse fails at r=3, minimal threshold in {2,3};
+  - Conjecture B4w: two-port automaticity, would make minimal threshold
+    exactly 3; nontrivial r=2 SDP scans remain positive;
+  - B4u.1 minimality and lower-port witness-filtering fixes included;
   - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn
     functionals, cycle copositive witnesses `C_n`, explicit spectral-model

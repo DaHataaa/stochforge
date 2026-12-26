@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.42** — 21 December 2026  
-Code and certificates: `stochforge` v1.88.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.88.0`)
+**Preprint v1.43** — 21 December 2026  
+Code and certificates: `stochforge` v1.89.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.89.0`)
 
 ---
 
@@ -61,7 +61,9 @@ Diananda positivity conjecture B4o is false, Proposition B4u gives an
 explicit rational four-port counterexample, and Proposition B4v strengthens it
 to a valid three-port phase-type counterexample using two arbitrary-rank PSD
 spectral atoms (with a six-state realization); the full converse therefore
-fails already at \(r=3\), and the minimal port threshold lies in \(\{2,3\}\). The
+fails already at \(r=3\), and the minimal port threshold lies in \(\{2,3\}\).
+Two-port automaticity is isolated as Conjecture B4w and supported by convex
+SDP searches. The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1804,6 +1806,21 @@ By Theorem B1e no tight sequence exists for this three-port law. Hence the
 full converse fails at \(r=3\), and the minimal port threshold lies in
 \(\{2,3\}\), with \(r=2\) the only remaining open case. ∎
 
+### Conjecture B4w (Two-port automaticity)
+
+For \(r=2\), every \(2\times2\) Loewner completely monotone matrix \(M(t)\)
+with entrywise nonnegative values satisfies the multi-time CP moment
+condition of Theorem B1e for every finite family of nonnegative test
+functions/measures. If true, the minimal port threshold is exactly \(3\).
+
+This is the remaining open case. It is supported by convex SDP searches over
+two PSD spectral atoms with arbitrary test-value profiles and nontrivial
+copositive witnesses (Horn pads, cycles, maximal triangle-free graphs) for
+up to six test measures; all optima stay nonnegative. A single test function
+is automatic for \(r=2\) since \(M(0)\) is \(2\times2\) doubly nonnegative;
+for two test functions \(K\) is \(4\times4\) doubly nonnegative hence
+completely positive for every \(r\le4\).
+
 ## 5. Stability under perturbations
 
 Let \(\Theta\ni\theta_0\) be a parameter domain and \(H_\theta\) a family of
@@ -2461,8 +2478,9 @@ multi-time moment matrix is not completely positive, and Proposition B4u gives
 a minimal four-port counterexample; Theorem B4d and Corollary B4l give failure
 for every \(r\ge5\). One port is always automatic (a scalar completely
 monotone kernel has a positive representing measure). For two ports the
-remaining question is whether the multi-time obstruction can fail; the minimal
-port threshold lies in \(\{2,3\}\), with \(r=2\) the only remaining open case.
+remaining automaticity question is isolated as Conjecture B4w; if true the
+minimal port threshold is exactly \(3\). Numerically no two-port
+counterexample was found.
 
 ---
 
@@ -2470,7 +2488,7 @@ port threshold lies in \(\{2,3\}\), with \(r=2\) the only remaining open case.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.88.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.89.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

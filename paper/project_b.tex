@@ -86,10 +86,10 @@ coarse-grainings}
 Ryazan State Radio Engineering University\\
 Email: \texttt{hata2019nc@gmail.com}
 
-\textbf{Preprint v1.42} --- 21 December 2026\\
-Code and certificates: \texttt{stochforge} v1.88.0\\
+\textbf{Preprint v1.43} --- 21 December 2026\\
+Code and certificates: \texttt{stochforge} v1.89.0\\
 Repository: \texttt{https://github.com/DaHataaa/stochforge} (tag
-\texttt{v1.88.0})
+\texttt{v1.89.0})
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -149,16 +149,18 @@ four-port counterexample, and Proposition B4v strengthens it to a valid
 three-port phase-type counterexample using two arbitrary-rank PSD
 spectral atoms (with a six-state realization); the full converse
 therefore fails already at \(r=3\), and the minimal port threshold lies
-in \(\{2,3\}\). The single-test-function bounds are special cases of a
-general quantitative complete-positivity moment theorem (Theorem B4i),
-which is stable under kernel perturbations (Theorem B4j) and certifies
-hidden dissipation even when the observed entropy production vanishes
-(Corollary B4k). For the canonical blind-cycle model the criterion
-yields a scalar Hankel obstruction at order 1 for the default parameters
-and an explicit block-Hankel minor that is strictly negative for the
-entire canonical family \(a,b,c,d>0\), \(\rho\ne1\), upgrading Theorem
-A19 of \cite{project_a} from one parameter point to the full family.
-Positive-time moment matrices yield explicit dimension-free bounds:
+in \(\{2,3\}\). Two-port automaticity is isolated as Conjecture B4w and
+supported by convex SDP searches. The single-test-function bounds are
+special cases of a general quantitative complete-positivity moment
+theorem (Theorem B4i), which is stable under kernel perturbations
+(Theorem B4j) and certifies hidden dissipation even when the observed
+entropy production vanishes (Corollary B4k). For the canonical
+blind-cycle model the criterion yields a scalar Hankel obstruction at
+order 1 for the default parameters and an explicit block-Hankel minor
+that is strictly negative for the entire canonical family \(a,b,c,d>0\),
+\(\rho\ne1\), upgrading Theorem A19 of \cite{project_a} from one
+parameter point to the full family. Positive-time moment matrices yield
+explicit dimension-free bounds:
 \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\) at the default parameters
 and \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at a non-default two-port
 point where both scalar diagonal tests pass and only the matrix
@@ -1724,6 +1726,24 @@ has \[
 Hence the full converse fails at \(r=3\), and the minimal port threshold
 lies in \(\{2,3\}\), with \(r=2\) the only remaining open case. \ensuremath{\blacksquare}
 
+\subsubsection{Conjecture B4w (Two-port
+automaticity)}\label{conjecture-b4w-two-port-automaticity}
+
+For \(r=2\), every \(2\times2\) Loewner completely monotone matrix
+\(M(t)\) with entrywise nonnegative values satisfies the multi-time CP
+moment condition of Theorem B1e for every finite family of nonnegative
+test functions/measures. If true, the minimal port threshold is exactly
+\(3\).
+
+This is the remaining open case. It is supported by convex SDP searches
+over two PSD spectral atoms with arbitrary test-value profiles and
+nontrivial copositive witnesses (Horn pads, cycles, maximal
+triangle-free graphs) for up to six test measures; all optima stay
+nonnegative. A single test function is automatic for \(r=2\) since
+\(M(0)\) is \(2\times2\) doubly nonnegative; for two test functions
+\(K\) is \(4\times4\) doubly nonnegative hence completely positive for
+every \(r\le4\).
+
 \subsection{5. Stability under
 perturbations}\label{stability-under-perturbations}
 
@@ -2342,9 +2362,9 @@ block whose multi-time moment matrix is not completely positive, and
 Proposition B4u gives a minimal four-port counterexample; Theorem B4d
 and Corollary B4l give failure for every \(r\ge5\). One port is always
 automatic (a scalar completely monotone kernel has a positive
-representing measure). For two ports the remaining question is whether
-the multi-time obstruction can fail; the minimal port threshold lies in
-\(\{2,3\}\), with \(r=2\) the only remaining open case.
+representing measure). For two ports the remaining automaticity question
+is isolated as Conjecture B4w; if true the minimal port threshold is
+exactly \(3\). Numerically no two-port counterexample was found.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -2354,7 +2374,7 @@ availability}\label{data-and-code-availability}
 All exact-arithmetic certificates, the Python package
 \texttt{stochforge}, and the manuscript sources are available at
 \texttt{https://github.com/DaHataaa/stochforge} under tag
-\texttt{v1.88.0}. The exact symmetric-tilt derivative and block-Hankel
+\texttt{v1.89.0}. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in \texttt{stochforge/symmetric\_tilt.py};
 the canonical parameter probe is produced by
 \texttt{examples/project\_b\_symmetric\_tilt\_probe.py}; the explicit
