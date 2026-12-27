@@ -42,6 +42,7 @@ def test_project_b_article_formats_present_and_consistent():
     assert "Proposition B4m" in md
     assert "Proposition B4n" in md
     assert "Conjecture B4o" in md
+    assert "Proposition B4x" in md
     assert "Boundary-support version" in md
     assert "Support-general version" in md
     assert "Proposition B6" in md
@@ -115,7 +116,7 @@ def test_project_b_arxiv_bundle_present_and_consistent():
     assert "Author: Danila Hatuncev" in meta
     assert "Affiliation: Ryazan State Radio Engineering University" in meta
     assert "cond-mat.stat-mech" in meta
-    assert "tag v1.90.0" in meta
+    assert "tag v1.91.0" in meta
     tex = main_tex.read_text(encoding="utf-8")
     assert "\\author{Danila Hatuncev}" in tex
     assert "Ryazan State Radio Engineering University" in tex

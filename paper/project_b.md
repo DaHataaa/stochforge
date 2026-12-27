@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.44** — 21 December 2026  
-Code and certificates: `stochforge` v1.90.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.90.0`)
+**Preprint v1.45** - 27 December 2026  
+Code and certificates: `stochforge` v1.91.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.91.0`)
 
 ---
 
@@ -62,8 +62,9 @@ explicit rational four-port counterexample, and Proposition B4v strengthens it
 to a valid three-port phase-type counterexample using two arbitrary-rank PSD
 spectral atoms (with a six-state realization); the full converse therefore
 fails already at \(r=3\), and the minimal port threshold lies in \(\{2,3\}\).
-Two-port automaticity is isolated as Conjecture B4w and supported by convex
-SDP searches. The
+Two-port automaticity is isolated as Conjecture B4w; it is proved for two
+arbitrary PSD spectral atoms (Proposition B4x), while convex SDP searches
+with three or more decay rates remain positive. The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1290,6 +1291,94 @@ multi-time CP violation is already impossible at any port count. In
 particular, for \(r=4\) a counterexample, if it exists, must involve at least
 three spectral modes or genuinely non-rank-one signed spectral atoms.
 
+### Proposition B4x (Two arbitrary PSD spectral atoms at two ports)
+
+Let \(r=2\), \(\lambda_1<\lambda_2\), and let \(S,T\in\mathbb R^{2\times2}\)
+be symmetric positive semidefinite. Suppose
+\[
+M(t)=e^{-\lambda_1t}S+e^{-\lambda_2t}T
+\]
+is entrywise nonnegative for all \(t\ge0\). Then for every finite family of
+nonnegative compactly supported test measures (or functions), the multi-time
+moment matrix \(\mathcal K(M)\) of Theorem B1e is completely positive.
+
+**Proof.** Write \(M(t)=e^{-\lambda_1t}[S+xT]\) with
+\(x=e^{-(\lambda_2-\lambda_1)t}\in(0,1]\). Entrywise positivity for all
+\(t\ge0\) is therefore equivalent to
+\[
+S\ge0,\qquad S+T\ge0 \quad\text{entrywise},
+\]
+because \(x\) sweeps \((0,1]\), the value at \(x=1\) is \(M(0)\), and
+\(S+xT=(1-x)S+x(S+T)\) for \(0\le x\le1\).
+
+Let \(\phi_0,\dots,\phi_m\) be the test measures and put
+\[
+a_i:=\int_0^\infty e^{-\lambda_1s}\,d\phi_i(s)\ge
+b_i:=\int_0^\infty e^{-\lambda_2s}\,d\phi_i(s)\ge0.
+\]
+Then
+\[
+\mathcal K(M)=aa^T\otimes S+bb^T\otimes T.
+\]
+Discarding indices \(i\) with \(a_i=0\) (for which \(b_i=0\) and the
+corresponding rows and columns of \(\mathcal K\) vanish), assume \(a_i>0\)
+and set
+\[
+r_i:=\frac{b_i}{a_i}\in[0,1],\qquad
+r_-:=\min_i r_i,\qquad r_+:=\max_i r_i.
+\]
+If \(r_-=r_+=:r\), then \(b=ra\) and
+\[
+\mathcal K(M)=aa^T\otimes(S+r^2T).
+\]
+The \(2\times2\) matrix \(S+r^2T=(1-r^2)S+r^2(S+T)\) is PSD and entrywise
+nonnegative, hence completely positive; since \(aa^T\) is completely
+positive, so is \(\mathcal K(M)\).
+
+Now assume \(\Delta:=r_+-r_->0\). Define the nonnegative vectors
+\[
+u_+:=r_+a-b\ge0,\qquad u_-:=b-r_-a\ge0,
+\]
+and \(W:=[u_+\otimes e_1,\ u_-\otimes e_1,\ u_+\otimes e_2,\ u_-\otimes e_2]
+\in\mathbb R^{2(m+1)\times4}\), where \(e_1=(1,0)^T\), \(e_2=(0,1)^T\).
+Let \(J_2:=\mathbf1_2\mathbf1_2^T\), \(\rho:=(r_-,r_+)^T\), and
+\[
+M_0:=\frac1{\Delta^2}\bigl(S\otimes J_2+T\otimes\rho\rho^T\bigr)
+\in\mathbb R^{4\times4}.
+\]
+Using \(a=(u_++u_-)/\Delta\) and
+\(b=(r_-u_++r_+u_-)/\Delta\), direct substitution gives
+\[
+\mathcal K(M)=W M_0 W^T.
+\]
+The matrix \(M_0\) is PSD as a sum of Kronecker products of PSD matrices. It
+is also entrywise nonnegative. Indeed, its \((\alpha,\beta)\) block
+\((\alpha,\beta\in\{1,2\})\) equals
+\[
+\frac1{\Delta^2}\bigl(s_{\alpha\beta}J_2+t_{\alpha\beta}\rho\rho^T\bigr).
+\]
+For \(\alpha=\beta\) both \(s_{\alpha\alpha}\) and \(t_{\alpha\alpha}\) are
+nonnegative. For \(\alpha\ne\beta\) and \(t_{\alpha\beta}\ge0\) all entries
+are nonnegative because \(s_{\alpha\beta}\ge0\). If \(t_{\alpha\beta}<0\),
+then \(s_{\alpha\beta}\ge -t_{\alpha\beta}\) from \(S+T\ge0\), while every
+entry of \(\rho\rho^T\) lies in \([0,1]\); hence every entry of the block is
+at least
+\[
+\frac1{\Delta^2}\bigl(s_{\alpha\beta}+t_{\alpha\beta}\rho_i\rho_j\bigr)
+\ge\frac{|t_{\alpha\beta}|}{\Delta^2}\bigl(1-\rho_i\rho_j\bigr)\ge0.
+\]
+Thus \(M_0\) is a \(4\times4\) doubly nonnegative matrix. By Diananda's
+theorem \(M_0=CC^T\) for some entrywise nonnegative \(C\). Therefore
+\[
+\mathcal K(M)=(WC)(WC)^T
+\]
+with \(WC\ge0\), so \(\mathcal K(M)\) is completely positive. \(\square\)
+
+Proposition B4x strengthens Proposition B4m at \(r=2\) from two rank-one
+atoms to two atoms of arbitrary rank. It removes all two-rate spectral
+counterexamples to two-port automaticity; any \(r=2\) counterexample to
+Conjecture B4w must therefore use at least three distinct decay rates.
+
 ### Proposition B4n (Diananda reduction for four ports)
 
 Assume \(r=4\) and let \(M(t)=\int_{(0,\infty)}e^{-\lambda t}\Sigma(d\lambda)\)
@@ -1813,13 +1902,17 @@ with entrywise nonnegative values satisfies the multi-time CP moment
 condition of Theorem B1e for every finite family of nonnegative test
 functions/measures. If true, the minimal port threshold is exactly \(3\).
 
-This is the remaining open case. It is supported by convex SDP searches over
-two PSD spectral atoms with arbitrary test-value profiles and nontrivial
-copositive witnesses (Horn pads, cycles, maximal triangle-free graphs) for
-up to six test measures; all optima stay nonnegative. A single test function
-is automatic for \(r=2\) since \(M(0)\) is \(2\times2\) doubly nonnegative;
-for two test functions \(K\) is \(4\times4\) doubly nonnegative hence
-completely positive for every \(r\le4\).
+This is the remaining open case. By Proposition B4x it holds whenever the
+spectral measure is supported on at most two rates, with atoms of arbitrary
+rank. Convex SDP searches with five rates \(1,\dots,5\), sign-indefinite
+atoms allowed, four random completely monotone test measures and \(45\)
+nontrivial copositive witnesses (Horn pads and maximal triangle-free graph
+forms) remain strictly positive; the corrected scan has
+`best_overall` \(=5.44\cdot10^{-5}\) and found no counterexample.
+The earlier two-atom SDP scans are now explained by Proposition B4x. A single
+test function is automatic for \(r=2\) since \(M(0)\) is \(2\times2\) doubly
+nonnegative; for two test functions \(K\) is \(4\times4\) doubly
+nonnegative hence completely positive for every \(r\le4\).
 
 ## 5. Stability under perturbations
 
@@ -2479,8 +2572,10 @@ a minimal four-port counterexample; Theorem B4d and Corollary B4l give failure
 for every \(r\ge5\). One port is always automatic (a scalar completely
 monotone kernel has a positive representing measure). For two ports the
 remaining automaticity question is isolated as Conjecture B4w; if true the
-minimal port threshold is exactly \(3\). Numerically no two-port
-counterexample was found.
+minimal port threshold is exactly \(3\). Proposition B4x proves the case of
+spectral measures supported on at most two rates, with arbitrary-rank PSD
+atoms, and no two-port counterexample was found numerically in the
+three-or-more-rate SDP searches.
 
 ---
 
@@ -2488,7 +2583,7 @@ counterexample was found.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.90.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.91.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2516,7 +2611,10 @@ counterexample and phase-type realization of Proposition B4u by
 (`results/project_b/b4o_r4_counterexample.json`); the three-port rational
 counterexample and phase-type realization of Proposition B4v by
 `examples/project_b_b4o_r3_counterexample.py`
-(`results/project_b/b4o_r3_counterexample.json`); the finite-affinity
+(`results/project_b/b4o_r3_counterexample.json`); the sign-indefinite-atom
+random-CM SDP scan for \(r=2\) (supporting Conjecture B4w) by
+`examples/project_b_r2_random_cm_search.py`
+(`results/project_b/b4w_random_cm_search.json`); the finite-affinity
 physical ring benchmark by `examples/project_b_physical_ring.py`, with its
 rigorous rational interval certificate produced by
 `examples/project_b_physical_ring_certificate.py`. Their

@@ -185,9 +185,14 @@ def threshold_status() -> dict[str, Any]:
             "r=3": "verify_r3_counterexample",
             "r=4": "verify_r4_counterexample",
         },
+        "proved_partial_for_B4w": (
+            "Proposition B4x: r=2 with at most two spectral rates (arbitrary-rank "
+            "PSD atoms) always satisfies the multi-time CP condition."
+        ),
         "evidence_for_B4w": (
-            "SDP scans with two PSD atoms, arbitrary test-value profiles and "
-            "nontrivial copositive witnesses for r=2 remain positive."
+            "Corrected random-CM SDP scans with five rates, sign-indefinite atoms "
+            "allowed, 45 nontrivial copositive witnesses and four random CM test "
+            "measures remain positive (best_overall 5.44e-5)."
         ),
     }
 

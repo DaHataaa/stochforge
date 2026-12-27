@@ -99,8 +99,13 @@ dedicated module.
   - Proposition B4v: exact rational three-port counterexample
     (`<C0,K> = -7/250 < 0`, valid 6-state phase-type realization);
     full converse fails at r=3, minimal threshold in {2,3};
+  - Proposition B4x: at r=2 any two arbitrary-rank PSD spectral atoms at
+    two rates satisfy the multi-time CP condition (4x4 doubly nonnegative
+    reduction), so any r=2 counterexample needs at least three rates;
   - Conjecture B4w: two-port automaticity, would make minimal threshold
-    exactly 3; nontrivial r=2 SDP scans remain positive;
+    exactly 3; corrected random-CM scan (5 atoms, sign-indefinite atoms
+    allowed, 4 random positive test measures, 45 witnesses) remains
+    positive (best_overall 5.4395e-5);
   - B4u.1 minimality and lower-port witness-filtering fixes included;
   - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn

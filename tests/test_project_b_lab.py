@@ -80,11 +80,12 @@ def test_lab_ring_sweep_and_theorem_ledger():
         assert row["certified_hidden_lower_bound"] >= row["observed_R_obs"]
     ledger = list_theorems()
     ids = {t["id"] for t in ledger}
-    assert {"B1", "B4h", "B4n", "B4o", "B4u", "B4v", "B4w"} <= ids
+    assert {"B1", "B4h", "B4n", "B4o", "B4u", "B4v", "B4w", "B4x"} <= ids
     assert next(t for t in ledger if t["id"] == "B4o")["status"] == "refuted"
     assert next(t for t in ledger if t["id"] == "B4u")["status"] == "proved"
     assert next(t for t in ledger if t["id"] == "B4v")["status"] == "proved"
     assert next(t for t in ledger if t["id"] == "B4w")["status"] == "open"
+    assert next(t for t in ledger if t["id"] == "B4x")["status"] == "proved"
     st = threshold_status()
     assert st["minimal_port_threshold_range"] == [2, 3]
     assert st["open_ports"] == [2]
@@ -329,6 +330,48 @@ def test_b4o_r4_counterexample_artifact():
     assert verified["horn_C0_K"] == "-93/2000"
     assert verified["Q1_plus_R1_zero"] is True
     assert verified["V_normalized_row_sums_one"] is True
+
+
+def test_b4w_random_cm_search_artifact():
+    path = REPO_ROOT / "results" / "project_b" / "b4w_random_cm_search.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["counterexample_found"] is False
+    assert data["per_atom_entrywise_nonnegative"] is False
+    assert 5.0e-5 < data["best_overall"] < 6.0e-5
+    assert data["tests"] == 4 and data["atoms"] == 5
+    assert len(data["runs"]) >= 8
+
+
+def test_b4x_two_atom_formula_algebraic_identity():
+    S = np.array([[2.0, 0.5], [0.5, 1.0]])
+    T = np.array([[1.0, -0.4], [-0.4, 2.0]])
+    a = np.array([1.0, 0.8, 0.6])
+    b = np.array([0.7, 0.1, 0.2])
+    assert np.linalg.eigvalsh(S)[0] >= 0 and np.linalg.eigvalsh(T)[0] >= 0
+    assert np.all(S >= 0) and np.all(S + T >= 0) and np.all(a >= b) and np.all(b >= 0)
+    K = np.kron(np.outer(a, a), S) + np.kron(np.outer(b, b), T)
+    r = b / a
+    r_min, r_max = float(r.min()), float(r.max())
+    delta = r_max - r_min
+    assert delta > 0
+    u_plus = r_max * a - b
+    u_minus = b - r_min * a
+    assert np.all(u_plus >= 0) and np.all(u_minus >= 0)
+    e1, e2 = np.array([1.0, 0.0]), np.array([0.0, 1.0])
+    W = np.column_stack(
+        [
+            np.kron(u_plus, e1),
+            np.kron(u_minus, e1),
+            np.kron(u_plus, e2),
+            np.kron(u_minus, e2),
+        ]
+    )
+    J2 = np.ones((2, 2))
+    rho = np.array([r_min, r_max])
+    M0 = (np.kron(S, J2) + np.kron(T, np.outer(rho, rho))) / delta**2
+    assert np.all(M0 >= -1e-12)
+    assert np.linalg.eigvalsh(M0)[0] >= -1e-12
+    assert np.allclose(K, W @ M0 @ W.T)
 
 
 def test_b4o_r3_counterexample_artifact():
