@@ -39,6 +39,7 @@ from stochforge.lab.r4_lab import (
     evaluate_spectral_values,
     horn_principal_analysis,
     scan_r4_spectral,
+    threshold_status,
     verify_r3_counterexample,
     verify_r4_counterexample,
 )
@@ -79,9 +80,14 @@ def test_lab_ring_sweep_and_theorem_ledger():
         assert row["certified_hidden_lower_bound"] >= row["observed_R_obs"]
     ledger = list_theorems()
     ids = {t["id"] for t in ledger}
-    assert {"B1", "B4h", "B4n", "B4o", "B4u"} <= ids
+    assert {"B1", "B4h", "B4n", "B4o", "B4u", "B4v", "B4w"} <= ids
     assert next(t for t in ledger if t["id"] == "B4o")["status"] == "refuted"
     assert next(t for t in ledger if t["id"] == "B4u")["status"] == "proved"
+    assert next(t for t in ledger if t["id"] == "B4v")["status"] == "proved"
+    assert next(t for t in ledger if t["id"] == "B4w")["status"] == "open"
+    st = threshold_status()
+    assert st["minimal_port_threshold_range"] == [2, 3]
+    assert st["open_ports"] == [2]
 
 
 def test_lab_custom_model_and_lean_status():

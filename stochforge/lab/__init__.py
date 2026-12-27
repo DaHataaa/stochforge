@@ -28,6 +28,7 @@ from .r4_lab import (
     horn_principal_analysis,
     load_r4_counterexample_certificate,
     scan_r4_spectral,
+    threshold_status,
     verify_r3_counterexample,
     verify_r4_counterexample,
 )
@@ -76,6 +77,7 @@ __all__ = [
     "horn_principal_analysis",
     "load_r4_counterexample_certificate",
     "scan_r4_spectral",
+    "threshold_status",
     "verify_r3_counterexample",
     "verify_r4_counterexample",
     "evaluate_custom_ctmc",

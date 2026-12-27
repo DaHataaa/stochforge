@@ -36,6 +36,7 @@ from .r4_lab import (
     evaluate_spectral_model,
     evaluate_spectral_values,
     scan_r4_spectral,
+    threshold_status,
     verify_r3_counterexample,
     verify_r4_counterexample,
 )
@@ -135,6 +136,9 @@ class LabHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/platform/methods":
             self._json({"methods": list_methods()})
+            return
+        if path == "/api/r4/status":
+            self._json(threshold_status())
             return
         if path == "/api/r4/counterexample":
             try:

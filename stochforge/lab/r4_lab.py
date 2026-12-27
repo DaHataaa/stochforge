@@ -167,6 +167,31 @@ def verify_r3_counterexample() -> dict[str, Any]:
     }
 
 
+def threshold_status() -> dict[str, Any]:
+    """Summary of the current port-threshold status and available certificates."""
+    return {
+        "minimal_port_threshold_range": [2, 3],
+        "open_ports": [2],
+        "proved_failure_ports": [3, 4, 5],
+        "automatic_ports": [1],
+        "open_conjecture": "B4w (two-port automaticity)",
+        "if_B4w_true_threshold": 3,
+        "counterexamples": {
+            "r=3": "B4v: exact rational, <C0,K>=-7/250, valid 6-state phase-type realization",
+            "r=5": "B4d/B4f/B4h; Cor B4l direct sums for r>=5",
+            "r=4": "B4u: exact rational, <C0,K>=-93/2000, valid 8-state phase-type realization",
+        },
+        "certificates": {
+            "r=3": "verify_r3_counterexample",
+            "r=4": "verify_r4_counterexample",
+        },
+        "evidence_for_B4w": (
+            "SDP scans with two PSD atoms, arbitrary test-value profiles and "
+            "nontrivial copositive witnesses for r=2 remain positive."
+        ),
+    }
+
+
 def cm_log_convexity_check(
     lambdas: list[float] | np.ndarray,
     values: list[float] | np.ndarray,
@@ -566,6 +591,7 @@ __all__ = [
     "horn_principal_analysis",
     "load_r4_counterexample_certificate",
     "scan_r4_spectral",
+    "threshold_status",
     "verify_r3_counterexample",
     "verify_r4_counterexample",
 ]
