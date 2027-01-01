@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2026-12-27, `stochforge` v1.91.0): Project B preprint v1.45 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 42 pages).
+Status (2027-01-01, `stochforge` v1.92.0): Project B preprint v1.46 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 43 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.45 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.46 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -512,6 +512,21 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - corrected random-CM SDP scan now allows sign-indefinite atoms and stays
   positive (`best_overall = 5.4395e-5`);
 - theorem ledger adds B4x; paper/notes/tests updated.
+
+### Phase 19 - Rate-ordered sign principle: Proposition B4y (done, v1.92.0)
+
+- **Proposition B4y**: for `r=2`, if every sign-indefinite spectral atom
+  (`gamma_k<0`) has rate at least every strictly positive-offdiag atom
+  (`gamma_j>0`), then the moment matrix is CP for every test family;
+- proof by allocating positive offdiag mass to negative demand, splitting
+  atoms into two-rate pairs each covered by B4x, with CP leftovers;
+- hence any r=2 counterexample to B4w must have interleaved rates; the
+  minimal unresolved pattern is positive slow - negative intermediate -
+  positive fast;
+- direct nonlinear searches for that pattern (N=3 and N=5 atoms,
+  CM-parametrized test values, M(t)>=0) approached zero from above
+  (best ~1e-11 for N=3, ~1.6e-7 for N=5) without finding a counterexample;
+- theorem ledger adds B4y; paper/notes/tests updated.
 
 ## Risk register
 

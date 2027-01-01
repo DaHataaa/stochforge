@@ -102,10 +102,16 @@ dedicated module.
   - Proposition B4x: at r=2 any two arbitrary-rank PSD spectral atoms at
     two rates satisfy the multi-time CP condition (4x4 doubly nonnegative
     reduction), so any r=2 counterexample needs at least three rates;
+  - Proposition B4y: at r=2, if every sign-indefinite spectral atom is
+    faster than every strictly positive-offdiag atom, the moment matrix is
+    CP (allocation into two-rate pairs covered by B4x); hence any r=2
+    counterexample must interleave positive slow - negative intermediate -
+    positive fast;
   - Conjecture B4w: two-port automaticity, would make minimal threshold
     exactly 3; corrected random-CM scan (5 atoms, sign-indefinite atoms
     allowed, 4 random positive test measures, 45 witnesses) remains
-    positive (best_overall 5.4395e-5);
+    positive (best_overall 5.4395e-5); direct interleaved-pattern searches
+    for N=3 and N=5 approach zero from above but find no negative value;
   - B4u.1 minimality and lower-port witness-filtering fixes included;
   - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn

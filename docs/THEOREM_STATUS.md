@@ -1,6 +1,6 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-> **Актуальный статус Project A / B (2026-12-27, `stochforge` v1.91.0):** Project A preprint `paper/project_a.md` v1.8.3 (tag v1.47.0, arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
+> **Актуальный статус Project A / B (2027-01-01, `stochforge` v1.92.0):** Project A preprint `paper/project_a.md` v1.8.3 (tag v1.47.0, arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
 > Theorem A18 (сертифицированная нижняя оценка `sigma_hidden >= R_obs + 0.1799`
 > для всего двухсостояниевого класса) и Theorem A19 — равномерный
 > положительный зазор для всех конечных Markov-renewal lift'ов канонического
@@ -10,7 +10,7 @@
 > Открыт Project B (`docs/PROJECT_B.md`, `stochforge/symmetric_tilt.py`):
 > общий symmetric-tilt критерий для произвольных semi-Markov блоков; первый
 > probe-артефакт `results/project_b/symmetric_tilt_probe.json`.
-> Project B preprint v1.45 (`paper/project_b.md`, tag v1.91.0, arXiv-bundle
+> Project B preprint v1.46 (`paper/project_b.md`, tag v1.92.0, arXiv-bundle
 > `paper/arxiv_b/`): Theorem B1 (general symmetric-tilt obstruction),
 > Corollary B2/B3, Proposition B4, Theorem B5, Proposition B6, Theorem B7
 > (uniform gap for the entire canonical family `rho != 1`), Theorem B8
@@ -20,10 +20,13 @@
 > (explicit non-default two-port bound `sigma_cond >= 8e-5`).
 > Для порогового вопроса: Proposition B4u/B4v дают точные контрпримеры при
 > `r=4` и `r=3`; Proposition B4x закрывает `r=2` для не более чем двух
-> decay rates (PSD-атомы произвольного ранга); Conjecture B4w для `r=2` с
-> тремя и более rates остаётся открытой, поэтому минимальный порог лежит в
+> decay rates (PSD-атомы произвольного ранга); Proposition B4y закрывает
+> rate-ordered случай, когда все sign-indefinite атомы быстрее всех
+> entrywise-nonnegative; контрпример к Conjecture B4w для `r=2` обязан
+> чередовать positive slow — negative intermediate — positive fast.
+> Conjecture B4w остаётся открытой, поэтому минимальный порог лежит в
 > `{2,3}`.
-> Lean-статус: 168 проверенных деклараций, 260 Python-тестов, только
+> Lean-статус: 168 проверенных деклараций, 261 Python-тест, только
 > стандартные аксиомы. Таблицы ниже — исторический реестр L1–L3 на момент
 > v1.10.0; актуальная сводка ведётся в `README.md` и `paper/project_a.md`.
 

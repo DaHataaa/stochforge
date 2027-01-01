@@ -31,6 +31,7 @@ THEOREM_LEDGER = [
     {"id": "B4v", "kind": "Proposition", "title": "Exact rational three-port counterexample; threshold in {2,3}", "status": "proved", "certified": "paper+exact rational+phase-type"},
     {"id": "B4w", "kind": "Conjecture", "title": "Two-port automaticity; would imply minimal threshold exactly 3", "status": "open", "certified": "open"},
     {"id": "B4x", "kind": "Proposition", "title": "Two arbitrary-rank PSD spectral atoms at two ports always pass CP tests", "status": "proved", "certified": "paper"},
+    {"id": "B4y", "kind": "Proposition", "title": "Rate-ordered sign principle at two ports: if every sign-indefinite atom is faster than every positive atom, K is CP", "status": "proved", "certified": "paper"},
     {"id": "B4p", "kind": "Proposition", "title": "One arbitrary-rank spectral atom passes CP tests", "status": "proved", "certified": "paper"},
     {"id": "B4q", "kind": "Proposition", "title": "Entrywise nonnegative atomic decompositions pass CP tests", "status": "proved", "certified": "paper"},
     {"id": "B4r", "kind": "Proposition", "title": "Decomposition-independent Diananda positivity is false", "status": "proved", "certified": "paper+exact rational"},

@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.45** - 27 December 2026  
-Code and certificates: `stochforge` v1.91.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.91.0`)
+**Preprint v1.46** - 1 January 2027  
+Code and certificates: `stochforge` v1.92.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.92.0`)
 
 ---
 
@@ -63,8 +63,10 @@ to a valid three-port phase-type counterexample using two arbitrary-rank PSD
 spectral atoms (with a six-state realization); the full converse therefore
 fails already at \(r=3\), and the minimal port threshold lies in \(\{2,3\}\).
 Two-port automaticity is isolated as Conjecture B4w; it is proved for two
-arbitrary PSD spectral atoms (Proposition B4x), while convex SDP searches
-with three or more decay rates remain positive. The
+arbitrary PSD spectral atoms (Proposition B4x) and whenever every
+sign-indefinite atom is faster than every entrywise-nonnegative atom
+(Proposition B4y), while convex SDP searches with interleaved rates remain
+positive. The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1379,6 +1381,74 @@ atoms to two atoms of arbitrary rank. It removes all two-rate spectral
 counterexamples to two-port automaticity; any \(r=2\) counterexample to
 Conjecture B4w must therefore use at least three distinct decay rates.
 
+### Proposition B4y (Rate-ordered sign principle at two ports)
+
+Let \(r=2\) and let
+\[
+M(t)=\sum_{k=1}^N e^{-\lambda_k t}S_k,\qquad
+S_k=\begin{pmatrix}\alpha_k&\gamma_k\\ \gamma_k&\beta_k\end{pmatrix}\succeq0,
+\]
+be a finite spectral sum with \(M(t)\) entrywise nonnegative for all
+\(t\ge0\). Suppose that
+\[
+\lambda_j\le\lambda_k
+\qquad\text{whenever }\gamma_j>0\text{ and }\gamma_k<0.
+\]
+Then \(\mathcal K(M)\) is completely positive for every finite family of
+nonnegative test measures.
+
+**Proof.** An atom with \(\gamma_k\ge0\) is a \(2\times2\) doubly nonnegative
+matrix and therefore completely positive; its contribution to
+\(\mathcal K(M)\) is completely positive by Proposition B4q. If there are no
+atoms with \(\gamma_k<0\), the claim follows. Otherwise put
+\[
+p_j:=\gamma_j>0\ (j\in J_+),\qquad n_k:=-\gamma_k>0\ (k\in J_-).
+\]
+The \((1,2)\) entry of \(M(0)\) is nonnegative, so
+\(\sum_{j\in J_+}p_j\ge\sum_{k\in J_-}n_k\). Choose \(x_{k,j}\ge0\) with
+\[
+\sum_{j\in J_+}x_{k,j}=n_k,\qquad
+\sum_{k\in J_-}x_{k,j}\le p_j,
+\]
+and set
+\[
+t_{k,j}:=\frac{x_{k,j}}{n_k},\qquad
+c_{k,j}:=\frac{x_{k,j}}{p_j}.
+\]
+Then \(\sum_j t_{k,j}=1\) and \(\sum_k c_{k,j}\le1\). Decompose
+\[
+M(t)=\sum_{j\in J_+}\Bigl(1-\sum_k c_{k,j}\Bigr)e^{-\lambda_jt}S_j
++\sum_{\gamma_k=0}e^{-\lambda_kt}S_k
++\sum_{j\in J_+,\ k\in J_-}M_{j,k}(t),
+\]
+where
+\[
+M_{j,k}(t):=c_{k,j}e^{-\lambda_jt}S_j+t_{k,j}e^{-\lambda_kt}S_k.
+\]
+Each \(M_{j,k}(t)\) is PSD, and its \((1,2)\) entry equals
+\[
+c_{k,j}p_je^{-\lambda_jt}-t_{k,j}n_ke^{-\lambda_kt}
+=x_{k,j}\bigl(e^{-\lambda_jt}-e^{-\lambda_kt}\bigr)\ge0
+\]
+because \(\lambda_j\le\lambda_k\); its diagonal entries are nonnegative.
+Hence \(M_{j,k}(t)\) is entrywise nonnegative. If \(\lambda_j<\lambda_k\),
+Proposition B4x gives that \(\mathcal K(M_{j,k})\) is completely positive.
+If \(\lambda_j=\lambda_k\), then
+\(M_{j,k}(t)=e^{-\lambda_k t}(c_{k,j}S_j+t_{k,j}S_k)\) and the matrix in
+parentheses is \(2\times2\) doubly nonnegative, hence completely positive;
+its moment matrix is therefore completely positive as well. The remaining
+terms in the displayed decomposition are completely positive by
+Proposition B4q. Since the completely positive cone is convex and all
+\(M_{j,k}\) are sums of PSD rank-one spectral atoms at no more than two
+rates, the sum of their moment matrices is completely positive. \(\square\)
+
+Proposition B4y shows that in any \(r=2\) counterexample to Conjecture B4w the
+rates and signs must interleave: besides the slowest positive atom required
+by the \(t\to\infty\) asymptotics, there must be at least one
+entrywise-nonnegative atom faster than some sign-indefinite atom. Together
+with Proposition B4x, this leaves the configuration ``positive slower,
+negative intermediate, positive faster'' as the minimal unresolved pattern.
+
 ### Proposition B4n (Diananda reduction for four ports)
 
 Assume \(r=4\) and let \(M(t)=\int_{(0,\infty)}e^{-\lambda t}\Sigma(d\lambda)\)
@@ -2574,8 +2644,11 @@ monotone kernel has a positive representing measure). For two ports the
 remaining automaticity question is isolated as Conjecture B4w; if true the
 minimal port threshold is exactly \(3\). Proposition B4x proves the case of
 spectral measures supported on at most two rates, with arbitrary-rank PSD
-atoms, and no two-port counterexample was found numerically in the
-three-or-more-rate SDP searches.
+atoms; Proposition B4y proves the rate-ordered case in which every
+sign-indefinite atom is faster than every entrywise-nonnegative atom. Any
+remaining two-port counterexample must therefore have interleaved positive
+and negative rates. No two-port counterexample was found numerically in the
+interleaved SDP searches.
 
 ---
 
@@ -2583,7 +2656,7 @@ three-or-more-rate SDP searches.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.91.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.92.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by

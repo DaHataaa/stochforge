@@ -187,7 +187,10 @@ def threshold_status() -> dict[str, Any]:
         },
         "proved_partial_for_B4w": (
             "Proposition B4x: r=2 with at most two spectral rates (arbitrary-rank "
-            "PSD atoms) always satisfies the multi-time CP condition."
+            "PSD atoms) always satisfies the multi-time CP condition. "
+            "Proposition B4y: r=2 holds when every sign-indefinite atom is faster "
+            "than every entrywise-nonnegative atom; a counterexample needs "
+            "interleaved positive and negative rates."
         ),
         "evidence_for_B4w": (
             "Corrected random-CM SDP scans with five rates, sign-indefinite atoms "

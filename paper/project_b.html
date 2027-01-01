@@ -158,10 +158,10 @@ Markovian coarse-grainings</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.45</strong> - 27 December 2026<br />
-Code and certificates: <code>stochforge</code> v1.91.0<br />
+<p><strong>Preprint v1.46</strong> - 1 January 2027<br />
+Code and certificates: <code>stochforge</code> v1.92.0<br />
 Repository: <code>https://github.com/DaHataaa/stochforge</code> (tag
-<code>v1.91.0</code>)</p>
+<code>v1.92.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>For a finite-state stationary continuous-time Markov chain observed
@@ -253,16 +253,17 @@ already at
 and the minimal port threshold lies in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,3\}</annotation></semantics></math>.
 Two-port automaticity is isolated as Conjecture B4w; it is proved for
-two arbitrary PSD spectral atoms (Proposition B4x), while convex SDP
-searches with three or more decay rates remain positive. The
-single-test-function bounds are special cases of a general quantitative
-complete-positivity moment theorem (Theorem B4i), which is stable under
-kernel perturbations (Theorem B4j) and certifies hidden dissipation even
-when the observed entropy production vanishes (Corollary B4k). For the
-canonical blind-cycle model the criterion yields a scalar Hankel
-obstruction at order 1 for the default parameters and an explicit
-block-Hankel minor that is strictly negative for the entire canonical
-family
+two arbitrary PSD spectral atoms (Proposition B4x) and whenever every
+sign-indefinite atom is faster than every entrywise-nonnegative atom
+(Proposition B4y), while convex SDP searches with interleaved rates
+remain positive. The single-test-function bounds are special cases of a
+general quantitative complete-positivity moment theorem (Theorem B4i),
+which is stable under kernel perturbations (Theorem B4j) and certifies
+hidden dissipation even when the observed entropy production vanishes
+(Corollary B4k). For the canonical blind-cycle model the criterion
+yields a scalar Hankel obstruction at order 1 for the default parameters
+and an explicit block-Hankel minor that is strictly negative for the
+entire canonical family
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
 upgrading Theorem A19 of [1] from one parameter point to the full
@@ -2251,6 +2252,105 @@ two-rate spectral counterexamples to two-port automaticity; any
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=2</annotation></semantics></math>
 counterexample to Conjecture B4w must therefore use at least three
 distinct decay rates.</p>
+<h3 id="proposition-b4y-rate-ordered-sign-principle-at-two-ports">Proposition
+B4y (Rate-ordered sign principle at two ports)</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=2</annotation></semantics></math>
+and let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><msub><mi>S</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>α</mi><mi>k</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>γ</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>γ</mi><mi>k</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>β</mi><mi>k</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>≽</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+M(t)=\sum_{k=1}^N e^{-\lambda_k t}S_k,\qquad
+S_k=\begin{pmatrix}\alpha_k&amp;\gamma_k\\ \gamma_k&amp;\beta_k\end{pmatrix}\succeq0,
+</annotation></semantics></math> be a finite spectral sum with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>
+entrywise nonnegative for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>.
+Suppose that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>λ</mi><mi>k</mi></msub><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">whenever </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>γ</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>γ</mi><mi>k</mi></msub><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lambda_j\le\lambda_k
+\qquad\text{whenever }\gamma_j&gt;0\text{ and }\gamma_k&lt;0.
+</annotation></semantics></math> Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+is completely positive for every finite family of nonnegative test
+measures.</p>
+<p><strong>Proof.</strong> An atom with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>k</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma_k\ge0</annotation></semantics></math>
+is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+doubly nonnegative matrix and therefore completely positive; its
+contribution to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M)</annotation></semantics></math>
+is completely positive by Proposition B4q. If there are no atoms with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>k</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma_k&lt;0</annotation></semantics></math>,
+the claim follows. Otherwise put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>:=</mo><msub><mi>γ</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>∈</mo><msub><mi>J</mi><mo>+</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>n</mi><mi>k</mi></msub><mo>:=</mo><mi>−</mi><msub><mi>γ</mi><mi>k</mi></msub><mo>&gt;</mo><mn>0</mn><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>∈</mo><msub><mi>J</mi><mo>−</mo></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_j:=\gamma_j&gt;0\ (j\in J_+),\qquad n_k:=-\gamma_k&gt;0\ (k\in J_-).
+</annotation></semantics></math> The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>
+entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0)</annotation></semantics></math>
+is nonnegative, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>J</mi><mo>+</mo></msub></mrow></msub><msub><mi>p</mi><mi>j</mi></msub><mo>≥</mo><msub><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><msub><mi>J</mi><mo>−</mo></msub></mrow></msub><msub><mi>n</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{j\in J_+}p_j\ge\sum_{k\in J_-}n_k</annotation></semantics></math>.
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_{k,j}\ge0</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>J</mi><mo>+</mo></msub></mrow></munder><msub><mi>x</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>n</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><msub><mi>J</mi><mo>−</mo></msub></mrow></munder><msub><mi>x</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>p</mi><mi>j</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\sum_{j\in J_+}x_{k,j}=n_k,\qquad
+\sum_{k\in J_-}x_{k,j}\le p_j,
+</annotation></semantics></math> and set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>:=</mo><mfrac><msub><mi>x</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msub><mi>n</mi><mi>k</mi></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>:=</mo><mfrac><msub><mi>x</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msub><mi>p</mi><mi>j</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_{k,j}:=\frac{x_{k,j}}{n_k},\qquad
+c_{k,j}:=\frac{x_{k,j}}{p_j}.
+</annotation></semantics></math> Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>t</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_j t_{k,j}=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_k c_{k,j}\le1</annotation></semantics></math>.
+Decompose
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>J</mi><mo>+</mo></msub></mrow></munder><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub><mi>t</mi></mrow></msup><msub><mi>S</mi><mi>j</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><msub><mi>γ</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow></munder><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><msub><mi>S</mi><mi>k</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>J</mi><mo>+</mo></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>k</mi><mo>∈</mo><msub><mi>J</mi><mo>−</mo></msub></mrow></munder><msub><mi>M</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+M(t)=\sum_{j\in J_+}\Bigl(1-\sum_k c_{k,j}\Bigr)e^{-\lambda_jt}S_j
++\sum_{\gamma_k=0}e^{-\lambda_kt}S_k
++\sum_{j\in J_+,\ k\in J_-}M_{j,k}(t),
+</annotation></semantics></math> where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>:=</mo><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub><mi>t</mi></mrow></msup><msub><mi>S</mi><mi>j</mi></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><msub><mi>S</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_{j,k}(t):=c_{k,j}e^{-\lambda_jt}S_j+t_{k,j}e^{-\lambda_kt}S_k.
+</annotation></semantics></math> Each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_{j,k}(t)</annotation></semantics></math>
+is PSD, and its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>
+entry equals
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msub><mi>p</mi><mi>j</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub><mi>t</mi></mrow></msup><mo>−</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msub><mi>n</mi><mi>k</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><mo>=</mo><msub><mi>x</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub><mi>t</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+c_{k,j}p_je^{-\lambda_jt}-t_{k,j}n_ke^{-\lambda_kt}
+=x_{k,j}\bigl(e^{-\lambda_jt}-e^{-\lambda_kt}\bigr)\ge0
+</annotation></semantics></math> because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_j\le\lambda_k</annotation></semantics></math>;
+its diagonal entries are nonnegative. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_{j,k}(t)</annotation></semantics></math>
+is entrywise nonnegative. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>&lt;</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_j&lt;\lambda_k</annotation></semantics></math>,
+Proposition B4x gives that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒦</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>M</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal K(M_{j,k})</annotation></semantics></math>
+is completely positive. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>=</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_j=\lambda_k</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>k</mi></msub><mi>t</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msub><mi>S</mi><mi>j</mi></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><msub><mi>S</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_{j,k}(t)=e^{-\lambda_k t}(c_{k,j}S_j+t_{k,j}S_k)</annotation></semantics></math>
+and the matrix in parentheses is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+doubly nonnegative, hence completely positive; its moment matrix is
+therefore completely positive as well. The remaining terms in the
+displayed decomposition are completely positive by Proposition B4q.
+Since the completely positive cone is convex and all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">M_{j,k}</annotation></semantics></math>
+are sums of PSD rank-one spectral atoms at no more than two rates, the
+sum of their moment matrices is completely positive.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>Proposition B4y shows that in any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=2</annotation></semantics></math>
+counterexample to Conjecture B4w the rates and signs must interleave:
+besides the slowest positive atom required by the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">t\to\infty</annotation></semantics></math>
+asymptotics, there must be at least one entrywise-nonnegative atom
+faster than some sign-indefinite atom. Together with Proposition B4x,
+this leaves the configuration ``positive slower, negative intermediate,
+positive faster’’ as the minimal unresolved pattern.</p>
 <h3 id="proposition-b4n-diananda-reduction-for-four-ports">Proposition
 B4n (Diananda reduction for four ports)</h3>
 <p>Assume
@@ -3989,15 +4089,18 @@ question is isolated as Conjecture B4w; if true the minimal port
 threshold is exactly
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>.
 Proposition B4x proves the case of spectral measures supported on at
-most two rates, with arbitrary-rank PSD atoms, and no two-port
-counterexample was found numerically in the three-or-more-rate SDP
+most two rates, with arbitrary-rank PSD atoms; Proposition B4y proves
+the rate-ordered case in which every sign-indefinite atom is faster than
+every entrywise-nonnegative atom. Any remaining two-port counterexample
+must therefore have interleaved positive and negative rates. No two-port
+counterexample was found numerically in the interleaved SDP
 searches.</p>
 <hr />
 <h2 id="data-and-code-availability">Data and code availability</h2>
 <p>All exact-arithmetic certificates, the Python package
 <code>stochforge</code>, and the manuscript sources are available at
 <code>https://github.com/DaHataaa/stochforge</code> under tag
-<code>v1.91.0</code>. The exact symmetric-tilt derivative and
+<code>v1.92.0</code>. The exact symmetric-tilt derivative and
 block-Hankel certificates are implemented in
 <code>stochforge/symmetric_tilt.py</code>; the canonical parameter probe
 is produced by <code>examples/project_b_symmetric_tilt_probe.py</code>;

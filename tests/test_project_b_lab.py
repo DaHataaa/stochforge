@@ -80,12 +80,13 @@ def test_lab_ring_sweep_and_theorem_ledger():
         assert row["certified_hidden_lower_bound"] >= row["observed_R_obs"]
     ledger = list_theorems()
     ids = {t["id"] for t in ledger}
-    assert {"B1", "B4h", "B4n", "B4o", "B4u", "B4v", "B4w", "B4x"} <= ids
+    assert {"B1", "B4h", "B4n", "B4o", "B4u", "B4v", "B4w", "B4x", "B4y"} <= ids
     assert next(t for t in ledger if t["id"] == "B4o")["status"] == "refuted"
     assert next(t for t in ledger if t["id"] == "B4u")["status"] == "proved"
     assert next(t for t in ledger if t["id"] == "B4v")["status"] == "proved"
     assert next(t for t in ledger if t["id"] == "B4w")["status"] == "open"
     assert next(t for t in ledger if t["id"] == "B4x")["status"] == "proved"
+    assert next(t for t in ledger if t["id"] == "B4y")["status"] == "proved"
     st = threshold_status()
     assert st["minimal_port_threshold_range"] == [2, 3]
     assert st["open_ports"] == [2]
@@ -372,6 +373,30 @@ def test_b4x_two_atom_formula_algebraic_identity():
     assert np.all(M0 >= -1e-12)
     assert np.linalg.eigvalsh(M0)[0] >= -1e-12
     assert np.allclose(K, W @ M0 @ W.T)
+
+
+def test_b4y_rate_ordered_allocation_identity():
+    S1 = np.array([[2.0, 1.0], [1.0, 2.0]])
+    S2 = np.array([[3.0, 1.0], [1.0, 2.0]])
+    S3 = np.array([[1.0, -1.5], [-1.5, 3.0]])
+    p = np.array([S1[0, 1], S2[0, 1]])
+    n_neg = -S3[0, 1]
+    x = np.array([0.75, 0.75])
+    assert abs(x.sum() - n_neg) < 1e-12 and np.all(x <= p)
+    t = x / n_neg
+    c = x / p
+    assert abs(t.sum() - 1.0) < 1e-12 and np.all(c <= 1.0 + 1e-12)
+    for tt in (0.0, 0.5, 1.0, 3.0):
+        pairs = [
+            c[0] * np.exp(-1.0 * tt) * S1 + t[0] * np.exp(-3.0 * tt) * S3,
+            c[1] * np.exp(-2.0 * tt) * S2 + t[1] * np.exp(-3.0 * tt) * S3,
+        ]
+        for pair in pairs:
+            assert np.all(pair >= -1e-12)
+            assert np.linalg.eigvalsh(pair)[0] >= -1e-12
+        leftovers = (1.0 - c[0]) * np.exp(-1.0 * tt) * S1 + (1.0 - c[1]) * np.exp(-2.0 * tt) * S2
+        M = np.exp(-1.0 * tt) * S1 + np.exp(-2.0 * tt) * S2 + np.exp(-3.0 * tt) * S3
+        assert np.allclose(pairs[0] + pairs[1] + leftovers, M)
 
 
 def test_b4o_r3_counterexample_artifact():
