@@ -223,10 +223,10 @@ dissipation in coarse-grained Markov chains</h1>
 </header>
 <p>Ryazan State Radio Engineering University<br />
 Email: <code>hata2019nc@gmail.com</code></p>
-<p><strong>Preprint v1.8.3</strong> — 21 December 2026<br />
-Code, data and Lean artefacts: <code>stochforge</code> v1.47.0<br />
+<p><strong>Preprint v1.8.4</strong> — 2 January 2027<br />
+Code, data and Lean artefacts: <code>stochforge</code> v1.94.0<br />
 Repository: <code>https://github.com/DaHataaa/stochforge</code> (tag
-<code>v1.47.0</code>)</p>
+<code>v1.94.0</code>)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>We study dissipation visible through a deterministic coarse-graining
@@ -260,18 +260,18 @@ moreover complete shielding
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math>
 with positive hidden dissipation) persists with three observed blocks
 when an invisible internal hidden cycle coexists with state-independent
-exits and a reversible block-level dynamics (Theorem A7). The canonical
-five-state blind-cycle model is analysed as the main example, recovering
-the closed-form limit
+exits and a reversible block-level dynamics (Theorem A7).</p>
+<p>The canonical five-state blind-cycle model is analysed as the main
+example, recovering the closed-form limit
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>a</mi><mo>+</mo><mn>4</mn><mi>b</mi><mo>+</mo><mn>3</mn><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]</annotation></semantics></math>,
 whose proof is complete in Lean 4 + Mathlib. The finite-state reduction,
 normalization/stationarity of the general semi-Markov kernels,
 finite-horizon residual decomposition and its CTMC-skeleton version are
 formally verified; the same observed semi-Markov law can even admit
 hidden realizations with zero and arbitrarily large hidden entropy
-production (Theorem A9). We also decompose the observed rate exactly
-into an embedded jump-chain (topological) part and a waiting-time
-(timing) part,
+production (Theorem A9).</p>
+<p>We also decompose the observed rate exactly into an embedded
+jump-chain (topological) part and a waiting-time (timing) part,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}</annotation></semantics></math>,
 giving the hierarchy
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≤</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}</annotation></semantics></math>
@@ -289,8 +289,9 @@ production fills the entire interval
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><mi>+</mi><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[R_{\mathrm{obs}},+\infty)</annotation></semantics></math>,
 so the visibility functional attains every value in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(0,1]</annotation></semantics></math>
-(Theorem A14). For the canonical blind-cycle law we further prove a
-strict non-attainment theorem: every finite Markov-renewal hidden lift
+(Theorem A14).</p>
+<p>For the canonical blind-cycle law we further prove a strict
+non-attainment theorem: every finite Markov-renewal hidden lift
 satisfies
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&gt;</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}&gt;R_{\mathrm{obs}}</annotation></semantics></math>
 strictly when
@@ -325,6 +326,53 @@ numerical and interval-arithmetic scans accompany the paper.</p>
 <p><strong>Keywords:</strong> stochastic thermodynamics, entropy
 production, hidden Markov process, semi-Markov process, coarse-graining,
 phase-type distribution, formal verification, Lean 4.</p>
+<h3 id="at-a-glance">At a glance</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Main results</th>
+<th>Question answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact reduction</td>
+<td>Theorems A1-A4</td>
+<td>When is a deterministic coarse-graining exactly semi-Markov, and how
+does hidden KL split into observed KL plus a residual?</td>
+</tr>
+<tr>
+<td>Visibility and shielding</td>
+<td>Theorems A5-A12</td>
+<td>When is dissipation invisible, how large can the visibility
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
+be, and how do edge and timing irreversibility combine?</td>
+</tr>
+<tr>
+<td>Fixed observed law</td>
+<td>Theorems A9, A14-A16</td>
+<td>Can the same observed law have zero, finite, or unbounded hidden
+dissipation, and when is the data-processing bound attained?</td>
+</tr>
+<tr>
+<td>Canonical blind cycle</td>
+<td>Section 4, Proposition A17, Theorems A18-A19</td>
+<td>What is the exact visibility limit, and why is the gap above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>
+uniform over all finite lifts?</td>
+</tr>
+</tbody>
+</table>
+<p>The logical flow is: reduction and entropy bookkeeping (Section 2 and
+Theorems A1-A4), visibility and shielding (Theorems A5-A12), fixed-law
+constructions and the strict-gap criterion (Theorems A9 and A14-A19),
+and finally the canonical model and Lean audit (Sections 4-6).</p>
 <hr />
 <h2 id="introduction">1. Introduction</h2>
 <p>Entropy production is defined unambiguously for a fully observed
@@ -377,156 +425,101 @@ part and a nonnegative waiting-time (timing) part, giving the hierarchy
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≤</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0\le R_{\mathrm{edge}}\le
 R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}</annotation></semantics></math>.</p>
 <h3 id="contributions">1.1 Contributions</h3>
-<ul>
-<li><strong>Exact semi-Markov reduction (Theorem A1).</strong>
-Characterisation of a class of hidden CTMCs with block partitions whose
-deterministic observation is a stationary semi-Markov process on
-observed edges.</li>
-<li><strong>Resolvent normalisation and stationarity (Theorem
-A2).</strong> Explicit phase-type fundamental matrix
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>b</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>Q</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">S_b=(-Q_b)^{-1}</annotation></semantics></math>,
-proof that the embedded kernel
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>v</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><msub><mi>S</mi><mi>b</mi></msub><msub><mi>r</mi><mrow><mi>b</mi><mo>,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P[(a,b),(b,c)]=v_{a,b}S_b r_{b,c}</annotation></semantics></math>
-has unit row sums and that the hidden-flux edge weights
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo>=</mo><msub><mi>J</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mi>/</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho_{a,b}=J_{a,b}/A_{\mathrm{obs}}</annotation></semantics></math>
-are stationary and normalised (all formalised in Lean).</li>
-<li><strong>Exact observed relative-entropy rate (Theorem A3).</strong>
-Semi-Markov KL rate expressed as a flux average of edge KL integrals,
-with the exact finite-path reversal identity.</li>
-<li><strong>Hidden conditional residual (Theorem A4).</strong> Exact
-finite-horizon chain rule and nonnegativity of the residual, yielding
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≤</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0\le R_{\mathrm{obs}}\le
-\sigma_{\mathrm{hidden}}</annotation></semantics></math> and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}}</annotation></semantics></math>.</li>
-<li><strong>Visibility and shielding (Theorems A5–A7).</strong> Function
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>/</mi><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\kappa=R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}\in[0,1]</annotation></semantics></math>,
-two-block shielding
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=0</annotation></semantics></math>
-for two-block observations, a three-block construction with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=0</annotation></semantics></math>
+<p>The paper answers four groups of questions.</p>
+<p><strong>Exact reduction and entropy balance (Theorems
+A1-A4).</strong> We characterize the renewal / conditional-entry class
+in which the observed block process is exactly a semi-Markov process on
+directed observed edges, prove normalization and stationarity of the
+phase-type kernels and flux weights, derive the exact observed
+relative-entropy rate as a flux average, and prove the finite-horizon
+identity
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\mathrm{KL}_{\mathrm{hidden}}=\mathrm{KL}_{\mathrm{observed}}+\mathrm{residual},
+\qquad \mathrm{residual}\ge0,
+</annotation></semantics></math> which yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≤</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}</annotation></semantics></math>
+and the definition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>/</mi><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\kappa=R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}\in[0,1]</annotation></semantics></math>.</p>
+<p><strong>Visibility, shielding and the observed hierarchy (Theorems
+A5-A12).</strong> We prove two-block shielding
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=0</annotation></semantics></math>
+with positive hidden dissipation), a three-block complete-hiding
+construction, exact endpoint characterizations of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}&gt;0</annotation></semantics></math>
-(complete hiding), and a numerical scan showing that
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
-can also be very small with three or more blocks.</li>
-<li><strong>Full visibility spectrum (Theorem A14).</strong> For a fixed
-irreversible observed semi-Markov law with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}&gt;0</annotation></semantics></math>,
-hidden lifts realize every
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\in[R_{\mathrm{obs}},\infty)</annotation></semantics></math>
-and hence every
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\kappa\in(0,1]</annotation></semantics></math>;
-the lower bound
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>
-is attained.</li>
-<li><strong>Strict non-attainment for the canonical law (Theorem
-A15).</strong> For every finite Markov-renewal hidden lift of the
-canonical observed law with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa=1</annotation></semantics></math>,
+and complete shielding for every number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>
+of observed blocks. We also decompose the observed rate exactly into an
+embedded jump-chain part and a waiting-time part,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≤</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}},
+\qquad 0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}},
+</annotation></semantics></math> and show that timing alone can generate
+observed irreversibility.</p>
+<p><strong>Fixed observed law and strict gaps (Theorems A9,
+A14-A16).</strong> For one fixed observed law we construct hidden lifts
+whose hidden entropy production ranges from a finite value to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>,
+give the exact logarithmic divergence family of Corollary A9.1, and show
+that for a fixed irreversible observed law the entire visibility
+interval
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(0,1]</annotation></semantics></math>
+is attained (Theorem A14). For the canonical blind-cycle law we prove
+that every finite Markov-renewal lift with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>ρ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d,\rho&gt;0</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}&gt;0</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&gt;</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}&gt;R_{\mathrm{obs}}</annotation></semantics></math>
-strictly; the bound
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>
-is never attained.</li>
-<li><strong>Characterisation of tight lifts (Theorem A16).</strong> A
-finite Markov-renewal lift with positive block support has
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}=0</annotation></semantics></math>
-iff every block sub-generator is detailed-balanced with respect to
-positive weights
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mi>b</mi></msub><annotation encoding="application/x-tex">\gamma_b</annotation></semantics></math>
-and every entry/exit pair factorises as
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>c</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><msub><mi>γ</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>r</mi><mrow><mi>b</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_{a,b}(i)=c_{a,b}\gamma_b(i)r_{b,a}(i)</annotation></semantics></math>.
-This yields explicit non-Markov observed laws that attain the
-data-processing bound, and shows that the canonical obstruction is the
-failure of this factorization.</li>
-<li><strong>Block normal form and convexity defects (Proposition
-A17).</strong> Any finite positive realization of the canonical
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-block
-transfer matrix admits an adapted basis with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo>′</mo></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>I</mi><mn>2</mn></msub><mn>0</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R&#39;=\binom{I_2}{0}</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mo>′</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V&#39;=(H(0)\;0)</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo>′</mo></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>A</mi><mn>0</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><mi>B</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>C</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>D</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q&#39;=\begin{pmatrix}A_0&amp;B\\ C&amp;D\end{pmatrix}</annotation></semantics></math>,
-where
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>D</mi><mi>p</mi></msup><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">BD^pC=0</annotation></semantics></math>
-for all
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p\ge0</annotation></semantics></math>.
-In the invariant case
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C=0</annotation></semantics></math>
-this yields an explicit stochastic weak lumping to a two-state
-realization with Metzler generator; entropy production is nevertheless
-not monotone under this weak lumping (explicit counterexample). For
-every lift the conditional residual is exactly a sum of nonnegative
-convexity defects minus the observed timing term
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>−</mo><msub><mi>S</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{\mathrm{blk}}=R_{\mathrm{obs}}-S_{\mathrm{blk}}</annotation></semantics></math>.</li>
-<li><strong>Certified two-state lower bound (Theorem A18).</strong> For
-every two-state positive realization of the canonical observed law,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mn>0.1799</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799</annotation></semantics></math>.
-The proof is a reproducible outward-rounded interval branch-and-bound
-over the full feasible similarity region, with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>983</mn><mo>,</mo><mn>838</mn></mrow><annotation encoding="application/x-tex">3{,}983{,}838</annotation></semantics></math>
-certified boxes and zero unresolved boxes; the artefact is
-<code>results/project_a/two_state_certificate.json</code>. This is a
-rigorous statement about the full two-state class, not merely a
-numerical minimum.</li>
-<li><strong>Uniform gap for all finite lifts (Theorem A19).</strong>
-There exists
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta_0&gt;0</annotation></semantics></math>
-such that every finite Markov-renewal lift of the canonical observed law
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\ne1</annotation></semantics></math>
 satisfies
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="normal">Δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge
-R_{\mathrm{obs}}+\Delta_0</annotation></semantics></math>. The proof
-uses the symmetric tilt
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta=-1/2</annotation></semantics></math>,
-where
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q(-1/2)</annotation></semantics></math>
-is symmetric negative semidefinite and the resulting
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
-affinity matrix must be completely monotone in Loewner order, and
-refutes the limiting kernel by an exact rational fourth-derivative
-determinant check. Together with Theorem A18 this closes the uniform-gap
-program for the canonical law.</li>
-<li><strong>Endpoint characterizations (Theorem A12).</strong> Exact
-equivalences for
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math>
-(observed time-reversal invariance) and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa=1</annotation></semantics></math>
-(conditional hidden reversibility), with both endpoints attainable for
-every
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>.</li>
-<li><strong>Universal complete shielding (Theorem A11).</strong> For
-every
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>
-there are
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-block
-hidden CTMCs with the same reversible observed law
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=0</annotation></semantics></math>)
-and hidden dissipation ranging from
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
-to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>.</li>
-<li><strong>Observed dissipation hierarchy (Theorem A10).</strong> Exact
-decomposition
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}</annotation></semantics></math>
-into embedded jump-chain and conditional waiting-time contributions,
-with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≤</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}</annotation></semantics></math>,
-including purely timing-driven observed irreversibility.</li>
-<li><strong>Canonical blind cycle.</strong> Exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&gt;</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}&gt;R_{\mathrm{obs}}</annotation></semantics></math>
+strictly (Theorem A15), and characterize residual-free lifts by detailed
+balance plus an entry/exit factorization (Theorem A16).</p>
+<p><strong>Canonical blind cycle, normal forms and uniform gap (Section
+4, Proposition A17, Theorems A18-A19).</strong> The canonical five-state
+model has the exact
 finite-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
-reduction, Lean-verified limit
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>a</mi><mo>+</mo><mn>4</mn><mi>b</mi><mo>+</mo><mn>3</mn><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]</annotation></semantics></math>,
-and residual asymptotic
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><msubsup><mi>π</mi><mn>3</mn><mn>0</mn></msubsup><mi>c</mi></mrow><annotation encoding="application/x-tex">(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to \pi_3^0 c</annotation></semantics></math>.</li>
-<li><strong>Reproducible artefact.</strong> Python package
-<code>stochforge</code> (exact reduction, dissipation report, exact rate
-decomposition, numerical tests, deterministic visibility scan) and Lean
-library with 139 audited declarations and zero
-<code>sorry</code>/<code>admit</code>.</li>
+reduction and the Lean-verified limit
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>a</mi><mo>+</mo><mn>4</mn><mi>b</mi><mo>+</mo><mn>3</mn><mi>e</mi></mrow></mfrac><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\kappa=\frac{3(a+b+e)}{3a+4b+3e}\in[3/4,1]
+</annotation></semantics></math> (Theorem B1). For arbitrary finite
+positive realizations of its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>-block
+we prove a block normal form and a convexity-defect identity for the
+conditional residual (Proposition A17). A computer-assisted
+outward-rounded interval proof gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≥</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mn>0.1799</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799</annotation></semantics></math>
+for every two-state realization (Theorem A18), while the symmetric-tilt
+complete-monotonicity argument proves a uniform positive gap over all
+finite hidden dimensions (Theorem A19).</p>
+<p><strong>Reproducibility and formal verification.</strong> The Python
+package <code>stochforge</code> contains exact rational reduction,
+dissipation diagnostics, numerical scans and certified interval
+artefacts. The core finite-state, phase-type, residual and canonical
+statements are formalized in Lean 4 + Mathlib and audited to depend only
+on the standard axioms
+<code>[propext, Classical.choice, Quot.sound]</code>; see Section 6 for
+the declaration map and reproducibility commands.</p>
+<h3 id="how-to-read-the-paper">1.2 How to read the paper</h3>
+<ul>
+<li><strong>Section 2</strong> fixes the setup, the
+renewal/conditional-entry hypothesis and the canonical blind-cycle
+family.</li>
+<li><strong>Section 3</strong> contains the main theorem chain: exact
+reduction and entropy balance (Theorems A1-A4), visibility, shielding
+and the edge/timing split (Theorems A5-A12), then the fixed-law spectrum
+and strict-gap characterizations (Theorems A9 and A14-A19). The theorem
+map at the start of Section 3 is a compact overview of
+dependencies.</li>
+<li><strong>Section 4</strong> specializes to the exactly solvable
+canonical model and proves the visibility limit.</li>
+<li><strong>Sections 5-6</strong> document the numerical scans and the
+Lean 4 formalization.</li>
+<li><strong>Section 7</strong> collects limitations and open
+directions.</li>
 </ul>
+<p>All theorem statements are self-contained; the proofs follow
+immediately after the statements, and proof-status information is
+summarized in the tables of Sections 3 and 6.</p>
 <hr />
 <h2 id="setup-and-the-renewal-hypothesis">2. Setup and the renewal
 hypothesis</h2>
@@ -678,8 +671,84 @@ matrix with positive discriminant), giving the explicit two-exponential
 phase-type kernel used in the Lean formalisation.</p>
 <hr />
 <h2 id="main-results">3. Main results</h2>
-<h3 id="theorem-a1-exact-semi-markov-reduction">Theorem A1 (Exact
-semi-Markov reduction)</h3>
+<p>This section is the theorem spine of the paper. It is organized in
+three layers: first the exact semi-Markov reduction and entropy balance
+(Theorems A1-A4); second visibility, shielding and the edge/timing
+decomposition (Theorems A5-A12); third fixed-law constructions, strict
+gaps and uniform bounds (Theorems A9 and A14-A19).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th>Results</th>
+<th>Role in the argument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1 Exact reduction</td>
+<td>A1, A2, A3, A4</td>
+<td>Define the semi-Markov process, its stationary weights, and the
+exact residual identity.</td>
+</tr>
+<tr>
+<td>3.2 Visibility and shielding</td>
+<td>A5, A6, A7, A8</td>
+<td>Introduce
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>,
+prove two-block and three-block hiding, and characterize
+equality/reversibility.</td>
+</tr>
+<tr>
+<td>3.3 Fixed-law spectrum</td>
+<td>A9, A9.1, A14</td>
+<td>Show that one observed law can hide unbounded dissipation and attain
+every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\kappa\in(0,1]</annotation></semantics></math>.</td>
+</tr>
+<tr>
+<td>3.4 Edge/timing split</td>
+<td>A10</td>
+<td>Decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}</annotation></semantics></math>
+and separate topological from timing irreversibility.</td>
+</tr>
+<tr>
+<td>3.5 Universal shielding and endpoints</td>
+<td>A11, A12</td>
+<td>Extend complete shielding to every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>
+and characterize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\kappa=0,1</annotation></semantics></math>.</td>
+</tr>
+<tr>
+<td>3.6 Strictness and tight lifts</td>
+<td>A15, A16</td>
+<td>Prove the canonical strict gap and characterize residual-free
+lifts.</td>
+</tr>
+<tr>
+<td>3.7 Normal forms and uniform bound</td>
+<td>A17, A18, A19</td>
+<td>Block normal form, certified two-state gap, and the all-dimension
+uniform gap.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exact-reduction-normalization-and-entropy-balance">3.1 Exact
+reduction, normalization and entropy balance</h3>
+<p>The first four results justify the word “exact” in the title: under
+the renewal hypothesis the observed process is exactly semi-Markov, the
+edge weights are the stationary flux weights, and the entropy rate
+splits without remainder beyond the nonnegative conditional
+residual.</p>
+<h4 id="theorem-a1-exact-semi-markov-reduction">Theorem A1 (Exact
+semi-Markov reduction)</h4>
 <p>Assume Hypothesis R. Then the stationary observed block process is a
 time-homogeneous semi-Markov process on the directed edge set
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
@@ -727,8 +796,8 @@ gives the embedded transition probability
 the wait and next block depend on the past only through
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>.
 ∎</p>
-<h3 id="theorem-a2-normalisation-and-stationarity">Theorem A2
-(Normalisation and stationarity)</h3>
+<h4 id="theorem-a2-normalisation-and-stationarity">Theorem A2
+(Normalisation and stationarity)</h4>
 <p>Assume Hypothesis R and suppose
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>b</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mi>Q</mi><mi>b</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">S_b=(-Q_b)^{-1}</annotation></semantics></math>
 exists for every block
@@ -835,8 +904,8 @@ normalisation (<code>sum_obsEdgeWeight_eq_one</code>), is formalised in
 <code>LeanL2/ProjectAResolvent.lean</code>. The path-space
 interpretation with time integrals is developed in Theorem A3 and the
 phase-type layer.</p>
-<h3 id="theorem-a3-exact-observed-relative-entropy-rate">Theorem A3
-(Exact observed relative-entropy rate)</h3>
+<h4 id="theorem-a3-exact-observed-relative-entropy-rate">Theorem A3
+(Exact observed relative-entropy rate)</h4>
 <p>Under the assumptions of Theorem A2, define the observed semi-Markov
 rate
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><mi>E</mi></mrow></munder><msub><mi>ρ</mi><mi>e</mi></msub><munder><mo>∑</mo><mrow><mi>f</mi><mo>∈</mo><mi>E</mi></mrow></munder><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mfrac><mrow><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msubsup><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow><mi>R</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mo>=</mo><munder><mo>∑</mo><mi>e</mi></munder><msub><mi>ρ</mi><mi>e</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>t</mi><munder><mo>∑</mo><mi>f</mi></munder><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -893,8 +962,8 @@ gives the flux form. ∎</p>
 the flux form for the canonical model are formalised in
 <code>SemiMarkovHidden.lean</code> and
 <code>CanonicalSemiMarkov.lean</code>.</p>
-<h3 id="theorem-a4-hidden-residual-decomposition-and-data-processing">Theorem
-A4 (Hidden residual decomposition and data processing)</h3>
+<h4 id="theorem-a4-hidden-residual-decomposition-and-data-processing">Theorem
+A4 (Hidden residual decomposition and data processing)</h4>
 <p>Apply Theorem A1–A3 to a stationary hidden CTMC with renewal
 partition and a finite observation horizon. For the hidden path law
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>N</mi></msub><annotation encoding="application/x-tex">P_N</annotation></semantics></math>
@@ -974,8 +1043,13 @@ applicable to the canonical blind-cycle generator. The canonical
 residual asymptotic
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><msubsup><mi>π</mi><mn>3</mn><mn>0</mn></msubsup><mi>c</mi></mrow><annotation encoding="application/x-tex">(\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to\pi_3^0 c</annotation></semantics></math>
 is formalised in <code>ProjectACanonical.lean</code>.</p>
-<h3 id="theorem-a5-visibility-functional">Theorem A5 (Visibility
-functional)</h3>
+<h3 id="visibility-and-elementary-shielding">3.2 Visibility and
+elementary shielding</h3>
+<p>With the exact entropy balance in place, we now measure how much of
+the hidden dissipation is visible through the observed law and identify
+the first structural shielding mechanisms.</p>
+<h4 id="theorem-a5-visibility-functional">Theorem A5 (Visibility
+functional)</h4>
 <p>Whenever
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}&gt;0</annotation></semantics></math>
 define
@@ -989,8 +1063,8 @@ the observed path. In the canonical blind-cycle model (Theorem B1 below)
 \kappa=\frac{3(a+b+e)}{3a+4b+3e}\in[3/4,1]
 </annotation></semantics></math> in the limit
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho\to0</annotation></semantics></math>.</p>
-<h3 id="theorem-a6-two-block-shielding">Theorem A6 (Two-block
-shielding)</h3>
+<h4 id="theorem-a6-two-block-shielding">Theorem A6 (Two-block
+shielding)</h4>
 <p>If the observation has exactly two blocks
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>,
 then under Hypothesis R the observed process is a stationary alternating
@@ -1038,8 +1112,8 @@ and
 abstract two-edge core is formalised in Lean
 (<code>edgeKLIntegral_two_eq_zero</code>,
 <code>semiMarkovRateObs_two_eq_zero</code>). ∎</p>
-<h3 id="theorem-a7-complete-hiding-with-three-observed-blocks">Theorem
-A7 (Complete hiding with three observed blocks)</h3>
+<h4 id="theorem-a7-complete-hiding-with-three-observed-blocks">Theorem
+A7 (Complete hiding with three observed blocks)</h4>
 <p>Complete shielding is not confined to two blocks. Take three observed
 blocks
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A=\{0\}</annotation></semantics></math>,
@@ -1170,8 +1244,8 @@ and the exact numerical reduction yields
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math>).
 Several one-parameter choices are covered by the test
 <code>test_three_block_complete_shielding_explicit_family</code>.</p>
-<h3 id="proposition-a8-reversible-laws-and-equality-cases">Proposition
-A8 (Reversible laws and equality cases)</h3>
+<h4 id="proposition-a8-reversible-laws-and-equality-cases">Proposition
+A8 (Reversible laws and equality cases)</h4>
 <p>If a finite-edge semi-Markov law satisfies the pointwise
 detailed-balance identity
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ψ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow><mi>R</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>ψ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mo>∀</mo><mi>e</mi><mo>,</mo><mi>f</mi><mo>,</mo><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
@@ -1204,8 +1278,13 @@ injective-observation equality case is formalised in
 (<code>fiberKL_of_injective</code>,
 <code>sum_fiberKL_eq_zero_of_injective</code>,
 <code>observed_path_kl_eq_hidden_of_injective</code>).</p>
-<h3 id="theorem-a9-same-observed-law-unbounded-hidden-dissipation">Theorem
-A9 (Same observed law, unbounded hidden dissipation)</h3>
+<h3 id="same-observed-law-unbounded-hidden-dissipation">3.3 Same
+observed law, unbounded hidden dissipation</h3>
+<p>The observed law does not determine the hidden dissipation. We first
+show an exact logarithmic divergence family, then use it as a building
+block for the full visibility spectrum and the strict-gap questions.</p>
+<h4 id="theorem-a9-same-observed-law-unbounded-hidden-dissipation">Theorem
+A9 (Same observed law, unbounded hidden dissipation)</h4>
 <p>Consider the three-block family of Theorem A7 with fixed block-level
 rates
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>q</mi><mo>=</mo><mi>k</mi><mo>=</mo><mi>l</mi><mo>=</mo><msub><mi>r</mi><mi>A</mi></msub><mo>=</mo><msub><mi>r</mi><mi>B</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>k</mi><mn>2</mn></msub><mo>+</mo><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>l</mi><mn>2</mn></msub><mo>+</mo><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
@@ -1271,8 +1350,8 @@ verifies the identical observed reduction and the growth of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{\mathrm{hidden}}</annotation></semantics></math>
 with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>.</p>
-<h3 id="corollary-a9.1-exact-logarithmic-divergence-in-the-a9-family">Corollary
-A9.1 (Exact logarithmic divergence in the A9 family)</h3>
+<h4 id="corollary-a9.1-exact-logarithmic-divergence-in-the-a9-family">Corollary
+A9.1 (Exact logarithmic divergence in the A9 family)</h4>
 <p>In the three-block unbounded family of Theorem A9 with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>,</mo><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo>,</mo><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo>,</mo><msub><mi>l</mi><mn>3</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>,</mo><mi>β</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14,\beta=1</annotation></semantics></math>,
 the hidden entropy production satisfies
@@ -1326,8 +1405,13 @@ and
 (the test
 <code>test_three_block_unbounded_hidden_sigma_asymptotic</code> checks
 this convergence).</p>
-<h3 id="theorem-a10-dissipation-hierarchy-and-timing-irreversibility">Theorem
-A10 (Dissipation hierarchy and timing irreversibility)</h3>
+<h3 id="the-observed-rate-splits-into-edge-and-timing-parts">3.4 The
+observed rate splits into edge and timing parts</h3>
+<p>Waiting-time statistics can carry observed irreversibility even when
+the embedded jump chain is reversible. The next result separates these
+two contributions exactly.</p>
+<h4 id="theorem-a10-dissipation-hierarchy-and-timing-irreversibility">Theorem
+A10 (Dissipation hierarchy and timing irreversibility)</h4>
 <p>Under the assumptions of Theorem A2, let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>ϕ</mi><mrow><mi>e</mi><mo>,</mo><mi>f</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">P_{e,f}=\int_0^\infty
 \phi_{e,f}(t)\,dt</annotation></semantics></math>,
@@ -1467,8 +1551,13 @@ the fields <code>edge_kl_rate</code>, <code>timing_kl_rate</code>,
 <code>edgeChainRate_eq_zero_of_detailed_balance</code>. The
 continuous-time decomposition and its density-level nonnegativity are
 proved in the paper and checked numerically.</p>
-<h3 id="theorem-a11-complete-shielding-for-every-number-of-observed-blocks">Theorem
-A11 (Complete shielding for every number of observed blocks)</h3>
+<h3 id="universal-shielding-and-endpoint-characterizations">3.5
+Universal shielding and endpoint characterizations</h3>
+<p>Two-block and three-block hiding are not accidents: complete
+shielding persists for every number of observed blocks, and the two
+endpoints of the visibility interval admit exact characterizations.</p>
+<h4 id="theorem-a11-complete-shielding-for-every-number-of-observed-blocks">Theorem
+A11 (Complete shielding for every number of observed blocks)</h4>
 <p>For every integer
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>
 there exists a family of hidden CTMCs with exactly
@@ -1622,8 +1711,8 @@ with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_i v_i=1</annotation></semantics></math>—is
 formalised in Lean as <code>phaseKernelGen_transparent</code>
 (<code>LeanL2/ProjectATransparent.lean</code>).</p>
-<h3 id="theorem-a12-exact-endpoint-characterizations-of-visibility">Theorem
-A12 (Exact endpoint characterizations of visibility)</h3>
+<h4 id="theorem-a12-exact-endpoint-characterizations-of-visibility">Theorem
+A12 (Exact endpoint characterizations of visibility)</h4>
 <p>Under the assumptions of Theorem A2, suppose the observed kernels are
 absolutely continuous and the forward/reverse supports are
 compatible.</p>
@@ -1703,8 +1792,15 @@ injective equality case (<code>ProjectADissipation.lean</code>) and the
 reversible jump-chain layer (<code>ProjectATiming.lean</code>); the
 almost-everywhere converse is proved here at the measure-theoretic
 level. ∎</p>
-<h3 id="theorem-a14-full-visibility-spectrum-at-a-fixed-irreversible-observed-law">Theorem
-A14 (Full visibility spectrum at a fixed irreversible observed law)</h3>
+<h3 id="full-visibility-spectrum-strict-non-attainment-and-tight-lifts">3.6
+Full visibility spectrum, strict non-attainment and tight lifts</h3>
+<p>We now fix an irreversible observed law and ask which values of
+hidden dissipation and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
+are realizable, then turn to the canonical strict gap and to the
+residual-free (tight) lifts.</p>
+<h4 id="theorem-a14-full-visibility-spectrum-at-a-fixed-irreversible-observed-law">Theorem
+A14 (Full visibility spectrum at a fixed irreversible observed law)</h4>
 <p>Fix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p&gt;q&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_1\in(0,1)</annotation></semantics></math>,
@@ -1958,9 +2054,9 @@ finite-dimensional transparent-block theorem
 stationary-distribution algebra, entropy-production limits and
 intermediate-value spectrum are proved in the paper and checked
 numerically.</p>
-<h3 id="theorem-a15-strict-non-attainment-of-the-data-processing-bound-for-the-canonical-law">Theorem
+<h4 id="theorem-a15-strict-non-attainment-of-the-data-processing-bound-for-the-canonical-law">Theorem
 A15 (Strict non-attainment of the data-processing bound for the
-canonical law)</h3>
+canonical law)</h4>
 <p>Assume
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho&gt;0</annotation></semantics></math>
@@ -2109,8 +2205,8 @@ The passage from
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_{\mathrm{cond}}=0</annotation></semantics></math>
 to path-weight constancy is proved in the paper at the measure-theoretic
 level.</p>
-<h3 id="theorem-a16-characterisation-of-residual-free-markov-renewal-lifts">Theorem
-A16 (Characterisation of residual-free Markov-renewal lifts)</h3>
+<h4 id="theorem-a16-characterisation-of-residual-free-markov-renewal-lifts">Theorem
+A16 (Characterisation of residual-free Markov-renewal lifts)</h4>
 <p>Consider a finite hidden Markov-renewal lift satisfying Hypothesis R.
 For a block
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
@@ -2279,8 +2375,13 @@ block violates precisely the entry/exit factorization (for
 which is the structural origin of Theorem A15. The example is recorded
 in <code>results/project_a/inverse_probe.json</code>
 (<code>tight_non_markov_example</code>).</p>
-<h3 id="proposition-a17-general-block-normal-form-weak-lumping-and-convexity-defects">Proposition
-A17 (General block normal form, weak lumping and convexity defects)</h3>
+<h3 id="block-normal-form-certified-two-state-bound-and-uniform-gap">3.7
+Block normal form, certified two-state bound, and uniform gap</h3>
+<p>The final group of results concerns all finite positive realizations
+of the canonical observed law: a normal form, an explicit two-state
+lower bound, and a dimension-free uniform gap.</p>
+<h4 id="proposition-a17-general-block-normal-form-weak-lumping-and-convexity-defects">Proposition
+A17 (General block normal form, weak lumping and convexity defects)</h4>
 <p>Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>t</mi><msub><mi>A</mi><mn>0</mn></msub></mrow></msup></mrow><annotation encoding="application/x-tex">H(t)=H(0)e^{tA_0}</annotation></semantics></math>
 be the canonical four-channel
@@ -2494,8 +2595,8 @@ Hence neither the three-state
 dichotomy nor the case
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C=0</annotation></semantics></math>
 covers all lifts. ∎</p>
-<h3 id="theorem-a18-certified-lower-bound-over-all-two-state-realizations">Theorem
-A18 (Certified lower bound over all two-state realizations)</h3>
+<h4 id="theorem-a18-certified-lower-bound-over-all-two-state-realizations">Theorem
+A18 (Certified lower bound over all two-state realizations)</h4>
 <p>For every two-state positive realization
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>,</mo><msub><mi>V</mi><mn>2</mn></msub><mo>,</mo><msub><mi>R</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Q_2,V_2,R_2)</annotation></semantics></math>
 of the canonical
@@ -2565,8 +2666,8 @@ with
 the interval certificate proves the slightly weaker explicit bound
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1799</mn><annotation encoding="application/x-tex">0.1799</annotation></semantics></math>,
 with a comfortable box margin.</p>
-<h3 id="theorem-a19-uniform-strict-gap-for-all-finite-markov-renewal-lifts">Theorem
-A19 (Uniform strict gap for all finite Markov-renewal lifts)</h3>
+<h4 id="theorem-a19-uniform-strict-gap-for-all-finite-markov-renewal-lifts">Theorem
+A19 (Uniform strict gap for all finite Markov-renewal lifts)</h4>
 <p>Let the canonical blind-cycle model have default positive parameters
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>a</mi><mo>=</mo><mn>9</mn><mi>/</mi><mn>10</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>10</mn><mo>,</mo><mi>c</mi><mo>=</mo><mi>d</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>e</mi><mo>=</mo><mi>g</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo>,</mo><mi>ρ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">k=1,a=9/10,b=1/10,c=d=1,e=g=2\cdot10^{-4},\rho=10^{-4}</annotation></semantics></math>.
 Then there exists a constant
@@ -2807,8 +2908,10 @@ A_{\mathrm{hidden}}-A_{\mathrm{obs}}
  = \pi_3^0 c
  = \frac{b d g k c}{\mathrm{bcDen}}.
 </annotation></semantics></math></p>
-<h3 id="theorem-b1-visibility-limit-lean-verified">Theorem B1
-(Visibility limit — Lean-verified)</h3>
+<h3 id="visibility-limit-for-the-canonical-blind-cycle-model">4.3
+Visibility limit for the canonical blind-cycle model</h3>
+<h4 id="theorem-b1-visibility-limit-lean-verified">Theorem B1
+(Visibility limit — Lean-verified)</h4>
 <p>Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>ρ</mi></msub><annotation encoding="application/x-tex">\pi_\rho</annotation></semantics></math>
 be any stationary distribution of
@@ -2871,6 +2974,11 @@ block, are formalised in Lean (<code>VisibilityLimit.lean</code>,
 <hr />
 <h2 id="numerical-validation-and-visibility-scan">5. Numerical
 validation and visibility scan</h2>
+<p>This section records the deterministic numerical checks that
+complement the theorems: the visibility/timing scan, the
+hidden-dissipation families at a fixed observed law, and the strict-gap
+probe.</p>
+<h3 id="visibility-and-timing-scan">5.1 Visibility and timing scan</h3>
 <p>The Python module <code>stochforge.semimarkov</code> implements the
 general reduction and the exact quadrature of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">R_{\mathrm{obs}}</annotation></semantics></math>;
@@ -2960,7 +3068,8 @@ far below the canonical blind-cycle interval
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3/4,1]</annotation></semantics></math>.
 This suggests that the canonical model is a <em>bounded-visibility</em>
 regime rather than a universal upper bound for coarse-grained inference.
-The dedicated hidden-dissipation scan
+### 5.2 Hidden-dissipation scan at fixed observed laws</p>
+<p>The dedicated hidden-dissipation scan
 (<code>examples/project_a_hidden_dissipation_scan.py</code>,
 <code>results/project_a/hidden_dissipation_scan.json</code>) complements
 this picture: for
@@ -3000,6 +3109,8 @@ whereas the 36-model scan attains
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub><mi>/</mi><msub><mi>R</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0.405</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{time}}/R_{\mathrm{obs}}=0.405</annotation></semantics></math>
 and additional random models exceed
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>.</p>
+<h3 id="strict-gap-probe-and-computer-assisted-certificates">5.3
+Strict-gap probe and computer-assisted certificates</h3>
 <p>The strict-gap probe
 (<code>examples/project_a_inverse_probe.py</code>,
 <code>results/project_a/inverse_probe.json</code>) quantifies the
@@ -3319,7 +3430,7 @@ is a natural next step.</p>
 <p>All numerical and exact-arithmetic certificates, the Python package
 <code>stochforge</code>, and the Lean 4 development are available at
 <code>https://github.com/DaHataaa/stochforge</code> under tag
-<code>v1.47.0</code>. The exact rational certificate for Theorem A19 is
+<code>v1.94.0</code>. The exact rational certificate for Theorem A19 is
 produced by <code>examples/project_a_uniform_gap_certificate.py</code>;
 the two-state interval certificate by
 <code>examples/project_a_two_state_certificate.py</code>; their outputs

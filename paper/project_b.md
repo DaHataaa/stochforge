@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.47** - 2 January 2027  
-Code and certificates: `stochforge` v1.93.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.93.0`)
+**Preprint v1.48** - 2 January 2027  
+Code and certificates: `stochforge` v1.94.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.94.0`)
 
 ---
 
@@ -42,7 +42,9 @@ converse is false: a five-port example with Loewner completely monotone
 \(M(t)\) but non-completely-positive \(M(0)\) admits no tight sequence,
 revealing a complete-positivity obstruction beyond derivative and Hankel
 tests; the same certificate yields the explicit five-port bound
-\(\sigma_{\mathrm{cond}}\ge1.9\cdot10^{-3}\) for every finite lift. More
+\(\sigma_{\mathrm{cond}}\ge1.9\cdot10^{-3}\) for every finite lift.
+
+More
 generally, every multi-time block moment matrix with nonnegative test
 functions must be completely positive, and \(M(t)\) itself must be completely
 positive at every time (Corollary B1f). A second five-port counterexample
@@ -65,8 +67,9 @@ spectral atoms (with a six-state realization). Two-port automaticity
 two-port counterexample with three rank-one spectral atoms and four test
 measures, on the interleaved rate pattern left open by Propositions B4x and
 B4y. Since one port is automatic, the minimal port count at which the
-automatic multi-time CP moment condition fails is exactly \(2\). The
-single-test-function bounds are special cases of a general quantitative
+automatic multi-time CP moment condition fails is exactly \(2\).
+
+The single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
 the observed entropy production vanishes (Corollary B4k). For the
@@ -79,7 +82,9 @@ full family. Positive-time moment matrices yield explicit dimension-free
 bounds: \(\sigma_{\mathrm{cond}}\ge1.4\cdot10^{-8}\) at the default
 parameters and \(\sigma_{\mathrm{cond}}\ge8\cdot10^{-5}\) at a non-default
 two-port point where both scalar diagonal tests pass and only the matrix
-criterion detects the gap. A concrete three-port example shows that diagonal
+criterion detects the gap.
+
+A concrete three-port example shows that diagonal
 complete-monotonicity tests are not sufficient and that the full matrix
 criterion is genuinely stronger. The finite rational certificates, the
 copositivity of the Horn form, the resulting non-complete-positivity theorem
@@ -93,6 +98,30 @@ protocol certifies a positive gap beyond \(R_{\mathrm{obs}}\).
 **Keywords:** stochastic thermodynamics, coarse-graining, semi-Markov
 process, phase-type distribution, complete monotonicity, Loewner order,
 positive realization.
+
+### At a glance
+
+| Ports | Answer | Key result |
+|---:|---|---|
+| \(r=1\) | Always automatic | scalar completely monotone kernel has a positive representing measure |
+| \(r=2\) | Automaticity fails | exact rational counterexample B4z: three rank-one atoms, four test measures, \(\langle C_D,K\rangle=-3627109816/59049<0\) |
+| \(r=3\) | Full converse fails for phase-type laws | exact rational phase-type counterexample B4v: \(\langle C_0,K\rangle=-7/250<0\) |
+| \(r=4\) | Full converse fails | exact rational counterexample B4u and minimality B4u.1 |
+| \(r\ge5\) | Full converse fails | five-port hierarchy B4d-B4h and direct sums B4l |
+
+**Two complementary hierarchies organize the paper.**
+
+| Level | Necessary condition for a tight lift | Strictly stronger counterexample |
+|---|---|---|
+| 1 | Loewner complete monotonicity of \(M(t)\) (Theorem B1) | \(M(t)\) Loewner CM but \(M(0)\) not CP (B4d) |
+| 2 | \(M(0)\) completely positive (Theorem B1d) | \(M(t)\) ceases to be CP at large time (B4f) |
+| 3 | \(M(t)\) completely positive for every \(t\ge0\) (Corollary B1f) | all-time CP but some multi-time moment matrix is not CP (B4h) |
+| 4 | all multi-time CP moment matrices (Theorem B1e) | no tight lift: \(r=2\) automaticity fails (B4z); for phase-type laws B4u/B4v |
+
+The logical reading order is: obstruction machinery (Section 3), port-by-port
+classification (Section 4), stability (Section 5), canonical applications
+(Section 6), a three-port example (Section 7), and the observable inference
+protocol (Section 8).
 
 ---
 
@@ -131,16 +160,19 @@ the obstruction into an explicit dimension-free bound
 \(\sigma_{\mathrm{cond}}\ge 1.4\cdot10^{-8}\) for every finite lift.
 
 The paper is organized as follows. Section 2 recalls the semi-Markov setup and
-the residual weights. Section 3 proves the general obstruction, its boundary
-and support-general versions, and the complete-positivity obstruction at
-\(t=0\). Section 4 develops finite algebraic tests, sharpness in the one-port
-and diagonal-rate classes, a non-diagonal tight example, and four- and
-five-port counterexamples to the full converse. Section 5 proves stability under
-parameter perturbations. Sections 6 and 7 present the canonical model and a
-new three-port example with completely monotone diagonal kernels but a
-negative two-port minor. Section 8 translates the criteria into a
-thermodynamic inference protocol and illustrates them on a finite-affinity
-five-site ring; Section 9 discusses limitations and open problems.
+the residual weights. Section 3 builds the general obstruction chain: tightness
+forces Loewner complete monotonicity, complete positivity of \(M(0)\), all-time
+complete positivity, and every multi-time CP moment matrix, together with
+quantitative gap bounds. Section 4 classifies sharpness and counterexamples in
+increasing port number: one port, the diagonal-rate class, five-port
+counterexamples and their obstruction hierarchy, the spectral-atom reduction
+for four ports, exact four-port and three-port counterexamples, and finally the
+two-port answer (B4x, B4y, and the exact counterexample B4z refuting B4w).
+Section 5 proves stability under parameter perturbations. Sections 6 and 7
+present canonical applications and a three-port example beyond the blind
+cycle. Section 8 translates the criteria into a thermodynamic inference
+protocol and illustrates them on a finite-affinity five-site ring; Section 9
+discusses limitations and open problems.
 
 ---
 
@@ -183,6 +215,35 @@ the blockwise form of the residual identity of \cite{project_a}.
 
 ## 3. General symmetric-tilt obstruction
 
+This section builds one chain of necessary conditions for a tight sequence of
+finite lifts:
+\[
+\text{tight }(\sigma_{\mathrm{cond}}\to0)
+\Longrightarrow
+\text{Loewner CM }M
+\Longrightarrow
+M(0)\text{ CP}
+\Longrightarrow
+M(t)\text{ CP for all }t
+\Longrightarrow
+\text{all multi-time moment matrices CP}.
+\]
+Each implication is proved sharp in Section 4.
+
+| Step | Result | Statement in one line |
+|---|---|---|
+| 1 | Theorem B1 | tightness forces \(M(t)\) to be completely monotone in Loewner order |
+| 2 | Theorems B1b, B1c | boundary-support and support-general versions with positive-time tests |
+| 3 | Theorems B1d, B1e, B1f | complete positivity at \(t=0\), at every time, and of every multi-time moment matrix |
+| 4 | Corollaries B2, B3 | finite derivative/Hankel certificates and the scalar diagonal test |
+
+### 3.1 From tightness to Loewner complete monotonicity
+
+The first three results extract the analytic regularity of the active matrix
+from a hypothetical tight sequence. The boundary-support and support-general
+versions show that the same conclusion survives zeros at the initial time or
+in individual channels.
+
 Define the symmetric matrix \(M(t)\) of size \(|I_D|\times|I_D|\) by
 \[
 M_{aa}(t)=H_{aa}(t),\qquad
@@ -190,7 +251,7 @@ M_{ac}(t)=\sqrt{H_{ac}(t)H_{ca}(t)}\quad(a\ne c).
 \tag{3.1}
 \]
 
-### Theorem B1 (General symmetric-tilt obstruction)
+#### Theorem B1 (General symmetric-tilt obstruction)
 
 Assume the setup of Section 2, with positive observed weights for all channels
 in \(I_D\). If there exists a sequence of finite Markov-renewal lifts
@@ -282,7 +343,7 @@ positive semidefinite matrix-valued measure \(\Sigma\) with
 \(\Sigma\) give the block Hankel positivity (3.4). Continuity of \(M\) at
 \(0\) extends the derivative inequalities to \(t=0\). ∎
 
-### Theorem B1b (Boundary-support version)
+#### Theorem B1b (Boundary-support version)
 
 Assume only that \(H_{ac}(t)>0\) for all \(t>0\) and all \(a,c\in I_D\), with
 no positivity assumption at \(t=0\). If there exists a sequence of finite
@@ -317,7 +378,7 @@ Theorem B1. Its Laplace transform is continuous on \((0,\infty)\) and equals
 \((0,\infty)\), the same holds for \(M\), and taking derivatives at
 \(t_0>0\) gives the derivative inequalities and block Hankel positivity. ∎
 
-### Theorem B1c (Support-general version)
+#### Theorem B1c (Support-general version)
 
 Assume Hypothesis R, finite observed rate \(R_{\mathrm{obs}}\), and arbitrary
 nonnegative phase-type kernels \(H_{ac}\). Let \(I_D^\circ\subseteq I_D\) be
@@ -373,7 +434,13 @@ The canonical and three-port examples below satisfy strict positivity at
 \(t=0\); Theorems B1b and B1c cover boundary zeros and identically zero cross
 channels respectively.
 
-### Theorem B1d (Complete-positivity obstruction at \(t=0\))
+### 3.2 Complete positivity at a fixed time, at all times, and for all moment matrices
+
+Derivative and Hankel tests are not the end of the story. Complete positivity of
+the active kernel and of its multi-time moment matrices gives additional
+obstructions that are invisible to all principal-minor tests of \(M(t)\) alone.
+
+#### Theorem B1d (Complete-positivity obstruction at \(t=0\))
 
 Under the assumptions of Theorem B1c, if a tight sequence
 \(\sigma_{\mathrm{cond}}(W_n')\to0\) exists, then the active matrix \(M^\circ(0)\)
@@ -418,7 +485,7 @@ is the Gram matrix of the entrywise nonnegative vectors \(u_{n,a}\ge0\);
 each \(S_n(0)\) is completely positive. The completely positive cone is
 closed \cite{berman2003}, so the limit \(M^\circ(0)\) is completely positive. ∎
 
-### Theorem B1e (Completely positive moment obstruction)
+#### Theorem B1e (Completely positive moment obstruction)
 
 Let \(\phi_0,\dots,\phi_m\) be nonnegative compactly supported functions in
 \(L^1(0,\infty)\). Under the assumptions of Theorem B1 or B1c, any tight
@@ -473,7 +540,7 @@ The statement of Theorem B1e extends to finite nonnegative Borel measures
 \(L^1\) bumps, pass to the limit in the moment matrix, and use closedness of
 the completely positive cone. This measure form is used in Theorem B4h.
 
-### Corollary B1f (Pointwise complete positivity at all times)
+#### Corollary B1f (Pointwise complete positivity at all times)
 
 Under the assumptions of Theorem B1 or B1c, any tight sequence forces the
 active matrix \(M^\circ(t)\) to be completely positive for every \(t>0\)
@@ -500,7 +567,13 @@ a.e. \(t>0\). Since \(M^\circ\) is analytic on \((0,\infty)\), for any
 positive; closedness gives complete positivity of \(M^\circ(t_0)\). The
 statement at \(t_0=0\) follows by continuity. ∎
 
-### Corollary B2 (Uniform gap from a finite certificate)
+### 3.3 Quantitative gaps, finite certificates, and the scalar test
+
+The obstructions become explicit lower bounds once a negative minor or a
+negative moment eigenvalue is known. The next two statements turn the
+qualitative contradiction into quantitative gap certificates.
+
+#### Corollary B2 (Uniform gap from a finite certificate)
 
 If for some \(t_0>0\) (or \(t_0=0\) under the positivity assumptions of
 Theorem B1) a matrix \((-1)^kM^{(k)}(t_0)\) or a block Hankel matrix
@@ -519,7 +592,7 @@ only positivity on \((0,\infty)\) is assumed. Hence no sequence with
 \(\sigma_{\mathrm{cond}}\to0\) exists. Since \(\sigma_{\mathrm{cond}}\ge0\),
 the infimum is strictly positive. ∎
 
-### Corollary B3 (Scalar diagonal test)
+#### Corollary B3 (Scalar diagonal test)
 
 For every port \(a\in I_D\), the diagonal kernel \(H_{aa}(t)\) must be
 completely monotone; in particular, under the assumptions of Theorem B1,
@@ -541,9 +614,9 @@ completely monotone and a negative two-port minor of \(M(0)\).
 
 ---
 
-## 4. Finite algebraic certificates and one-port sharpness
+## 4. Finite algebraic certificates and the port threshold
 
-All tests in Theorem B1 are finite exact inequalities in the coefficients of
+Every test in Theorem B1 is a finite exact inequality in the coefficients of
 \(Q,V,R\) when these are rational. Concretely, for a symmetric matrix over an
 ordered field, positive semidefiniteness is equivalent to nonnegativity of all
 principal minors \cite{bhatia2007}. A negative principal minor is an exact
@@ -552,7 +625,23 @@ direction are discussed in \cite{benvenuti2004}. The artifact
 `results/project_b/symmetric_tilt_probe.json` records such certificates for
 the canonical and non-canonical examples.
 
-### Proposition B4 (One-port sharpness)
+The logical order of this section is by **port count** and by **obstruction
+strength**, not by theorem number:
+
+| Subsection | Ports / objects | Results | Question answered |
+|---|---|---|---|
+| 4.1 | one port; diagonal-rate blocks | B4, B4b, B4c | Where is the general Loewner/Hankel test sharp? |
+| 4.2 | five ports | B4d-B4l | How do the three complete-positivity obstructions form a strict hierarchy? |
+| 4.3 | spectral atoms; four-port reduction | B4m, B4n, B4o-B4t | Which atomic and copositive mechanisms can produce a counterexample? |
+| 4.4 | four ports | B4u, B4u.1 | Exact rational four-port counterexample and its minimality |
+| 4.5 | three ports | B4v | Exact three-port phase-type counterexample |
+| 4.6 | two ports | B4x, B4y, B4w, B4z | Structured positive results, the refuted automaticity conjecture, and the exact two-port counterexample |
+
+### 4.1 One-port and diagonal-rate sharpness
+
+We first record where the general obstruction is sharp. One-port observed laws are always tight; for diagonal-rate blocks the elementary Hankel tests are complete, while a non-diagonal symmetric two-state example lies strictly outside that class.
+
+#### Proposition B4 (One-port sharpness)
 
 Suppose a block \(D\) has a single incident observed neighbour \(a\) and its
 observed kernel is a finite positive exponential mixture
@@ -574,7 +663,7 @@ entry/exit factorizations impose additional compatibility constraints and no
 general converse is claimed; the diagonal-rate multi-port class is settled
 completely by the following theorem.
 
-### Theorem B4b (Multi-port sharpness for diagonal hidden blocks)
+#### Theorem B4b (Multi-port sharpness for diagonal hidden blocks)
 
 Let \(I_D\) be an arbitrary finite port set, let \(\lambda_1,\dots,\lambda_m>0\),
 and let \(w_a(k)>0\) for \(a\in I_D\), \(k=1,\dots,m\). Put
@@ -636,7 +725,7 @@ class: complete monotonicity/factorization obstructions are the only
 obstructions when the hidden block can be taken with diagonal rates. The
 non-diagonal class is strictly larger, as the following exact example shows.
 
-### Proposition B4c (Non-diagonal tight lift beyond the diagonal class)
+#### Proposition B4c (Non-diagonal tight lift beyond the diagonal class)
 
 Consider two ports and the observed block kernels
 \[
@@ -680,7 +769,11 @@ Thus diagonal hidden rates do not exhaust even the exact tight lifts with
 non-diagonal symmetric generators; a general converse must genuinely involve
 positive realization theory.
 
-### Theorem B4d (Failure of the full converse for five ports)
+### 4.2 Failure of the full converse from five ports
+
+The five-port examples separate three levels of obstruction: complete positivity of \(M(0)\), complete positivity of \(M(t)\) at all times, and the multi-time moment condition. Each counterexample comes with an explicit quantitative gap bound, and direct sums extend the failure to every larger port count.
+
+#### Theorem B4d (Failure of the full converse for five ports)
 
 Let
 \[
@@ -754,7 +847,7 @@ persists even though all Loewner/Hankel obstructions vanish. ∎
 Thus the obstruction of Theorems B1-B1d is sharp in several classes, but
 Loewner/Hankel positivity alone is not sufficient for a tight sequence.
 
-### Theorem B4e (Explicit gap in the five-port counterexample)
+#### Theorem B4e (Explicit gap in the five-port counterexample)
 
 Embed the five-port block of Theorem B4d into the finite irreducible CTMC
 with singleton port states \(1,\dots,5\) and hidden block \(D\) carrying the
@@ -814,7 +907,7 @@ Using \(e>27/10\) gives \((1-e^{-1})^2>(17/27)^2=289/729\), so
 \]
 ∎
 
-### Theorem B4f (Five-port counterexample with completely positive \(M(0)\))
+#### Theorem B4f (Five-port counterexample with completely positive \(M(0)\))
 
 Let \(A\) be the matrix in (4.6), let \(J\) be the \(5\times5\) all-ones
 matrix, and put
@@ -894,7 +987,7 @@ and completely positive, Loewner complete monotonicity holds, and all
 Hankel tests pass, yet the single-time obstruction at large time rules out a
 tight sequence.
 
-### Theorem B4g (Explicit gap for the all-time counterexample)
+#### Theorem B4g (Explicit gap for the all-time counterexample)
 
 For the observed law of Theorem B4f, every finite Markov-renewal lift \(W'\)
 satisfies
@@ -949,7 +1042,7 @@ Theorem B4e yields
 \]
 ∎
 
-### Theorem B4h (Multi-time CP obstruction beyond all-time pointwise CP)
+#### Theorem B4h (Multi-time CP obstruction beyond all-time pointwise CP)
 
 Let \(A'=A+J/100\) with \(A,J\) as in Theorem B4f, let
 \(r'_a=\sum_cA'_{ac}=r_a+1/20\), \(\alpha=4/25\), and
@@ -1049,7 +1142,7 @@ positivity of \(M(t)\) at all times (Theorem B4f); and all-time pointwise
 complete positivity does not imply the multi-time complete-positivity moment
 condition of Theorem B1e (Theorem B4h).
 
-### Theorem B4i (Quantitative complete-positivity moment obstruction)
+#### Theorem B4i (Quantitative complete-positivity moment obstruction)
 
 Let \(\phi_0,\dots,\phi_m\) be nonnegative compactly supported functions in
 \(L^1(0,\infty)\), and let \(C\) be a symmetric copositive matrix of order
@@ -1125,7 +1218,7 @@ The single-test-function bounds of Theorems B4e and B4g are instances of
 Theorem B4i with \(C=C_{\mathrm{Horn}}\) and
 \(W_{00}=\phi_0*\phi_0\).
 
-### Theorem B4j (Stability of the CP moment bound under kernel perturbations)
+#### Theorem B4j (Stability of the CP moment bound under kernel perturbations)
 
 In the setting of Theorem B4i, let \(\widetilde H,\widetilde M,\widetilde J\)
 be perturbed observed data satisfying the same positivity assumptions, with
@@ -1166,7 +1259,7 @@ shows that
 \]
 Applying Theorem B4i to the perturbed data gives the claim. ∎
 
-### Corollary B4k (Hidden dissipation with zero observed entropy production)
+#### Corollary B4k (Hidden dissipation with zero observed entropy production)
 
 Under the assumptions of Theorem B4i, suppose that the observed process is
 time-reversal symmetric, so that \(R_{\mathrm{obs}}=0\). If
@@ -1181,7 +1274,7 @@ strictly positive hidden entropy production from observed transition-time
 statistics alone, even though all observed currents and the observed path KL
 rate vanish.
 
-### Corollary B4l (Failure of the converse for every port count \(r\ge5\))
+#### Corollary B4l (Failure of the converse for every port count \(r\ge5\))
 
 For every integer \(r\ge5\) there exists an \(r\)-port observed block
 satisfying the support-symmetric assumptions of Theorem B1c for which
@@ -1202,7 +1295,11 @@ positive scalar blocks does not repair the negative Horn witness, and the
 same principal-submatrix argument applies to the multi-time moment matrix of
 Theorem B4h. ∎
 
-### Proposition B4m (Two rank-one spectral atoms always pass the CP moment tests)
+### 4.3 Spectral atoms and the four-port reduction
+
+This subsection isolates what a counterexample must contain at the level of spectral atoms. Two rank-one atoms and entrywise-nonnegative atoms are harmless; for four ports the question reduces to \(4\times4\) copositive matrices. The proposed Diananda positivity route B4o motivates the partial atomic cases B4p-B4q, the decomposition analysis B4r-B4t, and is finally refuted by the explicit counterexample B4u in the next subsection.
+
+#### Proposition B4m (Two rank-one spectral atoms always pass the CP moment tests)
 
 Let
 \[
@@ -1292,163 +1389,7 @@ multi-time CP violation is already impossible at any port count. In
 particular, for \(r=4\) a counterexample, if it exists, must involve at least
 three spectral modes or genuinely non-rank-one signed spectral atoms.
 
-### Proposition B4x (Two arbitrary PSD spectral atoms at two ports)
-
-Let \(r=2\), \(\lambda_1<\lambda_2\), and let \(S,T\in\mathbb R^{2\times2}\)
-be symmetric positive semidefinite. Suppose
-\[
-M(t)=e^{-\lambda_1t}S+e^{-\lambda_2t}T
-\]
-is entrywise nonnegative for all \(t\ge0\). Then for every finite family of
-nonnegative compactly supported test measures (or functions), the multi-time
-moment matrix \(\mathcal K(M)\) of Theorem B1e is completely positive.
-
-**Proof.** Write \(M(t)=e^{-\lambda_1t}[S+xT]\) with
-\(x=e^{-(\lambda_2-\lambda_1)t}\in(0,1]\). Entrywise positivity for all
-\(t\ge0\) is therefore equivalent to
-\[
-S\ge0,\qquad S+T\ge0 \quad\text{entrywise},
-\]
-because \(x\) sweeps \((0,1]\), the value at \(x=1\) is \(M(0)\), and
-\(S+xT=(1-x)S+x(S+T)\) for \(0\le x\le1\).
-
-Let \(\phi_0,\dots,\phi_m\) be the test measures and put
-\[
-a_i:=\int_0^\infty e^{-\lambda_1s}\,d\phi_i(s)\ge
-b_i:=\int_0^\infty e^{-\lambda_2s}\,d\phi_i(s)\ge0.
-\]
-Then
-\[
-\mathcal K(M)=aa^T\otimes S+bb^T\otimes T.
-\]
-Discarding indices \(i\) with \(a_i=0\) (for which \(b_i=0\) and the
-corresponding rows and columns of \(\mathcal K\) vanish), assume \(a_i>0\)
-and set
-\[
-r_i:=\frac{b_i}{a_i}\in[0,1],\qquad
-r_-:=\min_i r_i,\qquad r_+:=\max_i r_i.
-\]
-If \(r_-=r_+=:r\), then \(b=ra\) and
-\[
-\mathcal K(M)=aa^T\otimes(S+r^2T).
-\]
-The \(2\times2\) matrix \(S+r^2T=(1-r^2)S+r^2(S+T)\) is PSD and entrywise
-nonnegative, hence completely positive; since \(aa^T\) is completely
-positive, so is \(\mathcal K(M)\).
-
-Now assume \(\Delta:=r_+-r_->0\). Define the nonnegative vectors
-\[
-u_+:=r_+a-b\ge0,\qquad u_-:=b-r_-a\ge0,
-\]
-and \(W:=[u_+\otimes e_1,\ u_-\otimes e_1,\ u_+\otimes e_2,\ u_-\otimes e_2]
-\in\mathbb R^{2(m+1)\times4}\), where \(e_1=(1,0)^T\), \(e_2=(0,1)^T\).
-Let \(J_2:=\mathbf1_2\mathbf1_2^T\), \(\rho:=(r_-,r_+)^T\), and
-\[
-M_0:=\frac1{\Delta^2}\bigl(S\otimes J_2+T\otimes\rho\rho^T\bigr)
-\in\mathbb R^{4\times4}.
-\]
-Using \(a=(u_++u_-)/\Delta\) and
-\(b=(r_-u_++r_+u_-)/\Delta\), direct substitution gives
-\[
-\mathcal K(M)=W M_0 W^T.
-\]
-The matrix \(M_0\) is PSD as a sum of Kronecker products of PSD matrices. It
-is also entrywise nonnegative. Indeed, its \((\alpha,\beta)\) block
-\((\alpha,\beta\in\{1,2\})\) equals
-\[
-\frac1{\Delta^2}\bigl(s_{\alpha\beta}J_2+t_{\alpha\beta}\rho\rho^T\bigr).
-\]
-For \(\alpha=\beta\) both \(s_{\alpha\alpha}\) and \(t_{\alpha\alpha}\) are
-nonnegative. For \(\alpha\ne\beta\) and \(t_{\alpha\beta}\ge0\) all entries
-are nonnegative because \(s_{\alpha\beta}\ge0\). If \(t_{\alpha\beta}<0\),
-then \(s_{\alpha\beta}\ge -t_{\alpha\beta}\) from \(S+T\ge0\), while every
-entry of \(\rho\rho^T\) lies in \([0,1]\); hence every entry of the block is
-at least
-\[
-\frac1{\Delta^2}\bigl(s_{\alpha\beta}+t_{\alpha\beta}\rho_i\rho_j\bigr)
-\ge\frac{|t_{\alpha\beta}|}{\Delta^2}\bigl(1-\rho_i\rho_j\bigr)\ge0.
-\]
-Thus \(M_0\) is a \(4\times4\) doubly nonnegative matrix. By Diananda's
-theorem \(M_0=CC^T\) for some entrywise nonnegative \(C\). Therefore
-\[
-\mathcal K(M)=(WC)(WC)^T
-\]
-with \(WC\ge0\), so \(\mathcal K(M)\) is completely positive. \(\square\)
-
-Proposition B4x strengthens Proposition B4m at \(r=2\) from two rank-one
-atoms to two atoms of arbitrary rank. It removes all two-rate spectral
-counterexamples to two-port automaticity; any \(r=2\) counterexample to
-Conjecture B4w must therefore use at least three distinct decay rates.
-
-### Proposition B4y (Rate-ordered sign principle at two ports)
-
-Let \(r=2\) and let
-\[
-M(t)=\sum_{k=1}^N e^{-\lambda_k t}S_k,\qquad
-S_k=\begin{pmatrix}\alpha_k&\gamma_k\\ \gamma_k&\beta_k\end{pmatrix}\succeq0,
-\]
-be a finite spectral sum with \(M(t)\) entrywise nonnegative for all
-\(t\ge0\). Suppose that
-\[
-\lambda_j\le\lambda_k
-\qquad\text{whenever }\gamma_j>0\text{ and }\gamma_k<0.
-\]
-Then \(\mathcal K(M)\) is completely positive for every finite family of
-nonnegative test measures.
-
-**Proof.** An atom with \(\gamma_k\ge0\) is a \(2\times2\) doubly nonnegative
-matrix and therefore completely positive; its contribution to
-\(\mathcal K(M)\) is completely positive by Proposition B4q. If there are no
-atoms with \(\gamma_k<0\), the claim follows. Otherwise put
-\[
-p_j:=\gamma_j>0\ (j\in J_+),\qquad n_k:=-\gamma_k>0\ (k\in J_-).
-\]
-The \((1,2)\) entry of \(M(0)\) is nonnegative, so
-\(\sum_{j\in J_+}p_j\ge\sum_{k\in J_-}n_k\). Choose \(x_{k,j}\ge0\) with
-\[
-\sum_{j\in J_+}x_{k,j}=n_k,\qquad
-\sum_{k\in J_-}x_{k,j}\le p_j,
-\]
-and set
-\[
-t_{k,j}:=\frac{x_{k,j}}{n_k},\qquad
-c_{k,j}:=\frac{x_{k,j}}{p_j}.
-\]
-Then \(\sum_j t_{k,j}=1\) and \(\sum_k c_{k,j}\le1\). Decompose
-\[
-M(t)=\sum_{j\in J_+}\Bigl(1-\sum_k c_{k,j}\Bigr)e^{-\lambda_jt}S_j
-+\sum_{\gamma_k=0}e^{-\lambda_kt}S_k
-+\sum_{j\in J_+,\ k\in J_-}M_{j,k}(t),
-\]
-where
-\[
-M_{j,k}(t):=c_{k,j}e^{-\lambda_jt}S_j+t_{k,j}e^{-\lambda_kt}S_k.
-\]
-Each \(M_{j,k}(t)\) is PSD, and its \((1,2)\) entry equals
-\[
-c_{k,j}p_je^{-\lambda_jt}-t_{k,j}n_ke^{-\lambda_kt}
-=x_{k,j}\bigl(e^{-\lambda_jt}-e^{-\lambda_kt}\bigr)\ge0
-\]
-because \(\lambda_j\le\lambda_k\); its diagonal entries are nonnegative.
-Hence \(M_{j,k}(t)\) is entrywise nonnegative. If \(\lambda_j<\lambda_k\),
-Proposition B4x gives that \(\mathcal K(M_{j,k})\) is completely positive.
-If \(\lambda_j=\lambda_k\), then
-\(M_{j,k}(t)=e^{-\lambda_k t}(c_{k,j}S_j+t_{k,j}S_k)\) and the matrix in
-parentheses is \(2\times2\) doubly nonnegative, hence completely positive;
-its moment matrix is therefore completely positive as well. The remaining
-terms in the displayed decomposition are completely positive by
-Proposition B4q. Since the completely positive cone is convex and all
-\(M_{j,k}\) are sums of PSD rank-one spectral atoms at no more than two
-rates, the sum of their moment matrices is completely positive. \(\square\)
-
-Proposition B4y shows that in any \(r=2\) counterexample to Conjecture B4w the
-rates and signs must interleave: besides the slowest positive atom required
-by the \(t\to\infty\) asymptotics, there must be at least one
-entrywise-nonnegative atom faster than some sign-indefinite atom. Together
-with Proposition B4x, this leaves the configuration ``positive slower,
-negative intermediate, positive faster'' as the minimal unresolved pattern.
-
-### Proposition B4n (Diananda reduction for four ports)
+#### Proposition B4n (Diananda reduction for four ports)
 
 Assume \(r=4\) and let \(M(t)=\int_{(0,\infty)}e^{-\lambda t}\Sigma(d\lambda)\)
 be a Loewner completely monotone matrix with \(\Sigma(d\lambda)\succeq0\).
@@ -1509,7 +1450,7 @@ form are false: Proposition B4u gives an explicit rational four-port
 counterexample to the corrected decomposition-free form, and also supplies a
 valid phase-type realization.
 
-### Conjecture B4o (Diananda positivity; refuted by Proposition B4u)
+#### Conjecture B4o (Diananda positivity; refuted by Proposition B4u)
 
 The proposed statement was: for every \(m\ge1\), every symmetric copositive
 matrix \(C\) of order \(4(m+1)\), every vector \(a(\lambda)\in\mathbb R_+^{m+1}\)
@@ -1526,7 +1467,7 @@ for \(r\le4\) and force the minimal port threshold to be \(5\) is **false**
 \(\int\operatorname{tr}(N_C(a(\lambda))\Sigma(d\lambda))\ge0\) for every
 Diananda decomposition, is also false (Proposition B4r below).
 
-### Proposition B4p (One arbitrary-rank spectral atom)
+#### Proposition B4p (One arbitrary-rank spectral atom)
 
 Let \(r\le4\) and suppose
 \[
@@ -1554,7 +1495,7 @@ with \(b_\ell\ge0\). Hence
 \]
 is a sum of nonnegative rank-one matrices, hence completely positive. ∎
 
-### Proposition B4q (Entrywise nonnegative atomic decompositions)
+#### Proposition B4q (Entrywise nonnegative atomic decompositions)
 
 Let \(r\le4\) and let
 \[
@@ -1587,7 +1528,7 @@ is doubly nonnegative of rank \(3\), yet its Horn functional equals
 therefore has to exploit the completely monotone/Laplace structure, not merely
 double nonnegativity or low rank.
 
-### Proposition B4r (Diananda decomposition dependence)
+#### Proposition B4r (Diananda decomposition dependence)
 
 The statement
 \[
@@ -1671,7 +1612,7 @@ decomposition-independent strengthening fails in this example; the
 decomposition-free Conjecture B4o was still open at this point and is later
 refuted by Proposition B4u. ∎
 
-### Proposition B4s (Block-Diananda sufficient condition)
+#### Proposition B4s (Block-Diananda sufficient condition)
 
 Let \(C\) be a symmetric matrix of order \(4(m+1)\) and suppose there exist
 symmetric matrices \(P,N\) of the same order such that
@@ -1710,7 +1651,7 @@ The \(D_P\) term is nonnegative because \(D_P(a(\lambda))\succeq0\),
 \(\Sigma(d\lambda)\succeq0\), and the trace of a product of PSD matrices is
 nonnegative. Summing proves the claim. ∎
 
-### Corollary B4s.1 (The \(C_8\) witness satisfies the decomposition-free positivity)
+#### Corollary B4s.1 (The \(C_8\) witness satisfies the decomposition-free positivity)
 
 For \(C_8\) of Proposition B4r there is a block-Diananda decomposition
 satisfying Proposition B4s. With \(a=(x,y)\in\mathbb R_+^2\), define \(N(a)\)
@@ -1740,7 +1681,7 @@ this chosen decomposition is nonnegative for every admissible \(\Sigma\),
 even though other Diananda decompositions can have negative \(N\)-integral as
 shown in Proposition B4r.
 
-### Proposition B4t (Block-Diananda decomposition fails in general)
+#### Proposition B4t (Block-Diananda decomposition fails in general)
 
 The block-Diananda decomposition of Proposition B4s does **not** exist for
 every copositive matrix. In particular, for \(m=1,r=4\) there is a copositive
@@ -1789,7 +1730,11 @@ valid sufficient criterion for individual matrices such as \(C_8\), but it is
 not necessary: Proposition B4u below gives a valid CM/Laplace moment matrix
 with negative Horn functional and no block-Diananda witness.
 
-### Proposition B4u (Exact rational counterexample at four ports)
+### 4.4 Four-port counterexample and sharpness
+
+With the atomic and copositive preparation in place, a minimal exact rational four-port counterexample is obtained with two PSD atoms and two test measures; the corollary records that both numbers and the presence of a sign-indefinite atom are necessary.
+
+#### Proposition B4u (Exact rational counterexample at four ports)
 
 Both the decomposition-free Conjecture B4o and the claim that the full
 converse holds for \(r\le4\) are false. There is a valid four-port
@@ -1880,7 +1825,7 @@ Consequently the open threshold question is now between two and three ports:
 failure is proved for \(r\ge3\) by Proposition B4v below, while the case
 \(r=2\) remains open.
 
-### Corollary B4u.1 (Sharpness of the four-port counterexample)
+#### Corollary B4u.1 (Sharpness of the four-port counterexample)
 
 At \(r=4\) the counterexample of Proposition B4u is minimal in several
 independent senses:
@@ -1900,7 +1845,11 @@ independent senses:
 Thus the minimal number of spectral atoms and the minimal number of test
 measures for an \(r=4\) counterexample are both exactly two.
 
-### Proposition B4v (Exact rational three-port counterexample)
+### 4.5 Three-port counterexample
+
+A separate rational construction lowers the phase-type failure of the full converse to three ports.
+
+#### Proposition B4v (Exact rational three-port counterexample)
 
 The full converse fails already for three ports. There exist rational PSD
 matrices
@@ -1967,7 +1916,167 @@ two-port matrix counterexample refuting the automatic CP moment condition at
 \(r=2\), while the existence of a finite positive realization of that
 two-port obstruction is a separate realization question. ∎
 
-### Conjecture B4w (Two-port automaticity; refuted by Proposition B4z)
+### 4.6 Two-port case: structured positive results and the exact answer
+
+At two ports the obstruction is not automatic. The first two propositions identify two large classes that still pass (at most two rates, and the rate-ordered case). The proposed automaticity statement B4w is then refuted by an exact rational counterexample B4z on the interleaved three-atom pattern left open by B4y.
+
+#### Proposition B4x (Two arbitrary PSD spectral atoms at two ports)
+
+Let \(r=2\), \(\lambda_1<\lambda_2\), and let \(S,T\in\mathbb R^{2\times2}\)
+be symmetric positive semidefinite. Suppose
+\[
+M(t)=e^{-\lambda_1t}S+e^{-\lambda_2t}T
+\]
+is entrywise nonnegative for all \(t\ge0\). Then for every finite family of
+nonnegative compactly supported test measures (or functions), the multi-time
+moment matrix \(\mathcal K(M)\) of Theorem B1e is completely positive.
+
+**Proof.** Write \(M(t)=e^{-\lambda_1t}[S+xT]\) with
+\(x=e^{-(\lambda_2-\lambda_1)t}\in(0,1]\). Entrywise positivity for all
+\(t\ge0\) is therefore equivalent to
+\[
+S\ge0,\qquad S+T\ge0 \quad\text{entrywise},
+\]
+because \(x\) sweeps \((0,1]\), the value at \(x=1\) is \(M(0)\), and
+\(S+xT=(1-x)S+x(S+T)\) for \(0\le x\le1\).
+
+Let \(\phi_0,\dots,\phi_m\) be the test measures and put
+\[
+a_i:=\int_0^\infty e^{-\lambda_1s}\,d\phi_i(s)\ge
+b_i:=\int_0^\infty e^{-\lambda_2s}\,d\phi_i(s)\ge0.
+\]
+Then
+\[
+\mathcal K(M)=aa^T\otimes S+bb^T\otimes T.
+\]
+Discarding indices \(i\) with \(a_i=0\) (for which \(b_i=0\) and the
+corresponding rows and columns of \(\mathcal K\) vanish), assume \(a_i>0\)
+and set
+\[
+r_i:=\frac{b_i}{a_i}\in[0,1],\qquad
+r_-:=\min_i r_i,\qquad r_+:=\max_i r_i.
+\]
+If \(r_-=r_+=:r\), then \(b=ra\) and
+\[
+\mathcal K(M)=aa^T\otimes(S+r^2T).
+\]
+The \(2\times2\) matrix \(S+r^2T=(1-r^2)S+r^2(S+T)\) is PSD and entrywise
+nonnegative, hence completely positive; since \(aa^T\) is completely
+positive, so is \(\mathcal K(M)\).
+
+Now assume \(\Delta:=r_+-r_->0\). Define the nonnegative vectors
+\[
+u_+:=r_+a-b\ge0,\qquad u_-:=b-r_-a\ge0,
+\]
+and \(W:=[u_+\otimes e_1,\ u_-\otimes e_1,\ u_+\otimes e_2,\ u_-\otimes e_2]
+\in\mathbb R^{2(m+1)\times4}\), where \(e_1=(1,0)^T\), \(e_2=(0,1)^T\).
+Let \(J_2:=\mathbf1_2\mathbf1_2^T\), \(\rho:=(r_-,r_+)^T\), and
+\[
+M_0:=\frac1{\Delta^2}\bigl(S\otimes J_2+T\otimes\rho\rho^T\bigr)
+\in\mathbb R^{4\times4}.
+\]
+Using \(a=(u_++u_-)/\Delta\) and
+\(b=(r_-u_++r_+u_-)/\Delta\), direct substitution gives
+\[
+\mathcal K(M)=W M_0 W^T.
+\]
+The matrix \(M_0\) is PSD as a sum of Kronecker products of PSD matrices. It
+is also entrywise nonnegative. Indeed, its \((\alpha,\beta)\) block
+\((\alpha,\beta\in\{1,2\})\) equals
+\[
+\frac1{\Delta^2}\bigl(s_{\alpha\beta}J_2+t_{\alpha\beta}\rho\rho^T\bigr).
+\]
+For \(\alpha=\beta\) both \(s_{\alpha\alpha}\) and \(t_{\alpha\alpha}\) are
+nonnegative. For \(\alpha\ne\beta\) and \(t_{\alpha\beta}\ge0\) all entries
+are nonnegative because \(s_{\alpha\beta}\ge0\). If \(t_{\alpha\beta}<0\),
+then \(s_{\alpha\beta}\ge -t_{\alpha\beta}\) from \(S+T\ge0\), while every
+entry of \(\rho\rho^T\) lies in \([0,1]\); hence every entry of the block is
+at least
+\[
+\frac1{\Delta^2}\bigl(s_{\alpha\beta}+t_{\alpha\beta}\rho_i\rho_j\bigr)
+\ge\frac{|t_{\alpha\beta}|}{\Delta^2}\bigl(1-\rho_i\rho_j\bigr)\ge0.
+\]
+Thus \(M_0\) is a \(4\times4\) doubly nonnegative matrix. By Diananda's
+theorem \(M_0=CC^T\) for some entrywise nonnegative \(C\). Therefore
+\[
+\mathcal K(M)=(WC)(WC)^T
+\]
+with \(WC\ge0\), so \(\mathcal K(M)\) is completely positive. \(\square\)
+
+Proposition B4x strengthens Proposition B4m at \(r=2\) from two rank-one
+atoms to two atoms of arbitrary rank. It removes all two-rate spectral
+counterexamples to two-port automaticity; any \(r=2\) counterexample to
+Conjecture B4w must therefore use at least three distinct decay rates.
+
+#### Proposition B4y (Rate-ordered sign principle at two ports)
+
+Let \(r=2\) and let
+\[
+M(t)=\sum_{k=1}^N e^{-\lambda_k t}S_k,\qquad
+S_k=\begin{pmatrix}\alpha_k&\gamma_k\\ \gamma_k&\beta_k\end{pmatrix}\succeq0,
+\]
+be a finite spectral sum with \(M(t)\) entrywise nonnegative for all
+\(t\ge0\). Suppose that
+\[
+\lambda_j\le\lambda_k
+\qquad\text{whenever }\gamma_j>0\text{ and }\gamma_k<0.
+\]
+Then \(\mathcal K(M)\) is completely positive for every finite family of
+nonnegative test measures.
+
+**Proof.** An atom with \(\gamma_k\ge0\) is a \(2\times2\) doubly nonnegative
+matrix and therefore completely positive; its contribution to
+\(\mathcal K(M)\) is completely positive by Proposition B4q. If there are no
+atoms with \(\gamma_k<0\), the claim follows. Otherwise put
+\[
+p_j:=\gamma_j>0\ (j\in J_+),\qquad n_k:=-\gamma_k>0\ (k\in J_-).
+\]
+The \((1,2)\) entry of \(M(0)\) is nonnegative, so
+\(\sum_{j\in J_+}p_j\ge\sum_{k\in J_-}n_k\). Choose \(x_{k,j}\ge0\) with
+\[
+\sum_{j\in J_+}x_{k,j}=n_k,\qquad
+\sum_{k\in J_-}x_{k,j}\le p_j,
+\]
+and set
+\[
+t_{k,j}:=\frac{x_{k,j}}{n_k},\qquad
+c_{k,j}:=\frac{x_{k,j}}{p_j}.
+\]
+Then \(\sum_j t_{k,j}=1\) and \(\sum_k c_{k,j}\le1\). Decompose
+\[
+M(t)=\sum_{j\in J_+}\Bigl(1-\sum_k c_{k,j}\Bigr)e^{-\lambda_jt}S_j
++\sum_{\gamma_k=0}e^{-\lambda_kt}S_k
++\sum_{j\in J_+,\ k\in J_-}M_{j,k}(t),
+\]
+where
+\[
+M_{j,k}(t):=c_{k,j}e^{-\lambda_jt}S_j+t_{k,j}e^{-\lambda_kt}S_k.
+\]
+Each \(M_{j,k}(t)\) is PSD, and its \((1,2)\) entry equals
+\[
+c_{k,j}p_je^{-\lambda_jt}-t_{k,j}n_ke^{-\lambda_kt}
+=x_{k,j}\bigl(e^{-\lambda_jt}-e^{-\lambda_kt}\bigr)\ge0
+\]
+because \(\lambda_j\le\lambda_k\); its diagonal entries are nonnegative.
+Hence \(M_{j,k}(t)\) is entrywise nonnegative. If \(\lambda_j<\lambda_k\),
+Proposition B4x gives that \(\mathcal K(M_{j,k})\) is completely positive.
+If \(\lambda_j=\lambda_k\), then
+\(M_{j,k}(t)=e^{-\lambda_k t}(c_{k,j}S_j+t_{k,j}S_k)\) and the matrix in
+parentheses is \(2\times2\) doubly nonnegative, hence completely positive;
+its moment matrix is therefore completely positive as well. The remaining
+terms in the displayed decomposition are completely positive by
+Proposition B4q. Since the completely positive cone is convex and all
+\(M_{j,k}\) are sums of PSD rank-one spectral atoms at no more than two
+rates, the sum of their moment matrices is completely positive. \(\square\)
+
+Proposition B4y shows that in any \(r=2\) counterexample to Conjecture B4w the
+rates and signs must interleave: besides the slowest positive atom required
+by the \(t\to\infty\) asymptotics, there must be at least one
+entrywise-nonnegative atom faster than some sign-indefinite atom. Together
+with Proposition B4x, this leaves the configuration ``positive slower,
+negative intermediate, positive faster'' as the minimal unresolved pattern.
+
+#### Conjecture B4w (Two-port automaticity; refuted by Proposition B4z)
 
 The proposed statement was: for \(r=2\), every \(2\times2\) Loewner completely
 monotone matrix \(M(t)\) with entrywise nonnegative values satisfies the
@@ -1984,7 +2093,7 @@ scans. A single test function is automatic for \(r=2\) since \(M(0)\) is
 \(r\le4\). The counterexample uses three spectral atoms and four test
 measures, in the interleaved pattern left open by Proposition B4y.
 
-### Proposition B4z (Exact rational two-port counterexample; B4w refuted)
+#### Proposition B4z (Exact rational two-port counterexample; B4w refuted)
 
 The automatic multi-time CP moment property is false already at two ports.
 Let
@@ -2120,7 +2229,9 @@ r_A=(\rho b,\rho a),\qquad r_B=(0,d).
 Let \(M_{AB}(t)=\sqrt{H_{AB}(t)H_{BA}(t)}\) and consider the principal
 submatrix of the order-1 block Hankel matrix on indices \((0,A),(0,B),(1,A)\).
 
-### Theorem B7 (Uniform gap for the entire canonical family)
+### 6.1 Uniform gap for the whole canonical family
+
+#### Theorem B7 (Uniform gap for the entire canonical family)
 
 For every \(a,b,c,d>0\) and \(\rho>0\), \(\rho\ne1\), and for arbitrary
 positive remaining canonical rates \(e,g,k\), every finite Markov-renewal
@@ -2178,7 +2289,9 @@ API:
 \tag{6.4}
 \]
 
-### Proposition B6 (Explicit canonical parameter box)
+### 6.2 Explicit canonical parameter box
+
+#### Proposition B6 (Explicit canonical parameter box)
 
 Let
 \[
@@ -2236,7 +2349,9 @@ the block Hankel test at order 1 fails with exact principal minor
 \(-9/1024\). Hence the full matrix block-Hankel criterion is essential and
 is strictly stronger than termwise derivative positivity.
 
-### Theorem B8 (General quantitative moment obstruction)
+### 6.3 Quantitative moment bounds and matrix criteria
+
+#### Theorem B8 (General quantitative moment obstruction)
 
 Let \(a\in I_D\), let \(\phi_0,\dots,\phi_m\) be real compactly supported
 functions in \(L^1(0,\infty)\), and define
@@ -2287,7 +2402,7 @@ so \(R\ge\mu/\sqrt{\sum_{i,j}M_{ij}^{2}}\). Applying (2.2) to the channel
 \(a\to D\to a\) gives \(\sigma_{\mathrm{cond}}(W')\ge J_{a,D}R\), which is
 (6.5). ∎
 
-### Theorem B9 (Explicit dimension-free lower bound for the default model)
+#### Theorem B9 (Explicit dimension-free lower bound for the default model)
 
 At the default canonical parameters, every finite Markov-renewal lift
 \(W'\) satisfies the explicit dimension-free bound
@@ -2360,7 +2475,7 @@ where \(J_{A,D}\approx0.24388358\) is the exact stationary flux from block
 The exact rational bounds and all intermediate intervals are recorded in
 `results/project_b/explicit_gap_certificate.json`.
 
-### Theorem B10 (Matrix-valued quantitative moment obstruction)
+#### Theorem B10 (Matrix-valued quantitative moment obstruction)
 
 Let \(\phi_0,\dots,\phi_m\) be real compactly supported functions in
 \(L^1(0,\infty)\), and form the block matrix \(\mathcal G\) of size
@@ -2417,7 +2532,7 @@ then
 \(0\le\lambda_{\min}(\mathcal G^{(n)})\le-\mu+\|E\|_2\), which yields
 (6.12). ∎
 
-### Theorem B11 (Explicit non-default two-port bound via the matrix criterion)
+#### Theorem B11 (Explicit non-default two-port bound via the matrix criterion)
 
 Consider the canonical parameters
 \[
@@ -2746,7 +2861,7 @@ question and does not affect the refutation of Conjecture B4w.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.93.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.94.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2817,7 +2932,7 @@ axioms `[propext, Classical.choice, Quot.sound]`.
 ## References
 
 1. <!-- ref:project_a --> D. Hatuncev, *Observed semi-Markov entropy production and hidden
-   dissipation in coarse-grained Markov chains*, preprint v1.8.3 (2026),
+   dissipation in coarse-grained Markov chains*, preprint v1.8.4 (2027),
    `https://github.com/DaHataaa/stochforge`.
 2. <!-- ref:seifert2012 --> U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
    machines*, Rep. Prog. Phys. **75**, 126001 (2012).

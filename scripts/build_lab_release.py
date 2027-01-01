@@ -53,6 +53,10 @@ dedicated module.
 
 ## Highlights
 
+- Articles refactored for logical reading: Project A v1.8.4 and Project B
+  v1.48 add at-a-glance tables, reader guides, grouped theorem subsections,
+  and a port-by-port narrative that ends with the exact two-port counterexample
+  B4z refuting B4w;
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:

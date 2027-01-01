@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.8.3** — 21 December 2026  
-Code, data and Lean artefacts: `stochforge` v1.47.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.47.0`)
+**Preprint v1.8.4** — 2 January 2027  
+Code, data and Lean artefacts: `stochforge` v1.94.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.94.0`)
 
 ---
 
@@ -35,14 +35,17 @@ blocks the observed process is reversible, so \(R_{\mathrm{obs}}=0\) even when
 \(\sigma_{\mathrm{hidden}}>0\) (\(\kappa=0\)); moreover complete shielding
 (\(\kappa=0\) with positive hidden dissipation) persists with three observed
 blocks when an invisible internal hidden cycle coexists with state-independent
-exits and a reversible block-level dynamics (Theorem A7). The canonical five-state
+exits and a reversible block-level dynamics (Theorem A7).
+
+The canonical five-state
 blind-cycle model is analysed as the main example, recovering the closed-form
 limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), whose proof is complete in
 Lean 4 + Mathlib. The finite-state reduction, normalization/stationarity of the
 general semi-Markov kernels, finite-horizon residual decomposition and its
 CTMC-skeleton version are formally verified; the same observed semi-Markov law can even admit hidden realizations with zero
-and arbitrarily large hidden entropy production (Theorem A9). We also
-decompose the observed rate exactly into an embedded jump-chain (topological)
+and arbitrarily large hidden entropy production (Theorem A9).
+
+We also decompose the observed rate exactly into an embedded jump-chain (topological)
 part and a waiting-time (timing) part, \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\),
 giving the hierarchy \(0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\)
 (Theorem A10); complete shielding with zero observed rate despite positive or
@@ -51,8 +54,9 @@ blocks \(k\ge2\) (Theorem A11); the endpoints \(\kappa=0\) and \(\kappa=1\)
 admit exact reversibility characterizations (Theorem A12); and for a fixed
 irreversible observed law we construct hidden lifts whose entropy production
 fills the entire interval \([R_{\mathrm{obs}},+\infty)\), so the visibility
-functional attains every value in \((0,1]\) (Theorem A14). For the canonical
-blind-cycle law we further prove a strict non-attainment theorem: every finite
+functional attains every value in \((0,1]\) (Theorem A14).
+
+For the canonical blind-cycle law we further prove a strict non-attainment theorem: every finite
 Markov-renewal hidden lift satisfies \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\)
 strictly when \(a,b,c,d,\rho>0\) and \(\rho\ne1\) (Theorem A15). We also
 characterise residual-free Markov-renewal lifts: detailed balance of each block
@@ -77,6 +81,17 @@ and interval-arithmetic scans accompany the paper.
 **Keywords:** stochastic thermodynamics, entropy production, hidden Markov
 process, semi-Markov process, coarse-graining, phase-type distribution,
 formal verification, Lean 4.
+
+### At a glance
+
+| Layer | Main results | Question answered |
+|---|---|---|
+| Exact reduction | Theorems A1-A4 | When is a deterministic coarse-graining exactly semi-Markov, and how does hidden KL split into observed KL plus a residual? |
+| Visibility and shielding | Theorems A5-A12 | When is dissipation invisible, how large can the visibility \(\kappa\) be, and how do edge and timing irreversibility combine? |
+| Fixed observed law | Theorems A9, A14-A16 | Can the same observed law have zero, finite, or unbounded hidden dissipation, and when is the data-processing bound attained? |
+| Canonical blind cycle | Section 4, Proposition A17, Theorems A18-A19 | What is the exact visibility limit, and why is the gap above \(R_{\mathrm{obs}}\) uniform over all finite lifts? |
+
+The logical flow is: reduction and entropy bookkeeping (Section 2 and Theorems A1-A4), visibility and shielding (Theorems A5-A12), fixed-law constructions and the strict-gap criterion (Theorems A9 and A14-A19), and finally the canonical model and Lean audit (Sections 4-6).
 
 ---
 
@@ -128,88 +143,81 @@ R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\).
 
 ### 1.1 Contributions
 
-- **Exact semi-Markov reduction (Theorem A1).** Characterisation of a class of
-  hidden CTMCs with block partitions whose deterministic observation is a
-  stationary semi-Markov process on observed edges.
-- **Resolvent normalisation and stationarity (Theorem A2).** Explicit
-  phase-type fundamental matrix \(S_b=(-Q_b)^{-1}\), proof that the embedded
-  kernel \(P[(a,b),(b,c)]=v_{a,b}S_b r_{b,c}\) has unit row sums and that the
-  hidden-flux edge weights \(\rho_{a,b}=J_{a,b}/A_{\mathrm{obs}}\) are stationary and
-  normalised (all formalised in Lean).
-- **Exact observed relative-entropy rate (Theorem A3).** Semi-Markov KL rate
-  expressed as a flux average of edge KL integrals, with the exact finite-path
-  reversal identity.
-- **Hidden conditional residual (Theorem A4).** Exact finite-horizon chain rule
-  and nonnegativity of the residual, yielding \(0\le R_{\mathrm{obs}}\le
-  \sigma_{\mathrm{hidden}}\) and \(\sigma_{\mathrm{hidden}}=R_{\mathrm{obs}}+\sigma_{\mathrm{cond}}\).
-- **Visibility and shielding (Theorems A5–A7).** Function
-  \(\kappa=R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}\in[0,1]\), two-block shielding
-  \(R_{\mathrm{obs}}=0\) for two-block observations, a three-block construction
-  with \(R_{\mathrm{obs}}=0\) and \(\sigma_{\mathrm{hidden}}>0\) (complete hiding),
-  and a numerical scan showing that \(\kappa\) can also be very small
-  with three or more blocks.
-- **Full visibility spectrum (Theorem A14).** For a fixed irreversible
-  observed semi-Markov law with \(R_{\mathrm{obs}}>0\), hidden lifts realize every
-  \(\sigma_{\mathrm{hidden}}\in[R_{\mathrm{obs}},\infty)\) and hence every
-  \(\kappa\in(0,1]\); the lower bound \(R_{\mathrm{obs}}\) is attained.
-- **Strict non-attainment for the canonical law (Theorem A15).** For every
-  finite Markov-renewal hidden lift of the canonical observed law with
-  \(a,b,c,d,\rho>0\) and \(\rho\ne1\), \(\sigma_{\mathrm{cond}}>0\) and
-  \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\) strictly; the bound
-  \(R_{\mathrm{obs}}\) is never attained.
-- **Characterisation of tight lifts (Theorem A16).** A finite Markov-renewal
-  lift with positive block support has \(\sigma_{\mathrm{cond}}=0\) iff every
-  block sub-generator is detailed-balanced with respect to positive weights
-  \(\gamma_b\) and every entry/exit pair factorises as
-  \(v_{a,b}(i)=c_{a,b}\gamma_b(i)r_{b,a}(i)\). This yields explicit
-  non-Markov observed laws that attain the data-processing bound, and shows
-  that the canonical obstruction is the failure of this factorization.
-- **Block normal form and convexity defects (Proposition A17).** Any finite
-  positive realization of the canonical \(D\)-block transfer matrix admits an
-  adapted basis with \(R'=\binom{I_2}{0}\), \(V'=(H(0)\;0)\) and
-  \(Q'=\begin{pmatrix}A_0&B\\ C&D\end{pmatrix}\), where
-  \(BD^pC=0\) for all \(p\ge0\). In the invariant case \(C=0\) this yields an
-  explicit stochastic weak lumping to a two-state realization with Metzler
-  generator; entropy production is nevertheless not monotone under this weak
-  lumping (explicit counterexample). For every lift the conditional residual
-  is exactly a sum of nonnegative convexity defects minus the observed timing
-  term \(T_{\mathrm{blk}}=R_{\mathrm{obs}}-S_{\mathrm{blk}}\).
-- **Certified two-state lower bound (Theorem A18).** For every two-state
-  positive realization of the canonical observed law,
-  \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\). The proof is a
-  reproducible outward-rounded interval branch-and-bound over the full
-  feasible similarity region, with \(3{,}983{,}838\) certified boxes and zero
-  unresolved boxes; the artefact is
-  `results/project_a/two_state_certificate.json`. This is a rigorous
-  statement about the full two-state class, not merely a numerical minimum.
-- **Uniform gap for all finite lifts (Theorem A19).** There exists
-  \(\Delta_0>0\) such that every finite Markov-renewal lift of the canonical
-  observed law satisfies \(\sigma_{\mathrm{hidden}}\ge
-  R_{\mathrm{obs}}+\Delta_0\). The proof uses the symmetric tilt
-  \(\theta=-1/2\), where \(Q(-1/2)\) is symmetric negative semidefinite and
-  the resulting \(2\times2\) affinity matrix must be completely monotone in
-  Loewner order, and refutes the limiting kernel by an exact rational
-  fourth-derivative determinant check. Together with Theorem A18 this closes
-  the uniform-gap program for the canonical law.
-- **Endpoint characterizations (Theorem A12).** Exact equivalences for
-  \(\kappa=0\) (observed time-reversal invariance) and \(\kappa=1\)
-  (conditional hidden reversibility), with both endpoints attainable for
-  every \(k\ge2\).
-- **Universal complete shielding (Theorem A11).** For every \(k\ge2\) there
-  are \(k\)-block hidden CTMCs with the same reversible observed law
-  (\(R_{\mathrm{obs}}=0\)) and hidden dissipation ranging from \(0\) to \(+\infty\).
-- **Observed dissipation hierarchy (Theorem A10).** Exact decomposition
-  \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\) into embedded jump-chain and
-  conditional waiting-time contributions, with
-  \(0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\), including
-  purely timing-driven observed irreversibility.
-- **Canonical blind cycle.** Exact finite-\(\rho\) reduction, Lean-verified
-  limit \(\kappa=3(a+b+e)/(3a+4b+3e)\in[3/4,1]\), and residual asymptotic
-  \((\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to \pi_3^0 c\).
-- **Reproducible artefact.** Python package `stochforge` (exact reduction,
-  dissipation report, exact rate decomposition, numerical tests, deterministic
-  visibility scan) and Lean library with 139 audited declarations and zero
-  `sorry`/`admit`.
+The paper answers four groups of questions.
+
+**Exact reduction and entropy balance (Theorems A1-A4).** We characterize the
+renewal / conditional-entry class in which the observed block process is
+exactly a semi-Markov process on directed observed edges, prove normalization
+and stationarity of the phase-type kernels and flux weights, derive the exact
+observed relative-entropy rate as a flux average, and prove the finite-horizon
+identity
+\[
+\mathrm{KL}_{\mathrm{hidden}}=\mathrm{KL}_{\mathrm{observed}}+\mathrm{residual},
+\qquad \mathrm{residual}\ge0,
+\]
+which yields \(0\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}}\) and the
+definition \(\kappa=R_{\mathrm{obs}}/\sigma_{\mathrm{hidden}}\in[0,1]\).
+
+**Visibility, shielding and the observed hierarchy (Theorems A5-A12).** We
+prove two-block shielding (\(R_{\mathrm{obs}}=0\) with positive hidden
+dissipation), a three-block complete-hiding construction, exact endpoint
+characterizations of \(\kappa=0\) and \(\kappa=1\), and complete shielding for
+every number \(k\ge2\) of observed blocks. We also decompose the observed rate
+exactly into an embedded jump-chain part and a waiting-time part,
+\[
+R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}},
+\qquad 0\le R_{\mathrm{edge}}\le R_{\mathrm{obs}}\le\sigma_{\mathrm{hidden}},
+\]
+and show that timing alone can generate observed irreversibility.
+
+**Fixed observed law and strict gaps (Theorems A9, A14-A16).** For one fixed
+observed law we construct hidden lifts whose hidden entropy production ranges
+from a finite value to \(+\infty\), give the exact logarithmic divergence
+family of Corollary A9.1, and show that for a fixed irreversible observed law
+the entire visibility interval \((0,1]\) is attained (Theorem A14). For the
+canonical blind-cycle law we prove that every finite Markov-renewal lift with
+\(a,b,c,d,\rho>0\) and \(\rho\ne1\) satisfies \(\sigma_{\mathrm{hidden}}>R_{\mathrm{obs}}\)
+strictly (Theorem A15), and characterize residual-free lifts by detailed
+balance plus an entry/exit factorization (Theorem A16).
+
+**Canonical blind cycle, normal forms and uniform gap (Section 4,
+Proposition A17, Theorems A18-A19).** The canonical five-state model has the
+exact finite-\(\rho\) reduction and the Lean-verified limit
+\[
+\kappa=\frac{3(a+b+e)}{3a+4b+3e}\in[3/4,1]
+\]
+(Theorem B1). For arbitrary finite positive realizations of its \(D\)-block we
+prove a block normal form and a convexity-defect identity for the conditional
+residual (Proposition A17). A computer-assisted outward-rounded interval proof
+gives \(\sigma_{\mathrm{hidden}}\ge R_{\mathrm{obs}}+0.1799\) for every
+two-state realization (Theorem A18), while the symmetric-tilt
+complete-monotonicity argument proves a uniform positive gap over all finite
+hidden dimensions (Theorem A19).
+
+**Reproducibility and formal verification.** The Python package `stochforge`
+contains exact rational reduction, dissipation diagnostics, numerical scans and
+certified interval artefacts. The core finite-state, phase-type, residual and
+canonical statements are formalized in Lean 4 + Mathlib and audited to depend
+only on the standard axioms `[propext, Classical.choice, Quot.sound]`; see
+Section 6 for the declaration map and reproducibility commands.
+
+### 1.2 How to read the paper
+
+- **Section 2** fixes the setup, the renewal/conditional-entry hypothesis and
+  the canonical blind-cycle family.
+- **Section 3** contains the main theorem chain: exact reduction and entropy
+  balance (Theorems A1-A4), visibility, shielding and the edge/timing split
+  (Theorems A5-A12), then the fixed-law spectrum and strict-gap characterizations
+  (Theorems A9 and A14-A19). The theorem map at the start of Section 3 is a
+  compact overview of dependencies.
+- **Section 4** specializes to the exactly solvable canonical model and proves
+  the visibility limit.
+- **Sections 5-6** document the numerical scans and the Lean 4 formalization.
+- **Section 7** collects limitations and open directions.
+
+All theorem statements are self-contained; the proofs follow immediately
+after the statements, and proof-status information is summarized in the
+tables of Sections 3 and 6.
 
 ---
 
@@ -303,7 +311,30 @@ explicit two-exponential phase-type kernel used in the Lean formalisation.
 
 ## 3. Main results
 
-### Theorem A1 (Exact semi-Markov reduction)
+This section is the theorem spine of the paper. It is organized in three
+layers: first the exact semi-Markov reduction and entropy balance
+(Theorems A1-A4); second visibility, shielding and the edge/timing
+decomposition (Theorems A5-A12); third fixed-law constructions, strict gaps
+and uniform bounds (Theorems A9 and A14-A19).
+
+| Group | Results | Role in the argument |
+|---|---|---|
+| 3.1 Exact reduction | A1, A2, A3, A4 | Define the semi-Markov process, its stationary weights, and the exact residual identity. |
+| 3.2 Visibility and shielding | A5, A6, A7, A8 | Introduce \(\kappa\), prove two-block and three-block hiding, and characterize equality/reversibility. |
+| 3.3 Fixed-law spectrum | A9, A9.1, A14 | Show that one observed law can hide unbounded dissipation and attain every \(\kappa\in(0,1]\). |
+| 3.4 Edge/timing split | A10 | Decompose \(R_{\mathrm{obs}}=R_{\mathrm{edge}}+R_{\mathrm{time}}\) and separate topological from timing irreversibility. |
+| 3.5 Universal shielding and endpoints | A11, A12 | Extend complete shielding to every \(k\ge2\) and characterize \(\kappa=0,1\). |
+| 3.6 Strictness and tight lifts | A15, A16 | Prove the canonical strict gap and characterize residual-free lifts. |
+| 3.7 Normal forms and uniform bound | A17, A18, A19 | Block normal form, certified two-state gap, and the all-dimension uniform gap. |
+
+### 3.1 Exact reduction, normalization and entropy balance
+
+The first four results justify the word "exact" in the title: under the
+renewal hypothesis the observed process is exactly semi-Markov, the edge
+weights are the stationary flux weights, and the entropy rate splits without
+remainder beyond the nonnegative conditional residual.
+
+#### Theorem A1 (Exact semi-Markov reduction)
 
 Assume Hypothesis R. Then the stationary observed block process is a
 time-homogeneous semi-Markov process on the directed edge set \(E\) with
@@ -325,7 +356,7 @@ conditional density of the sojourn time \(t\) and next block \(c\) is
 transition probability \(P_{e,f}=\int_0^\infty\phi_{e,f}(t)\,dt\); the wait
 and next block depend on the past only through \(e\). ∎
 
-### Theorem A2 (Normalisation and stationarity)
+#### Theorem A2 (Normalisation and stationarity)
 
 Assume Hypothesis R and suppose \(S_b=(-Q_b)^{-1}\) exists for every block
 \(b\) (equivalently, no block is closed/absorbing without exit). Then:
@@ -395,7 +426,7 @@ is formalised in `LeanL2/ProjectAResolvent.lean`. The path-space
 interpretation with time integrals is developed in Theorem A3 and the
 phase-type layer.
 
-### Theorem A3 (Exact observed relative-entropy rate)
+#### Theorem A3 (Exact observed relative-entropy rate)
 
 Under the assumptions of Theorem A2, define the observed semi-Markov rate
 \[
@@ -439,7 +470,7 @@ for finite-state edge chains). Substituting
 finite-path reversal identity and the flux form for the canonical model are
 formalised in `SemiMarkovHidden.lean` and `CanonicalSemiMarkov.lean`.
 
-### Theorem A4 (Hidden residual decomposition and data processing)
+#### Theorem A4 (Hidden residual decomposition and data processing)
 
 Apply Theorem A1–A3 to a stationary hidden CTMC with renewal partition and a
 finite observation horizon. For the hidden path law \(P_N\) and its time
@@ -510,7 +541,13 @@ canonical blind-cycle generator. The canonical residual asymptotic
 \((\sigma_{\mathrm{hidden}}-R_{\mathrm{obs}})/\log(1/\rho)\to\pi_3^0 c\) is formalised
 in `ProjectACanonical.lean`.
 
-### Theorem A5 (Visibility functional)
+### 3.2 Visibility and elementary shielding
+
+With the exact entropy balance in place, we now measure how much of the
+hidden dissipation is visible through the observed law and identify the first
+structural shielding mechanisms.
+
+#### Theorem A5 (Visibility functional)
 
 Whenever \(\sigma_{\mathrm{hidden}}>0\) define
 \[
@@ -524,7 +561,7 @@ relative entropy of the observed path. In the canonical blind-cycle model
 \]
 in the limit \(\rho\to0\).
 
-### Theorem A6 (Two-block shielding)
+#### Theorem A6 (Two-block shielding)
 
 If the observation has exactly two blocks \(A,B\), then under Hypothesis R
 the observed process is a stationary alternating renewal process and is
@@ -551,7 +588,7 @@ alternation; hidden column balance gives \(J_{AB}=J_{BA}\), so
 so every edge KL integral vanishes. The abstract two-edge core is formalised
 in Lean (`edgeKLIntegral_two_eq_zero`, `semiMarkovRateObs_two_eq_zero`). ∎
 
-### Theorem A7 (Complete hiding with three observed blocks)
+#### Theorem A7 (Complete hiding with three observed blocks)
 
 Complete shielding is not confined to two blocks. Take three observed
 blocks \(A=\{0\}\), \(B=\{1\}\), \(D=\{2,3\}\). Let the generator have:
@@ -625,7 +662,7 @@ and the exact numerical reduction yields \(R_{\mathrm{obs}}=0\)
 (\(\kappa=0\)). Several one-parameter choices are covered by the test
 `test_three_block_complete_shielding_explicit_family`.
 
-### Proposition A8 (Reversible laws and equality cases)
+#### Proposition A8 (Reversible laws and equality cases)
 
 If a finite-edge semi-Markov law satisfies the pointwise detailed-balance
 identity
@@ -656,7 +693,13 @@ equality case is formalised in `LeanL2/ProjectADissipation.lean`
 (`fiberKL_of_injective`, `sum_fiberKL_eq_zero_of_injective`,
 `observed_path_kl_eq_hidden_of_injective`).
 
-### Theorem A9 (Same observed law, unbounded hidden dissipation)
+### 3.3 Same observed law, unbounded hidden dissipation
+
+The observed law does not determine the hidden dissipation. We first show an
+exact logarithmic divergence family, then use it as a building block for the
+full visibility spectrum and the strict-gap questions.
+
+#### Theorem A9 (Same observed law, unbounded hidden dissipation)
 
 Consider the three-block family of Theorem A7 with fixed block-level rates
 \[
@@ -700,7 +743,7 @@ The numerical test `test_same_observed_law_admits_zero_and_unbounded_hidden_sigm
 verifies the identical observed reduction and the growth of
 \(\sigma_{\mathrm{hidden}}\) with \(\alpha\).
 
-### Corollary A9.1 (Exact logarithmic divergence in the A9 family)
+#### Corollary A9.1 (Exact logarithmic divergence in the A9 family)
 
 In the three-block unbounded family of Theorem A9 with
 \(k_2=\tfrac13,k_3=\tfrac23,l_2=\tfrac34,l_3=\tfrac14,\beta=1\), the hidden
@@ -735,7 +778,13 @@ Numerically, at \(\alpha=10^3\) the exact value is \(2.68225776\) versus
 \(3.52228599\) and \(3.52359296\) (the test
 `test_three_block_unbounded_hidden_sigma_asymptotic` checks this convergence).
 
-### Theorem A10 (Dissipation hierarchy and timing irreversibility)
+### 3.4 The observed rate splits into edge and timing parts
+
+Waiting-time statistics can carry observed irreversibility even when the
+embedded jump chain is reversible. The next result separates these two
+contributions exactly.
+
+#### Theorem A10 (Dissipation hierarchy and timing irreversibility)
 
 Under the assumptions of Theorem A2, let \(P_{e,f}=\int_0^\infty
 \phi_{e,f}(t)\,dt\), \(P^R_{e,f}=\int_0^\infty \phi^R_{e,f}(t)\,dt\),
@@ -830,7 +879,13 @@ reversible. The Python API exposes this split through
 decomposition and its density-level nonnegativity are proved in the paper and
 checked numerically.
 
-### Theorem A11 (Complete shielding for every number of observed blocks)
+### 3.5 Universal shielding and endpoint characterizations
+
+Two-block and three-block hiding are not accidents: complete shielding
+persists for every number of observed blocks, and the two endpoints of the
+visibility interval admit exact characterizations.
+
+#### Theorem A11 (Complete shielding for every number of observed blocks)
 
 For every integer \(k\ge2\) there exists a family of hidden CTMCs with exactly
 \(k\) observed blocks such that:
@@ -902,7 +957,7 @@ produces the single-exponential kernel \(r_0e^{-st}\) for every entry
 distribution \(v\) with \(\sum_i v_i=1\)—is formalised in Lean as
 `phaseKernelGen_transparent` (`LeanL2/ProjectATransparent.lean`).
 
-### Theorem A12 (Exact endpoint characterizations of visibility)
+#### Theorem A12 (Exact endpoint characterizations of visibility)
 
 Under the assumptions of Theorem A2, suppose the observed kernels are
 absolutely continuous and the forward/reverse supports are compatible.
@@ -949,7 +1004,13 @@ The Lean formalisation covers the forward zero-rate direction
 (`ProjectATiming.lean`); the almost-everywhere converse is proved here at the
 measure-theoretic level. ∎
 
-### Theorem A14 (Full visibility spectrum at a fixed irreversible observed law)
+### 3.6 Full visibility spectrum, strict non-attainment and tight lifts
+
+We now fix an irreversible observed law and ask which values of hidden
+dissipation and \(\kappa\) are realizable, then turn to the canonical strict
+gap and to the residual-free (tight) lifts.
+
+#### Theorem A14 (Full visibility spectrum at a fixed irreversible observed law)
 
 Fix \(p>q>0\), \(v_1\in(0,1)\), \(v_2=1-v_1\), and \(\beta>0\). Consider four
 observed blocks \(A=\{a\}\), \(B=\{b\}\), \(C=\{c\}\), \(D=\{d_1,d_2\}\) and
@@ -1083,7 +1144,7 @@ transparent-block theorem `phaseKernelGen_transparent`
 entropy-production limits and intermediate-value spectrum are proved in the
 paper and checked numerically.
 
-### Theorem A15 (Strict non-attainment of the data-processing bound for the canonical law)
+#### Theorem A15 (Strict non-attainment of the data-processing bound for the canonical law)
 
 Assume \(a,b,c,d>0\), \(\rho>0\) and \(\rho\ne1\). Let \(W'\) be any finite-state
 hidden CTMC with deterministic block partition satisfying Hypothesis R and
@@ -1175,7 +1236,7 @@ under the stated positivity and \(\rho\ne1\) (or \(0<\rho<1\)). The passage
 from \(\sigma_{\mathrm{cond}}=0\) to path-weight constancy is proved in the
 paper at the measure-theoretic level.
 
-### Theorem A16 (Characterisation of residual-free Markov-renewal lifts)
+#### Theorem A16 (Characterisation of residual-free Markov-renewal lifts)
 
 Consider a finite hidden Markov-renewal lift satisfying Hypothesis R. For a
 block \(b\), let \(I_b\) be its hidden state set, \(Q_b\) the sub-generator,
@@ -1271,7 +1332,13 @@ factorization (for \(\rho\ne1\)), which is the structural origin of
 Theorem A15. The example is recorded in
 `results/project_a/inverse_probe.json` (`tight_non_markov_example`).
 
-### Proposition A17 (General block normal form, weak lumping and convexity defects)
+### 3.7 Block normal form, certified two-state bound, and uniform gap
+
+The final group of results concerns all finite positive realizations of the
+canonical observed law: a normal form, an explicit two-state lower bound, and
+a dimension-free uniform gap.
+
+#### Proposition A17 (General block normal form, weak lumping and convexity defects)
 
 Let \(H(t)=H(0)e^{tA_0}\) be the canonical four-channel \(D\)-block transfer
 matrix, with \(A_0=R_0^{-1}Q_DR_0\). Let \((Q,V,R)\) be any finite positive
@@ -1365,7 +1432,7 @@ give a Metzler generator with strictly positive off-diagonals, exact transfer
 \(H(t)\), and \(\sigma_{\mathrm{hidden}}\approx7.084\). Hence neither the
 three-state \(BC=0\) dichotomy nor the case \(C=0\) covers all lifts. ∎
 
-### Theorem A18 (Certified lower bound over all two-state realizations)
+#### Theorem A18 (Certified lower bound over all two-state realizations)
 
 For every two-state positive realization \((Q_2,V_2,R_2)\) of the canonical
 \(D\)-block transfer matrix \(H(t)\) at the default canonical parameters,
@@ -1414,7 +1481,7 @@ terminates in \(29\) iterations with zero unresolved boxes and is recorded in
 certificate proves the slightly weaker explicit bound \(0.1799\), with a
 comfortable box margin.
 
-### Theorem A19 (Uniform strict gap for all finite Markov-renewal lifts)
+#### Theorem A19 (Uniform strict gap for all finite Markov-renewal lifts)
 
 Let the canonical blind-cycle model have default positive parameters
 \(k=1,a=9/10,b=1/10,c=d=1,e=g=2\cdot10^{-4},\rho=10^{-4}\). Then there exists
@@ -1587,7 +1654,9 @@ A_{\mathrm{hidden}}-A_{\mathrm{obs}}
  = \frac{b d g k c}{\mathrm{bcDen}}.
 \]
 
-### Theorem B1 (Visibility limit — Lean-verified)
+### 4.3 Visibility limit for the canonical blind-cycle model
+
+#### Theorem B1 (Visibility limit — Lean-verified)
 
 Let \(\pi_\rho\) be any stationary distribution of \(W_\rho\) (positive and
 summing to one; in the irreducible positive model it is unique). Then as
@@ -1632,6 +1701,12 @@ bounds. All steps, including the matrix-exponential estimates for the
 
 ## 5. Numerical validation and visibility scan
 
+This section records the deterministic numerical checks that complement the
+theorems: the visibility/timing scan, the hidden-dissipation families at a
+fixed observed law, and the strict-gap probe.
+
+### 5.1 Visibility and timing scan
+
 The Python module `stochforge.semimarkov` implements the general reduction and
 the exact quadrature of \(R_{\mathrm{obs}}\); the report function
 `observed_dissipation_report` returns `sigma_hidden`, `R_obs`, `residual` and
@@ -1666,6 +1741,8 @@ already three observed blocks permit very small visibility
 \(\kappa\approx10^{-3}\), far below the canonical blind-cycle interval
 \([3/4,1]\). This suggests that the canonical model is a *bounded-visibility*
 regime rather than a universal upper bound for coarse-grained inference.
+### 5.2 Hidden-dissipation scan at fixed observed laws
+
 The dedicated hidden-dissipation scan
 (`examples/project_a_hidden_dissipation_scan.py`,
 `results/project_a/hidden_dissipation_scan.json`) complements this picture:
@@ -1682,6 +1759,8 @@ and \(\kappa=0.1460\). The canonical default decomposition gives
 \(R_{\mathrm{edge}}=6.7651771778\), \(R_{\mathrm{time}}=0.0011519023\), whereas the
 36-model scan attains \(R_{\mathrm{time}}/R_{\mathrm{obs}}=0.405\) and additional
 random models exceed \(0.5\).
+
+### 5.3 Strict-gap probe and computer-assisted certificates
 
 The strict-gap probe (`examples/project_a_inverse_probe.py`,
 `results/project_a/inverse_probe.json`) quantifies the canonical obstruction
@@ -1917,7 +1996,7 @@ enforce such positive lower bounds on \(\kappa\) is a natural next step.
 
 All numerical and exact-arithmetic certificates, the Python package
 `stochforge`, and the Lean 4 development are available at
-`https://github.com/DaHataaa/stochforge` under tag `v1.47.0`. The exact rational
+`https://github.com/DaHataaa/stochforge` under tag `v1.94.0`. The exact rational
 certificate for Theorem A19 is produced by
 `examples/project_a_uniform_gap_certificate.py`; the two-state interval
 certificate by `examples/project_a_two_state_certificate.py`; their outputs

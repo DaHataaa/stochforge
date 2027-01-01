@@ -1,6 +1,6 @@
 # Project A — статья о наблюдаемой semi-Markov диссипации
 
-Препринт Project A (`v1.8.3`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
+Препринт Project A (`v1.8.4`, arXiv-ready) в нескольких форматах; исходники для arXiv — в `paper/arxiv/` и `paper/project_a_arxiv.zip`.
 
 ## Основные файлы статьи
 
@@ -8,7 +8,7 @@
 |---|---|
 | `project_a.md` | исходный Markdown-текст статьи (LaTeX-математика, таблицы, рисунки) |
 | `project_a.tex` | standalone LaTeX-версия (ASCII-safe, `pdflatex`/`xelatex`-совместимая структура) |
-| `project_a.pdf` | PDF-версия (32 страницы, A4, OMML-формулы через Word) |
+| `project_a.pdf` | PDF-версия (34 страницы, A4, OMML-формулы через Word) |
 | `project_a.docx` | Word-версия с нативными формулами OMML и встроенными рисунками |
 | `project_a.html` | автономная HTML-версия (MathML, встроенные CSS и PNG) |
 | `project_a.css` | CSS для HTML-версии |
@@ -55,7 +55,7 @@ python paper\validate_article.py
 python scripts\verify_all.py
 ```
 
-Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py` и `tests/test_project_b_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.93.0).
+Полная проверка включает Python-тесты (в том числе `tests/test_project_a_article.py` и `tests/test_project_b_article.py`) и Lean L1/L2/L3 с аудитом аксиом (`LeanL2.Axioms`: 148 деклараций, только стандартные аксиомы; версия 1.94.0).
 
 ## Другие материалы в `paper/`
 
@@ -69,7 +69,7 @@ python scripts\verify_all.py
 
 ## Project B (вторая статья): общий symmetric-tilt критерий
 
-Препринт Project B (`v1.47`, arXiv-ready) и производные форматы:
+Препринт Project B (`v1.48`, arXiv-ready) и производные форматы:
 
 - `project_b.md/.tex/.html/.docx/.pdf` — Theorem B1 (общий obstruction), Corollary B2 (равномерный зазор), Corollary B3 (скалярный диагональный тест), Proposition B4 (one-port sharpness), Theorem B5 (устойчивость), Proposition B6 (явный параметрический бокс), Theorem B7 (равномерный зазор для всего канонического семейства), Theorem B8 (общий количественный моментный obstruction), Theorem B9 (явная размерно-независимая оценка `sigma_cond >= 1.4e-8`), Theorem B10 (матричный количественный obstruction), Theorem B11 (явная оценка `sigma_cond >= 8e-5` для не-default двухпортовой точки), Theorem B4b (multi-port sharpness для диагональных hidden-блоков), Proposition B4c (недиагональный tight-пример), Theorem B1d (complete-positivity obstruction), Theorem B1e (CP multi-time moment obstruction), Corollary B1f (полная позитивность `M(t)` при всех временах), Theorem B4d (контрпример к полному converse), Theorem B4e (явная оценка 0.0019 для пятипортового контрпримера), Theorem B4f (контрпример с completely positive `M(0)`), Theorem B4g (явная оценка `sigma_cond >= 2e-6`), Theorem B4h (multi-time CP контрпример при all-time pointwise CP), Theorem B4i (общая количественная CP-моментная оценка `sigma_cond >= Delta / Gamma(C,phi)`), Theorem B4j (устойчивость к возмущениям), Corollary B4k (скрытая диссипация при `R_obs=0`), Corollary B4l (отказ converse для всех `r>=5`), Proposition B4m (два rank-one спектральных атома), Proposition B4n (Diananda-редукция), Conjecture B4o (Diananda positivity), Proposition B4u (точный 4-портовый контрпример), Proposition B4v (точный 3-портовый контрпример), Proposition B4x (два PSD-атома произвольного ранга при двух портах), Conjecture B4w (two-port automaticity), канонический и трёхпортный примеры.
 - `arxiv_b/` и `project_b_arxiv.zip` — готовый arXiv-бандл (`main.tex`, `metadata.txt`, `README.txt`).

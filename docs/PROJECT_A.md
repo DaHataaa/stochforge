@@ -1,6 +1,6 @@
 # Project A — observed semi-Markov entropy production for general hidden CTMCs
 
-Status (2026-12-21, `stochforge` v1.47.0): Project A preprint v1.8.3 is
+Status (2027-01-02, `stochforge` v1.94.0): Project A preprint v1.8.4 is
 arXiv-ready (`paper/arxiv/`, `paper/project_a_arxiv.zip`); Theorems A1–A16,
 Proposition A17, Theorem A18 and Theorem A19 are proved. The uniform
 strict gap over all finite lifts (A19) is closed via the symmetric tilt
@@ -264,3 +264,7 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   Theorem A3 (removed spurious `1/A_obs` factor; using `m A_obs = 1` gives
   the flux weights `J_e`); rebuilt all Project A formats and arXiv bundle;
   synchronized with the Project B release.
+- Preprint v1.8.4 / v1.94.0: editorial refactor for narrative clarity:
+  at-a-glance result map, staged contributions, grouped theorem subsections
+  (3.1-3.7 and 4.3), numerical subsection map (5.1-5.3), and synchronized
+  theorem/Lean/artifact cross-references; rebuilt all formats and arXiv bundle.

@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.93.0): Project B preprint v1.47 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 44 pages).
+Status (2027-01-02, `stochforge` v1.94.0): Project B preprint v1.48 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.47 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.48 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -546,6 +546,21 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   `verify_r2_counterexample()` and API `GET /api/r4/counterexample_r2`;
 - theorem ledger: B4w marked refuted by B4z; B4x/B4y remain valid partial
   results; paper/notes/tests updated.
+
+### Phase 21 - Narrative refactor of the article (done, v1.94.0)
+
+- Project B preprint v1.48: abstract split into three logical blocks; added
+  an "At a glance" port-threshold table and obstruction-hierarchy table;
+- Section 3 regrouped into 3.1-3.3 (Loewner chain, CP/moment obstructions,
+  quantitative/scalar tests);
+- Section 4 reordered by port count: 4.1 one-port/diagonal sharpness,
+  4.2 five-port hierarchy, 4.3 spectral atoms and four-port reduction,
+  4.4 four-port B4u/B4u.1, 4.5 three-port B4v, 4.6 two-port B4x/B4y/B4w/B4z;
+- Section 6 regrouped into 6.1-6.3; theorem headings demoted to `####` under
+  subsection headings for a consistent typographic hierarchy;
+- Project A preprint v1.8.4 refactored in parallel (staged contributions,
+  3.1-3.7 theorem map, 5.1-5.3 numerical map, 4.3 canonical limit);
+- all formats and arXiv bundles rebuilt; `verify_all.py` 262 passed.
 
 ## Risk register
 
