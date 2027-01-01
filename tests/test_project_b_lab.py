@@ -40,6 +40,7 @@ from stochforge.lab.r4_lab import (
     horn_principal_analysis,
     scan_r4_spectral,
     threshold_status,
+    verify_r2_counterexample,
     verify_r3_counterexample,
     verify_r4_counterexample,
 )
@@ -80,16 +81,19 @@ def test_lab_ring_sweep_and_theorem_ledger():
         assert row["certified_hidden_lower_bound"] >= row["observed_R_obs"]
     ledger = list_theorems()
     ids = {t["id"] for t in ledger}
-    assert {"B1", "B4h", "B4n", "B4o", "B4u", "B4v", "B4w", "B4x", "B4y"} <= ids
+    assert {"B1", "B4h", "B4n", "B4o", "B4u", "B4v", "B4w", "B4x", "B4y", "B4z"} <= ids
     assert next(t for t in ledger if t["id"] == "B4o")["status"] == "refuted"
     assert next(t for t in ledger if t["id"] == "B4u")["status"] == "proved"
     assert next(t for t in ledger if t["id"] == "B4v")["status"] == "proved"
-    assert next(t for t in ledger if t["id"] == "B4w")["status"] == "open"
+    assert next(t for t in ledger if t["id"] == "B4w")["status"] == "refuted"
     assert next(t for t in ledger if t["id"] == "B4x")["status"] == "proved"
     assert next(t for t in ledger if t["id"] == "B4y")["status"] == "proved"
+    assert next(t for t in ledger if t["id"] == "B4z")["status"] == "proved"
     st = threshold_status()
-    assert st["minimal_port_threshold_range"] == [2, 3]
-    assert st["open_ports"] == [2]
+    assert st["minimal_port_threshold_range"] == [2, 2]
+    assert st["minimal_port_threshold"] == 2
+    assert st["open_ports"] == []
+    assert st["B4w_status"] == "refuted by B4z"
 
 
 def test_lab_custom_model_and_lean_status():
@@ -331,6 +335,21 @@ def test_b4o_r4_counterexample_artifact():
     assert verified["horn_C0_K"] == "-93/2000"
     assert verified["Q1_plus_R1_zero"] is True
     assert verified["V_normalized_row_sums_one"] is True
+
+
+def test_b4z_two_port_counterexample_artifact_and_verifier():
+    path = REPO_ROOT / "results" / "project_b" / "b4w_r2_counterexample.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["offdiag_discriminant"] == "-487816704256"
+    assert data["witness_C_shift_K"] == "-3627109816/59049"
+    assert data["K_min_entry"] == "159939584/19683"
+    assert data["C_triangle_free"] is True
+    assert len(data["K"]) == 8 and len(data["C_shift"]) == 8
+    verified = verify_r2_counterexample()
+    assert verified["verified"] is True
+    assert verified["witness_C_shift_K"] == "-3627109816/59049"
+    assert verified["witness_normalized"] == "-11898733751388/11629986405964309"
+    assert verified["C_triangle_free"] is True
 
 
 def test_b4w_random_cm_search_artifact():

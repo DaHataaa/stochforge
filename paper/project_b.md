@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.46** - 1 January 2027  
-Code and certificates: `stochforge` v1.92.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.92.0`)
+**Preprint v1.47** - 2 January 2027  
+Code and certificates: `stochforge` v1.93.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.93.0`)
 
 ---
 
@@ -60,13 +60,12 @@ B4n reduces the question to \(4\times4\) copositive matrices; the proposed
 Diananda positivity conjecture B4o is false, Proposition B4u gives an
 explicit rational four-port counterexample, and Proposition B4v strengthens it
 to a valid three-port phase-type counterexample using two arbitrary-rank PSD
-spectral atoms (with a six-state realization); the full converse therefore
-fails already at \(r=3\), and the minimal port threshold lies in \(\{2,3\}\).
-Two-port automaticity is isolated as Conjecture B4w; it is proved for two
-arbitrary PSD spectral atoms (Proposition B4x) and whenever every
-sign-indefinite atom is faster than every entrywise-nonnegative atom
-(Proposition B4y), while convex SDP searches with interleaved rates remain
-positive. The
+spectral atoms (with a six-state realization). Two-port automaticity
+(Conjecture B4w) is also false: Proposition B4z gives an exact rational
+two-port counterexample with three rank-one spectral atoms and four test
+measures, on the interleaved rate pattern left open by Propositions B4x and
+B4y. Since one port is automatic, the minimal port count at which the
+automatic multi-time CP moment condition fails is exactly \(2\). The
 single-test-function bounds are special cases of a general quantitative
 complete-positivity moment theorem (Theorem B4i), which is stable under
 kernel perturbations (Theorem B4j) and certifies hidden dissipation even when
@@ -1962,27 +1961,111 @@ is non-completely-positive: for the copositive positive-diagonal congruence
 \langle C_0',K'\rangle=\langle C_0,K\rangle=-\frac7{250}<0.
 \]
 By Theorem B1e no tight sequence exists for this three-port law. Hence the
-full converse fails at \(r=3\), and the minimal port threshold lies in
-\(\{2,3\}\), with \(r=2\) the only remaining open case. ∎
+full converse for phase-type observed laws fails at \(r=3\), so its minimal
+port threshold is at most \(3\). Proposition B4z below gives an exact
+two-port matrix counterexample refuting the automatic CP moment condition at
+\(r=2\), while the existence of a finite positive realization of that
+two-port obstruction is a separate realization question. ∎
 
-### Conjecture B4w (Two-port automaticity)
+### Conjecture B4w (Two-port automaticity; refuted by Proposition B4z)
 
-For \(r=2\), every \(2\times2\) Loewner completely monotone matrix \(M(t)\)
-with entrywise nonnegative values satisfies the multi-time CP moment
-condition of Theorem B1e for every finite family of nonnegative test
-functions/measures. If true, the minimal port threshold is exactly \(3\).
+The proposed statement was: for \(r=2\), every \(2\times2\) Loewner completely
+monotone matrix \(M(t)\) with entrywise nonnegative values satisfies the
+multi-time CP moment condition of Theorem B1e for every finite family of
+nonnegative test functions/measures. If true, the minimal port threshold
+would be exactly \(3\). Proposition B4z below gives an exact rational
+counterexample, so the conjecture is false.
 
-This is the remaining open case. By Proposition B4x it holds whenever the
-spectral measure is supported on at most two rates, with atoms of arbitrary
-rank. Convex SDP searches with five rates \(1,\dots,5\), sign-indefinite
-atoms allowed, four random completely monotone test measures and \(45\)
-nontrivial copositive witnesses (Horn pads and maximal triangle-free graph
-forms) remain strictly positive; the corrected scan has
-`best_overall` \(=5.44\cdot10^{-5}\) and found no counterexample.
-The earlier two-atom SDP scans are now explained by Proposition B4x. A single
-test function is automatic for \(r=2\) since \(M(0)\) is \(2\times2\) doubly
-nonnegative; for two test functions \(K\) is \(4\times4\) doubly
-nonnegative hence completely positive for every \(r\le4\).
+Before the counterexample was found, the conjecture was proved in two
+structured cases (Propositions B4x and B4y) and supported by convex SDP
+scans. A single test function is automatic for \(r=2\) since \(M(0)\) is
+\(2\times2\) doubly nonnegative; for two test functions \(K\) is
+\(4\times4\) doubly nonnegative hence completely positive for every
+\(r\le4\). The counterexample uses three spectral atoms and four test
+measures, in the interleaved pattern left open by Proposition B4y.
+
+### Proposition B4z (Exact rational two-port counterexample; B4w refuted)
+
+The automatic multi-time CP moment property is false already at two ports.
+Let
+\[
+w_0=(3710,160),\qquad w_1=(3098,-1456),\qquad w_2=(2317,3787),
+\]
+\[
+S_k=w_kw_k^T\succeq0,\qquad
+M(t)=e^{-t}S_0+e^{-2t}S_1+e^{-3t}S_2 .
+\]
+Then \(M\) is Loewner completely monotone and entrywise positive for all
+\(t\ge0\), but for the four point-mass test measures
+\[
+\phi_i=\delta_{s_i},\qquad s_i:=i\ln(3/2),\qquad i=0,1,2,3,
+\]
+the \(8\times8\) multi-time moment matrix \(\mathcal K(M)\) is not completely
+positive.
+
+**Exact certificate.** The off-diagonal entries of the three atoms are
+\[
+(y_0,y_1,y_2)=(593600,-4510688,8774479),
+\]
+and
+\[
+y_1^2-4y_0y_2=-487816704256<0,\qquad y_2>0.
+\]
+Hence \(M_{12}(t)=y_0e^{-t}+y_1e^{-2t}+y_2e^{-3t}=e^{-t}P(e^{-t})\) with
+\(P(x)=y_0+y_1x+y_2x^2>0\) for all \(x\in\mathbb R\); the diagonal entries are
+nonnegative sums of decaying squares, so \(M(t)\ge0\) entrywise (and
+\(M(t)\succeq0\)) for all \(t\ge0\). Put \(r:=2/3\). At the rates
+\(\lambda=1,2,3\) the test-value vectors of the measures \(\phi_i\) are
+\[
+a^{(0)}=(1,r,r^2,r^3),\qquad
+a^{(1)}=(1,r^2,r^4,r^6),\qquad
+a^{(2)}=(1,r^3,r^6,r^9),
+\]
+and
+\[
+\mathcal K(M)=\sum_{k=0}^2 \bigl(a^{(k)}(a^{(k)})^T\bigr)\otimes S_k .
+\]
+Every entry of \(\mathcal K(M)\) is positive; its minimum entry equals
+\(159939584/19683>0\).
+
+Let \(G\) be the graph on \(\{0,\dots,7\}\) with edge set
+\[
+\{01,02,04,13,15,17,23,25,26,34,45,46,67\},
+\]
+and let \(C:=J_8-2A(G)\). The graph \(G\) is triangle-free, so \(C\) is
+copositive. With
+\[
+D:=\operatorname{diag}(1,1,r,r,r^2,r^2,r^3,r^3)
+\]
+and \(C_D:=D^{-1}CD^{-1}\) (copositive by positive diagonal congruence),
+exact rational arithmetic gives
+\[
+\langle C_D,\mathcal K(M)\rangle
+=-\frac{3627109816}{59049}<0,
+\]
+while
+\[
+\operatorname{tr}\mathcal K(M)
+=\frac{23259972811928618}{387420489}>0,
+\qquad
+\frac{\langle C_D,\mathcal K(M)\rangle}
+{\operatorname{tr}\mathcal K(M)}
+=-\frac{11898733751388}{11629986405964309}<0.
+\]
+Thus \(\mathcal K(M)\) is not completely positive. This refutes Conjecture
+B4w. Since \(r=1\) is automatic, the minimal port count at which the
+automatic multi-time CP moment property fails is exactly \(2\). \(\square\)
+
+The arithmetic of Proposition B4z is reproduced by
+`examples/project_b_b4w_r2_counterexample.py`
+(`results/project_b/b4w_r2_counterexample.json`). The counterexample has the
+minimal interleaved rate pattern predicted by Proposition B4y: a positive
+slow atom (rate \(1\)), a sign-indefinite intermediate atom (rate \(2\)), and
+a positive fast atom (rate \(3\)). It uses four test measures; three test
+measures produce a \(6\times6\) moment matrix, where all extensive SDP scans
+remained positive. The SDP search that located the certificate used the
+necessary matrix-Hausdorff moment conditions and the copositive witness
+\(C\) above; the rational certificate is independent of the numerical search.
 
 ## 5. Stability under perturbations
 
@@ -2635,20 +2718,27 @@ monotonicity with complete-positivity and positive-realization constraints;
 this remains the natural open classification problem beyond the
 counterexample.
 
-The minimal port count at which the full converse fails is now bounded above
-by three: Proposition B4v gives a valid three-port phase-type block whose
-multi-time moment matrix is not completely positive, and Proposition B4u gives
-a minimal four-port counterexample; Theorem B4d and Corollary B4l give failure
-for every \(r\ge5\). One port is always automatic (a scalar completely
-monotone kernel has a positive representing measure). For two ports the
-remaining automaticity question is isolated as Conjecture B4w; if true the
-minimal port threshold is exactly \(3\). Proposition B4x proves the case of
-spectral measures supported on at most two rates, with arbitrary-rank PSD
-atoms; Proposition B4y proves the rate-ordered case in which every
-sign-indefinite atom is faster than every entrywise-nonnegative atom. Any
-remaining two-port counterexample must therefore have interleaved positive
-and negative rates. No two-port counterexample was found numerically in the
-interleaved SDP searches.
+The automatic multi-time CP moment condition is false already at two ports:
+Proposition B4z gives an exact rational Loewner completely monotone
+entrywise-positive \(2\times2\) kernel whose \(8\times8\) moment matrix for
+four point-mass test measures is not completely positive. This refutes
+Conjecture B4w, so the minimal port count at which the CP moment condition
+ceases to be automatic is exactly \(2\) (one port is always automatic). The
+counterexample uses the interleaved pattern of three rank-one spectral atoms:
+a positive slow atom, a sign-indefinite intermediate atom, and a positive fast
+atom. Propositions B4x and B4y explain the structured cases that pass:
+spectral measures supported on at most two rates, and the rate-ordered case
+where every sign-indefinite atom is faster than every entrywise-nonnegative
+atom.
+
+For the full converse phrased for phase-type observed laws, Proposition B4v
+gives a valid three-port phase-type block whose multi-time moment matrix is
+not completely positive, Proposition B4u gives a minimal four-port phase-type
+counterexample, and Theorem B4d and Corollary B4l give failure for every
+\(r\ge5\). The matrix counterexample of Proposition B4z is the exact
+two-port obstruction to automaticity; constructing a finite positive
+realization with the same moment obstruction is a separate realization
+question and does not affect the refutation of Conjecture B4w.
 
 ---
 
@@ -2656,7 +2746,7 @@ interleaved SDP searches.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.92.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.93.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2684,8 +2774,11 @@ counterexample and phase-type realization of Proposition B4u by
 (`results/project_b/b4o_r4_counterexample.json`); the three-port rational
 counterexample and phase-type realization of Proposition B4v by
 `examples/project_b_b4o_r3_counterexample.py`
-(`results/project_b/b4o_r3_counterexample.json`); the sign-indefinite-atom
-random-CM SDP scan for \(r=2\) (supporting Conjecture B4w) by
+(`results/project_b/b4o_r3_counterexample.json`); the exact rational
+two-port counterexample of Proposition B4z refuting Conjecture B4w by
+`examples/project_b_b4w_r2_counterexample.py`
+(`results/project_b/b4w_r2_counterexample.json`); the earlier
+sign-indefinite-atom random-CM SDP scan for \(r=2\) by
 `examples/project_b_r2_random_cm_search.py`
 (`results/project_b/b4w_random_cm_search.json`); the finite-affinity
 physical ring benchmark by `examples/project_b_physical_ring.py`, with its

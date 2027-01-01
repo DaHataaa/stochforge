@@ -1,7 +1,7 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-01, `stochforge` v1.92.0): Project B preprint v1.46 is
-arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 43 pages).
+Status (2027-01-02, `stochforge` v1.93.0): Project B preprint v1.47 is
+arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 44 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
 `results/project_b/symmetric_tilt_probe.json`. Project B is a second paper,
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.46 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.47 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -527,6 +527,25 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   CM-parametrized test values, M(t)>=0) approached zero from above
   (best ~1e-11 for N=3, ~1.6e-7 for N=5) without finding a counterexample;
 - theorem ledger adds B4y; paper/notes/tests updated.
+
+### Phase 20 - Conjecture B4w refuted by exact two-port counterexample B4z (done, v1.93.0)
+
+- dense rate-grid SDP over four test times (0,1,2,3) with fixed copositive
+  triangle-free witness found an interleaved three-atom model;
+- exact rational certificate: `w0=(3710,160), w1=(3098,-1456), w2=(2317,3787)`,
+  `S_k=w_k w_k^T`, `M(t)=e^{-t}S0+e^{-2t}S1+e^{-3t}S2`, off-diagonal
+  discriminant `-487816704256 < 0`;
+- four test measures at `s_i=i ln(3/2)`; `8x8 K` has min entry
+  `159939584/19683 > 0`, and copositive `C_D` gives
+  `<C_D,K>=-3627109816/59049 < 0` (normalized
+  `-11898733751388/11629986405964309 < 0`);
+- hence K is not CP and Conjecture B4w is false; minimal port count for the
+  automatic multi-time CP moment property is exactly 2;
+- script/artifact: `examples/project_b_b4w_r2_counterexample.py`,
+  `results/project_b/b4w_r2_counterexample.json`; exact verifier
+  `verify_r2_counterexample()` and API `GET /api/r4/counterexample_r2`;
+- theorem ledger: B4w marked refuted by B4z; B4x/B4y remain valid partial
+  results; paper/notes/tests updated.
 
 ## Risk register
 

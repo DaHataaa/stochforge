@@ -107,11 +107,15 @@ dedicated module.
     CP (allocation into two-rate pairs covered by B4x); hence any r=2
     counterexample must interleave positive slow - negative intermediate -
     positive fast;
-  - Conjecture B4w: two-port automaticity, would make minimal threshold
-    exactly 3; corrected random-CM scan (5 atoms, sign-indefinite atoms
-    allowed, 4 random positive test measures, 45 witnesses) remains
-    positive (best_overall 5.4395e-5); direct interleaved-pattern searches
-    for N=3 and N=5 approach zero from above but find no negative value;
+  - Proposition B4z: exact rational two-port counterexample refutes
+    Conjecture B4w: w0=(3710,160), w1=(3098,-1456), w2=(2317,3787),
+    M(t)=exp(-t)S0+exp(-2t)S1+exp(-3t)S2, four test measures at s_i=i ln(3/2),
+    min entry K = 159939584/19683 > 0, copositive C_D gives
+    <C_D,K> = -3627109816/59049 < 0; minimal port count for automatic
+    multi-time CP moment condition is exactly 2;
+  - exact verifier `verify_r2_counterexample()` and API
+    `GET /api/r4/counterexample_r2`; embedded certificate in lab data;
+  - corrected random-CM scan and interleaved searches recorded as history;
   - B4u.1 minimality and lower-port witness-filtering fixes included;
   - cycle copositive witnesses C_n=J_n-2A(C_n) added to `r4_lab.py`;
   - `r4_lab.py`: dense `M(t)>=0` verification, all principal 5x5 Horn

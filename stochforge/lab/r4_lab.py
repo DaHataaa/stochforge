@@ -167,21 +167,67 @@ def verify_r3_counterexample() -> dict[str, Any]:
     }
 
 
+def verify_r2_counterexample() -> dict[str, Any]:
+    """Recompute the key exact rational invariants of Proposition B4z."""
+    from fractions import Fraction as F
+
+    data = load_r4_counterexample_certificate("b4w_r2_counterexample")
+    K = [[F(x) for x in row] for row in data["K"]]
+    C = [[F(x) for x in row] for row in data["C_shift"]]
+    w = [(int(a), int(b)) for a, b in data["w_vectors"]]
+    y = [F(a * b) for a, b in w]
+    disc = y[1] * y[1] - 4 * y[0] * y[2]
+    edges = [(int(i), int(j)) for i, j in data["C_edges"]]
+    n = 8
+    triangle_free = True
+    for tri in itertools.combinations(range(n), 3):
+        if all((min(a, b), max(a, b)) in edges for a, b in itertools.combinations(tri, 2)):
+            triangle_free = False
+            break
+    total = sum(C[i][j] * K[i][j] for i in range(n) for j in range(n))
+    trace = sum(K[i][i] for i in range(n))
+    min_entry = min(x for row in K for x in row)
+    verified = (
+        disc == F(-487816704256)
+        and disc < 0
+        and triangle_free
+        and all(K[i][j] > 0 for i in range(n) for j in range(n))
+        and total == F(-3627109816, 59049)
+        and total < 0
+        and trace > 0
+        and min_entry == F(159939584, 19683)
+    )
+    return {
+        "verified": bool(verified),
+        "witness_C_shift_K": str(total),
+        "witness_normalized": str(total / trace),
+        "min_entry_K": str(min_entry),
+        "offdiag_discriminant": str(disc),
+        "C_triangle_free": bool(triangle_free),
+        "statement": data.get("statement", ""),
+        "conclusion": data.get("conclusion", ""),
+        "artifact": data,
+    }
+
+
 def threshold_status() -> dict[str, Any]:
     """Summary of the current port-threshold status and available certificates."""
     return {
-        "minimal_port_threshold_range": [2, 3],
-        "open_ports": [2],
-        "proved_failure_ports": [3, 4, 5],
+        "minimal_port_threshold_range": [2, 2],
+        "minimal_port_threshold": 2,
+        "open_ports": [],
+        "proved_failure_ports": [2, 3, 4, 5],
         "automatic_ports": [1],
-        "open_conjecture": "B4w (two-port automaticity)",
-        "if_B4w_true_threshold": 3,
+        "open_conjecture": None,
+        "B4w_status": "refuted by B4z",
         "counterexamples": {
+            "r=2": "B4z: exact rational, <C_shift,K>=-3627109816/59049, three rank-one atoms and four test measures",
             "r=3": "B4v: exact rational, <C0,K>=-7/250, valid 6-state phase-type realization",
             "r=5": "B4d/B4f/B4h; Cor B4l direct sums for r>=5",
             "r=4": "B4u: exact rational, <C0,K>=-93/2000, valid 8-state phase-type realization",
         },
         "certificates": {
+            "r=2": "verify_r2_counterexample",
             "r=3": "verify_r3_counterexample",
             "r=4": "verify_r4_counterexample",
         },
@@ -189,13 +235,13 @@ def threshold_status() -> dict[str, Any]:
             "Proposition B4x: r=2 with at most two spectral rates (arbitrary-rank "
             "PSD atoms) always satisfies the multi-time CP condition. "
             "Proposition B4y: r=2 holds when every sign-indefinite atom is faster "
-            "than every entrywise-nonnegative atom; a counterexample needs "
-            "interleaved positive and negative rates."
+            "than every entrywise-nonnegative atom. Both are superseded by the "
+            "exact counterexample B4z in the interleaved pattern."
         ),
         "evidence_for_B4w": (
-            "Corrected random-CM SDP scans with five rates, sign-indefinite atoms "
-            "allowed, 45 nontrivial copositive witnesses and four random CM test "
-            "measures remain positive (best_overall 5.44e-5)."
+            "B4w is refuted by Proposition B4z; the earlier random-CM SDP scans "
+            "remained positive because they did not include the interleaved "
+            "three-atom/four-test construction."
         ),
     }
 
