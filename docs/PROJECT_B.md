@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.102.0): Project B preprint v1.56 is
+Status (2027-01-02, `stochforge` v1.103.0): Project B preprint v1.57 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.56 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.57 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -673,6 +673,19 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - vectorized scorer agrees with the scalar scan; across three WP1 scans:
   5000 trials, 0 negative witnesses;
 - WP6 summary extended to 12 artifacts / 35 checks; 286 tests.
+
+### Phase 29 - WP1 derivative-free optimized searches (negative result, v1.103.0)
+
+- `stochforge/quantum/optimize.py`: 3-level structured Gell-Mann/Kossakowski
+  family with 10 differential-evolution restarts (137 witnesses, DN penalty
+  200): no feasible DN candidate, best infeasible witness `+0.060878`;
+- dim-2 refinement around pilot trial 777 (`examples/quantum_wp1_optimize_dim2.py`):
+  6 DE restarts, 13 parameters, 177 witnesses; base `+0.00567158423623`,
+  best feasible DN `+0.004563384393688` (`Horn(0,2,3,5,7)`), verified against
+  two independent 3057-witness banks (still positive, 0 negative witnesses);
+- artifacts `results/quantum/process_moment_optimize.json` and
+  `results/quantum/process_moment_optimize_dim2.json`;
+- WP6 lab summary extended to 14 artifacts / 37 checks; 287 tests.
 
 ## Risk register
 

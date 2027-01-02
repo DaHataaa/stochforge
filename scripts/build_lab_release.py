@@ -89,6 +89,11 @@ dedicated module.
 - Quantum WP1 vectorized big-bank scan (1000 trials, 3057 witnesses, 465 DN,
   0 negative witnesses, best +0.00567155539107,
   `results/quantum/process_moment_scan_bigbank.json`);
+- Quantum WP1 derivative-free optimized searches: 3-level family (10 DE
+  restarts, no feasible DN candidate) and dim-2 refinement around pilot trial
+  777 (6 DE restarts, best feasible DN witness +0.004563384393688, verified
+  against two 3057-witness banks, still positive); negative result recorded in
+  `results/quantum/process_moment_optimize*.json`;
 - Quantum WP2 collective telegraph dephasing with repetition-code fidelity
   revival and 5-qubit fidelity curve
   (`results/quantum/correlated_nonmarkov_qec.json`);

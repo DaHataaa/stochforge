@@ -18,6 +18,8 @@ ARTIFACT_FILES: dict[str, str] = {
     "process_moment_scan": "process_moment_scan.json",
     "process_moment_scan_large": "process_moment_scan_large.json",
     "process_moment_scan_bigbank": "process_moment_scan_bigbank.json",
+    "process_moment_optimize": "process_moment_optimize.json",
+    "process_moment_optimize_dim2": "process_moment_optimize_dim2.json",
     "qec_benchmarks": "qec_benchmarks.json",
     "qiskit_crosscheck": "qiskit_crosscheck.json",
     "thermo_benchmarks": "thermo_benchmarks.json",
@@ -52,6 +54,21 @@ def _highlights(name: str, data: dict[str, Any]) -> tuple[dict[str, Any], dict[s
                 "hypothesis_H1a_found": data.get("hypothesis_H1a_found"),
             },
             {"H1a_not_found": data.get("hypothesis_H1a_found") is False},
+        )
+    if name in ("process_moment_optimize", "process_moment_optimize_dim2"):
+        best_feasible = data.get("best_feasible") or {}
+        best_overall = data.get("best_overall") or {}
+        return (
+            {
+                "n_restarts": data.get("n_restarts"),
+                "maxiter": data.get("maxiter"),
+                "popsize": data.get("popsize"),
+                "found_negative_feasible_witness": data.get("found_negative_feasible_witness"),
+                "best_feasible_witness_value": best_feasible.get("witness_value"),
+                "best_feasible_witness_name": best_feasible.get("witness_name"),
+                "best_overall_witness_value": best_overall.get("witness_value"),
+            },
+            {"optimization_completed": bool(data.get("best_overall") is not None)},
         )
     if name == "qec_benchmarks":
         five = data.get("five_qubit", [])

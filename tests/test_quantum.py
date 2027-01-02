@@ -675,6 +675,39 @@ def test_wp1_bigbank_vectorized_scan_artifact():
     assert _np.allclose(batch["best_values"], scalar)
 
 
+def test_wp1_derivative_free_optimization_artifacts():
+    from stochforge.quantum.optimize import pilot_dim2_trial_parameters
+    from stochforge.quantum.process import witness_bank, scan_witnesses
+    from stochforge.quantum.optimize import _dim2_kernel_and_screen
+
+    base = pilot_dim2_trial_parameters(seed=2027, trial_index=777)
+    assert base.shape == (13,)
+    times = (0.5, 1.5, 2.5, 3.5)
+    sums = sorted({0.0} | {round(ti + tj, 12) for ti in times for tj in times})
+    idx = np.zeros((4, 4), dtype=int)
+    for i in range(4):
+        for j in range(4):
+            idx[i, j] = sums.index(round(times[i] + times[j], 12))
+    matrix = _dim2_kernel_and_screen(base, times, sums, idx)
+    value, name = scan_witnesses(matrix, witness_bank(8, n_random=120, seed=2028))
+    assert abs(value - 0.005671584236225482) < 1e-9
+    assert name == "randTF127"
+
+    dim2 = json.loads((ROOT / "results" / "quantum" / "process_moment_optimize_dim2.json").read_text(encoding="utf-8"))
+    assert dim2["found_negative_feasible_witness"] is False
+    assert dim2["best_feasible"]["feasible_dn"] is True
+    assert 0.0 < dim2["best_feasible"]["witness_value"] < dim2["base_witness_value"]
+    assert dim2["best_feasible"]["witness_name"].startswith("Horn")
+    assert abs(dim2["best_feasible"]["witness_value"] - 0.004563384393688018) < 1e-12
+
+    dim3 = json.loads((ROOT / "results" / "quantum" / "process_moment_optimize.json").read_text(encoding="utf-8"))
+    assert dim3["found_negative_feasible_witness"] is False
+    assert dim3["n_restarts"] == 10
+    assert dim3["best_feasible"] is None
+    assert dim3["best_overall"]["witness_value"] > 0.0
+    assert dim3["best_overall"]["feasible_dn"] is False
+
+
 def test_quantum_lab_summary_and_http_endpoints():
     import threading
     import urllib.request

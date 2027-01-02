@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.102.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.103.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -96,7 +96,8 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.qec` | Three-qubit repetition-code bit/phase-flip benchmarks, ideal recovery map, stabilizer projectors, five-qubit code summary, syndrome extraction and logical channel tomography, exact distance-3 rotated surface-code certificate and code-capacity benchmark |
 | `stochforge.quantum.obstructions` | Project-B moment-matrix bridge, kernel sampling at sums of test times, CP screen, Horn principal witnesses, exact artifact screening |
 | `stochforge.quantum.benchmarks` | Reproducible Bell/GHZ/noise/thermal/QEC benchmark suite -> `results/quantum/quantum_benchmark.json`; WP2 logical channel atlas -> `results/quantum/qec_benchmarks.json` |
-| `stochforge.quantum.process` | WP1 projected quantum kernels, symmetrized active kernels, witness bank and projected-kernel scan -> `results/quantum/process_moment_scan.json` |
+| `stochforge.quantum.process` | WP1 projected quantum kernels, symmetrized active kernels, witness bank, vectorized batch scoring and projected-kernel scans -> `results/quantum/process_moment_scan*.json` |
+| `stochforge.quantum.optimize` | WP1 differential-evolution search over 3-level and 2-level Lindblad families with DN penalties -> `results/quantum/process_moment_optimize*.json` |
 | `stochforge.quantum.thermo` | WP3 observed/hidden entropy budgets with pinching, visibility `kappa`, coherence residual, population and GNS detailed-balance diagnostics -> `results/quantum/thermo_benchmarks.json` |
 | `stochforge.quantum.tomography` | WP4 CPTP projection (Smolin-Gambetta-Smith), PTM/Choi inversion, coherent information, finite-shot qubit process tomography -> `results/quantum/tomography_robustness.json` |
 | `stochforge.quantum.nonmarkov` | WP2 exact classical-telegraph dephasing channels, BLP backflow and coded logical revivals -> `results/quantum/nonmarkov_qec.json` |
@@ -288,10 +289,21 @@ Completed in v1.102.0:
   (`results/quantum/process_moment_scan_bigbank.json`);
 - WP6 lab summary extended to 12 artifacts / 35 checks.
 
-Next targets (not yet completed): WP1 optimized search / no-go theorem;
-WP2 MWPM/ML decoding and idle noise for circuit-level thresholds;
-WP3 finite-time thermodynamic uncertainty relations and heat-engine/COP
-benchmarks; WP4 general-dimension tomography and SDP-based projection.
+Completed in v1.103.0:
+- WP1 derivative-free optimized searches (`stochforge/quantum/optimize.py`):
+  3-level structured family (10 DE restarts, no feasible DN candidate,
+  best infeasible witness `+0.060878`) and dim-2 refinement around pilot
+  trial 777 (6 DE restarts, best feasible DN witness `+0.004563384393688`,
+  verified against two 3057-witness banks, still positive); no negative
+  feasible witness found (`results/quantum/process_moment_optimize.json`,
+  `results/quantum/process_moment_optimize_dim2.json`);
+- WP6 lab summary extended to 14 artifacts / 37 checks.
+
+Next targets (not yet completed): WP1 different non-random construction or
+no-go theorem; WP2 MWPM/ML decoding and idle noise for circuit-level
+thresholds; WP3 finite-time thermodynamic uncertainty relations and
+heat-engine/COP benchmarks; WP4 general-dimension tomography and SDP-based
+projection.
 
 ## 5. Risks and limitations
 

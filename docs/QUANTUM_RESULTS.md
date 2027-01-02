@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.102.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.103.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -91,6 +91,35 @@ kernel as the pilot best.  The larger witness bank did not reveal a negative
 witness, so witness coverage was not the limiting factor in this random
 family.  Across pilot + extended + big-bank scans: 5000 trials, 0 negative
 witnesses; still finite evidence, not a theorem.
+
+**Derivative-free optimized search (v1.103.0).** `stochforge/quantum/optimize.py`,
+`examples/quantum_wp1_optimize.py`, `examples/quantum_wp1_optimize_dim2.py`;
+artifacts `results/quantum/process_moment_optimize.json` and
+`results/quantum/process_moment_optimize_dim2.json`.
+
+- **3-level structured family:** 8 Gell-Mann Hamiltonian parameters + 6
+  lower-triangular Kossakowski Gram parameters + 2 random orthogonal rank-1
+  ports per restart; `differential_evolution` with 10 restarts
+  (`popsize=8`, `maxiter=50`, 137 witnesses, DN penalty `200`).  No feasible
+  doubly-nonnegative candidate was found (`best_feasible = null`); the best
+  overall point had witness `+0.060878` (`Horn(1,3,4,6,7)`) with minimum
+  eigenvalue `-3.21e-5` (infeasible).  `found_negative_feasible_witness =
+  False`.
+- **2-level refinement around pilot trial 777:** 13-parameter family (3
+  Hamiltonian + 8 complex jump + 2 port-Bloch parameters), 6
+  `differential_evolution` restarts (`popsize=10`, `maxiter=45`, 177
+  witnesses, DN penalty `500`, local radius 1).  The base point reproduces the
+  pilot best `+0.00567158423623` (`randTF127`); the optimized feasible best is
+  `+0.004563384393688` with `Horn(0,2,3,5,7)`, minimum eigenvalue
+  `-4.49e-12` (numerical zero), minimum entry `2.11e-5` — a 19.5% reduction
+  of the best witness value, still strictly positive.  The optimized kernel
+  was re-screened against two independent 3057-witness banks (seeds 2028 and
+  9999): best value remains `+0.004563384393688` and negative count is `0`.
+  `found_negative_feasible_witness = False`.
+- Thus derivative-free optimization did not produce a negative feasible
+  witness in these families; it lowered the best strictly-DN value from
+  `+0.00567` to `+0.00456`.  This remains finite numerical evidence; a no-go
+  theorem or a non-random construction is still open.
 
 ## 4. WP2 - logical channel tomography and distance-3 surface patch (done, v1.97.0)
 
@@ -370,10 +399,10 @@ positivity of the sampled channel.
 - Desktop web UI (`stochforge/lab/web/index.html`) gains a **Quantum** tab
   that loads the summary, renders artifact cards with check status and
   highlights, and shows the raw summary JSON.
-- The summary exposes 12 artifacts and 35 check flags (all true by default),
-  including all three WP1 scans (pilot, extended, big-bank), the circuit-level
-  surface-code benchmark, the correlated telegraph QEC artifact and the
-  two-bath thermal bridge; the endpoints and tab are covered by tests.
+- The summary exposes 14 artifacts and 37 check flags (all true by default),
+  including all three WP1 scans and both optimization artifacts, the
+  circuit-level surface-code benchmark, the correlated telegraph QEC artifact
+  and the two-bath thermal bridge; the endpoints and tab are covered by tests.
 
 ## 10. WP2 - circuit-level surface-code memory experiment (done, v1.100.0)
 
@@ -427,8 +456,9 @@ exact threshold theorem.
 ## 11. What is open
 
 - WP1: no quantum non-CP moment counterexample found yet (three random scans,
-  5000 trials total including a 3057-witness big-bank check, no negative
-  witness); need optimized search, non-random generators, or a no-go theorem.
+  5000 trials total plus 10 three-level and 6 dim-2 differential-evolution
+  restarts, no negative feasible witness; best feasible value lowered to
+  `+0.00456`); need a different non-random construction or a no-go theorem.
 - WP2: MWPM/ML decoding and idle noise for circuit-level surface-code
   thresholds; correlated multi-qubit noise beyond collective dephasing (the
   collective telegraph benchmark is now recorded).
