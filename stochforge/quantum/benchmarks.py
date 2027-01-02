@@ -844,6 +844,91 @@ def qutrit_tomography_benchmark(
     }
 
 
+def circuit_level_idle_surface_code_benchmark(
+    p_values: Sequence[float] = (0.0005, 0.001, 0.002, 0.005, 0.01),
+    shots: int = 5000,
+    seed: int = 2027,
+) -> dict[str, Any]:
+    """WP2 circuit-level noise with per-layer idle depolarizing errors."""
+    from .circuit_noise import MemoryFaultModel, sample_memory_shots
+
+    rng = np.random.default_rng(seed)
+    models = {
+        "no_idle": MemoryFaultModel(3, idle_noise=False),
+        "idle": MemoryFaultModel(3, idle_noise=True),
+    }
+    single_stats: dict[str, Any] = {}
+    noiseless: dict[str, Any] = {}
+    for name, model in models.items():
+        single_logical = 0
+        zero_syndrome = 0
+        misdecoded = 0
+        order_p_coeff = 0.0
+        for fault, (syndrome, logical) in zip(model.faults, model.fault_signatures):
+            if logical:
+                single_logical += 1
+            if logical and syndrome == 0:
+                zero_syndrome += 1
+            if logical != model.decode(syndrome):
+                misdecoded += 1
+                order_p_coeff += float(fault["coeff"])
+        single_stats[name] = {
+            "elementary_faults": len(model.faults),
+            "single_faults_with_logical_effect": int(single_logical),
+            "zero_syndrome_logical_single_faults": int(zero_syndrome),
+            "misdecoded_single_faults": int(misdecoded),
+            "leading_order_p_failure_coefficient": float(order_p_coeff),
+            "fault_counts": model.fault_counts(),
+        }
+        noiseless[name] = sample_memory_shots(model, 0.0, 10, np.random.default_rng(seed + 1))
+    rows: list[dict[str, Any]] = []
+    for p in p_values:
+        row: dict[str, Any] = {"p": float(p)}
+        for name, model in models.items():
+            result = sample_memory_shots(model, float(p), int(shots), rng)
+            row[f"{name}_logical_error_rate"] = result["logical_error_rate"]
+            row[f"{name}_undecoded_syndrome_fraction"] = result["undecoded_syndrome_fraction"]
+            row[f"{name}_mean_detector_weight"] = result["mean_detector_weight"]
+        rows.append(row)
+    return {
+        "description": (
+            "WP2 distance-3 surface-code memory-Z circuit-level benchmark comparing "
+            "gate/measurement/reset noise only against the same model with per-layer "
+            "idle single-qubit depolarizing noise (8 nominal layers per round, "
+            "24 layers total; idle_qubits = qubits not touched in a layer)"
+        ),
+        "p_values": [float(p) for p in p_values],
+        "shots_per_point": int(shots),
+        "seed": int(seed),
+        "layers_per_round": 8,
+        "rows": rows,
+        "single_fault_stats": single_stats,
+        "noiseless": noiseless,
+        "checks": {
+            "noiseless_zero_both": bool(
+                noiseless["no_idle"]["logical_error_rate"] == 0.0
+                and noiseless["idle"]["logical_error_rate"] == 0.0
+            ),
+            "single_fault_order_p_coefficient_zero_both": bool(
+                abs(single_stats["no_idle"]["leading_order_p_failure_coefficient"]) < 1e-12
+                and abs(single_stats["idle"]["leading_order_p_failure_coefficient"]) < 1e-12
+            ),
+            "no_zero_syndrome_logical_single_faults_both": bool(
+                single_stats["no_idle"]["zero_syndrome_logical_single_faults"] == 0
+                and single_stats["idle"]["zero_syndrome_logical_single_faults"] == 0
+            ),
+            "idle_noise_worsens_error_at_every_p": bool(
+                all(row["idle_logical_error_rate"] >= row["no_idle_logical_error_rate"] for row in rows)
+                and rows[-1]["idle_logical_error_rate"] > rows[-1]["no_idle_logical_error_rate"]
+            ),
+            "error_rate_grows_with_p_both": bool(
+                rows[-1]["idle_logical_error_rate"] > rows[0]["idle_logical_error_rate"]
+                and rows[-1]["no_idle_logical_error_rate"] > rows[0]["no_idle_logical_error_rate"]
+            ),
+        },
+    }
+
+
 def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "description": "StochForge local quantum toolkit benchmark suite",

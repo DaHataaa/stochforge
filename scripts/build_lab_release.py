@@ -86,7 +86,8 @@ dedicated module.
   logical revivals (`stochforge/quantum/nonmarkov.py`,
   `results/quantum/nonmarkov_qec.json`); circuit-level surface-code memory-Z
   Pauli-frame simulator (`stochforge/quantum/circuit_noise.py`,
-  `results/quantum/circuit_level_surface_code.json`);
+  `results/quantum/circuit_level_surface_code.json`) and per-layer idle-noise
+  variant (`results/quantum/circuit_level_idle.json`);
 - Quantum WP1 extended projected-kernel scan (3000 trials, dims 2-5, 1207 DN,
   0 negative witnesses, `results/quantum/process_moment_scan_large.json`);
 - Quantum WP1 vectorized big-bank scan (1000 trials, 3057 witnesses, 465 DN,

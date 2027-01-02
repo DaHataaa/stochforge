@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.104.0): Project B preprint v1.58 is
+Status (2027-01-02, `stochforge` v1.105.0): Project B preprint v1.59 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.58 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.59 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -698,6 +698,20 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   identity `0.937673 -> 0.987852`, depolarizing `p=0.2` `0.866555 -> 0.970909`
   for `100 -> 2000` shots; raw Choi non-CP at low shots, all projected CPTP;
 - WP6 lab summary extended to 15 artifacts / 41 checks; 288 tests.
+
+### Phase 31 - WP2 circuit-level per-layer idle-noise benchmark (done, v1.105.0)
+
+- `build_layered_memory_circuit` and `MemoryFaultModel(..., idle_noise=True)`:
+  8 nominal layers per round (24 total), per-layer independent single-qubit
+  depolarizing noise on idle qubits; 630 additional idle Pauli faults, 1878
+  elementary faults total, decoder tables 297 single / 23580 pair syndromes;
+- idle single-fault certificate: 276 logical-effect faults, 0 zero-syndrome,
+  0 misdecoded, leading `O(p)` coefficient `0.0`;
+- artifact `results/quantum/circuit_level_idle.json`
+  (`examples/quantum_circuit_level_idle.py`): at `p=0.01` (5000 shots)
+  no-idle logical error `0.0284`, idle `0.2166`; idle noise worsens error at
+  every sampled `p`; all five checks true;
+- WP6 lab summary extended to 16 artifacts / 46 checks; 289 tests.
 
 ## Risk register
 

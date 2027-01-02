@@ -1,0 +1,122 @@
+{
+  "description": "WP2 distance-3 surface-code memory-Z circuit-level benchmark comparing gate/measurement/reset noise only against the same model with per-layer idle single-qubit depolarizing noise (8 nominal layers per round, 24 layers total; idle_qubits = qubits not touched in a layer)",
+  "p_values": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01
+  ],
+  "shots_per_point": 5000,
+  "seed": 2027,
+  "layers_per_round": 8,
+  "rows": [
+    {
+      "p": 0.0005,
+      "no_idle_logical_error_rate": 0.0,
+      "no_idle_undecoded_syndrome_fraction": 0.0,
+      "no_idle_mean_detector_weight": 0.099,
+      "idle_logical_error_rate": 0.0006,
+      "idle_undecoded_syndrome_fraction": 0.0002,
+      "idle_mean_detector_weight": 0.2992
+    },
+    {
+      "p": 0.001,
+      "no_idle_logical_error_rate": 0.0002,
+      "no_idle_undecoded_syndrome_fraction": 0.0002,
+      "no_idle_mean_detector_weight": 0.2232,
+      "idle_logical_error_rate": 0.003,
+      "idle_undecoded_syndrome_fraction": 0.0012,
+      "idle_mean_detector_weight": 0.5798
+    },
+    {
+      "p": 0.002,
+      "no_idle_logical_error_rate": 0.0004,
+      "no_idle_undecoded_syndrome_fraction": 0.0008,
+      "no_idle_mean_detector_weight": 0.3912,
+      "idle_logical_error_rate": 0.0148,
+      "idle_undecoded_syndrome_fraction": 0.0118,
+      "idle_mean_detector_weight": 1.1526
+    },
+    {
+      "p": 0.005,
+      "no_idle_logical_error_rate": 0.0068,
+      "no_idle_undecoded_syndrome_fraction": 0.0128,
+      "no_idle_mean_detector_weight": 1.0458,
+      "idle_logical_error_rate": 0.0678,
+      "idle_undecoded_syndrome_fraction": 0.1098,
+      "idle_mean_detector_weight": 2.5858
+    },
+    {
+      "p": 0.01,
+      "no_idle_logical_error_rate": 0.0284,
+      "no_idle_undecoded_syndrome_fraction": 0.0606,
+      "no_idle_mean_detector_weight": 1.955,
+      "idle_logical_error_rate": 0.2166,
+      "idle_undecoded_syndrome_fraction": 0.4042,
+      "idle_mean_detector_weight": 4.687
+    }
+  ],
+  "single_fault_stats": {
+    "no_idle": {
+      "elementary_faults": 1248,
+      "single_faults_with_logical_effect": 168,
+      "zero_syndrome_logical_single_faults": 0,
+      "misdecoded_single_faults": 0,
+      "leading_order_p_failure_coefficient": 0.0,
+      "fault_counts": {
+        "reset_pauli": 72,
+        "pauli": 72,
+        "cx_pair": 1080,
+        "measure_flip": 24,
+        "elementary_faults": 1248,
+        "decoder_single_syndromes": 229,
+        "decoder_pair_syndromes": 13738
+      }
+    },
+    "idle": {
+      "elementary_faults": 1878,
+      "single_faults_with_logical_effect": 276,
+      "zero_syndrome_logical_single_faults": 0,
+      "misdecoded_single_faults": 0,
+      "leading_order_p_failure_coefficient": 0.0,
+      "fault_counts": {
+        "reset_pauli": 72,
+        "pauli": 72,
+        "cx_pair": 1080,
+        "measure_flip": 24,
+        "idle_pauli": 630,
+        "elementary_faults": 1878,
+        "decoder_single_syndromes": 297,
+        "decoder_pair_syndromes": 23580
+      }
+    }
+  },
+  "noiseless": {
+    "no_idle": {
+      "p": 0.0,
+      "shots": 10,
+      "logical_error_rate": 0.0,
+      "logical_error_count": 0,
+      "raw_logical_flip_rate": 0.0,
+      "undecoded_syndrome_fraction": 0.0,
+      "mean_detector_weight": 0.0
+    },
+    "idle": {
+      "p": 0.0,
+      "shots": 10,
+      "logical_error_rate": 0.0,
+      "logical_error_count": 0,
+      "raw_logical_flip_rate": 0.0,
+      "undecoded_syndrome_fraction": 0.0,
+      "mean_detector_weight": 0.0
+    }
+  },
+  "checks": {
+    "noiseless_zero_both": true,
+    "single_fault_order_p_coefficient_zero_both": true,
+    "no_zero_syndrome_logical_single_faults_both": true,
+    "idle_noise_worsens_error_at_every_p": true,
+    "error_rate_grows_with_p_both": true
+  }
+}

@@ -26,6 +26,7 @@ from stochforge.quantum import (
     MemoryFaultModel,
     blp_trace_distance,
     bloch_vector,
+    build_layered_memory_circuit,
     build_memory_circuit,
     sample_memory_shots,
     channel_from_choi,
@@ -747,6 +748,40 @@ def test_wp4_general_dimension_qutrit_process_tomography():
     assert dep[0]["raw_cp_fraction"] == 0.0
     assert all(row["projected_cptp_fraction"] == 1.0 for row in dep)
     assert len(data["channels"]) == 4
+
+
+def test_wp2_circuit_level_idle_noise_surface_code_benchmark():
+    ops, layers = build_layered_memory_circuit(3)
+    assert len(ops) == 144
+    assert len(layers) == 24
+    assert all(layer["idle_qubits"] for layer in layers)
+
+    model = MemoryFaultModel(3, idle_noise=True)
+    counts = model.fault_counts()
+    assert counts["elementary_faults"] == 1878
+    assert counts["idle_pauli"] == 630
+    assert counts["cx_pair"] == 1080
+    assert counts["measure_flip"] == 24
+    assert len(model.pair_counts) > 20000
+    noiseless = sample_memory_shots(model, 0.0, 10, np.random.default_rng(0))
+    assert noiseless["logical_error_count"] == 0
+    misdecoded = sum(
+        1
+        for fault, (syndrome, logical) in zip(model.faults, model.fault_signatures)
+        if logical ^ model.decode(syndrome)
+    )
+    assert misdecoded == 0
+
+    path = ROOT / "results" / "quantum" / "circuit_level_idle.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert all(data["checks"].values())
+    assert data["single_fault_stats"]["idle"]["elementary_faults"] == 1878
+    assert data["single_fault_stats"]["idle"]["leading_order_p_failure_coefficient"] == 0.0
+    assert data["single_fault_stats"]["idle"]["zero_syndrome_logical_single_faults"] == 0
+    rows = data["rows"]
+    assert len(rows) == 5
+    assert rows[-1]["idle_logical_error_rate"] > rows[-1]["no_idle_logical_error_rate"] + 0.1
+    assert rows[0]["idle_logical_error_rate"] >= rows[0]["no_idle_logical_error_rate"]
 
 
 def test_quantum_lab_summary_and_http_endpoints():

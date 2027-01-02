@@ -29,6 +29,7 @@ ARTIFACT_FILES: dict[str, str] = {
     "correlated_nonmarkov_qec": "correlated_nonmarkov_qec.json",
     "thermal_bridge": "thermal_bridge.json",
     "qutrit_tomography": "qutrit_tomography.json",
+    "circuit_level_idle": "circuit_level_idle.json",
 }
 
 
@@ -171,6 +172,18 @@ def _highlights(name: str, data: dict[str, Any]) -> tuple[dict[str, Any], dict[s
                 "drive_max": rows[-1]["drive"] if rows else None,
                 "j_cold_at_drive_max": rows[-1]["j_cold_into_system"] if rows else None,
                 "entropy_production_at_drive_max": rows[-1]["entropy_production_rate"] if rows else None,
+            },
+            dict(data.get("checks", {})),
+        )
+    if name == "circuit_level_idle":
+        rows = data.get("rows", [])
+        return (
+            {
+                "shots_per_point": data.get("shots_per_point"),
+                "p_max": rows[-1]["p"] if rows else None,
+                "idle_error_rate_at_p_max": rows[-1]["idle_logical_error_rate"] if rows else None,
+                "no_idle_error_rate_at_p_max": rows[-1]["no_idle_logical_error_rate"] if rows else None,
+                "idle_elementary_faults": data.get("single_fault_stats", {}).get("idle", {}).get("elementary_faults"),
             },
             dict(data.get("checks", {})),
         )

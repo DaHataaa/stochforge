@@ -79,6 +79,57 @@ def build_memory_circuit(rounds: int = ROUNDS) -> list[tuple[Any, ...]]:
     return ops
 
 
+def build_layered_memory_circuit(rounds: int = ROUNDS) -> tuple[list[tuple[Any, ...]], list[dict[str, Any]]]:
+    """Layered version used by the optional idle-noise model.
+
+    Each syndrome round has 8 nominal layers: ancilla reset; X-check
+    Hadamards; four CNOT steps; X-check Hadamards; ancilla measurement.
+    """
+    ops: list[tuple[Any, ...]] = []
+    layers: list[dict[str, Any]] = []
+
+    def add_layer(layer_ops: list[tuple[Any, ...]]) -> None:
+        if not layer_ops:
+            return
+        start = len(ops)
+        ops.extend(layer_ops)
+        active: set[int] = set()
+        for op in layer_ops:
+            kind = op[0]
+            if kind in ("reset", "h", "measure"):
+                active.add(int(op[1]))
+            elif kind == "cx":
+                active.add(int(op[1]))
+                active.add(int(op[2]))
+        layers.append({
+            "index": len(layers),
+            "start": start,
+            "end": len(ops) - 1,
+            "ops_in_layer": list(range(start, len(ops))),
+            "active_qubits": sorted(active),
+            "idle_qubits": [q for q in range(N_QUBITS) if q not in active],
+        })
+
+    for r in range(int(rounds)):
+        add_layer([("reset", ancilla) for _, _, ancilla in CHECKS])
+        add_layer([("h", CHECKS[c][2]) for c in range(4)])
+        for step in range(4):
+            layer_ops: list[tuple[Any, ...]] = []
+            for c, (kind, support, ancilla) in enumerate(CHECKS):
+                order = CHECK_CNOT_ORDER[c]
+                if step >= len(order):
+                    continue
+                q = order[step]
+                if kind == "X":
+                    layer_ops.append(("cx", ancilla, q))
+                else:
+                    layer_ops.append(("cx", q, ancilla))
+            add_layer(layer_ops)
+        add_layer([("h", CHECKS[c][2]) for c in range(4)])
+        add_layer([("measure", CHECKS[c][2], r, c) for c in range(8)])
+    return ops, layers
+
+
 def _apply_h(x: int, z: int, q: int) -> tuple[int, int]:
     bit = 1 << q
     xb = (x & bit) != 0
@@ -138,9 +189,18 @@ def _logical_z_flip(x_data: int) -> int:
 class MemoryFaultModel:
     """Elementary fault list and single/pair lookup decoder for the circuit."""
 
-    def __init__(self, rounds: int = ROUNDS):
+    def __init__(self, rounds: int = ROUNDS, idle_noise: bool = False):
         self.rounds = int(rounds)
-        self.ops = build_memory_circuit(self.rounds)
+        self.idle_noise = bool(idle_noise)
+        if self.idle_noise:
+            self.ops, self.layers = build_layered_memory_circuit(self.rounds)
+            self.idle_at_op: dict[int, list[int]] = {}
+            for layer in self.layers:
+                self.idle_at_op.setdefault(int(layer["end"]), []).extend(layer["idle_qubits"])
+        else:
+            self.ops = build_memory_circuit(self.rounds)
+            self.layers = []
+            self.idle_at_op = {}
         self.faults: list[dict[str, Any]] = []
         self._build_faults()
 
@@ -182,48 +242,44 @@ class MemoryFaultModel:
             if kind == "h":
                 for pauli in (1, 2, 3):
                     self.faults.append({
-                        "kind": "pauli", "op_index": index, "qubit": op[1], "pauli": pauli, "coeff": 1.0 / 3.0,
+                        "kind": "pauli", "op_index": index, "qubit": op[1], "pauli": pauli,
+                        "coeff": 1.0 / 3.0, "slot": ("op", index),
                     })
             elif kind == "reset":
                 for pauli in (1, 2, 3):
                     self.faults.append({
-                        "kind": "reset_pauli", "op_index": index, "qubit": op[1], "pauli": pauli, "coeff": 1.0 / 3.0,
+                        "kind": "reset_pauli", "op_index": index, "qubit": op[1], "pauli": pauli,
+                        "coeff": 1.0 / 3.0, "slot": ("op", index),
                     })
             elif kind == "cx":
                 c, t = op[1], op[2]
-                # Two-qubit depolarizing: all 15 non-identity Pauli pairs have
-                # probability p/15 and are elementary order-p faults.
                 for pair in range(1, 16):
                     code_c = pair & 3
                     code_t = (pair >> 2) & 3
-                    fault = {"kind": "cx_pair", "op_index": index, "coeff": 1.0 / 15.0}
+                    fault: dict[str, Any] = {
+                        "kind": "cx_pair", "op_index": index, "coeff": 1.0 / 15.0, "slot": ("op", index),
+                    }
                     if code_c:
                         fault.update({"qubit": c, "pauli": code_c})
                     if code_t:
-                        fault.update({"qubit2": t, "pauli2": code_t})
-                    if code_c or code_t:
-                        # A pair with only target Pauli still needs the qubit2
-                        # slot to be applied by _run_with_faults.
                         if code_c:
-                            fault["qubit"] = c
-                            fault["pauli"] = code_c
-                        if code_t:
-                            fault["qubit2"] = t
-                            fault["pauli2"] = code_t
+                            fault.update({"qubit2": t, "pauli2": code_t})
+                        else:
+                            fault.update({"qubit": t, "pauli": code_t})
+                    if code_c or code_t:
                         self.faults.append(fault)
             elif kind == "measure":
-                self.faults.append({"kind": "measure_flip", "op_index": index, "coeff": 1.0})
-        # _run_with_faults requires qubit/pauli for non-measure faults; for
-        # CNOT pairs containing only a target Pauli, promote the target to the
-        # primary slot.
-        normalized: list[dict[str, Any]] = []
-        for fault in self.faults:
-            if fault["kind"] == "cx_pair" and "qubit" not in fault and "qubit2" in fault:
-                fault = dict(fault)
-                fault["qubit"] = fault.pop("qubit2")
-                fault["pauli"] = fault.pop("pauli2")
-            normalized.append(fault)
-        self.faults = normalized
+                self.faults.append({
+                    "kind": "measure_flip", "op_index": index, "coeff": 1.0, "slot": ("op", index),
+                })
+        if self.idle_noise:
+            for layer in self.layers:
+                for q in layer["idle_qubits"]:
+                    for pauli in (1, 2, 3):
+                        self.faults.append({
+                            "kind": "idle_pauli", "op_index": int(layer["end"]), "qubit": int(q), "pauli": pauli,
+                            "coeff": 1.0 / 3.0, "slot": ("idle", int(layer["index"]), int(q)),
+                        })
         self.fault_signatures: list[tuple[int, int]] = []
         for fault in self.faults:
             syndrome, logical = self._run_with_faults([fault])
@@ -241,10 +297,10 @@ class MemoryFaultModel:
             if s_i == 0:
                 continue
             w_i = float(self.faults[i]["coeff"])
-            op_i = self.faults[i]["op_index"]
+            slot_i = self.faults[i]["slot"]
             for j in range(i + 1, n):
-                if self.faults[j]["op_index"] == op_i:
-                    continue  # one noise event per operation slot
+                if self.faults[j]["slot"] == slot_i:
+                    continue  # one elementary noise event per noise slot
                 s_j, l_j = self.fault_signatures[j]
                 if s_j == 0:
                     continue
@@ -308,7 +364,7 @@ def sample_memory_shots(
     for _ in range(int(shots)):
         x = z = 0
         raw = [[0] * 8 for _ in range(rounds)]
-        for op in model.ops:
+        for op_index, op in enumerate(model.ops):
             kind = op[0]
             if kind == "reset":
                 q = op[1]
@@ -337,6 +393,10 @@ def sample_memory_shots(
                 if p > 0.0 and rng.random() < p:
                     outcome ^= 1
                 raw[r][c] ^= outcome
+            if model.idle_at_op and p > 0.0:
+                for idle_q in model.idle_at_op.get(op_index, ()):
+                    if rng.random() < p:
+                        x, z = _apply_pauli(x, z, idle_q, int(rng.integers(1, 4)))
         syndrome = _raw_detectors(raw, x, rounds)
         logical = _logical_z_flip(x)
         raw_logical_flips += logical

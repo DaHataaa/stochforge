@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.104.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.105.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -426,11 +426,11 @@ positivity of the sampled channel.
 - Desktop web UI (`stochforge/lab/web/index.html`) gains a **Quantum** tab
   that loads the summary, renders artifact cards with check status and
   highlights, and shows the raw summary JSON.
-- The summary exposes 15 artifacts and 41 check flags (all true by default),
-  including all three WP1 scans and both optimization artifacts, the
-  circuit-level surface-code benchmark, the correlated telegraph QEC artifact,
-  the two-bath thermal bridge and the qutrit tomography benchmark; the
-  endpoints and tab are covered by tests.
+- The summary exposes 16 artifacts and 46 check flags (all true by default),
+  including all three WP1 scans and both optimization artifacts, both
+  circuit-level surface-code benchmarks (with and without idle noise), the
+  correlated telegraph QEC artifact, the two-bath thermal bridge and the
+  qutrit tomography benchmark; the endpoints and tab are covered by tests.
 
 ## 10. WP2 - circuit-level surface-code memory experiment (done, v1.100.0)
 
@@ -481,15 +481,52 @@ not MWPM/ML and leaves syndromes outside its single/pair tables uncorrected;
 the noise model omits idle errors; results are Monte Carlo evidence, not an
 exact threshold theorem.
 
+### 10.1 Per-layer idle-noise extension (v1.105.0)
+
+Implementation: `build_layered_memory_circuit`,
+`MemoryFaultModel(..., idle_noise=True)`,
+`circuit_level_idle_surface_code_benchmark`,
+`examples/quantum_circuit_level_idle.py`; artifact
+`results/quantum/circuit_level_idle.json`.
+
+The layered schedule has 8 nominal layers per round (24 layers total):
+ancilla reset, X-check Hadamards, four CNOT steps, X-check Hadamards, ancilla
+measurement.  Qubits not touched in a layer receive independent single-qubit
+depolarizing noise with probability `p` (X,Y,Z each `p/3`); gate, reset,
+measurement and CNOT noise are the same as in the base model.  CNOTs within a
+layer follow `CHECK_CNOT_ORDER`; this is a nominal layered schedule, not a
+calibrated hardware timing model.
+
+- 630 additional idle Pauli elementary faults: 1878 elementary faults in
+  total; decoder tables cover 297 single and 23580 pair syndromes.
+- Single-fault certificate for the idle model: 276 single faults have a
+  logical effect, 0 have zero syndrome, 0 are misdecoded, and the leading
+  `O(p)` failure coefficient is `0.0`.
+- Monte Carlo comparison (5000 shots per point, seed 2027):
+
+| p | no-idle logical error | idle logical error | idle undecoded fraction |
+|---|---|---|---|
+| 0.0005 | `0.0` | `0.0006` | `0.0002` |
+| 0.001 | `0.0002` | `0.0030` | `0.0012` |
+| 0.002 | `0.0004` | `0.0148` | `0.0118` |
+| 0.005 | `0.0068` | `0.0678` | `0.1098` |
+| 0.01 | `0.0284` | `0.2166` | `0.4042` |
+
+Idle noise worsens the logical error rate at every sampled `p`, as expected;
+all five checks in the artifact are `True`.  Limitations: the decoder is
+still the single/pair lookup (not MWPM/ML), and high-`p` undecoded fractions
+are large, so these are finite Monte Carlo comparisons, not a threshold
+theorem.
+
 ## 11. What is open
 
 - WP1: no quantum non-CP moment counterexample found yet (three random scans,
   5000 trials total plus 10 three-level and 6 dim-2 differential-evolution
   restarts, no negative feasible witness; best feasible value lowered to
   `+0.00456`); need a different non-random construction or a no-go theorem.
-- WP2: MWPM/ML decoding and idle noise for circuit-level surface-code
-  thresholds; correlated multi-qubit noise beyond collective dephasing (the
-  collective telegraph benchmark is now recorded).
+- WP2: MWPM/ML decoding for circuit-level surface-code thresholds (idle noise
+  and correlated collective dephasing are now recorded); threshold extraction
+  needs a larger-distance patch and a stronger decoder.
 - WP3: finite-time thermodynamic uncertainty relations and genuine
   heat-engine/refrigerator COP benchmarks beyond the coherent thermal bridge.
 - WP4: SDP-based CPTP projection and tomography with finite-sample

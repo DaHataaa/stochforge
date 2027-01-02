@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.104.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.105.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -101,7 +101,7 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.thermo` | WP3 observed/hidden entropy budgets with pinching, visibility `kappa`, coherence residual, population and GNS detailed-balance diagnostics -> `results/quantum/thermo_benchmarks.json` |
 | `stochforge.quantum.tomography` | WP4 CPTP projection (Smolin-Gambetta-Smith), PTM/Choi inversion, coherent information, finite-shot qubit and general-dimension (qutrit) process tomography -> `results/quantum/tomography_robustness.json`, `results/quantum/qutrit_tomography.json` |
 | `stochforge.quantum.nonmarkov` | WP2 exact classical-telegraph dephasing channels, BLP backflow and coded logical revivals -> `results/quantum/nonmarkov_qec.json` |
-| `stochforge.quantum.circuit_noise` | WP2 circuit-level Pauli-frame memory-Z simulator for the distance-3 surface code, 1248 elementary faults, weighted single/pair lookup decoder -> `results/quantum/circuit_level_surface_code.json` |
+| `stochforge.quantum.circuit_noise` | WP2 circuit-level Pauli-frame memory-Z simulator for the distance-3 surface code, optional per-layer idle noise, weighted single/pair lookup decoder -> `results/quantum/circuit_level_surface_code.json`, `results/quantum/circuit_level_idle.json` |
 | `stochforge.quantum.thermo` | WP3 also includes `two_bath_chain_model`/`heat_currents` coherent thermal-bridge benchmark -> `results/quantum/thermal_bridge.json` |
 | `stochforge.lab.quantum` | WP6 local-lab summary/artifact reader and `/api/quantum/*` endpoints, Quantum tab in the local desktop UI |
 | `stochforge.quantum.validation` | Deterministic Qiskit/Qiskit-Aer cross-validation bank -> `results/quantum/qiskit_crosscheck.json` |
@@ -308,10 +308,18 @@ Completed in v1.104.0:
   CPTP; exact reconstruction fidelity `1.0`;
 - WP6 lab summary extended to 15 artifacts / 41 checks.
 
+Completed in v1.105.0:
+- WP2 circuit-level per-layer idle-noise extension (`MemoryFaultModel(...,
+  idle_noise=True)`, `build_layered_memory_circuit`): 630 idle Pauli faults,
+  1878 elementary faults total, single-fault `O(p)` coefficient `0.0`;
+  idle noise worsens logical error (`0.0284 -> 0.2166` at `p=0.01`, 5000
+  shots) (`results/quantum/circuit_level_idle.json`);
+- WP6 lab summary extended to 16 artifacts / 46 checks.
+
 Next targets (not yet completed): WP1 different non-random construction or
-no-go theorem; WP2 MWPM/ML decoding and idle noise for circuit-level
-thresholds; WP3 finite-time thermodynamic uncertainty relations and
-heat-engine/COP benchmarks; WP4 SDP-based CPTP projection.
+no-go theorem; WP2 MWPM/ML decoding and larger-distance thresholds; WP3
+finite-time thermodynamic uncertainty relations and heat-engine/COP
+benchmarks; WP4 SDP-based CPTP projection.
 
 ## 5. Risks and limitations
 

@@ -11,6 +11,7 @@ from .benchmarks import (
     bell_state_benchmark,
     channel_table,
     ghz_state_benchmark,
+    circuit_level_idle_surface_code_benchmark,
     circuit_level_surface_code_benchmark,
     correlated_telegraph_qec_benchmark,
     non_markovianity_benchmark,
@@ -55,6 +56,7 @@ from .circuits import (
 )
 from .circuit_noise import (
     MemoryFaultModel,
+    build_layered_memory_circuit,
     build_memory_circuit,
     sample_memory_shots,
 )
@@ -286,10 +288,12 @@ __all__ = [
     "tomography_robustness_benchmark",
     "nonmarkovian_telegraph_qec_benchmark",
     "circuit_level_surface_code_benchmark",
+    "circuit_level_idle_surface_code_benchmark",
     "correlated_telegraph_qec_benchmark",
     "thermal_bridge_benchmark",
     "MemoryFaultModel",
     "build_memory_circuit",
+    "build_layered_memory_circuit",
     "sample_memory_shots",
     "telegraph_coherence",
     "telegraph_dephasing_channel",
