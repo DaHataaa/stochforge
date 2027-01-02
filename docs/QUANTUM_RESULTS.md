@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.99.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.100.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -257,6 +257,9 @@ artifact `results/quantum/tomography_robustness.json`.
 - All checks in the artifact are `True`: exact PTM roundtrip, all projected
   channels CPTP, high-shot identity fidelity `> 0.995`, and fidelity growth
   with shots.
+- CPTP projection is dimension-generic and also verified on a corrupted
+  qutrit depolarizing channel (`dim=3`, `p=0.2`): the projected Choi matrix
+  satisfies CP/TP with TP error `< 1e-9` and process fidelity `0.9700`.
 
 ## 8. WP2 - non-Markovian telegraph dephasing and logical revivals (done, v1.99.0)
 
@@ -295,18 +298,70 @@ With `lambda = 0.2`, `g = 1.0`, sampling `t = 0, 0.25, ..., 6`:
 - Desktop web UI (`stochforge/lab/web/index.html`) gains a **Quantum** tab
   that loads the summary, renders artifact cards with check status and
   highlights, and shows the raw summary JSON.
-- The summary currently exposes 7 artifacts and 19 check flags (all true by
-  default); the new endpoint and tab are covered by tests.
+- The summary exposes 8 artifacts and 24 check flags (all true by default),
+  including the circuit-level surface-code benchmark; the endpoints and tab
+  are covered by tests.
 
-## 10. What is open
+## 10. WP2 - circuit-level surface-code memory experiment (done, v1.100.0)
+
+Implementation: `stochforge/quantum/circuit_noise.py`,
+`circuit_level_surface_code_benchmark`,
+`examples/quantum_circuit_level_surface_code.py`; artifact
+`results/quantum/circuit_level_surface_code.json`.
+
+**Circuit.** Distance-3 rotated surface-code patch (`surface_code_d3_*`):
+9 data qubits, 4 X-check ancillas and 4 Z-check ancillas (17 qubits total),
+3 syndrome-extraction rounds (144 operations), memory-Z experiment.  There
+are 24 detectors: 4 first-round Z checks (deterministic for the initial
+`|0...0>` state), 16 consecutive-round syndrome differences and 4 final
+data-vs-last-round Z-check parities.  CNOT orders for the two weight-4 X
+checks are chosen with vertical last-two targets so that a weight-2 hook
+error is not a horizontal (logical-direction) pair.
+
+**Noise model.** Circuit-level depolarizing without idle errors: single-qubit
+depolarizing with probability `p` after every H/reset; two-qubit depolarizing
+with probability `p` after every CX (15 non-identity pairs each `p/15`);
+measurement outcome flip with probability `p`.  The memory experiment is
+simulated exactly in the Pauli frame (classical bitmasks, no statevector
+approximation) and decoded by a weighted minimum-order lookup over all
+elementary faults and pairs of faults at distinct operation slots.
+
+**Fault model.** 1248 elementary faults: 72 reset Paulis, 72 H-gate Paulis,
+1080 CX Pauli pairs, 24 measurement flips; decoder tables cover 229 single
+syndromes and 13738 pair syndromes.  Single-fault certificate:
+
+- 168 elementary faults have a logical effect, but **0** have zero syndrome;
+- **0** single faults are misdecoded by the weighted lookup;
+- the leading-order `O(p)` logical-failure coefficient is exactly `0.0`.
+
+**Monte Carlo results** (10000 shots per point, seed 2027):
+
+| p | logical errors / shots | logical error rate | undecoded syndrome fraction |
+|---|---|---|---|
+| 0.0005 | 0 / 10000 | `0.0` | `0.0` |
+| 0.001 | 4 / 10000 | `0.0004` | `0.0001` |
+| 0.002 | 14 / 10000 | `0.0014` | `0.0009` |
+| 0.005 | 69 / 10000 | `0.0069` | `0.0129` |
+| 0.01 | 315 / 10000 | `0.0315` | `0.0703` |
+| 0.02 | 980 / 10000 | `0.0980` | `0.2764` |
+
+Noiseless shots give zero logical errors and zero detector weight.  All five
+checks in the artifact are `True`.  Limitations are explicit: the decoder is
+not MWPM/ML and leaves syndromes outside its single/pair tables uncorrected;
+the noise model omits idle errors; results are Monte Carlo evidence, not an
+exact threshold theorem.
+
+## 11. What is open
 
 - WP1: no quantum non-CP moment counterexample found yet; need optimized
   search or a no-go theorem.
-- WP2: circuit-level (hook-error) surface-code noise; correlated multi-qubit
-  telegraph noise beyond independent single-qubit dephasing.
+- WP2: correlated multi-qubit non-Markovian noise beyond independent
+  single-qubit dephasing; MWPM/ML decoding and idle noise for circuit-level
+  surface-code thresholds.
 - WP3: finite-time thermodynamic uncertainty relations and driven
   thermal-machine workloads beyond the passive Gibbs-sampler benchmarks.
-- WP4: general (non-qubit) process tomography and SDP-based CPTP projection
-  beyond the qubit linear-inversion benchmark.
+- WP4: general-dimension process tomography and SDP-based CPTP projection
+  beyond the qubit linear-inversion benchmark (CPTP projection itself is
+  dimension-generic and verified on a qutrit channel).
 - B4z phase-type realization at r=2 remains a separate open realization step
   for the full phase-type converse at two ports.

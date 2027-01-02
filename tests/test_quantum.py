@@ -23,8 +23,11 @@ from stochforge.quantum import (
     bell_circuit,
     bell_state_benchmark,
     bit_flip,
+    MemoryFaultModel,
     blp_trace_distance,
     bloch_vector,
+    build_memory_circuit,
+    sample_memory_shots,
     channel_from_choi,
     channel_from_pauli_transfer_matrix,
     channel_table,
@@ -503,6 +506,21 @@ def test_wp4_cptp_projection_coherent_information_and_tomography():
     for name, entry in data["channels"].items():
         assert abs(entry["coherent_information_profile"]["I/2"]) >= 0.0
 
+    # CPTP projection is dimension-generic: verify on a corrupted qutrit channel.
+    qutrit = depolarizing_channel(0.2, dim=3)
+    qutrit_diag = choi_diagnostics(qutrit.choi(), 3)
+    assert qutrit_diag["cp"] and qutrit_diag["tp"]
+    corrupt_qutrit = qutrit.choi() + 0.02 * (
+        rng.normal(size=(9, 9)) + 1j * rng.normal(size=(9, 9))
+    )
+    corrupt_qutrit = 0.5 * (corrupt_qutrit + corrupt_qutrit.conj().T)
+    proj_qutrit, info_qutrit = project_choi_to_cptp(corrupt_qutrit, 3)
+    assert info_qutrit["converged"] is True
+    diag_qutrit = choi_diagnostics(proj_qutrit, 3)
+    assert diag_qutrit["cp"] and diag_qutrit["tp"]
+    assert diag_qutrit["tp_error"] < 1e-9
+    assert choi_process_fidelity(proj_qutrit, qutrit.choi(), 3) > 0.9
+
 
 def test_wp2_nonmarkovian_telegraph_dephasing_and_logical_revival():
     lam, coupling = 0.2, 1.0
@@ -525,6 +543,43 @@ def test_wp2_nonmarkovian_telegraph_dephasing_and_logical_revival():
     by_time = {row["time"]: row for row in data["key_points"]}
     assert by_time[6.0]["five_qubit_logical_fidelity"] > by_time[3.0]["five_qubit_logical_fidelity"] + 0.1
     assert by_time[3.0]["coherence_factor"] < 0.0 < by_time[6.0]["coherence_factor"]
+
+
+def test_wp2_circuit_level_surface_code_pauli_frame_benchmark():
+    ops = build_memory_circuit(3)
+    assert len(ops) == 144
+    model = MemoryFaultModel(3)
+    counts = model.fault_counts()
+    assert counts["elementary_faults"] == 1248
+    assert counts["cx_pair"] == 1080
+    assert counts["measure_flip"] == 24
+    assert len(model.single_counts) > 150
+    assert len(model.pair_counts) > 5000
+
+    noiseless = sample_memory_shots(model, 0.0, 10, np.random.default_rng(0))
+    assert noiseless["logical_error_count"] == 0
+    assert noiseless["mean_detector_weight"] == 0.0
+
+    # Every single elementary fault is corrected by the weighted lookup.
+    misdecoded = 0
+    for fault, (syndrome, logical) in zip(model.faults, model.fault_signatures):
+        if logical ^ model.decode(syndrome):
+            misdecoded += 1
+    assert misdecoded == 0
+
+    noisy_low = sample_memory_shots(model, 0.002, 500, np.random.default_rng(1))
+    noisy_high = sample_memory_shots(model, 0.02, 500, np.random.default_rng(2))
+    assert 0.0 <= noisy_low["logical_error_rate"] < noisy_high["logical_error_rate"]
+
+    path = ROOT / "results" / "quantum" / "circuit_level_surface_code.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert all(data["checks_status"].values())
+    assert data["single_fault_stats"]["misdecoded_single_faults"] == 0
+    assert data["single_fault_stats"]["leading_order_p_failure_coefficient"] == 0.0
+    rows = data["rows"]
+    assert rows[-1]["logical_error_rate"] > rows[0]["logical_error_rate"]
+    assert len(rows) == 6
+    assert data["noise_model"]["idle_errors"] is False
 
 
 def test_quantum_lab_summary_and_http_endpoints():

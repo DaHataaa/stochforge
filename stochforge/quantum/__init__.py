@@ -11,6 +11,7 @@ from .benchmarks import (
     bell_state_benchmark,
     channel_table,
     ghz_state_benchmark,
+    circuit_level_surface_code_benchmark,
     non_markovianity_benchmark,
     nonmarkovian_telegraph_qec_benchmark,
     qec_noise_atlas,
@@ -48,6 +49,11 @@ from .circuits import (
     embed_operator,
     gate_matrix,
     ghz_circuit,
+)
+from .circuit_noise import (
+    MemoryFaultModel,
+    build_memory_circuit,
+    sample_memory_shots,
 )
 from .linalg import (
     I2,
@@ -266,6 +272,10 @@ __all__ = [
     "quantum_thermo_benchmark",
     "tomography_robustness_benchmark",
     "nonmarkovian_telegraph_qec_benchmark",
+    "circuit_level_surface_code_benchmark",
+    "MemoryFaultModel",
+    "build_memory_circuit",
+    "sample_memory_shots",
     "telegraph_coherence",
     "telegraph_dephasing_channel",
     "telegraph_dephasing_path",

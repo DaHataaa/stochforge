@@ -21,6 +21,7 @@ ARTIFACT_FILES: dict[str, str] = {
     "thermo_benchmarks": "thermo_benchmarks.json",
     "tomography_robustness": "tomography_robustness.json",
     "nonmarkov_qec": "nonmarkov_qec.json",
+    "circuit_level_surface_code": "circuit_level_surface_code.json",
 }
 
 
@@ -109,6 +110,20 @@ def _highlights(name: str, data: dict[str, Any]) -> tuple[dict[str, Any], dict[s
                 "coupling": data.get("coupling"),
             },
             dict(data.get("checks", {})),
+        )
+    if name == "circuit_level_surface_code":
+        rows = data.get("rows", [])
+        return (
+            {
+                "rounds": data.get("rounds"),
+                "elementary_faults": data.get("fault_counts", {}).get("elementary_faults"),
+                "p_max": rows[-1]["p"] if rows else None,
+                "logical_error_rate_at_p_max": rows[-1]["logical_error_rate"] if rows else None,
+                "leading_order_p_failure_coefficient": data.get("single_fault_stats", {}).get(
+                    "leading_order_p_failure_coefficient"
+                ),
+            },
+            dict(data.get("checks_status", {})),
         )
     return ({}, {})
 

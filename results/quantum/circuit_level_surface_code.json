@@ -1,0 +1,230 @@
+{
+  "description": "WP2 circuit-level depolarizing memory-Z experiment on the 9-data-qubit distance-3 rotated surface code with 3 syndrome rounds and a single/pair minimum-order lookup decoder",
+  "noise_model": {
+    "single_qubit_depolarizing_after_h_reset": "p (X,Y,Z each p/3)",
+    "two_qubit_depolarizing_after_cx": "p (15 non-identity pairs each p/15)",
+    "measurement_flip": "p",
+    "idle_errors": false
+  },
+  "rounds": 3,
+  "n_data_qubits": 9,
+  "n_detectors": 24,
+  "checks": [
+    {
+      "kind": "X",
+      "support": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "ancilla": 9,
+      "cnot_order": [
+        1,
+        4,
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "X",
+      "support": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "ancilla": 10,
+      "cnot_order": [
+        5,
+        8,
+        4,
+        7
+      ]
+    },
+    {
+      "kind": "X",
+      "support": [
+        3,
+        6
+      ],
+      "ancilla": 11,
+      "cnot_order": [
+        3,
+        6
+      ]
+    },
+    {
+      "kind": "X",
+      "support": [
+        2,
+        5
+      ],
+      "ancilla": 12,
+      "cnot_order": [
+        2,
+        5
+      ]
+    },
+    {
+      "kind": "Z",
+      "support": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "ancilla": 13,
+      "cnot_order": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "Z",
+      "support": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "ancilla": 14,
+      "cnot_order": [
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "kind": "Z",
+      "support": [
+        0,
+        1
+      ],
+      "ancilla": 15,
+      "cnot_order": [
+        0,
+        1
+      ]
+    },
+    {
+      "kind": "Z",
+      "support": [
+        7,
+        8
+      ],
+      "ancilla": 16,
+      "cnot_order": [
+        7,
+        8
+      ]
+    }
+  ],
+  "fault_counts": {
+    "reset_pauli": 72,
+    "pauli": 72,
+    "cx_pair": 1080,
+    "measure_flip": 24,
+    "elementary_faults": 1248,
+    "decoder_single_syndromes": 229,
+    "decoder_pair_syndromes": 13738
+  },
+  "single_fault_stats": {
+    "elementary_faults": 1248,
+    "single_faults_with_logical_effect": 168,
+    "zero_syndrome_logical_single_faults": 0,
+    "misdecoded_single_faults": 0,
+    "leading_order_p_failure_coefficient": 0.0
+  },
+  "noiseless_shots": {
+    "p": 0.0,
+    "shots": 20,
+    "logical_error_rate": 0.0,
+    "logical_error_count": 0,
+    "raw_logical_flip_rate": 0.0,
+    "undecoded_syndrome_fraction": 0.0,
+    "mean_detector_weight": 0.0
+  },
+  "p_values": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "shots_per_point": 10000,
+  "seed": 2027,
+  "rows": [
+    {
+      "p": 0.0005,
+      "shots": 10000,
+      "logical_error_rate": 0.0,
+      "logical_error_count": 0,
+      "raw_logical_flip_rate": 0.0054,
+      "undecoded_syndrome_fraction": 0.0,
+      "mean_detector_weight": 0.1096,
+      "binomial_standard_error": 1e-08
+    },
+    {
+      "p": 0.001,
+      "shots": 10000,
+      "logical_error_rate": 0.0004,
+      "logical_error_count": 4,
+      "raw_logical_flip_rate": 0.012,
+      "undecoded_syndrome_fraction": 0.0001,
+      "mean_detector_weight": 0.225,
+      "binomial_standard_error": 0.0001999599959991998
+    },
+    {
+      "p": 0.002,
+      "shots": 10000,
+      "logical_error_rate": 0.0014,
+      "logical_error_count": 14,
+      "raw_logical_flip_rate": 0.0233,
+      "undecoded_syndrome_fraction": 0.0009,
+      "mean_detector_weight": 0.4335,
+      "binomial_standard_error": 0.0003739037309254884
+    },
+    {
+      "p": 0.005,
+      "shots": 10000,
+      "logical_error_rate": 0.0069,
+      "logical_error_count": 69,
+      "raw_logical_flip_rate": 0.0519,
+      "undecoded_syndrome_fraction": 0.0129,
+      "mean_detector_weight": 1.0397,
+      "binomial_standard_error": 0.0008277916404506632
+    },
+    {
+      "p": 0.01,
+      "shots": 10000,
+      "logical_error_rate": 0.0315,
+      "logical_error_count": 315,
+      "raw_logical_flip_rate": 0.1046,
+      "undecoded_syndrome_fraction": 0.0703,
+      "mean_detector_weight": 2.0167,
+      "binomial_standard_error": 0.0017466467874186814
+    },
+    {
+      "p": 0.02,
+      "shots": 10000,
+      "logical_error_rate": 0.098,
+      "logical_error_count": 980,
+      "raw_logical_flip_rate": 0.1765,
+      "undecoded_syndrome_fraction": 0.2764,
+      "mean_detector_weight": 3.6691,
+      "binomial_standard_error": 0.0029731464814233425
+    }
+  ],
+  "checks_status": {
+    "noiseless_logical_error_rate_zero": true,
+    "single_fault_order_p_coefficient_zero": true,
+    "no_zero_syndrome_logical_single_faults": true,
+    "error_rate_grows_with_p": true,
+    "decoder_covers_low_p_syndromes": true
+  }
+}

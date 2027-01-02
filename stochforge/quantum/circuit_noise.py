@@ -1,0 +1,357 @@
+"""WP2 circuit-level Pauli-frame simulator for the distance-3 surface-code patch.
+
+The circuit is the standard 3-round syndrome-extraction memory-Z experiment on
+the 9-data-qubit rotated surface-code patch defined in ``qec.py``.  Because all
+gates are Clifford and the initial state is a stabilizer state, Pauli faults can
+be propagated exactly with a classical Pauli frame (two bitmasks per shot); no
+quantum statevector is needed.
+
+Noise model (circuit-level depolarizing, no idle errors):
+- after every ``H``, ``reset`` and data/ancilla single-qubit operation: single-
+  qubit depolarizing channel with probability ``p`` (X/Y/Z each ``p/3``);
+- after every ``CX``: two-qubit depolarizing channel with probability ``p``
+  (each of the 15 non-identity Pauli pairs probability ``p/15``);
+- every measurement outcome is flipped with probability ``p``.
+
+The decoder is a minimum-weight lookup over all single elementary faults and
+all pairs of elementary faults (elementary faults are single-qubit Paulis at
+each post-operation noise slot plus single measurement flips).  Syndromes not
+covered by the lookup are left uncorrected; this limitation is explicit and
+makes the decoder a lightweight local alternative to full MWPM.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Sequence
+
+import numpy as np
+
+from .qec import surface_code_d3_stabilizers
+
+DATA_QUBITS = 9
+N_QUBITS = 17  # 9 data + 4 X ancillas + 4 Z ancillas
+ROUNDS = 3
+
+# (type, support, ancilla index); X checks first, then Z checks.
+CHECKS: list[tuple[str, list[int], int]] = [
+    ("X", [0, 1, 3, 4], 9),
+    ("X", [4, 5, 7, 8], 10),
+    ("X", [3, 6], 11),
+    ("X", [2, 5], 12),
+    ("Z", [1, 2, 4, 5], 13),
+    ("Z", [3, 4, 6, 7], 14),
+    ("Z", [0, 1], 15),
+    ("Z", [7, 8], 16),
+]
+LOGICAL_Z_SUPPORT = [0, 3, 6]
+# CNOT ordering per check.  For weight-4 X checks the last two targets are
+# chosen to be a vertical (same-column) pair, so hook errors do not become
+# horizontal weight-2 X errors that mimic a single data error plus a logical X.
+CHECK_CNOT_ORDER: list[list[int]] = [
+    [1, 4, 0, 3],  # X check [0,1,3,4]
+    [5, 8, 4, 7],  # X check [4,5,7,8]
+    [3, 6],        # X check [3,6]
+    [2, 5],        # X check [2,5]
+    [1, 2, 4, 5],  # Z check [1,2,4,5]
+    [3, 4, 6, 7],  # Z check [3,4,6,7]
+    [0, 1],        # Z check [0,1]
+    [7, 8],        # Z check [7,8]
+]
+N_DETECTORS = (ROUNDS - 1) * 8 + 8  # 24: first-round Z checks + round diffs + final Z parity
+
+
+def build_memory_circuit(rounds: int = ROUNDS) -> list[tuple[Any, ...]]:
+    """Return the operation list for the memory-Z syndrome-extraction circuit."""
+    ops: list[tuple[Any, ...]] = []
+    for r in range(int(rounds)):
+        for c, (kind, support, ancilla) in enumerate(CHECKS):
+            ops.append(("reset", ancilla))
+            order = CHECK_CNOT_ORDER[c]
+            if kind == "X":
+                ops.append(("h", ancilla))
+                for q in order:
+                    ops.append(("cx", ancilla, q))
+                ops.append(("h", ancilla))
+            else:
+                for q in order:
+                    ops.append(("cx", q, ancilla))
+            ops.append(("measure", ancilla, r, c))
+    return ops
+
+
+def _apply_h(x: int, z: int, q: int) -> tuple[int, int]:
+    bit = 1 << q
+    xb = (x & bit) != 0
+    zb = (z & bit) != 0
+    if xb != zb:
+        x ^= bit
+        z ^= bit
+    return x, z
+
+
+def _apply_cx(x: int, z: int, c: int, t: int) -> tuple[int, int]:
+    if (x >> c) & 1:
+        x ^= 1 << t
+    if (z >> t) & 1:
+        z ^= 1 << c
+    return x, z
+
+
+def _apply_pauli(x: int, z: int, q: int, code: int) -> tuple[int, int]:
+    bit = 1 << q
+    if code & 1:
+        x ^= bit
+    if code & 2:
+        z ^= bit
+    return x, z
+
+
+def _raw_detectors(raw: list[list[int]], x_data: int, rounds: int) -> int:
+    bits: list[int] = []
+    # First-round Z checks are deterministic (initial |0...0> is a +1 eigenstate
+    # of every Z check); first-round X checks are random and are not detectors.
+    for c in range(4, 8):
+        bits.append(raw[0][c])
+    for r in range(1, rounds):
+        for c in range(8):
+            bits.append(raw[r][c] ^ raw[r - 1][c])
+    for c in range(4, 8):
+        support = CHECKS[c][1]
+        parity = 0
+        for q in support:
+            parity ^= (x_data >> q) & 1
+        bits.append(parity ^ raw[rounds - 1][c])
+    value = 0
+    for i, bit in enumerate(bits):
+        if bit:
+            value |= 1 << i
+    return value
+
+
+def _logical_z_flip(x_data: int) -> int:
+    value = 0
+    for q in LOGICAL_Z_SUPPORT:
+        value ^= (x_data >> q) & 1
+    return value
+
+
+class MemoryFaultModel:
+    """Elementary fault list and single/pair lookup decoder for the circuit."""
+
+    def __init__(self, rounds: int = ROUNDS):
+        self.rounds = int(rounds)
+        self.ops = build_memory_circuit(self.rounds)
+        self.faults: list[dict[str, Any]] = []
+        self._build_faults()
+
+    def _run_with_faults(self, faults: Sequence[dict[str, Any]]) -> tuple[int, int]:
+        x = z = 0
+        raw = [[0] * 8 for _ in range(self.rounds)]
+        by_index: dict[int, list[dict[str, Any]]] = {}
+        for fault in faults:
+            by_index.setdefault(int(fault["op_index"]), []).append(fault)
+        for index, op in enumerate(self.ops):
+            kind = op[0]
+            if kind == "reset":
+                q = op[1]
+                mask = ~(1 << q)
+                x &= mask
+                z &= mask
+            elif kind == "h":
+                x, z = _apply_h(x, z, op[1])
+            elif kind == "cx":
+                x, z = _apply_cx(x, z, op[1], op[2])
+            elif kind == "measure":
+                q, r, c = op[1], op[2], op[3]
+                raw[r][c] ^= (x >> q) & 1
+            for fault in by_index.get(index, ()):  # fault applied after op
+                if fault["kind"] == "measure_flip":
+                    _, r, c = self.ops[index][1], self.ops[index][2], self.ops[index][3]
+                    raw[r][c] ^= 1
+                else:
+                    x, z = _apply_pauli(x, z, int(fault["qubit"]), int(fault["pauli"]))
+                    if "qubit2" in fault:
+                        x, z = _apply_pauli(x, z, int(fault["qubit2"]), int(fault["pauli2"]))
+        detectors = _raw_detectors(raw, x, self.rounds)
+        logical = _logical_z_flip(x)
+        return detectors, logical
+
+    def _build_faults(self) -> None:
+        for index, op in enumerate(self.ops):
+            kind = op[0]
+            if kind == "h":
+                for pauli in (1, 2, 3):
+                    self.faults.append({
+                        "kind": "pauli", "op_index": index, "qubit": op[1], "pauli": pauli, "coeff": 1.0 / 3.0,
+                    })
+            elif kind == "reset":
+                for pauli in (1, 2, 3):
+                    self.faults.append({
+                        "kind": "reset_pauli", "op_index": index, "qubit": op[1], "pauli": pauli, "coeff": 1.0 / 3.0,
+                    })
+            elif kind == "cx":
+                c, t = op[1], op[2]
+                # Two-qubit depolarizing: all 15 non-identity Pauli pairs have
+                # probability p/15 and are elementary order-p faults.
+                for pair in range(1, 16):
+                    code_c = pair & 3
+                    code_t = (pair >> 2) & 3
+                    fault = {"kind": "cx_pair", "op_index": index, "coeff": 1.0 / 15.0}
+                    if code_c:
+                        fault.update({"qubit": c, "pauli": code_c})
+                    if code_t:
+                        fault.update({"qubit2": t, "pauli2": code_t})
+                    if code_c or code_t:
+                        # A pair with only target Pauli still needs the qubit2
+                        # slot to be applied by _run_with_faults.
+                        if code_c:
+                            fault["qubit"] = c
+                            fault["pauli"] = code_c
+                        if code_t:
+                            fault["qubit2"] = t
+                            fault["pauli2"] = code_t
+                        self.faults.append(fault)
+            elif kind == "measure":
+                self.faults.append({"kind": "measure_flip", "op_index": index, "coeff": 1.0})
+        # _run_with_faults requires qubit/pauli for non-measure faults; for
+        # CNOT pairs containing only a target Pauli, promote the target to the
+        # primary slot.
+        normalized: list[dict[str, Any]] = []
+        for fault in self.faults:
+            if fault["kind"] == "cx_pair" and "qubit" not in fault and "qubit2" in fault:
+                fault = dict(fault)
+                fault["qubit"] = fault.pop("qubit2")
+                fault["pauli"] = fault.pop("pauli2")
+            normalized.append(fault)
+        self.faults = normalized
+        self.fault_signatures: list[tuple[int, int]] = []
+        for fault in self.faults:
+            syndrome, logical = self._run_with_faults([fault])
+            self.fault_signatures.append((syndrome, logical))
+        single_entries = [
+            (s, l, float(f["coeff"]))
+            for (s, l), f in zip(self.fault_signatures, self.faults)
+            if s != 0
+        ]
+        self.single_counts = self._weighted_table(single_entries)
+        pair_entries: list[tuple[int, int, float]] = []
+        n = len(self.fault_signatures)
+        for i in range(n):
+            s_i, l_i = self.fault_signatures[i]
+            if s_i == 0:
+                continue
+            w_i = float(self.faults[i]["coeff"])
+            op_i = self.faults[i]["op_index"]
+            for j in range(i + 1, n):
+                if self.faults[j]["op_index"] == op_i:
+                    continue  # one noise event per operation slot
+                s_j, l_j = self.fault_signatures[j]
+                if s_j == 0:
+                    continue
+                s = s_i ^ s_j
+                if s != 0:
+                    pair_entries.append((s, l_i ^ l_j, w_i * float(self.faults[j]["coeff"])))
+        self.pair_counts = self._weighted_table(pair_entries)
+
+    @staticmethod
+    def _weighted_table(entries: Sequence[tuple[int, int, float]]) -> dict[int, int]:
+        weights: dict[int, list[float]] = {}
+        for syndrome, logical, weight in entries:
+            bucket = weights.setdefault(int(syndrome), [0.0, 0.0])
+            bucket[int(logical) & 1] += float(weight)
+        # Maximum-likelihood logical class within the same fault order; ties
+        # (within 1e-12) choose logical 0.
+        out: dict[int, int] = {}
+        for s, bucket in weights.items():
+            if abs(bucket[1] - bucket[0]) <= 1e-12:
+                out[s] = 0
+            else:
+                out[s] = 1 if bucket[1] > bucket[0] else 0
+        return out
+
+    def decode(self, syndrome: int) -> int:
+        if syndrome == 0:
+            return 0
+        if syndrome in self.single_counts:
+            return int(self.single_counts[syndrome])
+        if syndrome in self.pair_counts:
+            return int(self.pair_counts[syndrome])
+        return 0
+
+    def fault_counts(self) -> dict[str, int]:
+        kinds: dict[str, int] = {}
+        for fault in self.faults:
+            kinds[fault["kind"]] = kinds.get(fault["kind"], 0) + 1
+        return {
+            **kinds,
+            "elementary_faults": len(self.faults),
+            "decoder_single_syndromes": len(self.single_counts),
+            "decoder_pair_syndromes": len(self.pair_counts),
+        }
+
+
+def sample_memory_shots(
+    model: MemoryFaultModel,
+    p: float,
+    shots: int,
+    rng: np.random.Generator,
+) -> dict[str, Any]:
+    """Monte Carlo circuit-level memory-Z experiment with weighted Pauli noise."""
+    if not (0.0 <= p <= 1.0):
+        raise ValueError("p must lie in [0, 1]")
+    p = float(p)
+    rounds = model.rounds
+    raw_syndromes: list[int] = []
+    logical_errors = 0
+    raw_logical_flips = 0
+    undecoded = 0
+    for _ in range(int(shots)):
+        x = z = 0
+        raw = [[0] * 8 for _ in range(rounds)]
+        for op in model.ops:
+            kind = op[0]
+            if kind == "reset":
+                q = op[1]
+                mask = ~(1 << q)
+                x &= mask
+                z &= mask
+                if p > 0.0 and rng.random() < p:
+                    x, z = _apply_pauli(x, z, q, int(rng.integers(1, 4)))
+            elif kind == "h":
+                q = op[1]
+                x, z = _apply_h(x, z, q)
+                if p > 0.0 and rng.random() < p:
+                    x, z = _apply_pauli(x, z, q, int(rng.integers(1, 4)))
+            elif kind == "cx":
+                c, t = op[1], op[2]
+                x, z = _apply_cx(x, z, c, t)
+                if p > 0.0 and rng.random() < p:
+                    pair = int(rng.integers(1, 16))
+                    code_c = pair & 3
+                    code_t = (pair >> 2) & 3
+                    x, z = _apply_pauli(x, z, c, code_c)
+                    x, z = _apply_pauli(x, z, t, code_t)
+            elif kind == "measure":
+                q, r, c = op[1], op[2], op[3]
+                outcome = ((x >> q) & 1)
+                if p > 0.0 and rng.random() < p:
+                    outcome ^= 1
+                raw[r][c] ^= outcome
+        syndrome = _raw_detectors(raw, x, rounds)
+        logical = _logical_z_flip(x)
+        raw_logical_flips += logical
+        correction = model.decode(syndrome)
+        if syndrome != 0 and syndrome not in model.single_counts and syndrome not in model.pair_counts:
+            undecoded += 1
+        if logical ^ correction:
+            logical_errors += 1
+        raw_syndromes.append(syndrome)
+    return {
+        "p": p,
+        "shots": int(shots),
+        "logical_error_rate": float(logical_errors / shots),
+        "logical_error_count": int(logical_errors),
+        "raw_logical_flip_rate": float(raw_logical_flips / shots),
+        "undecoded_syndrome_fraction": float(undecoded / shots),
+        "mean_detector_weight": float(np.mean([bin(s).count("1") for s in raw_syndromes])) if raw_syndromes else 0.0,
+    }

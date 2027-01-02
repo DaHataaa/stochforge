@@ -81,7 +81,9 @@ dedicated module.
   `results/quantum/tomography_robustness.json`);
 - Quantum WP2: exact telegraph dephasing channels, BLP backflow and coded
   logical revivals (`stochforge/quantum/nonmarkov.py`,
-  `results/quantum/nonmarkov_qec.json`);
+  `results/quantum/nonmarkov_qec.json`); circuit-level surface-code memory-Z
+  Pauli-frame simulator (`stochforge/quantum/circuit_noise.py`,
+  `results/quantum/circuit_level_surface_code.json`);
 - Quantum WP6: local Quantum tab and `/api/quantum/summary`,
   `/api/quantum/artifact/<name>` endpoints in the desktop lab;
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a

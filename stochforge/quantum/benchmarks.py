@@ -566,6 +566,84 @@ def nonmarkovian_telegraph_qec_benchmark() -> dict[str, Any]:
     }
 
 
+def circuit_level_surface_code_benchmark(
+    p_values: Sequence[float] = (0.0005, 0.001, 0.002, 0.005, 0.01, 0.02),
+    shots: int = 10000,
+    seed: int = 2027,
+) -> dict[str, Any]:
+    """WP2 circuit-level noise benchmark for the distance-3 surface-code patch."""
+    from .circuit_noise import (
+        CHECK_CNOT_ORDER,
+        CHECKS,
+        MemoryFaultModel,
+        N_DETECTORS,
+        ROUNDS,
+        sample_memory_shots,
+    )
+
+    model = MemoryFaultModel(ROUNDS)
+    rng = np.random.default_rng(seed)
+    rows: list[dict[str, Any]] = []
+    for p in p_values:
+        result = sample_memory_shots(model, float(p), int(shots), rng)
+        rate = result["logical_error_rate"]
+        result["binomial_standard_error"] = float(np.sqrt(max(rate * (1.0 - rate), 1e-12) / shots))
+        rows.append(result)
+    misdecoded_single = 0
+    single_logical = 0
+    zero_syndrome_logical = 0
+    order_p_coefficient = 0.0
+    for fault, (syndrome, logical) in zip(model.faults, model.fault_signatures):
+        if logical:
+            single_logical += 1
+        if logical and syndrome == 0:
+            zero_syndrome_logical += 1
+        if logical != model.decode(syndrome):
+            misdecoded_single += 1
+            order_p_coefficient += float(fault["coeff"])
+    noiseless = sample_memory_shots(model, 0.0, 20, np.random.default_rng(seed + 1))
+    return {
+        "description": (
+            "WP2 circuit-level depolarizing memory-Z experiment on the 9-data-qubit "
+            "distance-3 rotated surface code with 3 syndrome rounds and a "
+            "single/pair minimum-order lookup decoder"
+        ),
+        "noise_model": {
+            "single_qubit_depolarizing_after_h_reset": "p (X,Y,Z each p/3)",
+            "two_qubit_depolarizing_after_cx": "p (15 non-identity pairs each p/15)",
+            "measurement_flip": "p",
+            "idle_errors": False,
+        },
+        "rounds": ROUNDS,
+        "n_data_qubits": 9,
+        "n_detectors": N_DETECTORS,
+        "checks": [
+            {"kind": kind, "support": support, "ancilla": ancilla, "cnot_order": order}
+            for (kind, support, ancilla), order in zip(CHECKS, CHECK_CNOT_ORDER)
+        ],
+        "fault_counts": model.fault_counts(),
+        "single_fault_stats": {
+            "elementary_faults": len(model.faults),
+            "single_faults_with_logical_effect": int(single_logical),
+            "zero_syndrome_logical_single_faults": int(zero_syndrome_logical),
+            "misdecoded_single_faults": int(misdecoded_single),
+            "leading_order_p_failure_coefficient": float(order_p_coefficient),
+        },
+        "noiseless_shots": noiseless,
+        "p_values": [float(p) for p in p_values],
+        "shots_per_point": int(shots),
+        "seed": int(seed),
+        "rows": rows,
+        "checks_status": {
+            "noiseless_logical_error_rate_zero": bool(noiseless["logical_error_rate"] == 0.0),
+            "single_fault_order_p_coefficient_zero": bool(abs(order_p_coefficient) < 1e-12),
+            "no_zero_syndrome_logical_single_faults": bool(zero_syndrome_logical == 0),
+            "error_rate_grows_with_p": bool(rows[-1]["logical_error_rate"] > rows[0]["logical_error_rate"]),
+            "decoder_covers_low_p_syndromes": bool(rows[0]["undecoded_syndrome_fraction"] < 1e-3),
+        },
+    }
+
+
 def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "description": "StochForge local quantum toolkit benchmark suite",

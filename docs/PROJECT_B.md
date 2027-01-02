@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.99.0): Project B preprint v1.53 is
+Status (2027-01-02, `stochforge` v1.100.0): Project B preprint v1.54 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.53 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.54 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -633,6 +633,21 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - WP6: `stochforge/lab/quantum.py`, `/api/quantum/summary`,
   `/api/quantum/artifact/<name>`, and a Quantum tab in `lab/web/index.html`;
 - docs updated; 281 tests.
+
+### Phase 26 - WP2 circuit-level surface-code memory benchmark and dimension-generic CPTP projection (done, v1.100.0)
+
+- `stochforge/quantum/circuit_noise.py`: Pauli-frame simulator for the
+  distance-3 rotated surface-code memory-Z experiment (9 data + 8 ancilla,
+  3 rounds, 24 detectors, 144 operations), circuit-level depolarizing noise
+  without idle errors, 1248 elementary faults and weighted single/pair lookup
+  decoder;
+- artifact `results/quantum/circuit_level_surface_code.json`: single-fault
+  `O(p)` logical-failure coefficient `0.0`, zero zero-syndrome logical
+  single faults, zero misdecoded single faults; logical error rate
+  `0.0004` (p=0.001), `0.0069` (p=0.005), `0.0315` (p=0.01), `0.0980`
+  (p=0.02) at 10000 shots;
+- CPTP projection verified on a corrupted qutrit channel (`dim=3`);
+- lab quantum summary now exposes 8 artifacts / 24 checks; 282 tests.
 
 ## Risk register
 

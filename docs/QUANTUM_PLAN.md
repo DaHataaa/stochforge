@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.99.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.100.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -100,6 +100,7 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.thermo` | WP3 observed/hidden entropy budgets with pinching, visibility `kappa`, coherence residual, population and GNS detailed-balance diagnostics -> `results/quantum/thermo_benchmarks.json` |
 | `stochforge.quantum.tomography` | WP4 CPTP projection (Smolin-Gambetta-Smith), PTM/Choi inversion, coherent information, finite-shot qubit process tomography -> `results/quantum/tomography_robustness.json` |
 | `stochforge.quantum.nonmarkov` | WP2 exact classical-telegraph dephasing channels, BLP backflow and coded logical revivals -> `results/quantum/nonmarkov_qec.json` |
+| `stochforge.quantum.circuit_noise` | WP2 circuit-level Pauli-frame memory-Z simulator for the distance-3 surface code, 1248 elementary faults, weighted single/pair lookup decoder -> `results/quantum/circuit_level_surface_code.json` |
 | `stochforge.lab.quantum` | WP6 local-lab summary/artifact reader and `/api/quantum/*` endpoints, Quantum tab in the local desktop UI |
 | `stochforge.quantum.validation` | Deterministic Qiskit/Qiskit-Aer cross-validation bank -> `results/quantum/qiskit_crosscheck.json` |
 | `stochforge.quantum.__main__` | `python -m stochforge.quantum info|bench|demo` |
@@ -257,11 +258,19 @@ Completed in v1.99.0:
 - WP6 lab integration: `/api/quantum/summary`,
   `/api/quantum/artifact/<name>` and the local Quantum UI tab.
 
+Completed in v1.100.0:
+- WP2 circuit-level surface-code memory experiment: Pauli-frame simulator with
+  3 rounds, 24 detectors, 1248 elementary faults, single-fault `O(p)`
+  coefficient `0.0`; logical error rate `0.0004` (p=0.001), `0.0069` (p=0.005),
+  `0.0315` (p=0.01) at 10000 shots (`results/quantum/circuit_level_surface_code.json`);
+- WP4 dimension-generic CPTP projection verified on a corrupted qutrit channel;
+- WP6 lab summary extended to 8 artifacts / 24 checks.
+
 Next targets (not yet completed): WP1 optimized search / no-go theorem;
-WP2 circuit-level (hook-error) surface-code noise and correlated multi-qubit
-non-Markovian noise; WP3 finite-time thermodynamic uncertainty relations and
-driven thermal machines; WP4 general-dimension tomography and SDP-based
-projection.
+WP2 correlated multi-qubit non-Markovian noise, MWPM/ML decoding and idle
+noise for circuit-level thresholds; WP3 finite-time thermodynamic uncertainty
+relations and driven thermal machines; WP4 general-dimension tomography and
+SDP-based projection.
 
 ## 5. Risks and limitations
 
