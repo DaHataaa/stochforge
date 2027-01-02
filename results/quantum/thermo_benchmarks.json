@@ -1,0 +1,595 @@
+{
+  "description": "WP3 quantum thermodynamic diagnostics (nats, exact dense propagation)",
+  "times": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "thermal_qubit": {
+    "diagonal_excited": {
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "basis_is_energy_eigenbasis": true,
+      "records": [
+        {
+          "time": 0.0,
+          "total_relative_entropy": 0.5009265428994145,
+          "observed_relative_entropy": 0.5009265428994147,
+          "coherence_residual": -2.220446049250313e-16,
+          "total_entropy_production_rate": 0.6553892852635095,
+          "observed_population_rate": 0.6553892852635096,
+          "rate_difference": -1.1102230246251565e-16,
+          "total_budget": 0.0,
+          "observed_budget": 0.0,
+          "residual_budget": 0.0,
+          "coherence_budget_check": 0.0,
+          "visibility": 0.0
+        },
+        {
+          "time": 0.5,
+          "total_relative_entropy": 0.2642474341473209,
+          "observed_relative_entropy": 0.264247434147321,
+          "coherence_residual": -1.1102230246251565e-16,
+          "total_entropy_production_rate": 0.33304869403625265,
+          "observed_population_rate": 0.3330486940362527,
+          "rate_difference": -5.551115123125783e-17,
+          "total_budget": 0.23667910875209364,
+          "observed_budget": 0.23667910875209375,
+          "residual_budget": -1.1102230246251565e-16,
+          "coherence_budget_check": -1.1102230246251565e-16,
+          "visibility": 1.0000000000000004
+        },
+        {
+          "time": 1.0,
+          "total_relative_entropy": 0.14121785320582125,
+          "observed_relative_entropy": 0.14121785320582125,
+          "coherence_residual": 0.0,
+          "total_entropy_production_rate": 0.17640944960781338,
+          "observed_population_rate": 0.1764094496078134,
+          "rate_difference": -2.7755575615628914e-17,
+          "total_budget": 0.35970868969359326,
+          "observed_budget": 0.3597086896935935,
+          "residual_budget": -2.220446049250313e-16,
+          "coherence_budget_check": -2.220446049250313e-16,
+          "visibility": 1.0000000000000007
+        },
+        {
+          "time": 2.0,
+          "total_relative_entropy": 0.04040401540383898,
+          "observed_relative_entropy": 0.04040401540383903,
+          "coherence_residual": -5.551115123125783e-17,
+          "total_entropy_production_rate": 0.05077565152787967,
+          "observed_population_rate": 0.05077565152787966,
+          "rate_difference": 6.938893903907228e-18,
+          "total_budget": 0.46052252749557554,
+          "observed_budget": 0.4605225274955757,
+          "residual_budget": -1.6653345369377348e-16,
+          "coherence_budget_check": -1.6653345369377348e-16,
+          "visibility": 1.0000000000000004
+        },
+        {
+          "time": 4.0,
+          "total_relative_entropy": 0.003182922344035388,
+          "observed_relative_entropy": 0.0031829223440353605,
+          "coherence_residual": 2.7755575615628914e-17,
+          "total_entropy_production_rate": 0.004081716210576238,
+          "observed_population_rate": 0.004081716210576244,
+          "rate_difference": -6.071532165918825e-18,
+          "total_budget": 0.49774362055537913,
+          "observed_budget": 0.49774362055537935,
+          "residual_budget": -2.220446049250313e-16,
+          "coherence_budget_check": -2.498001805406602e-16,
+          "visibility": 1.0000000000000004
+        }
+      ],
+      "residual_budgets_nonnegative": true,
+      "visibility_in_unit_interval": true,
+      "pinching_commutes_with_generator": true,
+      "stationary_diagonal": true,
+      "pinching_commutation": {
+        "max_commutator_frobenius": 0.0,
+        "commutes": true,
+        "tol": 1e-09
+      },
+      "stationary_basis_check": {
+        "stationary_offdiagonal_frobenius": 0.0,
+        "is_diagonal_in_basis": true,
+        "tol": 1e-09
+      },
+      "steady_state_fidelity_to_gibbs": 0.9999999999999998
+    },
+    "coherent": {
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "basis_is_energy_eigenbasis": true,
+      "records": [
+        {
+          "time": 0.0,
+          "total_relative_entropy": 0.21781916472887153,
+          "observed_relative_entropy": 0.0009265428994145938,
+          "coherence_residual": 0.21689262182945693,
+          "total_entropy_production_rate": 0.16099926467789882,
+          "observed_population_rate": 0.001212586602278857,
+          "rate_difference": 0.15978667807561997,
+          "total_budget": 0.0,
+          "observed_budget": 0.0,
+          "residual_budget": 0.0,
+          "coherence_budget_check": 0.0,
+          "visibility": 0.0
+        },
+        {
+          "time": 0.5,
+          "total_relative_entropy": 0.15190767495107832,
+          "observed_relative_entropy": 0.0004819785423136203,
+          "coherence_residual": 0.1514256964087647,
+          "total_entropy_production_rate": 0.10722605320264555,
+          "observed_population_rate": 0.0006293214224940575,
+          "rate_difference": 0.1065967317801515,
+          "total_budget": 0.06591148977779321,
+          "observed_budget": 0.0004445643571009735,
+          "residual_budget": 0.06546692542069224,
+          "coherence_budget_check": 0.06546692542069224,
+          "visibility": 0.006744868893113009
+        },
+        {
+          "time": 1.0,
+          "total_relative_entropy": 0.10728490633368903,
+          "observed_relative_entropy": 0.0002510382838934906,
+          "coherence_residual": 0.10703386804979555,
+          "total_entropy_production_rate": 0.07368967718325108,
+          "observed_population_rate": 0.0003272525368024434,
+          "rate_difference": 0.07336242464644863,
+          "total_budget": 0.1105342583951825,
+          "observed_budget": 0.0006755046155211032,
+          "residual_budget": 0.1098587537796614,
+          "coherence_budget_check": 0.10985875377966138,
+          "visibility": 0.006111269260124192
+        },
+        {
+          "time": 2.0,
+          "total_relative_entropy": 0.05458975059975235,
+          "observed_relative_entropy": 6.826688040378458e-05,
+          "coherence_residual": 0.05452148371934857,
+          "total_entropy_production_rate": 0.036419577276399655,
+          "observed_population_rate": 8.881884861267747e-05,
+          "rate_difference": 0.03633075842778698,
+          "total_budget": 0.16322941412911918,
+          "observed_budget": 0.0008582760190108093,
+          "residual_budget": 0.16237113811010837,
+          "coherence_budget_check": 0.16237113811010837,
+          "visibility": 0.005258096548284417
+        },
+        {
+          "time": 4.0,
+          "total_relative_entropy": 0.014614332055246204,
+          "observed_relative_entropy": 5.071816286188104e-06,
+          "coherence_residual": 0.014609260238960016,
+          "total_entropy_production_rate": 0.00955459785966839,
+          "observed_population_rate": 6.588764690209771e-06,
+          "rate_difference": 0.00954800909497818,
+          "total_budget": 0.20320483267362532,
+          "observed_budget": 0.0009214710831284057,
+          "residual_budget": 0.20228336159049692,
+          "coherence_budget_check": 0.20228336159049692,
+          "visibility": 0.004534690789605451
+        }
+      ],
+      "residual_budgets_nonnegative": true,
+      "visibility_in_unit_interval": true,
+      "pinching_commutes_with_generator": true,
+      "stationary_diagonal": true,
+      "pinching_commutation": {
+        "max_commutator_frobenius": 0.0,
+        "commutes": true,
+        "tol": 1e-09
+      },
+      "stationary_basis_check": {
+        "stationary_offdiagonal_frobenius": 0.0,
+        "is_diagonal_in_basis": true,
+        "tol": 1e-09
+      },
+      "steady_state_fidelity_to_gibbs": 0.9999999999999998
+    }
+  },
+  "thermal_chain_3level": {
+    "diagonal": {
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "basis_is_energy_eigenbasis": true,
+      "records": [
+        {
+          "time": 0.0,
+          "total_relative_entropy": 0.6779529503798065,
+          "observed_relative_entropy": 0.6779529503798066,
+          "coherence_residual": -1.1102230246251565e-16,
+          "total_entropy_production_rate": 0.28694004081474467,
+          "observed_population_rate": 0.28694004081474467,
+          "rate_difference": 0.0,
+          "total_budget": 0.0,
+          "observed_budget": 0.0,
+          "residual_budget": 0.0,
+          "coherence_budget_check": 0.0,
+          "visibility": 0.0
+        },
+        {
+          "time": 0.5,
+          "total_relative_entropy": 0.5485457075322717,
+          "observed_relative_entropy": 0.5485457075322717,
+          "coherence_residual": 0.0,
+          "total_entropy_production_rate": 0.23277817169477313,
+          "observed_population_rate": 0.2327781716947731,
+          "rate_difference": 2.7755575615628914e-17,
+          "total_budget": 0.1294072428475348,
+          "observed_budget": 0.1294072428475349,
+          "residual_budget": -1.1102230246251565e-16,
+          "coherence_budget_check": -1.1102230246251565e-16,
+          "visibility": 1.0000000000000009
+        },
+        {
+          "time": 1.0,
+          "total_relative_entropy": 0.4434073652445245,
+          "observed_relative_entropy": 0.4434073652445244,
+          "coherence_residual": 1.1102230246251565e-16,
+          "total_entropy_production_rate": 0.18929516807700172,
+          "observed_population_rate": 0.18929516807700175,
+          "rate_difference": -2.7755575615628914e-17,
+          "total_budget": 0.234545585135282,
+          "observed_budget": 0.23454558513528223,
+          "residual_budget": -2.220446049250313e-16,
+          "coherence_budget_check": -2.220446049250313e-16,
+          "visibility": 1.0000000000000009
+        },
+        {
+          "time": 2.0,
+          "total_relative_entropy": 0.2884420661078906,
+          "observed_relative_entropy": 0.28844206610789047,
+          "coherence_residual": 1.1102230246251565e-16,
+          "total_entropy_production_rate": 0.1249413809333702,
+          "observed_population_rate": 0.1249413809333702,
+          "rate_difference": 0.0,
+          "total_budget": 0.38951088427191594,
+          "observed_budget": 0.38951088427191616,
+          "residual_budget": -2.220446049250313e-16,
+          "coherence_budget_check": -2.220446049250313e-16,
+          "visibility": 1.0000000000000007
+        },
+        {
+          "time": 4.0,
+          "total_relative_entropy": 0.11983086989478031,
+          "observed_relative_entropy": 0.1198308698947803,
+          "coherence_residual": 1.3877787807814457e-17,
+          "total_entropy_production_rate": 0.05331105117481036,
+          "observed_population_rate": 0.05331105117481036,
+          "rate_difference": 0.0,
+          "total_budget": 0.5581220804850262,
+          "observed_budget": 0.5581220804850263,
+          "residual_budget": -1.1102230246251565e-16,
+          "coherence_budget_check": -1.249000902703301e-16,
+          "visibility": 1.0000000000000002
+        }
+      ],
+      "residual_budgets_nonnegative": true,
+      "visibility_in_unit_interval": true,
+      "pinching_commutes_with_generator": true,
+      "stationary_diagonal": true,
+      "pinching_commutation": {
+        "max_commutator_frobenius": 0.0,
+        "commutes": true,
+        "tol": 1e-09
+      },
+      "stationary_basis_check": {
+        "stationary_offdiagonal_frobenius": 0.0,
+        "is_diagonal_in_basis": true,
+        "tol": 1e-09
+      },
+      "gibbs_fidelities": [
+        0.7189078505559763,
+        0.7678827344499715,
+        0.8093110409783922,
+        0.8728290041898779,
+        0.9452750079715521
+      ],
+      "steady_state_fidelity_to_gibbs": 1.0
+    },
+    "pure_coherent": {
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "basis_is_energy_eigenbasis": true,
+      "records": [
+        {
+          "time": 0.0,
+          "total_relative_entropy": 0.6845068380651251,
+          "observed_relative_entropy": 0.008710995473167997,
+          "coherence_residual": 0.6757958425919571,
+          "total_entropy_production_rate": 0.004668042462851366,
+          "observed_population_rate": 0.00886544712555312,
+          "rate_difference": -0.004197404662701755,
+          "total_budget": 0.0,
+          "observed_budget": 0.0,
+          "residual_budget": 0.0,
+          "coherence_budget_check": 0.0,
+          "visibility": 0.0
+        },
+        {
+          "time": 0.5,
+          "total_relative_entropy": 0.5994238477418734,
+          "observed_relative_entropy": 0.005334017881175209,
+          "coherence_residual": 0.5940898298606982,
+          "total_entropy_production_rate": 0.3779118998117783,
+          "observed_population_rate": 0.005032469594306787,
+          "rate_difference": 0.3728794302174715,
+          "total_budget": 0.08508299032325173,
+          "observed_budget": 0.003376977591992788,
+          "residual_budget": 0.08170601273125894,
+          "coherence_budget_check": 0.08170601273125888,
+          "visibility": 0.03969039615512805
+        },
+        {
+          "time": 1.0,
+          "total_relative_entropy": 0.44483197522552254,
+          "observed_relative_entropy": 0.0033925760675696665,
+          "coherence_residual": 0.4414393991579529,
+          "total_entropy_production_rate": 0.2542562353078299,
+          "observed_population_rate": 0.002939502472108917,
+          "rate_difference": 0.25131673283572104,
+          "total_budget": 0.2396748628396026,
+          "observed_budget": 0.0053184194055983305,
+          "residual_budget": 0.23435644343400427,
+          "coherence_budget_check": 0.23435644343400425,
+          "visibility": 0.02219014268992227
+        },
+        {
+          "time": 2.0,
+          "total_relative_entropy": 0.2578302165353452,
+          "observed_relative_entropy": 0.0015366854636033565,
+          "coherence_residual": 0.25629353107174185,
+          "total_entropy_production_rate": 0.13581896656872416,
+          "observed_population_rate": 0.001108771136540873,
+          "rate_difference": 0.1347101954321833,
+          "total_budget": 0.4266766215297799,
+          "observed_budget": 0.0071743100095646405,
+          "residual_budget": 0.4195023115202153,
+          "coherence_budget_check": 0.4195023115202153,
+          "visibility": 0.016814396776280625
+        },
+        {
+          "time": 4.0,
+          "total_relative_entropy": 0.09323144149790807,
+          "observed_relative_entropy": 0.00044451774918826716,
+          "coherence_residual": 0.0927869237487198,
+          "total_entropy_production_rate": 0.04624659068475416,
+          "observed_population_rate": 0.00024316054343587198,
+          "rate_difference": 0.04600343014131829,
+          "total_budget": 0.5912753965672171,
+          "observed_budget": 0.00826647772397973,
+          "residual_budget": 0.5830089188432374,
+          "coherence_budget_check": 0.5830089188432374,
+          "visibility": 0.013980757142902672
+        }
+      ],
+      "residual_budgets_nonnegative": true,
+      "visibility_in_unit_interval": true,
+      "pinching_commutes_with_generator": true,
+      "stationary_diagonal": true,
+      "pinching_commutation": {
+        "max_commutator_frobenius": 0.0,
+        "commutes": true,
+        "tol": 1e-09
+      },
+      "stationary_basis_check": {
+        "stationary_offdiagonal_frobenius": 0.0,
+        "is_diagonal_in_basis": true,
+        "tol": 1e-09
+      },
+      "gibbs_fidelities": [
+        0.5043388977303719,
+        0.7283216372874805,
+        0.8060680723575032,
+        0.8911208221094381,
+        0.9614727918053549
+      ],
+      "steady_state_fidelity_to_gibbs": 1.0
+    }
+  },
+  "low_temperature_qubit": {
+    "times": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "basis_is_energy_eigenbasis": true,
+    "records": [
+      {
+        "time": 0.0,
+        "total_relative_entropy": 0.45314482878439055,
+        "observed_relative_entropy": 0.23625220695493365,
+        "coherence_residual": 0.2168926218294569,
+        "total_entropy_production_rate": 0.12758838353229396,
+        "observed_population_rate": 0.08510693222307956,
+        "rate_difference": 0.042481451309214394,
+        "total_budget": 0.0,
+        "observed_budget": 0.0,
+        "residual_budget": 0.0,
+        "coherence_budget_check": 0.0,
+        "visibility": 0.0
+      },
+      {
+        "time": 0.5,
+        "total_relative_entropy": 0.3939638371295951,
+        "observed_relative_entropy": 0.19718604657121672,
+        "coherence_residual": 0.19677779055837838,
+        "total_entropy_production_rate": 0.10963356287530562,
+        "observed_population_rate": 0.07153918779374514,
+        "rate_difference": 0.03809437508156048,
+        "total_budget": 0.059180991654795456,
+        "observed_budget": 0.039066160383716936,
+        "residual_budget": 0.02011483127107852,
+        "coherence_budget_check": 0.02011483127107852,
+        "visibility": 0.6601133115779987
+      },
+      {
+        "time": 1.0,
+        "total_relative_entropy": 0.34305763342152107,
+        "observed_relative_entropy": 0.1643622533981389,
+        "coherence_residual": 0.17869538002338217,
+        "total_entropy_production_rate": 0.09440443522494031,
+        "observed_population_rate": 0.06007818320785973,
+        "rate_difference": 0.03432625201708058,
+        "total_budget": 0.11008719536286948,
+        "observed_budget": 0.07188995355679476,
+        "residual_budget": 0.03819724180607473,
+        "coherence_budget_check": 0.03819724180607473,
+        "visibility": 0.6530273872436394
+      },
+      {
+        "time": 2.0,
+        "total_relative_entropy": 0.2612962400492682,
+        "observed_relative_entropy": 0.11371311509660748,
+        "coherence_residual": 0.14758312495266074,
+        "total_entropy_production_rate": 0.07038680625154486,
+        "observed_population_rate": 0.042225688971905526,
+        "rate_difference": 0.02816111727963934,
+        "total_budget": 0.19184858873512234,
+        "observed_budget": 0.12253909185832618,
+        "residual_budget": 0.06930949687679616,
+        "coherence_budget_check": 0.06930949687679616,
+        "visibility": 0.6387281379875616
+      },
+      {
+        "time": 4.0,
+        "total_relative_entropy": 0.15410964421007856,
+        "observed_relative_entropy": 0.05344675259302614,
+        "coherence_residual": 0.10066289161705241,
+        "total_entropy_production_rate": 0.039887422532215784,
+        "observed_population_rate": 0.020510478817816827,
+        "rate_difference": 0.019376943714398957,
+        "total_budget": 0.299035184574312,
+        "observed_budget": 0.1828054543619075,
+        "residual_budget": 0.11622973021240449,
+        "coherence_budget_check": 0.11622973021240449,
+        "visibility": 0.6113175431919092
+      }
+    ],
+    "residual_budgets_nonnegative": true,
+    "visibility_in_unit_interval": true,
+    "pinching_commutes_with_generator": true,
+    "stationary_diagonal": true,
+    "pinching_commutation": {
+      "max_commutator_frobenius": 0.0,
+      "commutes": true,
+      "tol": 1e-09
+    },
+    "stationary_basis_check": {
+      "stationary_offdiagonal_frobenius": 0.0,
+      "is_diagonal_in_basis": true,
+      "tol": 1e-09
+    },
+    "steady_state_fidelity_to_gibbs": 1.0
+  },
+  "detailed_balance_controls": {
+    "pure_dephasing_gns": {
+      "gns_defect_abs": 0.0,
+      "gns_defect_rel": 0.0,
+      "gns_detailed_balance": true,
+      "gns_metric_min_eigenvalue": 0.5
+    },
+    "thermal_qubit": {
+      "population_detailed_balance": {
+        "generator": [
+          [
+            -0.17459301206079794,
+            0.4745930120607979
+          ],
+          [
+            0.17459301206079794,
+            -0.4745930120607979
+          ]
+        ],
+        "p_eq": [
+          0.7310585786300048,
+          0.2689414213699951
+        ],
+        "stationary_residual": 2.2379562070331117e-18,
+        "detailed_balance_defect_abs": 0.0,
+        "detailed_balance_defect_rel": 0.0,
+        "detailed_balance": true,
+        "offdiagonal_generation_leak": 0.0
+      },
+      "gns_detailed_balance": {
+        "gns_defect_abs": 1.5579167288620226,
+        "gns_defect_rel": 1.8161139869355913,
+        "gns_detailed_balance": false,
+        "gns_metric_min_eigenvalue": 0.2689414213699951
+      }
+    },
+    "thermal_chain": {
+      "population_detailed_balance": {
+        "generator": [
+          [
+            -0.1163953413738653,
+            0.3163953413738653,
+            0.0
+          ],
+          [
+            0.1163953413738653,
+            -0.43279068274773064,
+            0.3163953413738653
+          ],
+          [
+            0.0,
+            0.1163953413738653,
+            -0.3163953413738653
+          ]
+        ],
+        "p_eq": [
+          0.6652409557748219,
+          0.24472847105479767,
+          0.09003057317038048
+        ],
+        "stationary_residual": 4.4438937658179864e-18,
+        "detailed_balance_defect_abs": 3.469446951953614e-18,
+        "detailed_balance_defect_rel": 3.2756527178691306e-17,
+        "detailed_balance": true,
+        "offdiagonal_generation_leak": 0.0
+      },
+      "gns_detailed_balance": {
+        "gns_defect_abs": 3.0809344139838917,
+        "gns_defect_rel": 1.9590802927144475,
+        "gns_detailed_balance": false,
+        "gns_metric_min_eigenvalue": 0.09003057317038048
+      }
+    }
+  },
+  "checks": {
+    "qubit_diagonal_visibility_is_one": true,
+    "qubit_coherent_visibility_below_one": true,
+    "chain_gibbs_state_matches": true,
+    "population_detailed_balance_holds": true,
+    "pure_dephasing_gns_defect_is_zero": true,
+    "thermal_qubit_gns_defect_nonzero": true
+  }
+}

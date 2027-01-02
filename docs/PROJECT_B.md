@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.97.0): Project B preprint v1.51 is
+Status (2027-01-02, `stochforge` v1.98.0): Project B preprint v1.52 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.51 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.52 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -596,6 +596,26 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   (`stochforge/quantum/validation.py`, `results/quantum/qiskit_crosscheck.json`):
   5 statevector circuits + 3 noisy channels, all `ok`;
 - `docs/QUANTUM_RESULTS.md` and `docs/QUANTUM_PLAN.md` updated; 276 tests.
+
+### Phase 24 - WP3 quantum thermodynamic budgets, coherence residual and detailed balance (done, v1.98.0)
+
+- New module `stochforge/quantum/thermo.py` and `thermal_chain_model` in
+  `lindblad.py`: energy-basis pinching, observed/hidden entropy budgets in
+  nats, visibility `kappa`, relative entropy of coherence, population and GNS
+  detailed-balance diagnostics;
+- analytic Proposition Q1 (incoherent pinching budget): for diagonal Gibbs
+  stationary state and `P L = L P`, `D(rho_t||sigma) = D(P rho_t||sigma) +
+  C_rel(rho_t)` and the residual budget equals `C_rel(rho_0) - C_rel(rho_T) >= 0`,
+  so `0 <= kappa <= 1` (proved analytically, not Lean-audited);
+- benchmark artifact `results/quantum/thermo_benchmarks.json`
+  (`examples/quantum_thermo_benchmarks.py`): thermal qubit and 3-level
+  thermal chain; diagonal initial states give `kappa = 1`, coherent states
+  give `0 < kappa < 1` (qubit `beta=1`: `kappa(2)=0.005258`; chain:
+  `kappa(2)=0.016814`); chain Gibbs fidelity rises to `0.961473` at `t=4`;
+- population detailed balance holds for thermal qubit/chain; GNS defect is
+  nonzero for the coherent thermal generators (`1.557917` for the qubit) and
+  zero for pure dephasing;
+- all benchmark checks true; 278 tests.
 
 ## Risk register
 

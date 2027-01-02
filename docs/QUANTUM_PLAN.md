@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.97.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.98.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -97,6 +97,7 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.obstructions` | Project-B moment-matrix bridge, kernel sampling at sums of test times, CP screen, Horn principal witnesses, exact artifact screening |
 | `stochforge.quantum.benchmarks` | Reproducible Bell/GHZ/noise/thermal/QEC benchmark suite -> `results/quantum/quantum_benchmark.json`; WP2 logical channel atlas -> `results/quantum/qec_benchmarks.json` |
 | `stochforge.quantum.process` | WP1 projected quantum kernels, symmetrized active kernels, witness bank and projected-kernel scan -> `results/quantum/process_moment_scan.json` |
+| `stochforge.quantum.thermo` | WP3 observed/hidden entropy budgets with pinching, visibility `kappa`, coherence residual, population and GNS detailed-balance diagnostics -> `results/quantum/thermo_benchmarks.json` |
 | `stochforge.quantum.validation` | Deterministic Qiskit/Qiskit-Aer cross-validation bank -> `results/quantum/qiskit_crosscheck.json` |
 | `stochforge.quantum.__main__` | `python -m stochforge.quantum info|bench|demo` |
 
@@ -234,9 +235,19 @@ certificates, (iii) numerical evidence, and (iv) speculative advantage claims.
   `results/quantum/qiskit_crosscheck.json`: 5 circuits + 3 noisy channels,
   all consistent with Qiskit 2.6.3).
 
+Completed beyond the initial checklist (v1.98.0): WP3 base layer -
+`stochforge/quantum/thermo.py`, `thermal_chain_model`, and
+`results/quantum/thermo_benchmarks.json`: analytic Proposition Q1 for
+incoherent pinching budgets, observed/hidden entropy budgets and visibility
+`kappa` for thermal qubit and 3-level Gibbs-sampler trajectories (diagonal
+states `kappa=1`, coherent states `0<kappa<1`), plus population and GNS
+detailed-balance diagnostics (population DB holds; GNS defect is nonzero for
+the coherent thermal generators and zero for pure dephasing).
+
 Next targets (not yet completed): WP1 optimized search / no-go theorem;
 WP2 circuit-level surface-code noise and non-Markovian QEC noise; WP3
-thermodynamic diagnostics; WP4 tomography-error robustness.
+finite-time thermodynamic uncertainty relations and driven thermal machines;
+WP4 tomography-error robustness and CPTP projection.
 
 ## 5. Risks and limitations
 

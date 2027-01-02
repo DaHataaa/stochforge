@@ -72,6 +72,10 @@ dedicated module.
   rotated surface-code certificate and code-capacity benchmark over all 4^9
   Pauli errors, plus deterministic Qiskit cross-validation bank
   (`results/quantum/qiskit_crosscheck.json`);
+- Quantum WP3: quantum thermodynamic diagnostics (`stochforge/quantum/thermo.py`,
+  `results/quantum/thermo_benchmarks.json`): observed/hidden entropy budgets
+  with pinching, visibility kappa, coherence residual, thermal-chain Gibbs
+  sampler and population/GNS detailed-balance diagnostics;
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:

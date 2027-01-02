@@ -40,8 +40,10 @@ from .lindblad import (
     dephasing_model,
     gibbs_state,
     quantum_fidelity_of_evolution,
+    thermal_chain_model,
     thermal_qubit_model,
 )
+from .thermo import detailed_balance_summary, observed_entropy_budget
 from .qec import (
     five_qubit_code_summary,
     five_qubit_logical_pauli_benchmark,
@@ -309,6 +311,94 @@ def qec_noise_atlas() -> dict[str, Any]:
         },
         "all_pauli_rows_consistent": bool(all(r.get("pauli_consistent", True) for r in five_rows)),
         "all_repetition_rows_consistent": bool(all(r.get("analytic_consistent", True) for r in rep_rows)),
+    }
+
+
+def quantum_thermo_benchmark() -> dict[str, Any]:
+    """WP3 finite-time entropy budgets, detailed balance and Gibbs-sampler checks."""
+    times = [0.0, 0.5, 1.0, 2.0, 4.0]
+    # Thermal qubit: coherent vs diagonal initial states.
+    qubit = thermal_qubit_model(1.0, 1.0, 0.3)
+    qubit_sigma = qubit.steady_state()
+    qubit_rows: dict[str, Any] = {}
+    for name, rho0 in (
+        ("diagonal_excited", density_from_bloch((0.0, 0.0, -0.5))),
+        ("coherent", density_from_bloch((0.6, 0.0, 0.5))),
+    ):
+        budget = observed_entropy_budget(qubit, rho0, times, steady_state=qubit_sigma)
+        budget["steady_state_fidelity_to_gibbs"] = float(
+            fidelity(qubit_sigma, gibbs_state(qubit.hamiltonian, 1.0))
+        )
+        qubit_rows[name] = budget
+
+    # Three-level thermal ladder: Gibbs sampler convergence and budgets.
+    chain = thermal_chain_model([0.0, 1.0, 2.0], 1.0, 0.2)
+    chain_sigma = chain.steady_state()
+    chain_gibbs = gibbs_state(chain.hamiltonian, 1.0)
+    rng = np.random.default_rng(2027)
+    psi = rng.normal(size=3) + 1.0j * rng.normal(size=3)
+    psi = psi / np.linalg.norm(psi)
+    chain_rows: dict[str, Any] = {}
+    for name, rho0 in (
+        ("diagonal", np.diag([0.2, 0.3, 0.5]).astype(complex)),
+        ("pure_coherent", np.outer(psi, psi.conj())),
+    ):
+        budget = observed_entropy_budget(chain, rho0, times, steady_state=chain_sigma)
+        budget["gibbs_fidelities"] = [
+            float(fidelity(chain.propagate(rho0, t), chain_gibbs)) for t in times
+        ]
+        budget["steady_state_fidelity_to_gibbs"] = float(fidelity(chain_sigma, chain_gibbs))
+        chain_rows[name] = budget
+
+    # Low-temperature qubit with stronger coherence contribution.
+    cold = thermal_qubit_model(1.0, 3.0, 0.2)
+    cold_sigma = cold.steady_state()
+    cold_budget = observed_entropy_budget(
+        cold, density_from_bloch((0.6, 0.0, 0.5)), times, steady_state=cold_sigma
+    )
+    cold_budget["steady_state_fidelity_to_gibbs"] = float(
+        fidelity(cold_sigma, gibbs_state(cold.hamiltonian, 3.0))
+    )
+
+    controls = {
+        "pure_dephasing_gns": detailed_balance_summary(dephasing_model(0.3))["gns_detailed_balance"],
+        "thermal_qubit": detailed_balance_summary(qubit),
+        "thermal_chain": detailed_balance_summary(chain),
+    }
+    return {
+        "description": "WP3 quantum thermodynamic diagnostics (nats, exact dense propagation)",
+        "times": times,
+        "thermal_qubit": qubit_rows,
+        "thermal_chain_3level": chain_rows,
+        "low_temperature_qubit": cold_budget,
+        "detailed_balance_controls": controls,
+        "checks": {
+            "qubit_diagonal_visibility_is_one": bool(
+                all(
+                    abs(row["visibility"] - 1.0) < 1e-9
+                    for row in qubit_rows["diagonal_excited"]["records"][1:]
+                )
+            ),
+            "qubit_coherent_visibility_below_one": bool(
+                all(
+                    0.0 < row["visibility"] < 1.0
+                    for row in qubit_rows["coherent"]["records"][1:]
+                )
+            ),
+            "chain_gibbs_state_matches": bool(
+                np.max(np.abs(chain_sigma - chain_gibbs)) < 1e-12
+            ),
+            "population_detailed_balance_holds": bool(
+                controls["thermal_qubit"]["population_detailed_balance"]["detailed_balance"]
+                and controls["thermal_chain"]["population_detailed_balance"]["detailed_balance"]
+            ),
+            "pure_dephasing_gns_defect_is_zero": bool(
+                controls["pure_dephasing_gns"]["gns_defect_abs"] < 1e-10
+            ),
+            "thermal_qubit_gns_defect_nonzero": bool(
+                controls["thermal_qubit"]["gns_detailed_balance"]["gns_defect_abs"] > 0.1
+            ),
+        },
     }
 
 

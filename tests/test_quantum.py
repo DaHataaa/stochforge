@@ -31,6 +31,8 @@ from stochforge.quantum import (
     dephasing_model,
     depolarizing_channel,
     density_from_bloch,
+    detailed_balance_summary,
+    energy_basis,
     fidelity,
     five_qubit_code_projector,
     five_qubit_code_summary,
@@ -48,13 +50,17 @@ from stochforge.quantum import (
     lindblad_rhs,
     moment_matrix_from_kernel,
     negativity,
+    observed_entropy_budget,
     partial_trace,
     pauli_channel,
     pauli_operator,
     phase_damping,
     phase_flip,
+    population_detailed_balance,
     purity,
     qiskit_status,
+    quantum_thermo_benchmark,
+    relative_entropy_of_coherence,
     quantum_relative_entropy,
     repetition3_logical_channel_tomography,
     repetition_code_3_bitflip_benchmark,
@@ -62,6 +68,7 @@ from stochforge.quantum import (
     spectral_moment_matrix,
     surface_code_d3_code_capacity,
     surface_code_d3_summary,
+    thermal_chain_model,
     thermal_model_benchmark,
     thermal_qubit_model,
     three_qubit_phase_flip_benchmark,
@@ -343,6 +350,86 @@ def test_surface_code_d3_exact_certificate_and_code_capacity():
     # Leading order: 18 pairs in logical rows/columns -> 18 p^2 + O(p^3).
     small = surface_code_d3_code_capacity(0.001, "bit_flip")
     assert abs(small["logical_error_rate"] / (0.001**2) - 18.0) < 0.2
+
+
+def test_wp3_observed_entropy_budget_coherence_and_gibbs_chain():
+    model = thermal_qubit_model(1.0, 1.0, 0.3)
+    sigma = model.steady_state()
+    basis = energy_basis(model.hamiltonian)[1]
+
+    coherent = observed_entropy_budget(
+        model, density_from_bloch((0.6, 0.0, 0.5)), [0.0, 0.5, 2.0], steady_state=sigma
+    )
+    assert coherent["pinching_commutes_with_generator"] is True
+    assert coherent["stationary_diagonal"] is True
+    assert coherent["residual_budgets_nonnegative"] is True
+    assert coherent["visibility_in_unit_interval"] is True
+    c0 = coherent["records"][0]["coherence_residual"]
+    for row, t in zip(coherent["records"], [0.0, 0.5, 2.0]):
+        rho = model.propagate(density_from_bloch((0.6, 0.0, 0.5)), t)
+        coherence = relative_entropy_of_coherence(rho, basis)
+        assert abs(row["coherence_residual"] - coherence) < 1e-9
+        assert abs(row["residual_budget"] - (c0 - coherence)) < 1e-9
+        assert row["total_entropy_production_rate"] > -1e-9
+    assert all(0.0 < row["visibility"] < 1.0 for row in coherent["records"][1:])
+    # p=1.0 at t=2 is small, but the residual budget is strictly positive.
+    assert coherent["records"][-1]["residual_budget"] > 0.1
+
+    diagonal = observed_entropy_budget(
+        model, density_from_bloch((0.0, 0.0, -0.5)), [0.0, 0.5, 2.0], steady_state=sigma
+    )
+    assert all(abs(row["coherence_residual"]) < 1e-9 for row in diagonal["records"])
+    assert all(abs(row["visibility"] - 1.0) < 1e-9 for row in diagonal["records"][1:])
+
+    # Three-level Gibbs sampler: stationary state is exactly Gibbs and the
+    # coherent initial state shows hidden (coherence) entropy budget.
+    chain = thermal_chain_model([0.0, 1.0, 2.0], 1.0, 0.2)
+    sigma_chain = chain.steady_state()
+    gibbs = gibbs_state(chain.hamiltonian, 1.0)
+    assert np.max(np.abs(sigma_chain - gibbs)) < 1e-12
+    assert chain.is_stationary(sigma_chain)
+    rng = np.random.default_rng(2027)
+    psi = rng.normal(size=3) + 1j * rng.normal(size=3)
+    psi = psi / np.linalg.norm(psi)
+    chain_budget = observed_entropy_budget(
+        chain, np.outer(psi, psi.conj()), [0.0, 0.5, 2.0], steady_state=sigma_chain
+    )
+    assert chain_budget["residual_budgets_nonnegative"] is True
+    assert chain_budget["visibility_in_unit_interval"] is True
+    assert all(0.0 < row["visibility"] < 1.0 for row in chain_budget["records"][1:])
+
+    path = ROOT / "results" / "quantum" / "thermo_benchmarks.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert all(data["checks"].values())
+    assert data["thermal_qubit"]["diagonal_excited"]["records"][3]["visibility"] > 1.0 - 1e-9
+    assert data["thermal_chain_3level"]["pure_coherent"]["gibbs_fidelities"][-1] > 0.95
+    payload = quantum_thermo_benchmark()
+    assert all(payload["checks"].values())
+
+
+def test_wp3_population_and_gns_detailed_balance_diagnostics():
+    qubit = detailed_balance_summary(thermal_qubit_model(1.0, 1.0, 0.3))
+    pop = qubit["population_detailed_balance"]
+    assert pop["detailed_balance"] is True
+    assert pop["detailed_balance_defect_abs"] < 1e-12
+    assert pop["stationary_residual"] < 1e-12
+    assert pop["offdiagonal_generation_leak"] < 1e-12
+    # Honest negative diagnostic: the coherent thermal qubit Davies-type
+    # generator has nonzero GNS defect, even though populations satisfy DB.
+    gns = qubit["gns_detailed_balance"]
+    assert gns["gns_defect_abs"] > 0.1
+    assert gns["gns_defect_rel"] > 0.1
+    assert gns["gns_metric_min_eigenvalue"] > 0.0
+
+    # Pure dephasing is GNS-self-adjoint; the defect vanishes.
+    deph = detailed_balance_summary(dephasing_model(0.3))["gns_detailed_balance"]
+    assert deph["gns_defect_abs"] < 1e-10
+    assert deph["gns_detailed_balance"] is True
+
+    chain = detailed_balance_summary(thermal_chain_model([0.0, 1.0, 2.0], 1.0, 0.2))
+    assert chain["population_detailed_balance"]["detailed_balance"] is True
+    assert chain["population_detailed_balance"]["detailed_balance_defect_abs"] < 1e-12
+    assert chain["gns_detailed_balance"]["gns_defect_abs"] > 0.1
 
 
 def test_qiskit_crosscheck_artifact():

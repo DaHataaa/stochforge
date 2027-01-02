@@ -251,6 +251,49 @@ def thermal_qubit_model(omega: float, beta: float, gamma: float) -> LindbladMode
     )
 
 
+def thermal_chain_model(
+    energies: Sequence[float],
+    beta: float,
+    gamma: float,
+) -> LindbladModel:
+    """Davies-type nearest-neighbor thermalization model on a level ladder.
+
+    ``energies`` are sorted internally in nondecreasing order.  For every
+    adjacent pair ``(i, i+1)`` with gap ``omega = E[i+1] - E[i] > 0`` the jump
+    operators ``|i><i+1|`` (downward) and ``|i+1><i|`` (upward) have rates
+    ``gamma * (1 + n(omega))`` and ``gamma * n(omega)`` respectively, with
+    ``n(omega) = 1 / (exp(beta * omega) - 1)``.  The unique stationary state
+    is the Gibbs state ``exp(-beta H) / Z``.  At ``beta = 0`` the rates are
+    equal to ``gamma`` in both directions.
+    """
+    levels = np.sort(np.asarray(energies, dtype=float))
+    if levels.ndim != 1 or levels.size < 2:
+        raise ValueError("energies must be a one-dimensional sequence with at least two levels")
+    if np.any(np.diff(levels) <= 0.0):
+        raise ValueError("energies must be distinct")
+    if beta < 0.0 or gamma < 0.0:
+        raise ValueError("beta and gamma must be nonnegative")
+    dim = int(levels.size)
+    hamiltonian = np.diag(levels).astype(complex)
+    jumps: list[np.ndarray] = []
+    rates: list[float] = []
+    for i in range(dim - 1):
+        omega = float(levels[i + 1] - levels[i])
+        downward = np.zeros((dim, dim), dtype=complex)
+        downward[i, i + 1] = 1.0
+        upward = downward.conj().T
+        if beta == 0.0:
+            down_rate = up_rate = float(gamma)
+        else:
+            x = beta * omega
+            nbar = 1.0 / np.expm1(x)
+            down_rate = float(gamma * (1.0 + nbar))
+            up_rate = float(gamma * nbar)
+        jumps.extend([downward, upward])
+        rates.extend([down_rate, up_rate])
+    return LindbladModel(hamiltonian, jumps, rates)
+
+
 def quantum_fidelity_of_evolution(model: LindbladModel, rho0: np.ndarray, t: float) -> float:
     from .linalg import fidelity
 

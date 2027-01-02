@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.97.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.98.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -145,12 +145,89 @@ Implementation: `stochforge/quantum/validation.py`,
 - `available = True`, `all_ok = True` with Qiskit 2.6.3; if the optional
   dependency is absent the check reports an explicit unavailable record.
 
-## 6. What is open
+## 6. WP3 - quantum thermodynamic budgets, coherence residual and detailed balance (done, v1.98.0)
+
+Implementation: `stochforge/quantum/thermo.py`, `thermal_chain_model` in
+`stochforge/quantum/lindblad.py`, `quantum_thermo_benchmark` in
+`stochforge/quantum/benchmarks.py`, `examples/quantum_thermo_benchmarks.py`;
+artifact `results/quantum/thermo_benchmarks.json`. All entropies and rates in
+this module are in nats.
+
+### 6.1 Analytic proposition (proved here, not Lean-audited)
+
+**Proposition Q1 (incoherent pinching budget).** Let `rho_t = exp(tL)(rho_0)`
+be a Lindblad semigroup with stationary state `sigma` and let `P` be the
+CPTP pinching onto an orthonormal basis. Suppose `sigma` is diagonal in this
+basis and `P` commutes with the semigroup (`P L = L P`). Then for every `t`:
+
+- `D(rho_t || sigma) = D(P rho_t || sigma) + C_rel(rho_t)`, where
+  `C_rel(rho) = D(rho || P rho) = S(P rho) - S(rho) >= 0` is the relative
+  entropy of coherence;
+- the semigroup maps incoherent (basis-diagonal) states to incoherent states,
+  hence is an incoherent CPTP semigroup and `C_rel(rho_t)` is nonincreasing;
+- for the finite-time budgets
+  `R_tot(T) = D(rho_0||sigma) - D(rho_T||sigma)` and
+  `R_obs(T) = D(P rho_0||sigma) - D(P rho_T||sigma)` one has
+  `R_obs(T) <= R_tot(T)` and the residual budget equals
+  `R_tot(T) - R_obs(T) = C_rel(rho_0) - C_rel(rho_T) >= 0`;
+- whenever `R_tot(T) > 0`, the visibility
+  `kappa(T) = R_obs(T) / R_tot(T)` lies in `[0, 1]`, with `kappa = 1` iff
+  `C_rel(rho_0) = C_rel(rho_T)` (in particular for every incoherent initial
+  state).
+
+The proof is: diagonal `sigma` gives the decomposition; `P L = L P` implies
+`P exp(tL) = exp(tL) P`, so the semigroup is incoherent; monotonicity of the
+relative entropy of coherence under incoherent CPTP maps gives
+`C_rel(rho_T) <= C_rel(rho_0)`; rearranging yields the budget inequality.
+This is an analytic proposition; unlike the Project A/B core it has not been
+formalized in Lean.
+
+### 6.2 Numerical benchmarks (exact dense propagation, finite evidence)
+
+- **Thermal qubit** `omega=1, beta=1, gamma=0.3`:
+  - diagonal excited initial state: `C_rel = 0` and `kappa = 1` to `< 1e-9`
+    at `t = 0.5, 1, 2, 4`;
+  - coherent initial state (Bloch `(0.6, 0, 0.5)`): `C_rel(0) = 0.216893`,
+    `kappa(0.5) = 0.006745`, `kappa(2) = 0.005258`, `kappa(4) = 0.004535`;
+    residual budget at `T=2` equals `0.162371` nats `= 0.216893 - 0.054521`;
+    `total_entropy_production_rate` is positive along the trajectory.
+- **Three-level thermal chain** (`energies=(0,1,2), beta=1, gamma=0.2`):
+  - stationary state equals Gibbs to `1.1e-16`;
+  - from a pure coherent initial state the Gibbs fidelity grows
+    `0.504339 -> 0.728322 -> 0.806068 -> 0.891121 -> 0.961473` at
+    `t = 0, 0.5, 1, 2, 4`; `kappa(0.5) = 0.039690`,
+    `kappa(2) = 0.016814`; residual budgets are nonnegative;
+  - diagonal initial state gives `kappa = 1` and zero residual.
+- **Low-temperature qubit** `beta=3`: coherent initial state has
+  `kappa(0.5..4) in [0.611, 0.660]`, residual coherence budget positive.
+- All checks in `results/quantum/thermo_benchmarks.json` are `True`.
+
+### 6.3 Detailed-balance diagnostics (including a negative result)
+
+- `population_detailed_balance` checks `p_i Q_{ji} = p_j Q_{ij}` for the
+  energy-basis population generator. It holds for the thermal qubit and the
+  thermal chain (defects `0` and `3.5e-18`), with zero off-diagonal
+  generation leak.
+- `gns_detailed_balance_defect` checks self-adjointness of the Heisenberg
+  generator in the GNS inner product `<A,B>_sigma = Tr(sigma A^dagger B)`.
+  Pure dephasing has defect `0`; the coherent thermal qubit and thermal-chain
+  generators have nonzero defects (`1.557917` for the qubit). Thus population
+  detailed balance does **not** imply GNS detailed balance for these models;
+  the diagnostic separates the two notions.
+- Pointwise rate comparison is reported only as a diagnostic, not as an
+  inequality: for the chain pure-coherent state at `t=0`, the observed
+  population rate `0.008865` nats exceeds the Spohn rate `0.004668` nats
+  (coherence residual is not monotone at the rate level). The proved
+  finite-time statement is the budget inequality of Proposition Q1.
+
+## 7. What is open
 
 - WP1: no quantum non-CP moment counterexample found yet; need optimized
   search or a no-go theorem.
 - WP2: logical channel tomography under non-Markovian noise beyond the Pauli
   stabilizer benchmark; circuit-level (hook-error) surface-code noise.
-- WP3: certified thermodynamic bounds for quantum Gibbs samplers.
+- WP3: finite-time thermodynamic uncertainty relations and driven
+  thermal-machine workloads beyond the passive Gibbs-sampler benchmarks.
+- WP4: tomography-error robustness study and CPTP projection.
 - B4z phase-type realization at r=2 remains a separate open realization step
   for the full phase-type converse at two ports.
