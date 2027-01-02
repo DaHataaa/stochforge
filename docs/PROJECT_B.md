@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.96.0): Project B preprint v1.50 is
+Status (2027-01-02, `stochforge` v1.97.0): Project B preprint v1.51 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.50 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.51 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -578,6 +578,24 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   logical error `5.5318e-4`;
 - results ledger `docs/QUANTUM_RESULTS.md`; README quantum section records
   first completed steps and remaining plan.
+
+### Phase 23 - WP2 logical channel tomography, exact distance-3 surface patch and Qiskit cross-validation (done, v1.97.0)
+
+- Five-qubit logical channel tomography and three-qubit repetition tomography
+  implemented (`stochforge/quantum/qec.py`, `qec_noise_atlas`,
+  `examples/quantum_qec_benchmarks.py`, `results/quantum/qec_benchmarks.json`);
+- `depolarizing p=0.01` five-qubit `F_e = 0.999446818862503`, matching the
+  exact Pauli logical-error table; all 15 Pauli rows consistent, all 8
+  repetition rows consistent;
+- distance-3 rotated surface-code patch on 9 data qubits with exact algebraic
+  certificate (`rank 8`, `code dimension 1`, no weight-1/2 logical, distance 3)
+  and exact code-capacity logical error over all `4^9 = 262144` Pauli errors
+  (`depolarizing p=0.01`: `7.35925935e-4`; `bit_flip p=0.01`:
+  `1.73098923e-3`);
+- deterministic Qiskit/Qiskit-Aer cross-validation bank
+  (`stochforge/quantum/validation.py`, `results/quantum/qiskit_crosscheck.json`):
+  5 statevector circuits + 3 noisy channels, all `ok`;
+- `docs/QUANTUM_RESULTS.md` and `docs/QUANTUM_PLAN.md` updated; 276 tests.
 
 ## Risk register
 

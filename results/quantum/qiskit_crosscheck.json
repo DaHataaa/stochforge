@@ -1,0 +1,58 @@
+{
+  "available": true,
+  "statevector_circuits": [
+    {
+      "name": "bell",
+      "n_qubits": 2,
+      "overlap_abs": 0.9999999999999998,
+      "max_probability_diff": 0.0,
+      "ok": true
+    },
+    {
+      "name": "ghz3",
+      "n_qubits": 3,
+      "overlap_abs": 0.9999999999999998,
+      "max_probability_diff": 0.0,
+      "ok": true
+    },
+    {
+      "name": "mixed_clifford_rotations",
+      "n_qubits": 3,
+      "overlap_abs": 0.9999999999999997,
+      "max_probability_diff": 0.0,
+      "ok": true
+    },
+    {
+      "name": "u3_phase",
+      "n_qubits": 2,
+      "overlap_abs": 0.9999999999999999,
+      "max_probability_diff": 0.0,
+      "ok": true
+    },
+    {
+      "name": "toffoli_sdg",
+      "n_qubits": 3,
+      "overlap_abs": 0.9999999999999998,
+      "max_probability_diff": 2.220446049250313e-16,
+      "ok": true
+    }
+  ],
+  "noisy_channels": [
+    {
+      "name": "amplitude_damping_0.2",
+      "max_density_matrix_diff": 0.0,
+      "ok": true
+    },
+    {
+      "name": "phase_damping_0.25",
+      "max_density_matrix_diff": 5.551115123125783e-17,
+      "ok": true
+    },
+    {
+      "name": "depolarizing_0.1",
+      "max_density_matrix_diff": 3.469446951953614e-18,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

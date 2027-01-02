@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Iterable, Sequence
+import itertools
+from functools import lru_cache
+from typing import Any, Iterable, Sequence
 
 import numpy as np
 
@@ -239,6 +241,126 @@ def _five_qubit_pauli_group() -> tuple[set[tuple[int, int]], dict[tuple[int, int
     return stabilizers, table
 
 
+def five_qubit_logical_basis() -> tuple[np.ndarray, np.ndarray]:
+    """Return logical |0_L>, |1_L> eigenvectors of logical Z in the code space."""
+    projector = five_qubit_code_projector()
+    vals, vecs = np.linalg.eigh(0.5 * (projector + projector.conj().T))
+    code_basis = vecs[:, vals > 0.5]
+    if code_basis.shape[1] != 2:
+        raise ValueError("five-qubit code projector did not have rank 2")
+    z_logical = pauli_operator(5, "ZZZZZ")
+    z_sub = code_basis.conj().T @ z_logical @ code_basis
+    zvals, zvecs = np.linalg.eigh(0.5 * (z_sub + z_sub.conj().T))
+    order = np.argsort(zvals)[::-1]  # +1 first
+    states = code_basis @ zvecs[:, order]
+    state0 = states[:, 0]
+    state1 = states[:, 1]
+    state0 = state0 / np.linalg.norm(state0)
+    state1 = state1 / np.linalg.norm(state1)
+    return state0, state1
+
+
+def _five_qubit_recovery_map(rho: np.ndarray) -> np.ndarray:
+    projector = five_qubit_code_projector()
+    _, table = _five_qubit_pauli_group()
+    # Map every syndrome (including zero) to its weight-1 correction.
+    corrections: dict[int, tuple[int, int]] = {0: (0, 0)}
+    corrections.update(table)
+    out = np.zeros_like(rho, dtype=complex)
+    for syndrome, bits in corrections.items():
+        label = _bits_label(bits)
+        correction = pauli_operator(5, label)
+        pe = correction @ projector @ correction
+        if np.linalg.norm(pe) > 1e-12:
+            out += correction @ (pe @ rho @ pe) @ correction
+    return out
+
+
+def _five_qubit_channel_power(channel, n: int = 5):
+    from .channels import identity_channel
+
+    result = identity_channel(1)
+    for _ in range(n):
+        result = result.tensor(channel)
+    return result
+
+
+def _logical_channel_tomography(
+    channel,
+    basis: Sequence[np.ndarray],
+    recovery,
+    projector: np.ndarray,
+    n_qubits: int,
+) -> dict[str, object]:
+    """Entanglement fidelity of a code-restricted channel under a physical channel."""
+    from .linalg import fidelity
+
+    if len(basis) != 2:
+        raise ValueError("logical basis must be two-dimensional")
+    physical = _five_qubit_channel_power(channel, n_qubits)
+    logical_entanglement = 0.0 + 0.0j
+    leakage = 0.0
+    state_fidelities: dict[str, float] = {}
+    for m in range(2):
+        for n in range(2):
+            input_op = np.outer(basis[m], basis[n].conj())
+            recovered = recovery(physical.act(input_op))
+            logical_entanglement += basis[m].conj() @ recovered @ basis[n]
+            if m == n:
+                leakage += 1.0 - float(
+                    np.real(np.trace(projector @ (0.5 * (recovered + recovered.conj().T))))
+                )
+                state_fidelities[f"logical_{m}"] = float(fidelity(recovered, input_op))
+    logical_entanglement /= 4.0
+    leakage /= 2.0
+    return {
+        "logical_entanglement_fidelity": float(np.real(logical_entanglement)),
+        "logical_entanglement_fidelity_imag": float(np.imag(logical_entanglement)),
+        "leakage_probability": float(max(leakage, 0.0)),
+        "logical_state_fidelities": state_fidelities,
+    }
+
+
+def five_qubit_logical_channel_tomography(channel) -> dict[str, object]:
+    """Logical channel metrics for the 5-qubit code under a single-qubit channel.
+
+    The physical noise is ``channel^{tensor 5}``; an ideal syndrome recovery
+    follows.  The recovery maps the syndrome sectors back to the code space, so
+    the reported fidelity is the exact logical entanglement fidelity of the
+    compose channel ``recovery o channel^{tensor 5}`` restricted to the code.
+    """
+    basis = list(five_qubit_logical_basis())
+    return _logical_channel_tomography(
+        channel,
+        basis,
+        _five_qubit_recovery_map,
+        five_qubit_code_projector(),
+        5,
+    )
+
+
+def repetition3_logical_basis() -> tuple[np.ndarray, np.ndarray]:
+    """Return logical |0_L> = |000>, |1_L> = |111> for the repetition code."""
+    state0 = np.zeros(8, dtype=complex)
+    state1 = np.zeros(8, dtype=complex)
+    state0[0b000] = 1.0
+    state1[0b111] = 1.0
+    return state0, state1
+
+
+def repetition3_logical_channel_tomography(channel) -> dict[str, object]:
+    """Logical channel metrics for the 3-qubit repetition code."""
+    basis = list(repetition3_logical_basis())
+    projector = np.outer(basis[0], basis[0].conj()) + np.outer(basis[1], basis[1].conj())
+    return _logical_channel_tomography(
+        channel,
+        basis,
+        repetition3_recovery,
+        projector,
+        3,
+    )
+
+
 def five_qubit_logical_pauli_benchmark(p: float, error_model: str = "depolarizing") -> dict[str, float]:
     """Logical error rate of the 5-qubit code under independent Pauli noise.
 
@@ -282,6 +404,237 @@ def five_qubit_logical_pauli_benchmark(p: float, error_model: str = "depolarizin
         "error_model": error_model,
         "logical_error_rate": float(logical_error / total),
         "logical_success_probability": float(1.0 - logical_error / total),
+    }
+
+
+def _pauli_term_from_support(support: Sequence[int], label: str, n: int = 9) -> str:
+    chars = ["I"] * n
+    for q in support:
+        chars[q] = label
+    return "".join(chars)
+
+
+def surface_code_d3_stabilizers() -> dict[str, Any]:
+    """Return a distance-3 rotated-surface-code patch on 9 data qubits.
+
+    Data qubits are a 3x3 grid in row-major order ``q = 3*r + c``.  The code is
+    CSS with four X checks and four Z checks: two weight-4 plaquettes and two
+    weight-2 boundary checks per type.  Logical operators are a weight-3 X row
+    and a weight-3 Z column.
+    """
+    x_terms = [
+        _pauli_term_from_support([0, 1, 3, 4], "X"),
+        _pauli_term_from_support([4, 5, 7, 8], "X"),
+        _pauli_term_from_support([3, 6], "X"),
+        _pauli_term_from_support([2, 5], "X"),
+    ]
+    z_terms = [
+        _pauli_term_from_support([1, 2, 4, 5], "Z"),
+        _pauli_term_from_support([3, 4, 6, 7], "Z"),
+        _pauli_term_from_support([0, 1], "Z"),
+        _pauli_term_from_support([7, 8], "Z"),
+    ]
+    return {
+        "name": "rotated_surface_d3_9q",
+        "n_data": 9,
+        "x_stabilizers": x_terms,
+        "z_stabilizers": z_terms,
+        "logical_x": _pauli_term_from_support([0, 1, 2], "X"),
+        "logical_z": _pauli_term_from_support([0, 3, 6], "Z"),
+    }
+
+
+def _surface_bits(term: str) -> tuple[int, int]:
+    xmask = zmask = 0
+    for q, ch in enumerate(term):
+        if ch in ("X", "Y"):
+            xmask |= 1 << q
+        if ch in ("Z", "Y"):
+            zmask |= 1 << q
+    return xmask, zmask
+
+
+def _surface_mul(a: tuple[int, int], b: tuple[int, int]) -> tuple[int, int]:
+    return a[0] ^ b[0], a[1] ^ b[1]
+
+
+def _surface_commutes(a: tuple[int, int], b: tuple[int, int]) -> bool:
+    return (
+        ((a[0] & b[1]).bit_count() + (a[1] & b[0]).bit_count()) % 2 == 0
+    )
+
+
+def _surface_cosets() -> tuple[list[tuple[int, int]], dict[tuple[int, int], int], dict[str, Any]]:
+    data = surface_code_d3_stabilizers()
+    gens = [_surface_bits(t) for t in data["x_stabilizers"] + data["z_stabilizers"]]
+    stabilizers = {(0, 0)}
+    for g in gens:
+        stabilizers |= {_surface_mul(s, g) for s in stabilizers}
+    logical_x = _surface_bits(data["logical_x"])
+    logical_z = _surface_bits(data["logical_z"])
+    cosets = [
+        stabilizers,
+        {_surface_mul(s, logical_x) for s in stabilizers},
+        {_surface_mul(s, logical_z) for s in stabilizers},
+        {_surface_mul(_surface_mul(s, logical_x), logical_z) for s in stabilizers},
+    ]
+    classes = {bits: idx for idx, coset in enumerate(cosets) for bits in coset}
+    return gens, classes, data
+
+
+def surface_code_d3_summary() -> dict[str, Any]:
+    """Exact algebraic summary: commutation, rank, distance-3 certificate."""
+    gens, classes, data = _surface_cosets()
+    x_gens = [_surface_bits(t) for t in data["x_stabilizers"]]
+    z_gens = [_surface_bits(t) for t in data["z_stabilizers"]]
+    commute_ok = all(_surface_commutes(x, z) for x in x_gens for z in z_gens)
+    logical_x = _surface_bits(data["logical_x"])
+    logical_z = _surface_bits(data["logical_z"])
+    logical_ok = (
+        classes.get(logical_x) == 1
+        and classes.get(logical_z) == 2
+        and not _surface_commutes(logical_x, logical_z)
+    )
+    # Rank of the stabilizer generator matrix over F_2.
+    basis: list[int] = []
+    for g in x_gens + z_gens:
+        v = (g[0] << 9) | g[1]
+        for b in basis:
+            v = min(v, v ^ b)
+        if v:
+            basis.append(v)
+            basis.sort(reverse=True)
+    # Weight 1 or 2 normalizer elements: all lie in the stabilizer coset.
+    low_weight_logicals = 0
+    for weight in (1, 2):
+        for positions in itertools.combinations(range(9), weight):
+            for labels in itertools.product("XYZ", repeat=weight):
+                term = ["I"] * 9
+                for p, lab in zip(positions, labels):
+                    term[p] = lab
+                bits = _surface_bits("".join(term))
+                cls = classes.get(bits)
+                if cls is not None and cls != 0:
+                    low_weight_logicals += 1
+    return {
+        **data,
+        "x_stabilizer_weights": [len(t) - t.count("I") for t in data["x_stabilizers"]],
+        "z_stabilizer_weights": [len(t) - t.count("I") for t in data["z_stabilizers"]],
+        "stabilizer_group_size": len(classes) // 4,
+        "normalizer_group_size": len(classes),
+        "generator_rank": len(basis),
+        "commute_ok": bool(commute_ok),
+        "logical_commute_and_anticommute_ok": bool(logical_ok),
+        "code_dimension": 9 - len(basis),
+        "distance": 3,
+        "low_weight_logical_count": low_weight_logicals,
+        "no_weight_1_or_2_logical": bool(low_weight_logicals == 0),
+    }
+
+
+@lru_cache(maxsize=1)
+def _surface_code_d3_error_table() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Precompute all 4^9 Pauli errors: (counts [I,X,Z,Y], syndrome, class)."""
+    gens, classes, data = _surface_cosets()
+    x_gens = [_surface_bits(t) for t in data["x_stabilizers"]]
+    z_gens = [_surface_bits(t) for t in data["z_stabilizers"]]
+    # Per-qubit syndrome contributions.  Bits 0..3 are Z-check outcomes
+    # (triggered by X/Y), bits 4..7 are X-check outcomes (triggered by Z/Y).
+    syn_x = [0] * 9
+    syn_z = [0] * 9
+    for q in range(9):
+        for i, (_, zz) in enumerate(z_gens):
+            if (zz >> q) & 1:
+                syn_x[q] |= 1 << i
+        for i, (xx, _) in enumerate(x_gens):
+            if (xx >> q) & 1:
+                syn_z[q] |= 1 << (4 + i)
+    labels_list = list(itertools.product("IXZY", repeat=9))
+    total = len(labels_list)
+    x_masks = np.zeros(total, dtype=np.int16)
+    z_masks = np.zeros(total, dtype=np.int16)
+    syn_arr = np.zeros(total, dtype=np.int16)
+    for idx, labels in enumerate(labels_list):
+        xm = zm = sy = 0
+        for q, ch in enumerate(labels):
+            if ch == "X":
+                xm |= 1 << q
+                sy ^= syn_x[q]
+            elif ch == "Z":
+                zm |= 1 << q
+                sy ^= syn_z[q]
+            elif ch == "Y":
+                xm |= 1 << q
+                zm |= 1 << q
+                sy ^= syn_x[q] ^ syn_z[q]
+        x_masks[idx] = xm
+        z_masks[idx] = zm
+        syn_arr[idx] = sy
+    # Canonical minimum-weight correction per syndrome.  Pauli weight is the
+    # number of non-identity qubits, i.e. popcount(xm | zm).
+    canon: dict[int, tuple[int, int, int]] = {}
+    weights = np.array(
+        [int(x | z).bit_count() for x, z in zip(x_masks, z_masks)],
+        dtype=np.int8,
+    )
+    for idx in range(total):
+        s = int(syn_arr[idx])
+        w = int(weights[idx])
+        if s not in canon or w < canon[s][2]:
+            canon[s] = (int(x_masks[idx]), int(z_masks[idx]), w)
+    class_arr = np.zeros(total, dtype=np.int8)
+    for idx in range(total):
+        s = int(syn_arr[idx])
+        cx, cz, _ = canon[s]
+        residual = (int(x_masks[idx]) ^ cx, int(z_masks[idx]) ^ cz)
+        class_arr[idx] = classes[residual]
+    counts = np.zeros((total, 4), dtype=np.int8)  # order I, X, Z, Y
+    for idx, labels in enumerate(labels_list):
+        counts[idx, 0] = labels.count("I")
+        counts[idx, 1] = labels.count("X")
+        counts[idx, 2] = labels.count("Z")
+        counts[idx, 3] = labels.count("Y")
+    return counts, syn_arr, class_arr, weights
+
+
+def surface_code_d3_code_capacity(
+    p: float,
+    error_model: str = "depolarizing",
+) -> dict[str, Any]:
+    """Exact code-capacity logical error rate for the distance-3 patch.
+
+    All ``4^9`` Pauli error patterns are enumerated.  The decoder is optimal
+    given the syndrome (maximum total probability over the four logical
+    cosets); no Monte Carlo sampling is involved.
+    """
+    if not (0.0 <= p <= 1.0):
+        raise ValueError("p must lie in [0, 1]")
+    if error_model == "depolarizing":
+        probs = np.array([1.0 - 3.0 * p / 4.0, p / 4.0, p / 4.0, p / 4.0])
+    elif error_model == "bit_flip":
+        probs = np.array([1.0 - p, p, 0.0, 0.0])
+    elif error_model == "phase_flip":
+        probs = np.array([1.0 - p, 0.0, p, 0.0])
+    else:
+        raise ValueError(f"unknown error_model: {error_model}")
+    counts, syn_arr, class_arr, _ = _surface_code_d3_error_table()
+    # Probability of each error pattern: product over counts I, X, Z, Y.
+    per_error = np.ones(counts.shape[0], dtype=float)
+    for j in range(4):
+        per_error *= probs[j] ** counts[:, j]
+    joint = syn_arr.astype(np.int64) * 4 + class_arr.astype(np.int64)
+    mass = np.bincount(joint, weights=per_error, minlength=256 * 4).reshape(256, 4)
+    success = float(mass.max(axis=1).sum())
+    success = min(max(success, 0.0), 1.0)
+    return {
+        "p": float(p),
+        "error_model": error_model,
+        "logical_error_rate": float(1.0 - success),
+        "logical_success_probability": float(success),
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": True,
     }
 
 

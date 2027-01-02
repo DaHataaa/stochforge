@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.96.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.97.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -93,9 +93,11 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.circuits` | `QuantumCircuit` with `h,x,y,z,s,t,sdg,tdg,rx,ry,rz,u3,p,cx,cz,cy,swap,ccx`, exact statevector/density matrix, expectation values, sampling, Kraus noise model, Qiskit export/import |
 | `stochforge.quantum.channels` | Kraus channels, Choi matrices, CP/TP/unital checks, Kraus rank, channel composition and tensor products, Pauli transfer matrix, entanglement/process fidelity, depolarizing/amplitude/phase damping/bit/phase/Pauli noise |
 | `stochforge.quantum.lindblad` | Lindblad master equation, Liouvillian superoperator, propagation, steady states, Gibbs states, Spohn entropy production, thermal qubit model, relative-entropy decay |
-| `stochforge.quantum.qec` | Three-qubit repetition-code bit/phase-flip benchmarks, ideal recovery map, stabilizer projectors, five-qubit code summary and logical operators |
+| `stochforge.quantum.qec` | Three-qubit repetition-code bit/phase-flip benchmarks, ideal recovery map, stabilizer projectors, five-qubit code summary, syndrome extraction and logical channel tomography, exact distance-3 rotated surface-code certificate and code-capacity benchmark |
 | `stochforge.quantum.obstructions` | Project-B moment-matrix bridge, kernel sampling at sums of test times, CP screen, Horn principal witnesses, exact artifact screening |
-| `stochforge.quantum.benchmarks` | Reproducible Bell/GHZ/noise/thermal/QEC benchmark suite -> `results/quantum/quantum_benchmark.json` |
+| `stochforge.quantum.benchmarks` | Reproducible Bell/GHZ/noise/thermal/QEC benchmark suite -> `results/quantum/quantum_benchmark.json`; WP2 logical channel atlas -> `results/quantum/qec_benchmarks.json` |
+| `stochforge.quantum.process` | WP1 projected quantum kernels, symmetrized active kernels, witness bank and projected-kernel scan -> `results/quantum/process_moment_scan.json` |
+| `stochforge.quantum.validation` | Deterministic Qiskit/Qiskit-Aer cross-validation bank -> `results/quantum/qiskit_crosscheck.json` |
 | `stochforge.quantum.__main__` | `python -m stochforge.quantum info|bench|demo` |
 
 Optional extras: `pip install -e .[quantum]` installs `qiskit` and
@@ -215,15 +217,26 @@ certificates, (iii) numerical evidence, and (iv) speculative advantage claims.
 
 ## 4. Immediate 30-day checklist
 
-- [ ] Implement WP1 projected-kernel search over a structured family of 3-4
-  level Lindblad generators; save exact/numerical scan.
-- [ ] Implement CP-divisibility and BLP non-Markovianity diagnostics in
+- [x] Implement WP1 projected-kernel search over a structured family of 3-4
+  level Lindblad generators; save exact/numerical scan
+  (`examples/quantum_wp1_scan.py`, `results/quantum/process_moment_scan.json`:
+  1000 trials, 465 DN, 0 negative witnesses; H1a not found in the random pilot).
+- [x] Implement CP-divisibility and BLP non-Markovianity diagnostics in
   `channels.py` / `benchmarks.py`.
-- [ ] Add five-qubit syndrome-extraction circuit and logical channel benchmark.
-- [ ] Add `docs/QUANTUM_RESULTS.md` with theorem/certificate ledger as results
+- [x] Add five-qubit syndrome-extraction circuit and logical channel benchmark
+  (`qec_noise_atlas`, `results/quantum/qec_benchmarks.json`), plus
+  three-qubit repetition tomography and the exact distance-3 rotated
+  surface-code code-capacity benchmark.
+- [x] Add `docs/QUANTUM_RESULTS.md` with theorem/certificate ledger as results
   arrive.
-- [ ] Cross-validate all statevector/density-matrix outputs against Qiskit/Aer
-  on a deterministic test bank.
+- [x] Cross-validate all statevector/density-matrix outputs against Qiskit/Aer
+  on a deterministic test bank (`stochforge/quantum/validation.py`,
+  `results/quantum/qiskit_crosscheck.json`: 5 circuits + 3 noisy channels,
+  all consistent with Qiskit 2.6.3).
+
+Next targets (not yet completed): WP1 optimized search / no-go theorem;
+WP2 circuit-level surface-code noise and non-Markovian QEC noise; WP3
+thermodynamic diagnostics; WP4 tomography-error robustness.
 
 ## 5. Risks and limitations
 

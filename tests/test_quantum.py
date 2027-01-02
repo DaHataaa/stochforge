@@ -34,6 +34,8 @@ from stochforge.quantum import (
     fidelity,
     five_qubit_code_projector,
     five_qubit_code_summary,
+    five_qubit_logical_basis,
+    five_qubit_logical_channel_tomography,
     five_qubit_logical_pauli_benchmark,
     five_qubit_syndrome_circuit,
     five_qubit_syndrome_probabilities,
@@ -54,9 +56,12 @@ from stochforge.quantum import (
     purity,
     qiskit_status,
     quantum_relative_entropy,
+    repetition3_logical_channel_tomography,
     repetition_code_3_bitflip_benchmark,
     run_all,
     spectral_moment_matrix,
+    surface_code_d3_code_capacity,
+    surface_code_d3_summary,
     thermal_model_benchmark,
     thermal_qubit_model,
     three_qubit_phase_flip_benchmark,
@@ -267,6 +272,91 @@ def test_wp1_projected_kernel_scan_artifact():
     assert data["stats"]["dn"] > 0
     assert data["best"]["best_normalized_value"] > 0.0
     assert data["n_witnesses"] >= 100
+
+
+def test_wp2_logical_channel_tomography_and_qec_atlas():
+    state0, state1 = five_qubit_logical_basis()
+    assert abs(np.vdot(state0, state0) - 1.0) < 1e-12
+    assert abs(np.vdot(state1, state1) - 1.0) < 1e-12
+    assert abs(np.vdot(state0, state1)) < 1e-12
+    # Logical X maps |0_L> to |1_L> up to phase.
+    x_logical = pauli_operator(5, "XXXXX")
+    assert abs(abs(np.vdot(state1, x_logical @ state0)) - 1.0) < 1e-12
+
+    ident = five_qubit_logical_channel_tomography(identity_channel(2))
+    assert abs(ident["logical_entanglement_fidelity"] - 1.0) < 1e-12
+    assert ident["leakage_probability"] < 1e-12
+
+    # Dense density-matrix logical fidelity agrees with the exact Pauli table.
+    for noise, factory in (
+        ("depolarizing", depolarizing_channel),
+        ("bit_flip", bit_flip),
+        ("phase_flip", phase_flip),
+    ):
+        p = 0.02
+        tom = five_qubit_logical_channel_tomography(factory(p))
+        pauli = five_qubit_logical_pauli_benchmark(p, noise)
+        assert abs(tom["logical_entanglement_fidelity"] - (1.0 - pauli["logical_error_rate"])) < 1e-9
+        assert tom["leakage_probability"] < 1e-12
+
+    # Amplitude damping is not a Pauli channel and lowers logical fidelity.
+    ad = five_qubit_logical_channel_tomography(amplitude_damping(0.1))
+    assert 0.9 < ad["logical_entanglement_fidelity"] < 1.0
+
+    rep = repetition3_logical_channel_tomography(bit_flip(0.05))
+    analytic = repetition_code_3_bitflip_benchmark(0.05)["logical_fidelity_0"]
+    assert abs(rep["logical_entanglement_fidelity"] - analytic) < 1e-9
+
+    atlas_path = ROOT / "results" / "quantum" / "qec_benchmarks.json"
+    atlas = json.loads(atlas_path.read_text(encoding="utf-8"))
+    assert len(atlas["five_qubit"]) == 12
+    assert len(atlas["repetition3"]) == 8
+    assert atlas["all_pauli_rows_consistent"] is True
+    assert atlas["all_repetition_rows_consistent"] is True
+    assert len(atlas["surface_code_d3"]["code_capacity"]) == 15
+
+
+def test_surface_code_d3_exact_certificate_and_code_capacity():
+    summary = surface_code_d3_summary()
+    assert summary["n_data"] == 9
+    assert summary["commute_ok"] is True
+    assert summary["logical_commute_and_anticommute_ok"] is True
+    assert summary["generator_rank"] == 8
+    assert summary["code_dimension"] == 1
+    assert summary["stabilizer_group_size"] == 256
+    assert summary["normalizer_group_size"] == 1024
+    assert summary["x_stabilizer_weights"] == [4, 4, 2, 2]
+    assert summary["z_stabilizer_weights"] == [4, 4, 2, 2]
+    assert summary["no_weight_1_or_2_logical"] is True
+    assert summary["distance"] == 3
+
+    zero = surface_code_d3_code_capacity(0.0, "depolarizing")
+    assert zero["logical_error_rate"] == 0.0
+    for model in ("depolarizing", "bit_flip", "phase_flip"):
+        a = surface_code_d3_code_capacity(0.001, model)
+        b = surface_code_d3_code_capacity(0.01, model)
+        assert 0.0 < a["logical_error_rate"] < b["logical_error_rate"]
+    # Bit-flip and phase-flip are symmetric for this self-dual patch.
+    bf = surface_code_d3_code_capacity(0.01, "bit_flip")
+    pf = surface_code_d3_code_capacity(0.01, "phase_flip")
+    assert abs(bf["logical_error_rate"] - pf["logical_error_rate"]) < 1e-15
+    # Leading order: 18 pairs in logical rows/columns -> 18 p^2 + O(p^3).
+    small = surface_code_d3_code_capacity(0.001, "bit_flip")
+    assert abs(small["logical_error_rate"] / (0.001**2) - 18.0) < 0.2
+
+
+def test_qiskit_crosscheck_artifact():
+    path = ROOT / "results" / "quantum" / "qiskit_crosscheck.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data["available"]:
+        assert data["all_ok"] is True
+        assert len(data["statevector_circuits"]) == 5
+        assert len(data["noisy_channels"]) == 3
+        from stochforge.quantum.validation import qiskit_crosscheck
+
+        assert qiskit_crosscheck()["all_ok"] is True
+    else:
+        assert data["all_ok"] is None
 
 
 def test_quantum_benchmark_artifact_and_qiskit_bridge():

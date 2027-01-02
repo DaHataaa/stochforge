@@ -67,6 +67,11 @@ dedicated module.
   Lindblad models (465 DN, 0 negative witnesses, best +0.00567), CP-divisibility
   and BLP backflow diagnostics, five-qubit syndrome extraction and logical
   Pauli benchmark, results ledger `docs/QUANTUM_RESULTS.md`;
+- Quantum WP2: logical channel tomography atlas for the 5-qubit and 3-qubit
+  repetition codes (`results/quantum/qec_benchmarks.json`), exact distance-3
+  rotated surface-code certificate and code-capacity benchmark over all 4^9
+  Pauli errors, plus deterministic Qiskit cross-validation bank
+  (`results/quantum/qiskit_crosscheck.json`);
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:

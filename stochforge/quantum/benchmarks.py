@@ -202,6 +202,116 @@ def five_qubit_logical_table() -> list[dict[str, Any]]:
     return rows
 
 
+def qec_noise_atlas() -> dict[str, Any]:
+    """Logical channel tomography for the 5-qubit and 3-qubit repetition codes.
+
+    Every row applies the same single-qubit channel independently to all code
+    qubits, then an ideal syndrome/error-space recovery, and reports the logical
+    entanglement fidelity and leakage.  Rows whose noise is Pauli are
+    cross-checked against the exact Pauli logical-error table.
+    """
+    from .qec import (
+        five_qubit_logical_channel_tomography,
+        repetition3_logical_channel_tomography,
+        repetition_code_3_bitflip_benchmark,
+        surface_code_d3_code_capacity,
+        surface_code_d3_summary,
+    )
+
+    def _channel(noise: str, p: float) -> QuantumChannel:
+        if noise == "depolarizing":
+            return depolarizing_channel(p)
+        if noise == "bit_flip":
+            return bit_flip(p)
+        if noise == "phase_flip":
+            return phase_flip(p)
+        if noise == "amplitude_damping":
+            return amplitude_damping(p)
+        if noise == "phase_damping":
+            return phase_damping(p)
+        raise ValueError(f"unknown noise: {noise}")
+
+    five_specs = [
+        ("depolarizing", 0.01),
+        ("depolarizing", 0.05),
+        ("depolarizing", 0.1),
+        ("bit_flip", 0.01),
+        ("bit_flip", 0.05),
+        ("phase_flip", 0.01),
+        ("phase_flip", 0.05),
+        ("amplitude_damping", 0.05),
+        ("amplitude_damping", 0.1),
+        ("amplitude_damping", 0.2),
+        ("phase_damping", 0.1),
+        ("phase_damping", 0.2),
+    ]
+    five_rows: list[dict[str, Any]] = []
+    for noise, p in five_specs:
+        metrics = five_qubit_logical_channel_tomography(_channel(noise, p))
+        row: dict[str, Any] = {
+            "noise": noise,
+            "param": float(p),
+            "logical_entanglement_fidelity": metrics["logical_entanglement_fidelity"],
+            "leakage_probability": metrics["leakage_probability"],
+            "logical_state_fidelities": metrics["logical_state_fidelities"],
+        }
+        if noise in ("depolarizing", "bit_flip", "phase_flip"):
+            pauli = five_qubit_logical_pauli_benchmark(p, noise)
+            row["pauli_logical_error_rate"] = pauli["logical_error_rate"]
+            row["fidelity_minus_one_minus_pauli_error"] = float(
+                metrics["logical_entanglement_fidelity"] - (1.0 - pauli["logical_error_rate"])
+            )
+            row["pauli_consistent"] = bool(abs(row["fidelity_minus_one_minus_pauli_error"]) < 1e-9)
+        five_rows.append(row)
+
+    rep_specs = [
+        ("bit_flip", 0.01),
+        ("bit_flip", 0.05),
+        ("bit_flip", 0.1),
+        ("depolarizing", 0.01),
+        ("depolarizing", 0.05),
+        ("amplitude_damping", 0.05),
+        ("amplitude_damping", 0.1),
+        ("phase_damping", 0.1),
+    ]
+    rep_rows: list[dict[str, Any]] = []
+    for noise, p in rep_specs:
+        metrics = repetition3_logical_channel_tomography(_channel(noise, p))
+        row = {
+            "noise": noise,
+            "param": float(p),
+            "logical_entanglement_fidelity": metrics["logical_entanglement_fidelity"],
+            "leakage_probability": metrics["leakage_probability"],
+            "logical_state_fidelities": metrics["logical_state_fidelities"],
+        }
+        if noise == "bit_flip":
+            analytic = repetition_code_3_bitflip_benchmark(p)["logical_fidelity_0"]
+            row["analytic_bitflip_fidelity"] = analytic
+            row["analytic_consistent"] = bool(abs(metrics["logical_entanglement_fidelity"] - analytic) < 1e-9)
+        rep_rows.append(row)
+
+    surface_capacity: list[dict[str, Any]] = []
+    for model in ("depolarizing", "bit_flip", "phase_flip"):
+        for p in (0.001, 0.005, 0.01, 0.02, 0.05):
+            surface_capacity.append(surface_code_d3_code_capacity(p, model))
+
+    return {
+        "description": "WP2 logical channel tomography atlas for small quantum codes",
+        "five_qubit": five_rows,
+        "repetition3": rep_rows,
+        "surface_code_d3": {
+            "summary": surface_code_d3_summary(),
+            "code_capacity": surface_capacity,
+            "description": (
+                "exact enumeration of all 4^9 Pauli errors with optimal "
+                "syndrome-coset decoding; code-capacity noise only"
+            ),
+        },
+        "all_pauli_rows_consistent": bool(all(r.get("pauli_consistent", True) for r in five_rows)),
+        "all_repetition_rows_consistent": bool(all(r.get("analytic_consistent", True) for r in rep_rows)),
+    }
+
+
 def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "description": "StochForge local quantum toolkit benchmark suite",

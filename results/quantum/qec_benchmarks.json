@@ -1,0 +1,430 @@
+{
+  "description": "WP2 logical channel tomography atlas for small quantum codes",
+  "five_qubit": [
+    {
+      "noise": "depolarizing",
+      "param": 0.01,
+      "logical_entanglement_fidelity": 0.999446818862503,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.9996312873834703,
+        "logical_1": 0.9996312782465698
+      },
+      "pauli_logical_error_rate": 0.0005531811374999829,
+      "fidelity_minus_one_minus_pauli_error": 2.9976021664879227e-15,
+      "pauli_consistent": true
+    },
+    {
+      "noise": "depolarizing",
+      "param": 0.05,
+      "logical_entanglement_fidelity": 0.9870745703125003,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.9913831254504983,
+        "logical_1": 0.9913831030118632
+      },
+      "pauli_logical_error_rate": 0.012925429687499752,
+      "fidelity_minus_one_minus_pauli_error": 1.1102230246251565e-16,
+      "pauli_consistent": true
+    },
+    {
+      "noise": "depolarizing",
+      "param": 0.1,
+      "logical_entanglement_fidelity": 0.9525737499999993,
+      "leakage_probability": 6.661338147750939e-15,
+      "logical_state_fidelities": {
+        "logical_0": 0.9683825552487478,
+        "logical_1": 0.9683825680605788
+      },
+      "pauli_logical_error_rate": 0.04742625000000033,
+      "fidelity_minus_one_minus_pauli_error": -3.3306690738754696e-16,
+      "pauli_consistent": true
+    },
+    {
+      "noise": "bit_flip",
+      "param": 0.01,
+      "logical_entanglement_fidelity": 0.9990198504000001,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.9995099741534265,
+        "logical_1": 0.9995099670137254
+      },
+      "pauli_logical_error_rate": 0.0009801495999999987,
+      "fidelity_minus_one_minus_pauli_error": 1.1102230246251565e-16,
+      "pauli_consistent": true
+    },
+    {
+      "noise": "bit_flip",
+      "param": 0.05,
+      "logical_entanglement_fidelity": 0.9774074999999998,
+      "leakage_probability": 4.440892098500626e-16,
+      "logical_state_fidelities": {
+        "logical_0": 0.9886888147735252,
+        "logical_1": 0.9886888046419519
+      },
+      "pauli_logical_error_rate": 0.02259250000000002,
+      "fidelity_minus_one_minus_pauli_error": -2.220446049250313e-16,
+      "pauli_consistent": true
+    },
+    {
+      "noise": "phase_flip",
+      "param": 0.01,
+      "logical_entanglement_fidelity": 0.9990198504000001,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.9990199497647039,
+        "logical_1": 0.9990199714287392
+      },
+      "pauli_logical_error_rate": 0.0009801495999999987,
+      "fidelity_minus_one_minus_pauli_error": 1.1102230246251565e-16,
+      "pauli_consistent": true
+    },
+    {
+      "noise": "phase_flip",
+      "param": 0.05,
+      "logical_entanglement_fidelity": 0.9774074999999993,
+      "leakage_probability": 1.3322676295501878e-15,
+      "logical_state_fidelities": {
+        "logical_0": 0.9774375671113769,
+        "logical_1": 0.9774375683516449
+      },
+      "pauli_logical_error_rate": 0.02259250000000002,
+      "fidelity_minus_one_minus_pauli_error": -6.661338147750939e-16,
+      "pauli_consistent": true
+    },
+    {
+      "noise": "amplitude_damping",
+      "param": 0.05,
+      "logical_entanglement_fidelity": 0.9940204003525,
+      "leakage_probability": 4.996003610813204e-16,
+      "logical_state_fidelities": {
+        "logical_0": 0.9955430256553451,
+        "logical_1": 0.9955431252631378
+      }
+    },
+    {
+      "noise": "amplitude_damping",
+      "param": 0.1,
+      "logical_entanglement_fidelity": 0.9771391381896068,
+      "leakage_probability": 2.7755575615628914e-16,
+      "logical_state_fidelities": {
+        "logical_0": 0.9830625677856176,
+        "logical_1": 0.9830650596921694
+      }
+    },
+    {
+      "noise": "amplitude_damping",
+      "param": 0.2,
+      "logical_entanglement_fidelity": 0.9167335954999581,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.9390000651635989,
+        "logical_1": 0.9390800663125203
+      }
+    },
+    {
+      "noise": "phase_damping",
+      "param": 0.1,
+      "logical_entanglement_fidelity": 0.9937478773539565,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.993750067189737,
+        "logical_1": 0.9937500586098538
+      }
+    },
+    {
+      "noise": "phase_damping",
+      "param": 0.2,
+      "logical_entanglement_fidelity": 0.9749628190949542,
+      "leakage_probability": 3.3306690738754696e-16,
+      "logical_state_fidelities": {
+        "logical_0": 0.9750000774788498,
+        "logical_1": 0.9750000677068469
+      }
+    }
+  ],
+  "repetition3": [
+    {
+      "noise": "bit_flip",
+      "param": 0.01,
+      "logical_entanglement_fidelity": 0.9997019999999999,
+      "leakage_probability": 1.1102230246251565e-16,
+      "logical_state_fidelities": {
+        "logical_0": 0.9997019999999999,
+        "logical_1": 0.9997019999999999
+      },
+      "analytic_bitflip_fidelity": 0.9997019999999999,
+      "analytic_consistent": true
+    },
+    {
+      "noise": "bit_flip",
+      "param": 0.05,
+      "logical_entanglement_fidelity": 0.9927499999999996,
+      "leakage_probability": 4.440892098500626e-16,
+      "logical_state_fidelities": {
+        "logical_0": 0.9927499999999996,
+        "logical_1": 0.9927499999999996
+      },
+      "analytic_bitflip_fidelity": 0.9927499999999996,
+      "analytic_consistent": true
+    },
+    {
+      "noise": "bit_flip",
+      "param": 0.1,
+      "logical_entanglement_fidelity": 0.9719999999999998,
+      "leakage_probability": 2.220446049250313e-16,
+      "logical_state_fidelities": {
+        "logical_0": 0.9719999999999998,
+        "logical_1": 0.9719999999999998
+      },
+      "analytic_bitflip_fidelity": 0.9719999999999998,
+      "analytic_consistent": true
+    },
+    {
+      "noise": "depolarizing",
+      "param": 0.01,
+      "logical_entanglement_fidelity": 0.9851121250000001,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.9999252500000002,
+        "logical_1": 0.9999252500000002
+      }
+    },
+    {
+      "noise": "depolarizing",
+      "param": 0.05,
+      "logical_entanglement_fidelity": 0.9277656250000004,
+      "leakage_probability": 0.0,
+      "logical_state_fidelities": {
+        "logical_0": 0.9981562500000003,
+        "logical_1": 0.9981562500000003
+      }
+    },
+    {
+      "noise": "amplitude_damping",
+      "param": 0.05,
+      "logical_entanglement_fidelity": 0.9611602313784257,
+      "leakage_probability": 2.220446049250313e-16,
+      "logical_state_fidelities": {
+        "logical_0": 1.0,
+        "logical_1": 0.9927499999999996
+      }
+    },
+    {
+      "noise": "amplitude_damping",
+      "param": 0.1,
+      "logical_entanglement_fidelity": 0.919907484122731,
+      "leakage_probability": 1.1102230246251565e-16,
+      "logical_state_fidelities": {
+        "logical_0": 1.0,
+        "logical_1": 0.9719999999999998
+      }
+    },
+    {
+      "noise": "phase_damping",
+      "param": 0.1,
+      "logical_entanglement_fidelity": 0.9269074841227312,
+      "leakage_probability": 1.1102230246251565e-16,
+      "logical_state_fidelities": {
+        "logical_0": 1.0,
+        "logical_1": 0.9999999999999998
+      }
+    }
+  ],
+  "surface_code_d3": {
+    "summary": {
+      "name": "rotated_surface_d3_9q",
+      "n_data": 9,
+      "x_stabilizers": [
+        "XXIXXIIII",
+        "IIIIXXIXX",
+        "IIIXIIXII",
+        "IIXIIXIII"
+      ],
+      "z_stabilizers": [
+        "IZZIZZIII",
+        "IIIZZIZZI",
+        "ZZIIIIIII",
+        "IIIIIIIZZ"
+      ],
+      "logical_x": "XXXIIIIII",
+      "logical_z": "ZIIZIIZII",
+      "x_stabilizer_weights": [
+        4,
+        4,
+        2,
+        2
+      ],
+      "z_stabilizer_weights": [
+        4,
+        4,
+        2,
+        2
+      ],
+      "stabilizer_group_size": 256,
+      "normalizer_group_size": 1024,
+      "generator_rank": 8,
+      "commute_ok": true,
+      "logical_commute_and_anticommute_ok": true,
+      "code_dimension": 1,
+      "distance": 3,
+      "low_weight_logical_count": 0,
+      "no_weight_1_or_2_logical": true
+    },
+    "code_capacity": [
+      {
+        "p": 0.001,
+        "error_model": "depolarizing",
+        "logical_error_rate": 7.485879982116472e-06,
+        "logical_success_probability": 0.9999925141200179,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.005,
+        "error_model": "depolarizing",
+        "logical_error_rate": 0.00018573751973427477,
+        "logical_success_probability": 0.9998142624802657,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.01,
+        "error_model": "depolarizing",
+        "logical_error_rate": 0.000735925934860493,
+        "logical_success_probability": 0.9992640740651395,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.02,
+        "error_model": "depolarizing",
+        "logical_error_rate": 0.0028878343378477833,
+        "logical_success_probability": 0.9971121656621522,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.05,
+        "error_model": "depolarizing",
+        "logical_error_rate": 0.017019106032172604,
+        "logical_success_probability": 0.9829808939678274,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.001,
+        "error_model": "bit_flip",
+        "logical_error_rate": 1.7930098993979016e-05,
+        "logical_success_probability": 0.999982069901006,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.005,
+        "error_model": "bit_flip",
+        "logical_error_rate": 0.0004413118536439331,
+        "logical_success_probability": 0.9995586881463561,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.01,
+        "error_model": "bit_flip",
+        "logical_error_rate": 0.001730989234385194,
+        "logical_success_probability": 0.9982690107656148,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.02,
+        "error_model": "bit_flip",
+        "logical_error_rate": 0.006655810351530511,
+        "logical_success_probability": 0.9933441896484695,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.05,
+        "error_model": "bit_flip",
+        "logical_error_rate": 0.036864431937500663,
+        "logical_success_probability": 0.9631355680624993,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.001,
+        "error_model": "phase_flip",
+        "logical_error_rate": 1.7930098993979016e-05,
+        "logical_success_probability": 0.999982069901006,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.005,
+        "error_model": "phase_flip",
+        "logical_error_rate": 0.0004413118536439331,
+        "logical_success_probability": 0.9995586881463561,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.01,
+        "error_model": "phase_flip",
+        "logical_error_rate": 0.001730989234385194,
+        "logical_success_probability": 0.9982690107656148,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.02,
+        "error_model": "phase_flip",
+        "logical_error_rate": 0.006655810351530511,
+        "logical_success_probability": 0.9933441896484695,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      },
+      {
+        "p": 0.05,
+        "error_model": "phase_flip",
+        "logical_error_rate": 0.03686443193750055,
+        "logical_success_probability": 0.9631355680624994,
+        "n_data": 9,
+        "distance": 3,
+        "decoder": "optimal_code_capacity_coset_map",
+        "exact_enumeration": true
+      }
+    ],
+    "description": "exact enumeration of all 4^9 Pauli errors with optimal syndrome-coset decoding; code-capacity noise only"
+  },
+  "all_pauli_rows_consistent": true,
+  "all_repetition_rows_consistent": true
+}
