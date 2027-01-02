@@ -84,8 +84,16 @@ dedicated module.
   `results/quantum/nonmarkov_qec.json`); circuit-level surface-code memory-Z
   Pauli-frame simulator (`stochforge/quantum/circuit_noise.py`,
   `results/quantum/circuit_level_surface_code.json`);
+- Quantum WP1 extended projected-kernel scan (3000 trials, dims 2-5, 1207 DN,
+  0 negative witnesses, `results/quantum/process_moment_scan_large.json`);
+- Quantum WP2 collective telegraph dephasing with repetition-code fidelity
+  revival and 5-qubit fidelity curve
+  (`results/quantum/correlated_nonmarkov_qec.json`);
+- Quantum WP3 coherent two-bath thermal bridge with heat currents, entropy
+  production and steady-state coherence (`results/quantum/thermal_bridge.json`);
 - Quantum WP6: local Quantum tab and `/api/quantum/summary`,
-  `/api/quantum/artifact/<name>` endpoints in the desktop lab;
+  `/api/quantum/artifact/<name>` endpoints in the desktop lab (11 artifacts,
+  34 checks);
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:

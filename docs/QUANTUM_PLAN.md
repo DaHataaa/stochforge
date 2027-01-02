@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.100.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.101.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -101,6 +101,7 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.tomography` | WP4 CPTP projection (Smolin-Gambetta-Smith), PTM/Choi inversion, coherent information, finite-shot qubit process tomography -> `results/quantum/tomography_robustness.json` |
 | `stochforge.quantum.nonmarkov` | WP2 exact classical-telegraph dephasing channels, BLP backflow and coded logical revivals -> `results/quantum/nonmarkov_qec.json` |
 | `stochforge.quantum.circuit_noise` | WP2 circuit-level Pauli-frame memory-Z simulator for the distance-3 surface code, 1248 elementary faults, weighted single/pair lookup decoder -> `results/quantum/circuit_level_surface_code.json` |
+| `stochforge.quantum.thermo` | WP3 also includes `two_bath_chain_model`/`heat_currents` coherent thermal-bridge benchmark -> `results/quantum/thermal_bridge.json` |
 | `stochforge.lab.quantum` | WP6 local-lab summary/artifact reader and `/api/quantum/*` endpoints, Quantum tab in the local desktop UI |
 | `stochforge.quantum.validation` | Deterministic Qiskit/Qiskit-Aer cross-validation bank -> `results/quantum/qiskit_crosscheck.json` |
 | `stochforge.quantum.__main__` | `python -m stochforge.quantum info|bench|demo` |
@@ -266,11 +267,24 @@ Completed in v1.100.0:
 - WP4 dimension-generic CPTP projection verified on a corrupted qutrit channel;
 - WP6 lab summary extended to 8 artifacts / 24 checks.
 
+Completed in v1.101.0:
+- WP1 extended projected-kernel scan: 3000 trials on dims `(2,3,4,5)`, new
+  time grid, 200 witnesses; 1207 DN, 1793 not PSD, 0 negative witnesses, best
+  normalized witness `+0.00808172295675`
+  (`results/quantum/process_moment_scan_large.json`);
+- WP2 correlated collective telegraph dephasing: PSD factor matrix,
+  repetition-code fidelity revival `0.513508 (t=4) -> 0.550641 (t=6)`,
+  5-qubit logical fidelity `0.989393 (t=2) -> 0.643245 (t=8)`
+  (`results/quantum/correlated_nonmarkov_qec.json`);
+- WP3 coherent two-bath thermal bridge: stationary states, zero current at
+  zero drive, entropy production `0.030975` and coherence `l1=0.29123` at
+  `Omega=0.6` (`results/quantum/thermal_bridge.json`);
+- WP6 lab summary extended to 11 artifacts / 34 checks.
+
 Next targets (not yet completed): WP1 optimized search / no-go theorem;
-WP2 correlated multi-qubit non-Markovian noise, MWPM/ML decoding and idle
-noise for circuit-level thresholds; WP3 finite-time thermodynamic uncertainty
-relations and driven thermal machines; WP4 general-dimension tomography and
-SDP-based projection.
+WP2 MWPM/ML decoding and idle noise for circuit-level thresholds;
+WP3 finite-time thermodynamic uncertainty relations and heat-engine/COP
+benchmarks; WP4 general-dimension tomography and SDP-based projection.
 
 ## 5. Risks and limitations
 

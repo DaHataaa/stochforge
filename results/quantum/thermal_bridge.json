@@ -1,0 +1,82 @@
+{
+  "description": "WP3 three-level two-bath thermal bridge with coherent drive 0<->2; heat currents and entropy production in natural units",
+  "energies": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "betas": [
+    2.0,
+    0.5
+  ],
+  "gamma": 0.2,
+  "rows": [
+    {
+      "drive": 0.0,
+      "steady_state_diagonal": [
+        0.8214090194651259,
+        0.11116562230242115,
+        0.06742535823245295
+      ],
+      "coherence_l1": 0.0,
+      "j_cold_into_system": -6.938893903907228e-18,
+      "j_hot_into_system": 0.0,
+      "total_current": -6.938893903907228e-18,
+      "entropy_production_rate": 1.3877787807814457e-17,
+      "steady_state_is_stationary": true,
+      "steady_state_purity": 0.6916167517733188
+    },
+    {
+      "drive": 0.1,
+      "steady_state_diagonal": [
+        0.8142035448212186,
+        0.11444549026965266,
+        0.07135096490912889
+      ],
+      "coherence_l1": 0.07361841795435975,
+      "j_cold_into_system": -0.0008700103558926843,
+      "j_hot_into_system": 0.00087001035589266,
+      "total_current": -2.42861286636753e-17,
+      "entropy_production_rate": 0.0013050155338390386,
+      "steady_state_is_stationary": true,
+      "steady_state_purity": 0.6838259785670144
+    },
+    {
+      "drive": 0.3,
+      "steady_state_diagonal": [
+        0.7634097106697766,
+        0.1375663917784863,
+        0.0990238975517372
+      ],
+      "coherence_l1": 0.19752653674108256,
+      "j_cold_into_system": -0.007003008376309648,
+      "j_hot_into_system": 0.007003008376309884,
+      "total_current": 2.3592239273284576e-16,
+      "entropy_production_rate": 0.010504512564464354,
+      "steady_state_is_stationary": true,
+      "steady_state_purity": 0.6310329971366639
+    },
+    {
+      "drive": 0.6,
+      "steady_state_diagonal": [
+        0.6503824030874953,
+        0.18901541684375406,
+        0.16060218006875077
+      ],
+      "coherence_l1": 0.2912301536456179,
+      "j_cold_into_system": -0.02065026035552491,
+      "j_hot_into_system": 0.02065026035552489,
+      "total_current": -1.734723475976807e-17,
+      "entropy_production_rate": 0.03097539053328737,
+      "steady_state_is_stationary": true,
+      "steady_state_purity": 0.5269246594895438
+    }
+  ],
+  "checks": {
+    "all_stationary": true,
+    "energy_conservation": true,
+    "entropy_production_nonnegative": true,
+    "driven_current_exceeds_undriven": true,
+    "driven_state_has_coherence": true
+  }
+}

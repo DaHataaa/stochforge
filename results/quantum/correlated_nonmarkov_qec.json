@@ -1,0 +1,86 @@
+{
+  "description": "WP2 collective telegraph dephasing with equal couplings (n=5, lambda=0.2, g=0.2): repetition-code logical revival and 5-qubit recovered logical fidelity",
+  "switching_rate": 0.2,
+  "coupling": 0.2,
+  "couplings": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "times": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0
+  ],
+  "rows": [
+    {
+      "time": 0.0,
+      "repetition3_coherence_factor": 1.0,
+      "repetition3_logical_fidelity": 1.0,
+      "five_qubit_logical_fidelity": 1.0,
+      "five_qubit_factor_min_eigenvalue": -3.0035661366076645e-15
+    },
+    {
+      "time": 1.0,
+      "repetition3_coherence_factor": 0.8463417273583783,
+      "repetition3_logical_fidelity": 0.8581471597339818,
+      "five_qubit_logical_fidelity": 0.9991673596371609,
+      "five_qubit_factor_min_eigenvalue": -5.934068787539053e-15
+    },
+    {
+      "time": 2.0,
+      "repetition3_coherence_factor": 0.49964588962924544,
+      "repetition3_logical_fidelity": 0.6248230075117001,
+      "five_qubit_logical_fidelity": 0.9893929865063495,
+      "five_qubit_factor_min_eigenvalue": -5.012963499443658e-15
+    },
+    {
+      "time": 3.0,
+      "repetition3_coherence_factor": 0.12338069385552655,
+      "repetition3_logical_fidelity": 0.5076113978081356,
+      "five_qubit_logical_fidelity": 0.9589921875436864,
+      "five_qubit_factor_min_eigenvalue": -4.176170422707774e-15
+    },
+    {
+      "time": 4.0,
+      "repetition3_coherence_factor": -0.16436364362312894,
+      "repetition3_logical_fidelity": 0.5135077036725355,
+      "five_qubit_logical_fidelity": 0.9046519435870841,
+      "five_qubit_factor_min_eigenvalue": -1.2255671391982651e-15
+    },
+    {
+      "time": 5.0,
+      "repetition3_coherence_factor": -0.309917577437136,
+      "repetition3_logical_fidelity": 0.5480244524022516,
+      "five_qubit_logical_fidelity": 0.8340305811921658,
+      "five_qubit_factor_min_eigenvalue": -1.0754243432616934e-15
+    },
+    {
+      "time": 6.0,
+      "repetition3_coherence_factor": -0.318247636995654,
+      "repetition3_logical_fidelity": 0.5506407792266588,
+      "five_qubit_logical_fidelity": 0.7603033231988275,
+      "five_qubit_factor_min_eigenvalue": -4.693813939615124e-15
+    },
+    {
+      "time": 8.0,
+      "repetition3_coherence_factor": -0.10765428148452916,
+      "repetition3_logical_fidelity": 0.5057947221609751,
+      "five_qubit_logical_fidelity": 0.6432449230160125,
+      "five_qubit_factor_min_eigenvalue": -4.626557287280777e-15
+    }
+  ],
+  "checks": {
+    "factor_matrices_psd": true,
+    "noiseless_limit_is_one": true,
+    "repetition_revival_t6_over_t4": true,
+    "five_qubit_degradation_at_t8": true
+  }
+}

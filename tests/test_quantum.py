@@ -36,6 +36,9 @@ from stochforge.quantum import (
     choi_tp_marginal,
     choi_unital_marginal,
     coherent_information,
+    collective_telegraph_5q_logical_fidelity,
+    collective_telegraph_factor_matrix,
+    collective_telegraph_repetition3_logical_fidelity,
     cp_screen,
     dephasing_model,
     depolarizing_channel,
@@ -52,6 +55,7 @@ from stochforge.quantum import (
     five_qubit_syndrome_probabilities,
     ghz_circuit,
     gibbs_state,
+    heat_currents,
     identity_channel,
     is_cp_divisible,
     kernel_diagnostic,
@@ -85,6 +89,7 @@ from stochforge.quantum import (
     thermal_chain_model,
     thermal_model_benchmark,
     thermal_qubit_model,
+    two_bath_chain_model,
     three_qubit_phase_flip_benchmark,
     trace_distance,
     verify_channel,
@@ -580,6 +585,68 @@ def test_wp2_circuit_level_surface_code_pauli_frame_benchmark():
     assert rows[-1]["logical_error_rate"] > rows[0]["logical_error_rate"]
     assert len(rows) == 6
     assert data["noise_model"]["idle_errors"] is False
+
+
+def test_wp2_correlated_collective_telegraph_dephasing():
+    lam, g = 0.2, 0.2
+    factors = collective_telegraph_factor_matrix(5, 4.0, lam, g)
+    assert factors.shape == (32, 32)
+    assert np.min(np.linalg.eigvalsh(0.5 * (factors + factors.T))) > -1e-9
+    rep4 = collective_telegraph_repetition3_logical_fidelity(4.0, lam, g)
+    rep6 = collective_telegraph_repetition3_logical_fidelity(6.0, lam, g)
+    assert rep4["coherence_factor"] < 0.0 < abs(rep6["coherence_factor"])
+    assert rep6["logical_entanglement_fidelity"] > rep4["logical_entanglement_fidelity"] + 0.01
+    five0 = collective_telegraph_5q_logical_fidelity(0.0, lam, g)
+    assert abs(five0["logical_entanglement_fidelity"] - 1.0) < 1e-12
+    five8 = collective_telegraph_5q_logical_fidelity(8.0, lam, g)
+    assert 0.5 < five8["logical_entanglement_fidelity"] < 0.8
+
+    path = ROOT / "results" / "quantum" / "correlated_nonmarkov_qec.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert all(data["checks"].values())
+    by_time = {row["time"]: row for row in data["rows"]}
+    assert by_time[6.0]["repetition3_logical_fidelity"] > by_time[4.0]["repetition3_logical_fidelity"] + 0.01
+    assert by_time[8.0]["five_qubit_logical_fidelity"] < 0.7
+
+
+def test_wp3_two_bath_thermal_bridge_currents_and_entropy():
+    energies, betas, gamma = [0.0, 1.0, 2.0], [2.0, 0.5], 0.2
+    rows = {}
+    for drive in (0.0, 0.3, 0.6):
+        model, bath_indices = two_bath_chain_model(energies, betas, gamma, drive=drive)
+        rho = model.steady_state()
+        assert model.is_stationary(rho)
+        currents = heat_currents(model, bath_indices, rho)
+        assert abs(currents["total_current"]) < 1e-9
+        j_cold, j_hot = currents["currents_into_system"]
+        entropy = -(betas[0] * j_cold + betas[1] * j_hot)
+        assert entropy >= -1e-10
+        rows[drive] = (j_cold, rho, entropy)
+    assert abs(rows[0.0][0]) < 1e-10
+    assert abs(rows[0.6][0]) > abs(rows[0.3][0]) + 1e-3
+    coh0 = float(np.sum(np.abs(rows[0.0][1])) - np.sum(np.abs(np.diag(rows[0.0][1]))))
+    coh6 = float(np.sum(np.abs(rows[0.6][1])) - np.sum(np.abs(np.diag(rows[0.6][1]))))
+    assert abs(coh0) < 1e-10 and coh6 > 1e-3
+
+    path = ROOT / "results" / "quantum" / "thermal_bridge.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert all(data["checks"].values())
+    assert data["rows"][-1]["drive"] == 0.6
+    assert data["rows"][-1]["coherence_l1"] > 0.2
+    assert data["rows"][-1]["entropy_production_rate"] > 0.0
+
+
+def test_wp1_extended_projected_kernel_scan_artifact():
+    path = ROOT / "results" / "quantum" / "process_moment_scan_large.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["n_trials"] == 3000
+    assert data["dims"] == [2, 3, 4, 5]
+    assert data["hypothesis_H1a_found"] is False
+    assert data["stats"]["negative_witness"] == 0
+    assert data["stats"]["dn"] == 1207
+    assert data["stats"]["not_psd"] == 1793
+    assert data["stats"]["total"] == 3000
+    assert data["best"]["best_normalized_value"] > 0.0
 
 
 def test_quantum_lab_summary_and_http_endpoints():

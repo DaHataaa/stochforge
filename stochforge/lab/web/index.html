@@ -1347,13 +1347,16 @@ async function loadQuantum() {
     const data = await res.json();
     const labels = {
       quantum_benchmark: 'Core benchmark',
-      process_moment_scan: 'WP1 CP moment scan',
+      process_moment_scan: 'WP1 CP moment scan (pilot)',
+      process_moment_scan_large: 'WP1 extended CP moment scan',
       qec_benchmarks: 'WP2 QEC atlas',
       qiskit_crosscheck: 'WP4 Qiskit cross-check',
       thermo_benchmarks: 'WP3 thermodynamics',
       tomography_robustness: 'WP4 tomography robustness',
       nonmarkov_qec: 'WP2 non-Markovian QEC',
-      circuit_level_surface_code: 'WP2 circuit-level surface code'
+      circuit_level_surface_code: 'WP2 circuit-level surface code',
+      correlated_nonmarkov_qec: 'WP2 correlated telegraph QEC',
+      thermal_bridge: 'WP3 two-bath thermal bridge'
     };
     const cards = [];
     cards.push(card('Package', data.package_version, `checks ${data.checks_passed}/${data.checks_total}`));

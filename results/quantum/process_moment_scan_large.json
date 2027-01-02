@@ -1,0 +1,35 @@
+{
+  "description": "WP1 projected quantum-kernel multi-time CP moment scan",
+  "n_trials": 3000,
+  "dims": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "times": [
+    0.25,
+    1.0,
+    2.25,
+    4.0
+  ],
+  "n_witnesses": 257,
+  "stats": {
+    "dn": 1207,
+    "not_psd": 1793,
+    "negative_entry": 0,
+    "total": 3000,
+    "negative_witness": 0
+  },
+  "best": {
+    "trial": 1524,
+    "dim": 3,
+    "best_witness": "randTF245",
+    "best_normalized_value": 0.008081722956750127,
+    "trace": 7.221443331457418,
+    "min_entry": 0.0040525754443680884,
+    "horn_min_normalized": 0.19268918255822362,
+    "status": "open_screen"
+  },
+  "hypothesis_H1a_found": false
+}

@@ -273,6 +273,35 @@ def gns_detailed_balance_defect(
     }
 
 
+def heat_currents(
+    model: LindbladModel,
+    bath_indices: Sequence[int],
+    rho: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Energy currents into the system from each thermal bath.
+
+    For a jump ``A`` with rate ``r`` the contribution is
+    ``r Tr[(A^dagger H A - 1/2 {A^dagger A, H}) rho]``.  Positive current means
+    energy flows from the bath into the system.
+    """
+    if len(bath_indices) != len(model.jump_ops):
+        raise ValueError("bath_indices must match jump_ops")
+    state = model.steady_state() if rho is None else np.asarray(rho, dtype=complex)
+    h = model.hamiltonian / model.hbar
+    n_baths = int(max(bath_indices)) + 1 if bath_indices else 0
+    currents = [0.0] * n_baths
+    for rate, op, bath in zip(model.rates, model.jump_ops, bath_indices):
+        op_dag = dagger(op)
+        op_dag_op = op_dag @ op
+        dissipator = op_dag @ h @ op - 0.5 * (op_dag_op @ h + h @ op_dag_op)
+        currents[int(bath)] += float(rate) * float(np.real(np.trace(dissipator @ state)))
+    return {
+        "currents_into_system": currents,
+        "total_current": float(sum(currents)),
+        "state_energy": float(np.real(np.trace(h @ state))),
+    }
+
+
 def detailed_balance_summary(
     model: LindbladModel,
     basis: np.ndarray | None = None,

@@ -294,6 +294,53 @@ def thermal_chain_model(
     return LindbladModel(hamiltonian, jumps, rates)
 
 
+def two_bath_chain_model(
+    energies: Sequence[float],
+    betas: Sequence[float],
+    gamma: float,
+    drive: float = 0.0,
+) -> tuple[LindbladModel, list[int]]:
+    """Three-level ladder with one thermal bath per adjacent transition.
+
+    ``betas`` has length ``d - 1``; transition ``k <-> k+1`` is coupled to a
+    bath at inverse temperature ``betas[k]`` with the same KMS rates as
+    :func:`thermal_chain_model`.  An optional real coherent drive couples the
+    lowest and highest levels with matrix element ``drive``.  Returns the
+    model and the bath index of each jump operator.
+    """
+    levels = np.sort(np.asarray(energies, dtype=float))
+    betas = np.asarray(betas, dtype=float)
+    if levels.ndim != 1 or levels.size < 2 or np.any(np.diff(levels) <= 0.0):
+        raise ValueError("energies must be distinct and sorted")
+    if betas.shape != (levels.size - 1,) or np.any(betas < 0.0):
+        raise ValueError("betas must be nonnegative with length len(energies)-1")
+    if gamma < 0.0:
+        raise ValueError("gamma must be nonnegative")
+    dim = int(levels.size)
+    hamiltonian = np.diag(levels).astype(complex)
+    if dim >= 2 and drive != 0.0:
+        hamiltonian[0, dim - 1] += float(drive)
+        hamiltonian[dim - 1, 0] += float(drive)
+    jumps: list[np.ndarray] = []
+    rates: list[float] = []
+    bath_indices: list[int] = []
+    for k in range(dim - 1):
+        omega = float(levels[k + 1] - levels[k])
+        downward = np.zeros((dim, dim), dtype=complex)
+        downward[k, k + 1] = 1.0
+        upward = downward.conj().T
+        if betas[k] == 0.0:
+            down_rate = up_rate = float(gamma)
+        else:
+            nbar = 1.0 / np.expm1(float(betas[k]) * omega)
+            down_rate = float(gamma * (1.0 + nbar))
+            up_rate = float(gamma * nbar)
+        jumps.extend([downward, upward])
+        rates.extend([down_rate, up_rate])
+        bath_indices.extend([k, k])
+    return LindbladModel(hamiltonian, jumps, rates), bath_indices
+
+
 def quantum_fidelity_of_evolution(model: LindbladModel, rho0: np.ndarray, t: float) -> float:
     from .linalg import fidelity
 

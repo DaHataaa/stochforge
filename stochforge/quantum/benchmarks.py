@@ -644,6 +644,117 @@ def circuit_level_surface_code_benchmark(
     }
 
 
+def correlated_telegraph_qec_benchmark() -> dict[str, Any]:
+    """WP2 correlated collective telegraph dephasing on small codes."""
+    from .nonmarkov import (
+        collective_telegraph_5q_logical_fidelity,
+        collective_telegraph_factor_matrix,
+        collective_telegraph_repetition3_logical_fidelity,
+    )
+
+    switching_rate = 0.2
+    coupling = 0.2
+    times = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0]
+    rows: list[dict[str, Any]] = []
+    min_factor_eigenvalue = 0.0
+    for t in times:
+        rep = collective_telegraph_repetition3_logical_fidelity(t, switching_rate, coupling)
+        five = collective_telegraph_5q_logical_fidelity(t, switching_rate, coupling)
+        factors = collective_telegraph_factor_matrix(5, t, switching_rate, coupling)
+        min_eig = float(np.min(np.linalg.eigvalsh(0.5 * (factors + factors.T))))
+        min_factor_eigenvalue = min(min_factor_eigenvalue, min_eig)
+        rows.append({
+            "time": float(t),
+            "repetition3_coherence_factor": rep["coherence_factor"],
+            "repetition3_logical_fidelity": rep["logical_entanglement_fidelity"],
+            "five_qubit_logical_fidelity": five["logical_entanglement_fidelity"],
+            "five_qubit_factor_min_eigenvalue": min_eig,
+        })
+    by_time = {row["time"]: row for row in rows}
+    return {
+        "description": (
+            "WP2 collective telegraph dephasing with equal couplings (n=5, "
+            "lambda=0.2, g=0.2): repetition-code logical revival and 5-qubit "
+            "recovered logical fidelity"
+        ),
+        "switching_rate": switching_rate,
+        "coupling": coupling,
+        "couplings": [1.0, 1.0, 1.0, 1.0, 1.0],
+        "times": times,
+        "rows": rows,
+        "checks": {
+            "factor_matrices_psd": bool(min_factor_eigenvalue >= -1e-9),
+            "noiseless_limit_is_one": bool(
+                abs(by_time[0.0]["repetition3_logical_fidelity"] - 1.0) < 1e-12
+                and abs(by_time[0.0]["five_qubit_logical_fidelity"] - 1.0) < 1e-12
+            ),
+            "repetition_revival_t6_over_t4": bool(
+                by_time[6.0]["repetition3_logical_fidelity"]
+                > by_time[4.0]["repetition3_logical_fidelity"] + 0.01
+            ),
+            "five_qubit_degradation_at_t8": bool(
+                by_time[8.0]["five_qubit_logical_fidelity"]
+                < by_time[2.0]["five_qubit_logical_fidelity"] - 0.1
+            ),
+        },
+    }
+
+
+def thermal_bridge_benchmark() -> dict[str, Any]:
+    """WP3 coherently coupled two-bath three-level thermal bridge."""
+    from .lindblad import two_bath_chain_model
+    from .thermo import heat_currents
+
+    energies = [0.0, 1.0, 2.0]
+    betas = [2.0, 0.5]  # bath 0 (cold) on 0-1; bath 1 (hot) on 1-2
+    gamma = 0.2
+    rows: list[dict[str, Any]] = []
+    for drive in (0.0, 0.1, 0.3, 0.6):
+        model, bath_indices = two_bath_chain_model(energies, betas, gamma, drive=drive)
+        rho = model.steady_state()
+        currents = heat_currents(model, bath_indices, rho)
+        j_cold, j_hot = currents["currents_into_system"]
+        entropy_production = float(-(betas[0] * j_cold + betas[1] * j_hot))
+        coherence = float(np.sum(np.abs(rho)) - np.sum(np.abs(np.diag(rho))))
+        rows.append({
+            "drive": float(drive),
+            "steady_state_diagonal": [float(x) for x in np.real(np.diag(rho))],
+            "coherence_l1": coherence,
+            "j_cold_into_system": float(j_cold),
+            "j_hot_into_system": float(j_hot),
+            "total_current": float(currents["total_current"]),
+            "entropy_production_rate": entropy_production,
+            "steady_state_is_stationary": bool(model.is_stationary(rho)),
+            "steady_state_purity": float(purity(rho)),
+        })
+    by_drive = {row["drive"]: row for row in rows}
+    return {
+        "description": (
+            "WP3 three-level two-bath thermal bridge with coherent drive 0<->2; "
+            "heat currents and entropy production in natural units"
+        ),
+        "energies": energies,
+        "betas": betas,
+        "gamma": gamma,
+        "rows": rows,
+        "checks": {
+            "all_stationary": bool(all(row["steady_state_is_stationary"] for row in rows)),
+            "energy_conservation": bool(all(abs(row["total_current"]) < 1e-9 for row in rows)),
+            "entropy_production_nonnegative": bool(
+                all(row["entropy_production_rate"] >= -1e-10 for row in rows)
+            ),
+            "driven_current_exceeds_undriven": bool(
+                abs(by_drive[0.6]["j_cold_into_system"])
+                > abs(by_drive[0.0]["j_cold_into_system"]) + 1e-3
+            ),
+            "driven_state_has_coherence": bool(
+                by_drive[0.6]["coherence_l1"] > 1e-4
+                and by_drive[0.0]["coherence_l1"] < 1e-10
+            ),
+        },
+    }
+
+
 def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "description": "StochForge local quantum toolkit benchmark suite",

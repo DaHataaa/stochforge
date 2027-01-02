@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.100.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.101.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -66,6 +66,17 @@ This is finite numerical evidence, not a theorem. It sharpens the immediate
 WP1 target: search optimized/non-random quantum generators, larger witness
 banks, and regularized positive-time test windows; or prove a no-go theorem
 for the random family.
+
+**Extended scan (v1.101.0).** `examples/quantum_wp1_scan_large.py` ->
+`results/quantum/process_moment_scan_large.json`: 3000 random Lindblad models
+on dimensions `(2, 3, 4, 5)`, positive test times `(0.25, 1.0, 2.25, 4.0)`,
+`200` copositive witnesses (Horn pads, random triangle-free graphs, B4z
+`C_shift`).  Outcome: `1207` doubly-nonnegative moment matrices, `1793`
+failed PSD, `0` negative witnesses; best normalized witness
+`+0.00808172295675` (trial 1524, dim 3, `randTF245`, trace `7.2214`, minimum
+entry `0.004053`, Horn normalized `0.19269`).  H1a remains **not found** in
+this extended random family; this is again finite numerical evidence, not a
+no-go theorem.
 
 ## 4. WP2 - logical channel tomography and distance-3 surface patch (done, v1.97.0)
 
@@ -220,6 +231,31 @@ formalized in Lean.
   (coherence residual is not monotone at the rate level). The proved
   finite-time statement is the budget inequality of Proposition Q1.
 
+### 6.4 Two-bath coherent thermal bridge (v1.101.0)
+
+Implementation: `two_bath_chain_model` (`lindblad.py`), `heat_currents`
+(`thermo.py`), `thermal_bridge_benchmark`,
+`examples/quantum_thermal_bridge.py`; artifact
+`results/quantum/thermal_bridge.json`.
+
+Three-level ladder `energies=(0,1,2)` with bath 0 (`beta=2.0`) on transition
+`0-1`, bath 1 (`beta=0.5`) on transition `1-2`, `gamma=0.2`, and coherent
+drive `0<->2` with matrix element `Omega`:
+
+| drive Omega | `J_cold` into system | `J_hot` into system | entropy production | coherence `l1` |
+|---|---|---|---|---|
+| 0.0 | `~0` | `~0` | `~0` | `0` |
+| 0.1 | `-0.000870` | `+0.000870` | `0.001305` | `0.07362` |
+| 0.3 | `-0.007003` | `+0.007003` | `0.010505` | `0.19753` |
+| 0.6 | `-0.020650` | `+0.020650` | `0.030975` | `0.29123` |
+
+In every row: steady state is stationary, the two currents sum to zero
+(energy conservation to `< 1e-16`), entropy production `-sum_k beta_k J_k`
+is nonnegative, and the driven steady state has nonzero coherence.  Without
+drive (`Omega=0`) there is no current and no coherence.  This is a coherent
+thermal-bridge benchmark; we do not claim a heat-engine efficiency or
+cooling COP from it.  All five checks are `True`.
+
 ## 7. WP4 - CPTP projection, coherent information and finite-shot tomography (done, v1.99.0)
 
 Implementation: `stochforge/quantum/tomography.py`,
@@ -288,6 +324,28 @@ With `lambda = 0.2`, `g = 1.0`, sampling `t = 0, 0.25, ..., 6`:
   `3.06e-7` at `t=6`, while the telegraph coherence remains `0.2527`.
 - All five benchmark checks are `True`.
 
+### 8.1 Correlated multi-qubit collective telegraph noise (v1.101.0)
+
+Implementation: collective factors in `stochforge/quantum/nonmarkov.py`,
+`correlated_telegraph_qec_benchmark`,
+`examples/quantum_correlated_nonmarkov_qec.py`; artifact
+`results/quantum/correlated_nonmarkov_qec.json`.
+
+One telegraph environment with Hamiltonian coupling
+`(g/2) s(t) sum_q Z_q` (all couplings equal to 1; `lambda=0.2, g=0.2`) gives
+the 32x32 collective dephasing channel with factors
+`C((g/2)(z_m - z_k), t)`.  The 32x32 factor matrix is PSD at every sampled
+time (minimum eigenvalue `-5.0e-15`, numerical zero), confirming complete
+positivity of the sampled channel.
+
+- 3-qubit repetition code: `c_L(t)=C(3g,t)`, logical fidelity
+  `(1+c_L^2)/2` dips to `0.513508` at `t=4` and revives to `0.550641` at
+  `t=6` (coherence factor `-0.164364 -> -0.318248`, modulus revives).
+- 5-qubit code with ideal syndrome recovery: logical fidelity `1.0` at `t=0`,
+  `0.989393` at `t=2`, `0.904652` at `t=4`, `0.760303` at `t=6`,
+  `0.643245` at `t=8` (no revival inside the sampled window).
+- All four checks in the artifact are `True`.
+
 ## 9. WP6 - local desktop lab integration (done, v1.99.0)
 
 - New module `stochforge/lab/quantum.py`: reads committed artifacts under
@@ -298,9 +356,10 @@ With `lambda = 0.2`, `g = 1.0`, sampling `t = 0, 0.25, ..., 6`:
 - Desktop web UI (`stochforge/lab/web/index.html`) gains a **Quantum** tab
   that loads the summary, renders artifact cards with check status and
   highlights, and shows the raw summary JSON.
-- The summary exposes 8 artifacts and 24 check flags (all true by default),
-  including the circuit-level surface-code benchmark; the endpoints and tab
-  are covered by tests.
+- The summary exposes 11 artifacts and 34 check flags (all true by default),
+  including both WP1 scans, the circuit-level surface-code benchmark, the
+  correlated telegraph QEC artifact and the two-bath thermal bridge; the
+  endpoints and tab are covered by tests.
 
 ## 10. WP2 - circuit-level surface-code memory experiment (done, v1.100.0)
 
@@ -353,13 +412,14 @@ exact threshold theorem.
 
 ## 11. What is open
 
-- WP1: no quantum non-CP moment counterexample found yet; need optimized
-  search or a no-go theorem.
-- WP2: correlated multi-qubit non-Markovian noise beyond independent
-  single-qubit dephasing; MWPM/ML decoding and idle noise for circuit-level
-  surface-code thresholds.
-- WP3: finite-time thermodynamic uncertainty relations and driven
-  thermal-machine workloads beyond the passive Gibbs-sampler benchmarks.
+- WP1: no quantum non-CP moment counterexample found yet (two random scans,
+  4000 trials total, no negative witness); need optimized search or a no-go
+  theorem.
+- WP2: MWPM/ML decoding and idle noise for circuit-level surface-code
+  thresholds; correlated multi-qubit noise beyond collective dephasing (the
+  collective telegraph benchmark is now recorded).
+- WP3: finite-time thermodynamic uncertainty relations and genuine
+  heat-engine/refrigerator COP benchmarks beyond the coherent thermal bridge.
 - WP4: general-dimension process tomography and SDP-based CPTP projection
   beyond the qubit linear-inversion benchmark (CPTP projection itself is
   dimension-generic and verified on a qutrit channel).

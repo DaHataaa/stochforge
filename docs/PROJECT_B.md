@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.100.0): Project B preprint v1.54 is
+Status (2027-01-02, `stochforge` v1.101.0): Project B preprint v1.55 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.54 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.55 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -648,6 +648,19 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   (p=0.02) at 10000 shots;
 - CPTP projection verified on a corrupted qutrit channel (`dim=3`);
 - lab quantum summary now exposes 8 artifacts / 24 checks; 282 tests.
+
+### Phase 27 - WP1 extended scan, WP2 collective telegraph QEC and WP3 coherent thermal bridge (done, v1.101.0)
+
+- WP1 extended projected-kernel scan (`examples/quantum_wp1_scan_large.py`,
+  `results/quantum/process_moment_scan_large.json`): 3000 trials, dims 2-5,
+  1207 DN, 1793 not PSD, 0 negative witnesses, best `+0.00808172295675`;
+- WP2 collective telegraph dephasing (`results/quantum/correlated_nonmarkov_qec.json`):
+  PSD factor matrix, repetition fidelity revival `0.513508 -> 0.550641`
+  (t=4 -> 6), 5-qubit fidelity `0.989393 (t=2) -> 0.643245 (t=8)`;
+- WP3 coherent two-bath thermal bridge (`results/quantum/thermal_bridge.json`):
+  zero current/coherence at zero drive; at `Omega=0.6` cold current
+  `-0.020650`, entropy production `0.030975`, coherence `l1=0.29123`;
+- WP6 lab summary extended to 11 artifacts / 34 checks; 285 tests.
 
 ## Risk register
 

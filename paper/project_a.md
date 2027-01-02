@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.8.10** — 2 January 2027  
-Code, data and Lean artefacts: `stochforge` v1.100.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.100.0`)
+**Preprint v1.8.11** — 2 January 2027  
+Code, data and Lean artefacts: `stochforge` v1.101.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.101.0`)
 
 ---
 
@@ -1996,7 +1996,7 @@ enforce such positive lower bounds on \(\kappa\) is a natural next step.
 
 All numerical and exact-arithmetic certificates, the Python package
 `stochforge`, and the Lean 4 development are available at
-`https://github.com/DaHataaa/stochforge` under tag `v1.100.0`. The exact rational
+`https://github.com/DaHataaa/stochforge` under tag `v1.101.0`. The exact rational
 certificate for Theorem A19 is produced by
 `examples/project_a_uniform_gap_certificate.py`; the two-state interval
 certificate by `examples/project_a_two_state_certificate.py`; their outputs

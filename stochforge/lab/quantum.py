@@ -16,12 +16,15 @@ QUANTUM_DIR = ROOT / "results" / "quantum"
 ARTIFACT_FILES: dict[str, str] = {
     "quantum_benchmark": "quantum_benchmark.json",
     "process_moment_scan": "process_moment_scan.json",
+    "process_moment_scan_large": "process_moment_scan_large.json",
     "qec_benchmarks": "qec_benchmarks.json",
     "qiskit_crosscheck": "qiskit_crosscheck.json",
     "thermo_benchmarks": "thermo_benchmarks.json",
     "tomography_robustness": "tomography_robustness.json",
     "nonmarkov_qec": "nonmarkov_qec.json",
     "circuit_level_surface_code": "circuit_level_surface_code.json",
+    "correlated_nonmarkov_qec": "correlated_nonmarkov_qec.json",
+    "thermal_bridge": "thermal_bridge.json",
 }
 
 
@@ -35,12 +38,13 @@ def _highlights(name: str, data: dict[str, Any]) -> tuple[dict[str, Any], dict[s
             },
             {},
         )
-    if name == "process_moment_scan":
+    if name in ("process_moment_scan", "process_moment_scan_large"):
         stats = data.get("stats", {})
         best = data.get("best") or {}
         return (
             {
                 "n_trials": data.get("n_trials"),
+                "dims": data.get("dims"),
                 "doubly_nonnegative": stats.get("dn"),
                 "negative_witnesses": stats.get("negative_witness"),
                 "best_normalized_value": best.get("best_normalized_value"),
@@ -124,6 +128,32 @@ def _highlights(name: str, data: dict[str, Any]) -> tuple[dict[str, Any], dict[s
                 ),
             },
             dict(data.get("checks_status", {})),
+        )
+    if name == "correlated_nonmarkov_qec":
+        rows = data.get("rows", [])
+        return (
+            {
+                "switching_rate": data.get("switching_rate"),
+                "coupling": data.get("coupling"),
+                "repetition_fidelity_t4": next(
+                    (r["repetition3_logical_fidelity"] for r in rows if abs(r["time"] - 4.0) < 1e-9), None
+                ),
+                "repetition_fidelity_t6": next(
+                    (r["repetition3_logical_fidelity"] for r in rows if abs(r["time"] - 6.0) < 1e-9), None
+                ),
+            },
+            dict(data.get("checks", {})),
+        )
+    if name == "thermal_bridge":
+        rows = data.get("rows", [])
+        return (
+            {
+                "betas": data.get("betas"),
+                "drive_max": rows[-1]["drive"] if rows else None,
+                "j_cold_at_drive_max": rows[-1]["j_cold_into_system"] if rows else None,
+                "entropy_production_at_drive_max": rows[-1]["entropy_production_rate"] if rows else None,
+            },
+            dict(data.get("checks", {})),
         )
     return ({}, {})
 
