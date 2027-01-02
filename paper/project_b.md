@@ -3,9 +3,9 @@
 Ryazan State Radio Engineering University  
 Email: `hata2019nc@gmail.com`
 
-**Preprint v1.55** - 2 January 2027  
-Code and certificates: `stochforge` v1.101.0  
-Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.101.0`)
+**Preprint v1.56** - 2 January 2027  
+Code and certificates: `stochforge` v1.102.0  
+Repository: `https://github.com/DaHataaa/stochforge` (tag `v1.102.0`)
 
 ---
 
@@ -2861,7 +2861,7 @@ question and does not affect the refutation of Conjecture B4w.
 
 All exact-arithmetic certificates, the Python package `stochforge`, and the
 manuscript sources are available at `https://github.com/DaHataaa/stochforge`
-under tag `v1.101.0`. The exact symmetric-tilt derivative and block-Hankel
+under tag `v1.102.0`. The exact symmetric-tilt derivative and block-Hankel
 certificates are implemented in `stochforge/symmetric_tilt.py`; the canonical
 parameter probe is produced by `examples/project_b_symmetric_tilt_probe.py`;
 the explicit scalar parameter-box certificate by
@@ -2932,7 +2932,7 @@ axioms `[propext, Classical.choice, Quot.sound]`.
 ## References
 
 1. <!-- ref:project_a --> D. Hatuncev, *Observed semi-Markov entropy production and hidden
-   dissipation in coarse-grained Markov chains*, preprint v1.8.11 (2027),
+   dissipation in coarse-grained Markov chains*, preprint v1.8.12 (2027),
    `https://github.com/DaHataaa/stochforge`.
 2. <!-- ref:seifert2012 --> U. Seifert, *Stochastic thermodynamics, fluctuation theorems and molecular
    machines*, Rep. Prog. Phys. **75**, 126001 (2012).

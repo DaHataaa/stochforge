@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.101.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.102.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -77,6 +77,20 @@ failed PSD, `0` negative witnesses; best normalized witness
 entry `0.004053`, Horn normalized `0.19269`).  H1a remains **not found** in
 this extended random family; this is again finite numerical evidence, not a
 no-go theorem.
+
+**Big-bank scan (v1.102.0).** `examples/quantum_wp1_scan_bigbank.py` ->
+`results/quantum/process_moment_scan_bigbank.json`: the original 1000-trial
+dimensions/time grid `(2,3,4)`, `(0.5,1.5,2.5,3.5)`, seed 2027, but with a
+vectorized witness bank of **3057** copositive witnesses (56 Horn pads,
+3000 random maximal triangle-free `J-2A` graphs and B4z `C_shift`).  Batch
+evaluation is an `einsum` over all `465` DN moment matrices and all
+witnesses; the vectorized minimum agrees with the scalar scan.  Outcome:
+`465` DN, `535` failed PSD, `0` negative witnesses; best normalized value
+`+0.00567155539107` at trial 777 (dim 2, `randTF1340`), essentially the same
+kernel as the pilot best.  The larger witness bank did not reveal a negative
+witness, so witness coverage was not the limiting factor in this random
+family.  Across pilot + extended + big-bank scans: 5000 trials, 0 negative
+witnesses; still finite evidence, not a theorem.
 
 ## 4. WP2 - logical channel tomography and distance-3 surface patch (done, v1.97.0)
 
@@ -356,10 +370,10 @@ positivity of the sampled channel.
 - Desktop web UI (`stochforge/lab/web/index.html`) gains a **Quantum** tab
   that loads the summary, renders artifact cards with check status and
   highlights, and shows the raw summary JSON.
-- The summary exposes 11 artifacts and 34 check flags (all true by default),
-  including both WP1 scans, the circuit-level surface-code benchmark, the
-  correlated telegraph QEC artifact and the two-bath thermal bridge; the
-  endpoints and tab are covered by tests.
+- The summary exposes 12 artifacts and 35 check flags (all true by default),
+  including all three WP1 scans (pilot, extended, big-bank), the circuit-level
+  surface-code benchmark, the correlated telegraph QEC artifact and the
+  two-bath thermal bridge; the endpoints and tab are covered by tests.
 
 ## 10. WP2 - circuit-level surface-code memory experiment (done, v1.100.0)
 
@@ -412,9 +426,9 @@ exact threshold theorem.
 
 ## 11. What is open
 
-- WP1: no quantum non-CP moment counterexample found yet (two random scans,
-  4000 trials total, no negative witness); need optimized search or a no-go
-  theorem.
+- WP1: no quantum non-CP moment counterexample found yet (three random scans,
+  5000 trials total including a 3057-witness big-bank check, no negative
+  witness); need optimized search, non-random generators, or a no-go theorem.
 - WP2: MWPM/ML decoding and idle noise for circuit-level surface-code
   thresholds; correlated multi-qubit noise beyond collective dephasing (the
   collective telegraph benchmark is now recorded).

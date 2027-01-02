@@ -86,6 +86,9 @@ dedicated module.
   `results/quantum/circuit_level_surface_code.json`);
 - Quantum WP1 extended projected-kernel scan (3000 trials, dims 2-5, 1207 DN,
   0 negative witnesses, `results/quantum/process_moment_scan_large.json`);
+- Quantum WP1 vectorized big-bank scan (1000 trials, 3057 witnesses, 465 DN,
+  0 negative witnesses, best +0.00567155539107,
+  `results/quantum/process_moment_scan_bigbank.json`);
 - Quantum WP2 collective telegraph dephasing with repetition-code fidelity
   revival and 5-qubit fidelity curve
   (`results/quantum/correlated_nonmarkov_qec.json`);

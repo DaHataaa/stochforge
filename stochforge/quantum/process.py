@@ -111,6 +111,41 @@ def witness_bank(order: int = 8, n_random: int = 120, seed: int = 123, include_b
     return witnesses
 
 
+def witness_tensor(witnesses: Sequence[tuple[str, np.ndarray]]) -> np.ndarray:
+    if not witnesses:
+        raise ValueError("witness list is empty")
+    return np.stack([np.asarray(c, dtype=float) for _, c in witnesses], axis=0)
+
+
+def scan_witnesses_batch(
+    matrices: Sequence[np.ndarray],
+    witnesses: Sequence[tuple[str, np.ndarray]],
+) -> dict[str, Any]:
+    """Vectorized witness scan over a batch of square matrices."""
+    names = [name for name, _ in witnesses]
+    tensor = witness_tensor(witnesses)
+    if not matrices:
+        return {"best_value": None, "best_name": None, "best_index": None, "values": None, "negative_count": 0}
+    mats = np.stack([np.asarray(k, dtype=float) for k in matrices], axis=0)
+    traces = np.trace(mats, axis1=1, axis2=2)
+    values = np.einsum("wij,nij->nw", tensor, mats, optimize=True)
+    values = values / np.where(np.abs(traces) > 1e-15, traces, 1.0)[:, None]
+    best_per_matrix = np.argmin(values, axis=1)
+    best_values = values[np.arange(values.shape[0]), best_per_matrix]
+    best_index = int(np.argmin(best_values))
+    negative_count = int(np.sum(np.min(values, axis=1) < 0.0))
+    return {
+        "best_value": float(best_values[best_index]),
+        "best_name": names[int(best_per_matrix[best_index])],
+        "best_index": best_index,
+        "best_per_matrix": best_per_matrix.tolist(),
+        "best_values": best_values.tolist(),
+        "values": values,
+        "negative_count": negative_count,
+        "names": names,
+    }
+
+
 def scan_witnesses(matrix: np.ndarray, witnesses: Sequence[tuple[str, np.ndarray]]) -> tuple[float, str]:
     trace = float(np.trace(matrix))
     best_value = float("inf")
@@ -208,3 +243,61 @@ def run_projected_kernel_scan(
         "hypothesis_H1a_found": bool(stats["negative_witness"] > 0),
     }
     return payload
+
+
+def run_projected_kernel_scan_batch(
+    n_trials: int = 1000,
+    dims: Sequence[int] = (2, 3, 4),
+    times: Sequence[float] = (0.5, 1.5, 2.5, 3.5),
+    seed: int = 2027,
+    n_witnesses: int = 3000,
+) -> dict[str, Any]:
+    """Same random kernel scan with a vectorized large witness bank."""
+    rng = np.random.default_rng(seed)
+    witnesses = witness_bank(8, n_random=n_witnesses, seed=seed + 1)
+    times = tuple(float(t) for t in times)
+    stats = {"dn": 0, "not_psd": 0, "negative_entry": 0, "total": 0, "negative_witness": 0}
+    matrices: list[np.ndarray] = []
+    meta: list[dict[str, Any]] = []
+    for trial in range(int(n_trials)):
+        dim = int(rng.choice(list(dims)))
+        model = _random_model(rng, dim)
+        states, effects = _random_basis_projectors(rng, dim)
+        kernel = lambda t: projected_symmetric_kernel(model, states, effects, t)
+        k = moment_matrix_from_kernel(kernel, times)
+        stats["total"] += 1
+        screen = cp_screen(k)
+        if not screen["psd"]:
+            stats["not_psd"] += 1
+            continue
+        if not screen["entrywise_nonnegative"]:
+            stats["negative_entry"] += 1
+            continue
+        stats["dn"] += 1
+        matrices.append(k)
+        meta.append({
+            "trial": trial,
+            "dim": dim,
+            "trace": float(np.trace(k)),
+            "min_entry": float(np.min(k)),
+            "horn_min_normalized": screen["horn_scores"][0]["normalized"] if screen["horn_scores"] else None,
+        })
+    scan = scan_witnesses_batch(matrices, witnesses)
+    best = None
+    if scan["best_index"] is not None:
+        record = dict(meta[scan["best_index"]])
+        record["best_witness"] = scan["best_name"]
+        record["best_normalized_value"] = scan["best_value"]
+        record["status"] = "open_screen"
+        best = record
+    stats["negative_witness"] = int(scan["negative_count"])
+    return {
+        "description": "WP1 projected quantum-kernel scan with vectorized large copositive witness bank",
+        "n_trials": int(n_trials),
+        "dims": [int(d) for d in dims],
+        "times": list(times),
+        "n_witnesses": len(witnesses),
+        "stats": stats,
+        "best": best,
+        "hypothesis_H1a_found": bool(stats["negative_witness"] > 0),
+    }

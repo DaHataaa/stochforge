@@ -1,6 +1,6 @@
 # Реестр доказанного: точный статус теорем и проверок
 
-> **Актуальный статус Project A / B (2027-01-02, `stochforge` v1.101.0):** Project A preprint `paper/project_a.md` v1.8.11 (tag v1.101.0, arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
+> **Актуальный статус Project A / B (2027-01-02, `stochforge` v1.102.0):** Project A preprint `paper/project_a.md` v1.8.12 (tag v1.102.0, arXiv-bundle `paper/arxiv/`) содержит теоремы A1–A16, Proposition A17,
 > Theorem A18 (сертифицированная нижняя оценка `sigma_hidden >= R_obs + 0.1799`
 > для всего двухсостояниевого класса) и Theorem A19 — равномерный
 > положительный зазор для всех конечных Markov-renewal lift'ов канонического
@@ -10,7 +10,7 @@
 > Открыт Project B (`docs/PROJECT_B.md`, `stochforge/symmetric_tilt.py`):
 > общий symmetric-tilt критерий для произвольных semi-Markov блоков; первый
 > probe-артефакт `results/project_b/symmetric_tilt_probe.json`.
-> Project B preprint v1.55 (`paper/project_b.md`, tag v1.101.0, arXiv-bundle
+> Project B preprint v1.56 (`paper/project_b.md`, tag v1.102.0, arXiv-bundle
 > `paper/arxiv_b/`): Theorem B1 (general symmetric-tilt obstruction),
 > Corollary B2/B3, Proposition B4, Theorem B5, Proposition B6, Theorem B7
 > (uniform gap for the entire canonical family `rho != 1`), Theorem B8
@@ -26,7 +26,7 @@
 > `2`. Proposition B4x/B4y остаются верными частичными результатами для
 > `r=2`; Proposition B4u/B4v дают точные phase-type контрпримеры при `r=4` и
 > `r=3`.
-> Lean-статус: 168 проверенных деклараций, 285 Python-тестов, только
+> Lean-статус: 168 проверенных деклараций, 286 Python-тестов, только
 > стандартные аксиомы. Таблицы ниже — исторический реестр L1–L3 на момент
 > v1.10.0; актуальная сводка ведётся в `README.md` и `paper/project_a.md`.
 > Квантовое направление: локальный пакет `stochforge.quantum`, бенчмарки

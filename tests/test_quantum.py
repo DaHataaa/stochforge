@@ -649,6 +649,32 @@ def test_wp1_extended_projected_kernel_scan_artifact():
     assert data["best"]["best_normalized_value"] > 0.0
 
 
+def test_wp1_bigbank_vectorized_scan_artifact():
+    from stochforge.quantum.process import scan_witnesses_batch
+
+    path = ROOT / "results" / "quantum" / "process_moment_scan_bigbank.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["n_trials"] == 1000
+    assert data["n_witnesses"] == 3057
+    assert data["stats"]["dn"] == 465
+    assert data["stats"]["negative_witness"] == 0
+    assert data["hypothesis_H1a_found"] is False
+    assert data["best"]["best_normalized_value"] > 0.0
+    assert data["best"]["trial"] == 777
+    # Vectorized batch evaluation agrees with the scalar witness scan.
+    from stochforge.quantum.process import witness_bank, scan_witnesses
+    import numpy as _np
+
+    witnesses = witness_bank(8, n_random=5, seed=2027)
+    matrices = [
+        _np.eye(8) + 0.05 * _np.ones((8, 8)),
+        2.0 * _np.eye(8),
+    ]
+    batch = scan_witnesses_batch(matrices, witnesses)
+    scalar = [scan_witnesses(m, witnesses)[0] for m in matrices]
+    assert _np.allclose(batch["best_values"], scalar)
+
+
 def test_quantum_lab_summary_and_http_endpoints():
     import threading
     import urllib.request

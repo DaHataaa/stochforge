@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.101.0): Project B preprint v1.55 is
+Status (2027-01-02, `stochforge` v1.102.0): Project B preprint v1.56 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.55 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.56 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -661,6 +661,18 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   zero current/coherence at zero drive; at `Omega=0.6` cold current
   `-0.020650`, entropy production `0.030975`, coherence `l1=0.29123`;
 - WP6 lab summary extended to 11 artifacts / 34 checks; 285 tests.
+
+### Phase 28 - WP1 vectorized big-bank witness scan (done, v1.102.0)
+
+- `scan_witnesses_batch`/`witness_tensor` in `stochforge/quantum/process.py`:
+  vectorized einsum witness scoring over a batch of moment matrices;
+- artifact `results/quantum/process_moment_scan_bigbank.json`:
+  `examples/quantum_wp1_scan_bigbank.py`, 1000 trials, 3057 witnesses
+  (56 Horn pads + 3000 random triangle-free + B4z), 465 DN, 0 negative
+  witnesses, best `+0.00567155539107` at trial 777 (`randTF1340`);
+- vectorized scorer agrees with the scalar scan; across three WP1 scans:
+  5000 trials, 0 negative witnesses;
+- WP6 summary extended to 12 artifacts / 35 checks; 286 tests.
 
 ## Risk register
 

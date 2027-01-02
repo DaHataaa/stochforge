@@ -17,6 +17,7 @@ ARTIFACT_FILES: dict[str, str] = {
     "quantum_benchmark": "quantum_benchmark.json",
     "process_moment_scan": "process_moment_scan.json",
     "process_moment_scan_large": "process_moment_scan_large.json",
+    "process_moment_scan_bigbank": "process_moment_scan_bigbank.json",
     "qec_benchmarks": "qec_benchmarks.json",
     "qiskit_crosscheck": "qiskit_crosscheck.json",
     "thermo_benchmarks": "thermo_benchmarks.json",
@@ -38,7 +39,7 @@ def _highlights(name: str, data: dict[str, Any]) -> tuple[dict[str, Any], dict[s
             },
             {},
         )
-    if name in ("process_moment_scan", "process_moment_scan_large"):
+    if name in ("process_moment_scan", "process_moment_scan_large", "process_moment_scan_bigbank"):
         stats = data.get("stats", {})
         best = data.get("best") or {}
         return (

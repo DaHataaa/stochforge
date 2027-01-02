@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.101.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.102.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -280,6 +280,13 @@ Completed in v1.101.0:
   zero drive, entropy production `0.030975` and coherence `l1=0.29123` at
   `Omega=0.6` (`results/quantum/thermal_bridge.json`);
 - WP6 lab summary extended to 11 artifacts / 34 checks.
+
+Completed in v1.102.0:
+- WP1 big-bank vectorized witness scan: 1000 trials, 3057 copositive
+  witnesses, 465 DN, 0 negative witnesses, best `+0.00567155539107`
+  (trial 777); vectorized batch scorer validated against scalar scan
+  (`results/quantum/process_moment_scan_bigbank.json`);
+- WP6 lab summary extended to 12 artifacts / 35 checks.
 
 Next targets (not yet completed): WP1 optimized search / no-go theorem;
 WP2 MWPM/ML decoding and idle noise for circuit-level thresholds;
