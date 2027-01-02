@@ -755,6 +755,95 @@ def thermal_bridge_benchmark() -> dict[str, Any]:
     }
 
 
+def qutrit_tomography_benchmark(
+    n_trials: int = 8,
+    shots: Sequence[int] = (100, 500, 2000),
+    seed: int = 2027,
+) -> dict[str, Any]:
+    """WP4 general-dimension process tomography benchmark on qutrit channels."""
+    from .tomography import (
+        choi_diagnostics,
+        choi_process_fidelity,
+        estimate_ptm_linear_inversion_general,
+        process_tomography,
+        project_choi_to_cptp,
+    )
+
+    rng = np.random.default_rng(seed)
+    gamma = 0.15
+    dephasing = QuantumChannel([
+        np.diag([1.0, np.sqrt(1.0 - gamma), np.sqrt(1.0 - gamma)]).astype(complex),
+        np.diag([0.0, np.sqrt(gamma), np.sqrt(gamma)]).astype(complex),
+    ])
+    channels = [
+        ("identity_3", identity_channel(3)),
+        ("depolarizing_0.2_3", depolarizing_channel(0.2, dim=3)),
+        ("dephasing_0.15_3", dephasing),
+        ("random_unitary_3", QuantumChannel([__import__("stochforge.quantum.linalg", fromlist=["random_unitary"]).random_unitary(3, np.random.default_rng(seed + 5))])),
+    ]
+    summary: dict[str, Any] = {}
+    exact_ok = True
+    for name, channel in channels:
+        exact_estimate = estimate_ptm_linear_inversion_general(channel, None, rng)
+        exact_raw = exact_estimate["choi_raw"]
+        exact_diag = choi_diagnostics(exact_raw, 3, tol=1e-9)
+        exact_proj, _ = project_choi_to_cptp(exact_raw, 3)
+        exact_fidelity = choi_process_fidelity(exact_proj, channel.choi(), 3)
+        exact_ok = exact_ok and bool(exact_diag["cp"] and exact_diag["tp"] and exact_fidelity > 1.0 - 1e-10)
+        rows: list[dict[str, Any]] = []
+        for shot_count in shots:
+            fidelities: list[float] = []
+            distances: list[float] = []
+            raw_cp = 0
+            cptp_count = 0
+            for _ in range(int(n_trials)):
+                result = process_tomography(channel, int(shot_count), rng)
+                fidelities.append(result["process_fidelity"])
+                distances.append(result["choi_trace_distance"])
+                if result["raw_diagnostics"]["cp"]:
+                    raw_cp += 1
+                diag = result["projected_cptp_diagnostics"]
+                if diag["cp"] and diag["tp"]:
+                    cptp_count += 1
+            rows.append({
+                "shots": int(shot_count),
+                "n_trials": int(n_trials),
+                "mean_process_fidelity": float(np.mean(fidelities)),
+                "std_process_fidelity": float(np.std(fidelities)),
+                "mean_choi_trace_distance": float(np.mean(distances)),
+                "raw_cp_fraction": float(raw_cp / n_trials),
+                "projected_cptp_fraction": float(cptp_count / n_trials),
+            })
+        summary[name] = {
+            "exact_diagnostics": exact_diag,
+            "exact_process_fidelity": float(exact_fidelity),
+            "shots": rows,
+        }
+    checks = {
+        "exact_reconstruction_ok": bool(exact_ok),
+        "all_projected_cptp": bool(
+            all(row["projected_cptp_fraction"] == 1.0 for data in summary.values() for row in data["shots"])
+        ),
+        "identity_fidelity_improves_with_shots": bool(
+            summary["identity_3"]["shots"][-1]["mean_process_fidelity"]
+            > summary["identity_3"]["shots"][0]["mean_process_fidelity"]
+        ),
+        "depolarizing_fidelity_improves_with_shots": bool(
+            summary["depolarizing_0.2_3"]["shots"][-1]["mean_process_fidelity"]
+            > summary["depolarizing_0.2_3"]["shots"][0]["mean_process_fidelity"]
+        ),
+    }
+    return {
+        "description": "WP4 general-dimension (qutrit) finite-shot process tomography with generalized Gell-Mann basis and CPTP projection",
+        "dim": 3,
+        "n_trials": int(n_trials),
+        "shots": [int(s) for s in shots],
+        "seed": int(seed),
+        "channels": summary,
+        "checks": checks,
+    }
+
+
 def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "description": "StochForge local quantum toolkit benchmark suite",

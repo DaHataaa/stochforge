@@ -28,6 +28,7 @@ ARTIFACT_FILES: dict[str, str] = {
     "circuit_level_surface_code": "circuit_level_surface_code.json",
     "correlated_nonmarkov_qec": "correlated_nonmarkov_qec.json",
     "thermal_bridge": "thermal_bridge.json",
+    "qutrit_tomography": "qutrit_tomography.json",
 }
 
 
@@ -170,6 +171,17 @@ def _highlights(name: str, data: dict[str, Any]) -> tuple[dict[str, Any], dict[s
                 "drive_max": rows[-1]["drive"] if rows else None,
                 "j_cold_at_drive_max": rows[-1]["j_cold_into_system"] if rows else None,
                 "entropy_production_at_drive_max": rows[-1]["entropy_production_rate"] if rows else None,
+            },
+            dict(data.get("checks", {})),
+        )
+    if name == "qutrit_tomography":
+        dep = data.get("channels", {}).get("depolarizing_0.2_3", {}).get("shots", [])
+        return (
+            {
+                "dim": data.get("dim"),
+                "n_trials": data.get("n_trials"),
+                "depolarizing_0.2_fidelity_low_shots": dep[0]["mean_process_fidelity"] if dep else None,
+                "depolarizing_0.2_fidelity_high_shots": dep[-1]["mean_process_fidelity"] if dep else None,
             },
             dict(data.get("checks", {})),
         )

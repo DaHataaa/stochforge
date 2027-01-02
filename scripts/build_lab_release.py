@@ -79,6 +79,9 @@ dedicated module.
 - Quantum WP4: CPTP projection, coherent information and finite-shot qubit
   process tomography robustness (`stochforge/quantum/tomography.py`,
   `results/quantum/tomography_robustness.json`);
+- Quantum WP4 general-dimension (qutrit) process tomography with generalized
+  Gell-Mann basis, d^2 probe states and CPTP projection
+  (`results/quantum/qutrit_tomography.json`);
 - Quantum WP2: exact telegraph dephasing channels, BLP backflow and coded
   logical revivals (`stochforge/quantum/nonmarkov.py`,
   `results/quantum/nonmarkov_qec.json`); circuit-level surface-code memory-Z

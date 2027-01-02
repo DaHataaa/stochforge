@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.103.0): Project B preprint v1.57 is
+Status (2027-01-02, `stochforge` v1.104.0): Project B preprint v1.58 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.57 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.58 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -686,6 +686,18 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - artifacts `results/quantum/process_moment_optimize.json` and
   `results/quantum/process_moment_optimize_dim2.json`;
 - WP6 lab summary extended to 14 artifacts / 37 checks; 287 tests.
+
+### Phase 30 - WP4 general-dimension (qutrit) process tomography (done, v1.104.0)
+
+- `orthonormal_hermitian_basis`, `tomography_probe_states`,
+  `estimate_ptm_linear_inversion_general`, `process_tomography` in
+  `stochforge/quantum/tomography.py`: generalized Gell-Mann basis and d^2
+  probe states, exact and finite-shot linear inversion, CPTP projection;
+- artifact `results/quantum/qutrit_tomography.json`
+  (`examples/quantum_qutrit_tomography.py`): exact fidelity `1.0`; finite-shot
+  identity `0.937673 -> 0.987852`, depolarizing `p=0.2` `0.866555 -> 0.970909`
+  for `100 -> 2000` shots; raw Choi non-CP at low shots, all projected CPTP;
+- WP6 lab summary extended to 15 artifacts / 41 checks; 288 tests.
 
 ## Risk register
 

@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.103.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.104.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -340,6 +340,33 @@ artifact `results/quantum/tomography_robustness.json`.
   qutrit depolarizing channel (`dim=3`, `p=0.2`): the projected Choi matrix
   satisfies CP/TP with TP error `< 1e-9` and process fidelity `0.9700`.
 
+### 7.1 General-dimension process tomography (qutrit benchmark, v1.104.0)
+
+Implementation: `orthonormal_hermitian_basis`,
+`tomography_probe_states`, `estimate_ptm_linear_inversion_general`,
+`process_tomography` in `stochforge/quantum/tomography.py`;
+`qutrit_tomography_benchmark`, `examples/quantum_qutrit_tomography.py`;
+artifact `results/quantum/qutrit_tomography.json`.
+
+- `orthonormal_hermitian_basis(d)` builds the generalized Gell-Mann basis
+  (`I/sqrt(d)` plus normalized symmetric, antisymmetric and diagonal
+  generators); orthonormality holds to `< 2.3e-16` for `d=2,3`.
+- `tomography_probe_states(d)` returns `d^2` pure states (computational plus
+  `+`/`+i` superpositions); the linear-inversion matrix has full rank
+  (`d^2`) and condition numbers `3.23` (`d=2`) and `4.74` (`d=3`).
+- Exact (`shots=None`) reconstruction of qutrit identity, depolarizing
+  `p=0.2`, qutrit dephasing `gamma=0.15` and a random qutrit unitary gives
+  raw Choi CP/TP and process fidelity `1.0` (to `< 1e-10`).
+- Finite-shot qutrit benchmark (`n_trials=8` per point):
+  - identity: mean process fidelity `0.937673` (100 shots) → `0.974550`
+    (500) → `0.987852` (2000);
+  - depolarizing `p=0.2` (`dim=3`): `0.866555` → `0.921293` → `0.970909`;
+    mean normalized Choi trace distance `0.171928` → `0.099529` → `0.059630`;
+  - raw linear-inversion Choi is non-CP in all 8 trials at 100 and 500 shots
+    (`raw_cp_fraction = 0`) and in 5/8 at 2000 shots (`0.625`), while every
+    projected channel is CPTP (`100%`).
+- All four checks in the artifact are `True`.
+
 ## 8. WP2 - non-Markovian telegraph dephasing and logical revivals (done, v1.99.0)
 
 Implementation: `stochforge/quantum/nonmarkov.py`,
@@ -399,10 +426,11 @@ positivity of the sampled channel.
 - Desktop web UI (`stochforge/lab/web/index.html`) gains a **Quantum** tab
   that loads the summary, renders artifact cards with check status and
   highlights, and shows the raw summary JSON.
-- The summary exposes 14 artifacts and 37 check flags (all true by default),
+- The summary exposes 15 artifacts and 41 check flags (all true by default),
   including all three WP1 scans and both optimization artifacts, the
-  circuit-level surface-code benchmark, the correlated telegraph QEC artifact
-  and the two-bath thermal bridge; the endpoints and tab are covered by tests.
+  circuit-level surface-code benchmark, the correlated telegraph QEC artifact,
+  the two-bath thermal bridge and the qutrit tomography benchmark; the
+  endpoints and tab are covered by tests.
 
 ## 10. WP2 - circuit-level surface-code memory experiment (done, v1.100.0)
 
@@ -464,8 +492,8 @@ exact threshold theorem.
   collective telegraph benchmark is now recorded).
 - WP3: finite-time thermodynamic uncertainty relations and genuine
   heat-engine/refrigerator COP benchmarks beyond the coherent thermal bridge.
-- WP4: general-dimension process tomography and SDP-based CPTP projection
-  beyond the qubit linear-inversion benchmark (CPTP projection itself is
-  dimension-generic and verified on a qutrit channel).
+- WP4: SDP-based CPTP projection and tomography with finite-sample
+  measurement-basis calibration; general-dimension linear-inversion
+  tomography is now implemented and benchmarked on qutrit channels.
 - B4z phase-type realization at r=2 remains a separate open realization step
   for the full phase-type converse at two ports.

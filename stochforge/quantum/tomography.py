@@ -217,6 +217,158 @@ def channel_from_pauli_transfer_matrix(transfer: np.ndarray) -> QuantumChannel:
     return channel_from_superoperator(superoperator_from_pauli_transfer_matrix(transfer), 2)
 
 
+def orthonormal_hermitian_basis(dim: int) -> list[np.ndarray]:
+    """Orthonormal Hermitian basis ``Tr(B_a B_b) = delta_ab`` of size d^2.
+
+    For ``d=2`` this is ``{I, X, Y, Z} / sqrt(2)``; for higher dimensions it is
+    the generalized Gell-Mann construction (normalized symmetric, antisymmetric
+    and diagonal generators plus ``I/sqrt(d)``).
+    """
+    d = int(dim)
+    if d < 2:
+        raise ValueError("dim must be at least 2")
+    basis: list[np.ndarray] = [np.eye(d, dtype=complex) / np.sqrt(d)]
+    for j in range(d):
+        for k in range(j + 1, d):
+            e_jk = np.zeros((d, d), dtype=complex)
+            e_jk[j, k] = 1.0
+            e_kj = e_jk.conj().T
+            basis.append((e_jk + e_kj) / np.sqrt(2.0))
+            basis.append((-1.0j * (e_jk - e_kj)) / np.sqrt(2.0))
+    for ell in range(1, d):
+        diagonal = np.zeros((d, d), dtype=complex)
+        for j in range(ell):
+            diagonal[j, j] = 1.0
+        diagonal[ell, ell] = -float(ell)
+        basis.append(diagonal / np.sqrt(float(ell * (ell + 1))))
+    return basis
+
+
+def tomography_probe_states(dim: int) -> list[tuple[str, np.ndarray]]:
+    """Return ``d^2`` pure probe states spanning Hermitian operators."""
+    d = int(dim)
+    if d < 2:
+        raise ValueError("dim must be at least 2")
+    states: list[tuple[str, np.ndarray]] = []
+    for k in range(d):
+        ket = np.zeros(d, dtype=complex)
+        ket[k] = 1.0
+        states.append((f"e{k}", np.outer(ket, ket.conj())))
+    for j in range(d):
+        for k in range(j + 1, d):
+            for name, phase in (("+", 1.0), ("+i", 1.0j)):
+                ket = np.zeros(d, dtype=complex)
+                ket[j] = 1.0 / np.sqrt(2.0)
+                ket[k] = phase / np.sqrt(2.0)
+                states.append((f"{name}_{j}_{k}", np.outer(ket, ket.conj())))
+    return states
+
+
+def _sample_hermitian_expectation(
+    rho: np.ndarray,
+    observable: np.ndarray,
+    shots: int,
+    rng: np.random.Generator,
+) -> float:
+    rho = hermitian_part(rho)
+    observable = hermitian_part(observable)
+    vals, vecs = np.linalg.eigh(observable)
+    probabilities = np.real(np.diag(vecs.conj().T @ rho @ vecs))
+    probabilities = np.maximum(probabilities, 0.0)
+    total = float(np.sum(probabilities))
+    if total <= 0:
+        return 0.0
+    probabilities = probabilities / total
+    counts = rng.multinomial(int(shots), probabilities)
+    return float(np.sum(counts * vals) / float(shots))
+
+
+def estimate_ptm_linear_inversion_general(
+    channel: QuantumChannel,
+    shots: int | None,
+    rng: np.random.Generator,
+) -> dict[str, Any]:
+    """General-dimension process tomography by linear inversion in a Hermitian basis.
+
+    If ``shots`` is ``None`` exact expectation values are used (noiseless
+    consistency check); otherwise each output-state basis expectation is
+    estimated from ``shots`` projective samples.
+    """
+    d = channel.dim
+    basis = orthonormal_hermitian_basis(d)
+    inputs = tomography_probe_states(d)
+    n_basis = len(basis)
+    if len(inputs) != n_basis:
+        raise RuntimeError("probe states must span the Hermitian operator space")
+    rmat = np.zeros((n_basis, n_basis), dtype=float)
+    smat = np.zeros((n_basis, n_basis), dtype=float)
+    for col, (_, rho_in) in enumerate(inputs):
+        out = channel.act(rho_in)
+        for row, operator in enumerate(basis):
+            rmat[row, col] = float(np.real(np.trace(operator @ rho_in)))
+            if row == 0:
+                smat[row, col] = float(np.real(np.trace(operator @ out)))
+            elif shots is None:
+                smat[row, col] = float(np.real(np.trace(operator @ out)))
+            else:
+                smat[row, col] = _sample_hermitian_expectation(out, operator, int(shots), rng)
+    transfer = smat @ np.linalg.inv(rmat)
+    # Build the raw superoperator from E(B_j) = sum_k T_{k j} B_k.
+    superop = np.zeros((d * d, d * d), dtype=complex)
+    for a in range(d):
+        for b in range(d):
+            e_ab = np.zeros((d, d), dtype=complex)
+            e_ab[a, b] = 1.0
+            coeffs = [np.trace(operator @ e_ab) for operator in basis]
+            out = np.zeros((d, d), dtype=complex)
+            for j in range(n_basis):
+                if abs(coeffs[j]) <= 1e-15:
+                    continue
+                for k in range(n_basis):
+                    out += coeffs[j] * transfer[k, j] * basis[k]
+            superop[:, b * d + a] = matrix_to_vector(out)
+    from .channels import choi_from_superoperator
+
+    choi_raw = choi_from_superoperator(superop, d)
+    return {"transfer": transfer, "choi_raw": choi_raw, "dim": d, "basis": basis, "inputs": inputs}
+
+
+def process_tomography(
+    channel: QuantumChannel,
+    shots: int | None,
+    rng: np.random.Generator,
+    project: bool = True,
+    tol: float = 1e-10,
+) -> dict[str, Any]:
+    """Finite-shot process tomography for a channel of arbitrary dimension."""
+    estimate = estimate_ptm_linear_inversion_general(channel, shots, rng)
+    d = int(estimate["dim"])
+    transfer = estimate["transfer"]
+    choi_raw = estimate["choi_raw"]
+    raw_diag = choi_diagnostics(choi_raw, d, tol=1e-9)
+    if project:
+        choi_proj, proj_info = project_choi_to_cptp(choi_raw, d, tol=tol)
+        proj_channel = channel_from_choi(choi_proj)
+    else:
+        choi_proj = choi_raw
+        proj_info = {"converged": False, "iterations": 0}
+        proj_channel = channel_from_choi(choi_proj)
+    reference_choi = channel.choi()
+    return {
+        "dim": d,
+        "transfer_estimate": transfer,
+        "choi_raw": choi_raw,
+        "raw_diagnostics": raw_diag,
+        "projection_info": proj_info,
+        "choi_projected": choi_proj,
+        "projected_channel": proj_channel,
+        "projected_cptp_diagnostics": choi_diagnostics(choi_proj, d, tol=1e-8),
+        "process_fidelity": choi_process_fidelity(choi_proj, reference_choi, d),
+        "choi_trace_distance": normalized_choi_trace_distance(choi_proj, reference_choi, d),
+        "raw_choi_trace_real": float(np.real(np.trace(choi_raw))),
+    }
+
+
 def tomography_input_states() -> list[tuple[str, np.ndarray]]:
     """Four linearly independent qubit input states spanning Hermitian operators."""
     ket0 = np.array([1.0, 0.0], dtype=complex)

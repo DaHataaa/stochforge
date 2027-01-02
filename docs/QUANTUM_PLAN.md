@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.103.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.104.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -99,7 +99,7 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.process` | WP1 projected quantum kernels, symmetrized active kernels, witness bank, vectorized batch scoring and projected-kernel scans -> `results/quantum/process_moment_scan*.json` |
 | `stochforge.quantum.optimize` | WP1 differential-evolution search over 3-level and 2-level Lindblad families with DN penalties -> `results/quantum/process_moment_optimize*.json` |
 | `stochforge.quantum.thermo` | WP3 observed/hidden entropy budgets with pinching, visibility `kappa`, coherence residual, population and GNS detailed-balance diagnostics -> `results/quantum/thermo_benchmarks.json` |
-| `stochforge.quantum.tomography` | WP4 CPTP projection (Smolin-Gambetta-Smith), PTM/Choi inversion, coherent information, finite-shot qubit process tomography -> `results/quantum/tomography_robustness.json` |
+| `stochforge.quantum.tomography` | WP4 CPTP projection (Smolin-Gambetta-Smith), PTM/Choi inversion, coherent information, finite-shot qubit and general-dimension (qutrit) process tomography -> `results/quantum/tomography_robustness.json`, `results/quantum/qutrit_tomography.json` |
 | `stochforge.quantum.nonmarkov` | WP2 exact classical-telegraph dephasing channels, BLP backflow and coded logical revivals -> `results/quantum/nonmarkov_qec.json` |
 | `stochforge.quantum.circuit_noise` | WP2 circuit-level Pauli-frame memory-Z simulator for the distance-3 surface code, 1248 elementary faults, weighted single/pair lookup decoder -> `results/quantum/circuit_level_surface_code.json` |
 | `stochforge.quantum.thermo` | WP3 also includes `two_bath_chain_model`/`heat_currents` coherent thermal-bridge benchmark -> `results/quantum/thermal_bridge.json` |
@@ -299,11 +299,19 @@ Completed in v1.103.0:
   `results/quantum/process_moment_optimize_dim2.json`);
 - WP6 lab summary extended to 14 artifacts / 37 checks.
 
+Completed in v1.104.0:
+- WP4 general-dimension process tomography: generalized Gell-Mann
+  orthonormal basis, `d^2` probe states, exact and finite-shot qutrit
+  tomography with CPTP projection (`results/quantum/qutrit_tomography.json`):
+  identity process fidelity `0.937673 -> 0.987852` and depolarizing `p=0.2`
+  `0.866555 -> 0.970909` for `100 -> 2000` shots; all projected channels
+  CPTP; exact reconstruction fidelity `1.0`;
+- WP6 lab summary extended to 15 artifacts / 41 checks.
+
 Next targets (not yet completed): WP1 different non-random construction or
 no-go theorem; WP2 MWPM/ML decoding and idle noise for circuit-level
 thresholds; WP3 finite-time thermodynamic uncertainty relations and
-heat-engine/COP benchmarks; WP4 general-dimension tomography and SDP-based
-projection.
+heat-engine/COP benchmarks; WP4 SDP-based CPTP projection.
 
 ## 5. Risks and limitations
 

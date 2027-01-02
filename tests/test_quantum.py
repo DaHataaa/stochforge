@@ -70,12 +70,16 @@ from stochforge.quantum import (
     phase_damping,
     phase_flip,
     population_detailed_balance,
+    orthonormal_hermitian_basis,
+    process_tomography,
     project_channel_to_cptp,
     project_choi_to_cptp,
     purity,
     qiskit_status,
     qubit_process_tomography,
     quantum_thermo_benchmark,
+    estimate_ptm_linear_inversion_general,
+    tomography_probe_states,
     relative_entropy_of_coherence,
     quantum_relative_entropy,
     repetition3_logical_channel_tomography,
@@ -706,6 +710,43 @@ def test_wp1_derivative_free_optimization_artifacts():
     assert dim3["best_feasible"] is None
     assert dim3["best_overall"]["witness_value"] > 0.0
     assert dim3["best_overall"]["feasible_dn"] is False
+
+
+def test_wp4_general_dimension_qutrit_process_tomography():
+    for dim in (2, 3):
+        basis = orthonormal_hermitian_basis(dim)
+        assert len(basis) == dim * dim
+        for i in range(len(basis)):
+            for j in range(len(basis)):
+                expected = 1.0 if i == j else 0.0
+                assert abs(np.trace(basis[i].conj().T @ basis[j]) - expected) < 1e-12
+        probes = tomography_probe_states(dim)
+        assert len(probes) == dim * dim
+        rmat = np.array([[np.real(np.trace(basis[j] @ rho)) for _, rho in probes] for j in range(len(basis))])
+        assert np.linalg.matrix_rank(rmat) == dim * dim
+
+    qutrit = depolarizing_channel(0.2, dim=3)
+    estimate = estimate_ptm_linear_inversion_general(qutrit, None, np.random.default_rng(0))
+    raw_diag = choi_diagnostics(estimate["choi_raw"], 3, tol=1e-9)
+    assert raw_diag["cp"] and raw_diag["tp"]
+    assert choi_process_fidelity(estimate["choi_raw"], qutrit.choi(), 3) > 1.0 - 1e-10
+
+    sampled = process_tomography(qutrit, 200, np.random.default_rng(1))
+    assert sampled["dim"] == 3
+    assert sampled["raw_diagnostics"]["cp"] is False
+    assert sampled["projected_cptp_diagnostics"]["cp"] is True
+    assert sampled["projected_cptp_diagnostics"]["tp"] is True
+    assert 0.7 < sampled["process_fidelity"] < 1.0
+
+    path = ROOT / "results" / "quantum" / "qutrit_tomography.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["dim"] == 3
+    assert all(data["checks"].values())
+    dep = data["channels"]["depolarizing_0.2_3"]["shots"]
+    assert dep[-1]["mean_process_fidelity"] > dep[0]["mean_process_fidelity"]
+    assert dep[0]["raw_cp_fraction"] == 0.0
+    assert all(row["projected_cptp_fraction"] == 1.0 for row in dep)
+    assert len(data["channels"]) == 4
 
 
 def test_quantum_lab_summary_and_http_endpoints():

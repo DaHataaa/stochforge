@@ -1,0 +1,191 @@
+{
+  "description": "WP4 general-dimension (qutrit) finite-shot process tomography with generalized Gell-Mann basis and CPTP projection",
+  "dim": 3,
+  "n_trials": 8,
+  "shots": [
+    100,
+    500,
+    2000
+  ],
+  "seed": 2027,
+  "channels": {
+    "identity_3": {
+      "exact_diagnostics": {
+        "dim": 3,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": -1.906053993541887e-16,
+        "cp_error": 1.906053993541887e-16,
+        "tp_error": 9.513475363159462e-16,
+        "unital_error": 6.280369834735101e-16,
+        "hermiticity_error": 0.0
+      },
+      "exact_process_fidelity": 1.0,
+      "shots": [
+        {
+          "shots": 100,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9376728805343935,
+          "std_process_fidelity": 0.017203687959183745,
+          "mean_choi_trace_distance": 0.09796578996149766,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 500,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.97454987602899,
+          "std_process_fidelity": 0.00700283909224529,
+          "mean_choi_trace_distance": 0.0438804176301665,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 2000,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9878515102962703,
+          "std_process_fidelity": 0.0034037946209907626,
+          "mean_choi_trace_distance": 0.021470565572659937,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        }
+      ]
+    },
+    "depolarizing_0.2_3": {
+      "exact_diagnostics": {
+        "dim": 3,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": 0.06666666666666646,
+        "cp_error": 0.0,
+        "tp_error": 8.413363825184121e-16,
+        "unital_error": 6.280369834735101e-16,
+        "hermiticity_error": 0.0
+      },
+      "exact_process_fidelity": 1.0,
+      "shots": [
+        {
+          "shots": 100,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.8665551482029462,
+          "std_process_fidelity": 0.014375078499969997,
+          "mean_choi_trace_distance": 0.17192805619767904,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 500,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9212931539643916,
+          "std_process_fidelity": 0.006491007782420477,
+          "mean_choi_trace_distance": 0.09952921480098478,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 2000,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9709094452169361,
+          "std_process_fidelity": 0.0070930923666406055,
+          "mean_choi_trace_distance": 0.05962950221688568,
+          "raw_cp_fraction": 0.625,
+          "projected_cptp_fraction": 1.0
+        }
+      ]
+    },
+    "dephasing_0.15_3": {
+      "exact_diagnostics": {
+        "dim": 3,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": -1.888503743951575e-16,
+        "cp_error": 1.888503743951575e-16,
+        "tp_error": 9.513475363159462e-16,
+        "unital_error": 6.280369834735101e-16,
+        "hermiticity_error": 0.0
+      },
+      "exact_process_fidelity": 1.0,
+      "shots": [
+        {
+          "shots": 100,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9331086742750969,
+          "std_process_fidelity": 0.009512546212484728,
+          "mean_choi_trace_distance": 0.11784025327494016,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 500,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.962892530306048,
+          "std_process_fidelity": 0.007733761275798854,
+          "mean_choi_trace_distance": 0.06648595505162978,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 2000,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.982705978886696,
+          "std_process_fidelity": 0.004590242110426295,
+          "mean_choi_trace_distance": 0.03240014866817602,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        }
+      ]
+    },
+    "random_unitary_3": {
+      "exact_diagnostics": {
+        "dim": 3,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": -7.105655142929012e-16,
+        "cp_error": 7.105655142929012e-16,
+        "tp_error": 1.2483839597648438e-15,
+        "unital_error": 1.6103317588683997e-15,
+        "hermiticity_error": 0.0
+      },
+      "exact_process_fidelity": 1.0,
+      "shots": [
+        {
+          "shots": 100,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9370869046108363,
+          "std_process_fidelity": 0.036566579011832294,
+          "mean_choi_trace_distance": 0.09589460802998954,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 500,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9702481958446703,
+          "std_process_fidelity": 0.006980311637916647,
+          "mean_choi_trace_distance": 0.044202431000418374,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        },
+        {
+          "shots": 2000,
+          "n_trials": 8,
+          "mean_process_fidelity": 0.9852499809850745,
+          "std_process_fidelity": 0.0034546351548672663,
+          "mean_choi_trace_distance": 0.022835624281607785,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0
+        }
+      ]
+    }
+  },
+  "checks": {
+    "exact_reconstruction_ok": true,
+    "all_projected_cptp": true,
+    "identity_fidelity_improves_with_shots": true,
+    "depolarizing_fidelity_improves_with_shots": true
+  }
+}
