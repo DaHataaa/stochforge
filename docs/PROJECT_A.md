@@ -1,6 +1,6 @@
 # Project A — observed semi-Markov entropy production for general hidden CTMCs
 
-Status (2027-01-02, `stochforge` v1.94.0): Project A preprint v1.8.4 is
+Status (2027-01-02, `stochforge` v1.95.0): Project A preprint v1.8.5 is
 arXiv-ready (`paper/arxiv/`, `paper/project_a_arxiv.zip`); Theorems A1–A16,
 Proposition A17, Theorem A18 and Theorem A19 are proved. The uniform
 strict gap over all finite lifts (A19) is closed via the symmetric tilt
@@ -268,3 +268,6 @@ axiom audit standard axioms only, no `sorry`/`admit`).
   at-a-glance result map, staged contributions, grouped theorem subsections
   (3.1-3.7 and 4.3), numerical subsection map (5.1-5.3), and synchronized
   theorem/Lean/artifact cross-references; rebuilt all formats and arXiv bundle.
+- Preprint v1.8.5 / v1.95.0: synchronized release tag and code metadata with the
+  quantum-computing groundwork release (`stochforge.quantum`,
+  `docs/QUANTUM_PLAN.md`); article content unchanged.

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stochforge"
-version = "1.94.0"
-description = "Tools for stochastic thermodynamics: TUR/MTUR, Mpemba effect, partial observation, analytical blind-cycle inference, Lean L1/L2/L3 certificates"
+version = "1.95.0"
+description = "Local stochastic-thermodynamics and quantum-computing research toolkit: TUR/MTUR, Mpemba, partial observation, phase-type obstructions, Lean L1/L2/L3 certificates, quantum circuits/channels/Lindblad/QEC"
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",
@@ -16,6 +16,9 @@ dependencies = [
     "numba>=0.60",
     "plotly>=5.0",
 ]
+
+[project.optional-dependencies]
+quantum = ["qiskit>=1.0", "qiskit-aer>=0.14"]
 
 [tool.setuptools.packages.find]
 include = ["stochforge*"]

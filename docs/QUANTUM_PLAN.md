@@ -1,0 +1,239 @@
+# Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
+
+Status: 2 January 2027, `stochforge` v1.95.0. This document is deliberately
+separated into **what is already proved** and **what is planned**. The plan is
+a research agenda, not a claim of achieved quantum advantage.
+
+## 1. Proven foundation (reusable results)
+
+The quantum programme is built on proved results from Project A and Project B.
+All statements below are backed by the papers, exact rational artifacts, Python
+tests and the Lean 4 audit (`lean_l2/LeanL2`, 168 audited declarations, axioms
+only `[propext, Classical.choice, Quot.sound]`).
+
+### 1.1 Project A: observed semi-Markov thermodynamics and visibility
+
+- Exact semi-Markov reduction of deterministic coarse-grainings under the
+  renewal / conditional-entry hypothesis, phase-type normalization and
+  stationary flux weights (Theorems A1-A2).
+- Exact observed relative-entropy rate and finite-horizon residual identity
+  `KL_hidden = KL_observed + residual`, `residual >= 0`, hence
+  `0 <= R_obs <= sigma_hidden` and `kappa = R_obs / sigma_hidden in [0, 1]`
+  (Theorems A3-A5).
+- Two-block shielding, three-block complete hiding and universal complete
+  shielding for every number of observed blocks (Theorems A6, A7, A11).
+- Exact edge/timing decomposition
+  `R_obs = R_edge + R_time` with `R_edge >= 0`, `R_time >= 0`
+  (Theorem A10).
+- Endpoint characterizations of `kappa = 0` and `kappa = 1` (Theorem A12);
+  fixed-law full visibility spectrum `kappa in (0, 1]` (Theorem A14);
+  strict non-attainment and residual-free Markov-renewal lift characterization
+  (Theorems A15-A16).
+- Canonical blind-cycle family: exact finite-`rho` reduction, Lean-verified
+  limit `kappa = 3(a+b+e)/(3a+4b+3e) in [3/4, 1]` (Theorem B1), block normal
+  form and convexity defects (Proposition A17), certified two-state lower
+  bound (Theorem A18), and uniform positive gap over all finite hidden
+  dimensions (Theorem A19).
+
+### 1.2 Project B: symmetric-tilt Loewner and complete-positivity obstructions
+
+- Tight lifts force the symmetrized observed kernel `M(t)` to be completely
+  monotone in Loewner order (Theorem B1), including boundary-support and
+  support-general versions (Theorems B1b, B1c).
+- Complete positivity of `M(0)` (Theorem B1d), of every multi-time moment
+  matrix with nonnegative tests (Theorem B1e), and of `M(t)` at every time
+  (Corollary B1f) are strictly stronger necessary conditions.
+- Quantitative gap bounds from negative derivative/Hankel minors and moment
+  eigenvalues (Corollary B2, Corollary B3, Theorem B4i), stable under kernel
+  perturbations (Theorem B4j).
+- Strict obstruction hierarchy proved by exact rational five-port
+  counterexamples (Theorems B4d-B4h, Corollary B4l).
+- Four-port reduction to copositive matrices (Proposition B4n); exact rational
+  four-port counterexample B4u, minimality B4u.1, and three-port counterexample
+  B4v (valid phase-type realizations included).
+- Two-port structure: two arbitrary-rank PSD atoms at two rates always pass
+  (B4x); rate-ordered sign principle (B4y). Conjecture B4w is **refuted** by
+  the exact rational two-port counterexample B4z:
+  `w0=(3710,160)`, `w1=(3098,-1456)`, `w2=(2317,3787)`,
+  `M(t)=e^{-t}S0+e^{-2t}S1+e^{-3t}S2`, four point-mass tests at
+  `s_i = i ln(3/2)`, `8x8` moment matrix with
+  `<C_D, K> = -3627109816/59049 < 0`.
+  Thus the minimal port count for automatic multi-time CP moment positivity is
+  exactly 2. The matrix-level counterexample is exact; constructing a finite
+  phase-type observed law with the same two-port obstruction remains a
+  separate realization question.
+- Exact rational certificates and Lean-checked core identities are in
+  `results/project_b/` and `examples/project_b_*.py`.
+
+### 1.3 What this means for quantum computing
+
+The Project B chain is a general **hidden-memory detector**: if a measured or
+modelled block kernel fails complete positivity of its multi-time moment
+matrix, no tight finite-dimensional Markovian dilation with positive hidden
+pathways can reproduce the observed statistics. In quantum processors, the
+environment, leakage levels, control crosstalk and two-level-system defects are
+natural hidden sectors. The same mathematics therefore gives:
+
+1. a principled way to separate Markovian noise from hidden-memory /
+   non-Markovian noise in reconstructed process kernels;
+2. exact copositive witnesses (not only PSD tests) for certifying that a
+   candidate noise model is not a CP-divisible hidden Markov model;
+3. thermodynamic lower-bound machinery (visibility, residual, symmetric tilt)
+   for noisy quantum gates, quantum error correction and open-system
+   benchmarks.
+
+## 2. Local quantum toolkit (already implemented)
+
+Package: `stochforge.quantum` (pure NumPy/SciPy dense simulation; optional
+Qiskit and Qiskit-Aer interoperability detected locally).
+
+| Module | Main capabilities |
+|---|---|
+| `stochforge.quantum.linalg` | Pauli/Clifford matrices, Kronecker products, partial trace, density-matrix validation, purity, von Neumann entropy, Umegaki relative entropy, fidelity, trace distance, negativity, coherence, Bloch vectors, random states/unitaries |
+| `stochforge.quantum.circuits` | `QuantumCircuit` with `h,x,y,z,s,t,sdg,tdg,rx,ry,rz,u3,p,cx,cz,cy,swap,ccx`, exact statevector/density matrix, expectation values, sampling, Kraus noise model, Qiskit export/import |
+| `stochforge.quantum.channels` | Kraus channels, Choi matrices, CP/TP/unital checks, Kraus rank, channel composition and tensor products, Pauli transfer matrix, entanglement/process fidelity, depolarizing/amplitude/phase damping/bit/phase/Pauli noise |
+| `stochforge.quantum.lindblad` | Lindblad master equation, Liouvillian superoperator, propagation, steady states, Gibbs states, Spohn entropy production, thermal qubit model, relative-entropy decay |
+| `stochforge.quantum.qec` | Three-qubit repetition-code bit/phase-flip benchmarks, ideal recovery map, stabilizer projectors, five-qubit code summary and logical operators |
+| `stochforge.quantum.obstructions` | Project-B moment-matrix bridge, kernel sampling at sums of test times, CP screen, Horn principal witnesses, exact artifact screening |
+| `stochforge.quantum.benchmarks` | Reproducible Bell/GHZ/noise/thermal/QEC benchmark suite -> `results/quantum/quantum_benchmark.json` |
+| `stochforge.quantum.__main__` | `python -m stochforge.quantum info|bench|demo` |
+
+Optional extras: `pip install -e .[quantum]` installs `qiskit` and
+`qiskit-aer`. The local toolkit never requires network access at runtime.
+
+Quick commands:
+
+```powershell
+python -m stochforge.quantum info
+python -m stochforge.quantum demo
+python -m stochforge.quantum bench
+python examples\quantum_benchmark.py
+python -m pytest tests\test_quantum.py -q
+```
+
+## 3. Research plan: from certified obstructions to quantum-computing tools
+
+The plan is organized into work packages (WP0-WP6), ordered by feasibility and
+by the chance of producing a defensible result rather than a benchmark claim.
+
+### WP0 - Foundation and reproducibility (done)
+
+- Local simulator, channel/Lindblad/QEC libraries, optional Qiskit bridge.
+- Benchmark artifact and regression tests.
+- Exact links to Project B artifacts (`b4w_r2_counterexample.json`, B4u/B4v).
+
+### WP1 - Quantum process-moment diagnostics (first breakthrough target)
+
+**Question.** When does a reduced quantum noise process admit a tight finite
+Markovian dilation, and when does a multi-time moment witness certify hidden
+non-Markovian memory?
+
+Concrete tasks:
+
+1. Define projected quantum block kernels from a Lindblad semigroup and a POVM
+   readout, `H_ab(t) = Tr[P_b exp(tL)(P_a / Tr P_a)]`, and construct the
+   symmetrized active kernel `M_ab = sqrt(H_ab H_ba)`.
+2. Sample `M` at finite test times (or finite test windows) and evaluate the
+   Theorem B1e moment matrix and copositive witnesses (Horn pads, B4z-style
+   copositive matrices, exact rational candidates).
+3. Search structured quantum models (3-4 level systems, two observed
+   subspaces, coherent drives, amplitude/phase damping) for certified negative
+   moment witnesses; classify the smallest quantum example.
+4. Compare the quantum witness with standard non-Markovianity measures (CP
+   divisibility, trace-distance revival, BLP measure) and with the classical
+   B4z obstruction.
+5. Deliverable: `results/quantum/process_moment_scan.json` and a paper-ready
+   theorem/proposition with exact rational certificate if a non-CP quantum
+   kernel is found.
+
+**Falsifiable hypotheses.**
+
+- H1a: there exists a 2-port observed quantum block with a finite-dimensional
+  Lindblad generator and a negative multi-time CP moment witness, despite
+  `M(t)` being Loewner completely monotone and entrywise nonnegative.
+- H1b: for a broad class of unital quantum channels the multi-time sym
+  moment matrix stays CP; identify the structural condition (e.g. commuting
+  Hamiltonian and jump operators, or classical-quantum split).
+
+### WP2 - Noise-aware quantum error correction
+
+- Extend the current three-qubit repetition and five-qubit code utilities to
+  full syndrome extraction, logical channel tomography and small surface-code
+  patches via stabilized/density-matrix simulation.
+- Benchmarks: logical error rate and logical channel fidelity under
+  depolarizing, amplitude damping, biased Pauli and correlated/non-Markovian
+  noise; compare with CP moment witnesses as a design constraint.
+- Apply exact rational / interval certificates of Project A/B to certify
+  non-Markovian noise budgets.
+- Deliverable: `results/quantum/qec_benchmarks.json` and a code/noise atlas.
+
+### WP3 - Quantum thermodynamics and Gibbs samplers
+
+- Use the Lindblad solver and Spohn entropy production to benchmark quantum
+  thermalization, quantum detailed balance and finite-time thermodynamic
+  uncertainty relations.
+- Map Project A's visibility `kappa` and residual identity to open quantum
+  systems with observed subspaces; quantify hidden entropy production in
+  quantum reset, cooling and Gibbs-sampling primitives.
+- Deliverable: thermodynamic diagnostics for qubit/oscillator Lindblad models
+  and a certified lower-bound workflow for quantum thermal machines.
+
+### WP4 - Channel geometry, CP-divisibility and noise learning
+
+- Implement CPTP projection / channel reconstruction from process tomography,
+  Choi-rank and Kraus-rank diagnostics, CP-divisibility tests for channel
+  paths, coherent information and entanglement fidelity benchmarks for small
+  channels.
+- Use Qiskit/Aer as an independent simulator for cross-checks; keep the local
+  NumPy toolkit as the reproducibility baseline.
+- Deliverable: channel benchmark suite and tomography-error robustness study.
+
+### WP5 - Near-term computational targets and honest advantage criteria
+
+Candidate projects with clear success criteria:
+
+1. **Certified non-Markovian witness for a synthetic quantum device**: exact
+   moment witness + explicit Lindblad/process-tensor construction + robustness
+   under perturbations.
+2. **CP-aware noise-mitigation compiler**: enforce CPTP constraints on learned
+   noise models; benchmark logical fidelity on small codes.
+3. **Thermodynamic quantum algorithm diagnostics**: estimate hidden entropy
+   production and irreversibility in dissipative quantum circuits.
+4. **Benchmark standard**: publish open local benchmark scripts, exact
+   certificates and negative results.
+
+We explicitly distinguish (i) proved theorems, (ii) exact rational/computational
+certificates, (iii) numerical evidence, and (iv) speculative advantage claims.
+
+### WP6 - Software, data and community integration
+
+- Keep all quantum functionality local and reproducible; optional Qiskit/Aer
+  only for interoperability.
+- Add quantum APIs to the StochForge lab server/desktop in a later release;
+  expose benchmark artifacts and theorem-status tables.
+- Version all exact certificates and release assets with the main repository.
+
+## 4. Immediate 30-day checklist
+
+- [ ] Implement WP1 projected-kernel search over a structured family of 3-4
+  level Lindblad generators; save exact/numerical scan.
+- [ ] Implement CP-divisibility and BLP non-Markovianity diagnostics in
+  `channels.py` / `benchmarks.py`.
+- [ ] Add five-qubit syndrome-extraction circuit and logical channel benchmark.
+- [ ] Add `docs/QUANTUM_RESULTS.md` with theorem/certificate ledger as results
+  arrive.
+- [ ] Cross-validate all statevector/density-matrix outputs against Qiskit/Aer
+  on a deterministic test bank.
+
+## 5. Risks and limitations
+
+- Dense simulation is limited to small systems (roughly `n <= 10` qubits for
+  statevectors, `n <= 6` for dense density matrices/Lindblad superoperators).
+  Tensor-network or stabilizer backends are future work.
+- The B4z counterexample is a matrix-level obstruction; a finite phase-type
+  quantum/classical realization at `r=2` is an open realization step unless
+  explicitly constructed.
+- Numerical SDP/Lindblad scans are evidence, not proof; only exact rational
+  certificates and Lean-checked core identities are treated as formal.
+- No cloud quantum backend is required or used; optional Qiskit/Aer runs are
+  local and reproducible.

@@ -57,6 +57,12 @@ dedicated module.
   v1.48 add at-a-glance tables, reader guides, grouped theorem subsections,
   and a port-by-port narrative that ends with the exact two-port counterexample
   B4z refuting B4w;
+- Quantum computing groundwork: local `stochforge.quantum` toolkit with
+  dense circuit/density-matrix simulation, Kraus/Choi channels, Lindblad
+  master equations, Spohn entropy production, QEC repetition/5-qubit
+  utilities, Project-B moment diagnostics, optional Qiskit/Qiskit-Aer bridge,
+  benchmark artifact `results/quantum/quantum_benchmark.json`, and research
+  plan `docs/QUANTUM_PLAN.md`;
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:

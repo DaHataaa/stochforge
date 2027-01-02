@@ -1,0 +1,184 @@
+"""Reproducible quantum-information benchmarks for the StochForge toolkit."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Sequence
+
+import numpy as np
+
+from .channels import (
+    QuantumChannel,
+    amplitude_damping,
+    bit_flip,
+    depolarizing_channel,
+    identity_channel,
+    pauli_channel,
+    phase_damping,
+    phase_flip,
+    verify_channel,
+)
+from .circuits import NoiseModel, bell_circuit, ghz_circuit
+from .linalg import (
+    I2,
+    X,
+    Y,
+    Z,
+    density_from_bloch,
+    fidelity,
+    negativity,
+    partial_trace,
+    purity,
+    trace_distance,
+    von_neumann_entropy,
+)
+from .lindblad import (
+    amplitude_damping_model,
+    dephasing_model,
+    gibbs_state,
+    quantum_fidelity_of_evolution,
+    thermal_qubit_model,
+)
+from .qec import five_qubit_code_summary, repetition_code_3_bitflip_benchmark
+
+
+def qiskit_status() -> dict[str, Any]:
+    try:
+        import qiskit  # type: ignore
+        import qiskit_aer  # type: ignore
+    except ImportError:
+        return {"available": False}
+    return {"available": True, "qiskit_version": getattr(qiskit, "__version__", "unknown"), "qiskit_aer_version": getattr(qiskit_aer, "__version__", "unknown")}
+
+
+def bell_state_benchmark(noise: str = "depolarizing", param: float = 0.01) -> dict[str, Any]:
+    circuit = bell_circuit()
+    psi_ideal = circuit.statevector()
+    ideal = np.outer(psi_ideal, psi_ideal.conj())
+    if noise == "depolarizing":
+        channel = depolarizing_channel(param)
+    elif noise == "amplitude_damping":
+        channel = amplitude_damping(param)
+    elif noise == "phase_damping":
+        channel = phase_damping(param)
+    elif noise == "bit_flip":
+        channel = bit_flip(param)
+    elif noise == "phase_flip":
+        channel = phase_flip(param)
+    else:
+        raise ValueError(f"unknown noise: {noise}")
+    # Apply the noise channel after the Bell pair is prepared, on qubit 0.
+    from .circuits import apply_channel_to_qubits
+
+    rho = apply_channel_to_qubits(ideal, channel, (0,), 2)
+    reduced = partial_trace(rho, [0], [2, 2])
+    return {
+        "noise": noise,
+        "param": float(param),
+        "fidelity_to_bell": float(fidelity(rho, ideal)),
+        "trace_distance_to_bell": float(trace_distance(rho, ideal)),
+        "purity": float(purity(rho)),
+        "von_neumann_entropy": float(von_neumann_entropy(rho)),
+        "negativity": float(negativity(rho, [2, 2])),
+        "reduced_entropy": float(von_neumann_entropy(reduced)),
+    }
+
+
+def ghz_state_benchmark(n_qubits: int = 3, p_depolarizing: float = 0.01) -> dict[str, Any]:
+    circuit = ghz_circuit(n_qubits)
+    psi = circuit.statevector()
+    ideal = np.outer(psi, psi.conj())
+    from .circuits import apply_channel_to_qubits
+
+    rho = ideal
+    channel = depolarizing_channel(p_depolarizing)
+    for q in range(n_qubits):
+        rho = apply_channel_to_qubits(rho, channel, (q,), n_qubits)
+    # bipartite entanglement across first qubit / rest
+    return {
+        "n_qubits": n_qubits,
+        "p_depolarizing": float(p_depolarizing),
+        "fidelity_to_ideal_ghz": float(fidelity(rho, ideal)),
+        "purity": float(purity(rho)),
+        "entropy": float(von_neumann_entropy(rho)),
+        "negativity_across_first_qubit": float(negativity(rho, [2, 2 ** (n_qubits - 1)])),
+    }
+
+
+def amplitude_damping_curve(gammas: Sequence[float] = (0.0, 0.1, 0.25, 0.5, 0.9)) -> list[dict[str, float]]:
+    rows: list[dict[str, float]] = []
+    rho0 = density_from_bloch((1.0, 0.0, 0.0))  # |+><+|
+    steady = np.diag([1.0, 0.0]).astype(complex)
+    for gamma in gammas:
+        model = amplitude_damping_model(gamma)
+        rho = model.propagate(rho0, 1.0)
+        rows.append(
+            {
+                "gamma": float(gamma),
+                "t": 1.0,
+                "fidelity_to_steady": float(fidelity(rho, steady)),
+                "trace_distance_to_steady": float(trace_distance(rho, steady)),
+                "purity": float(purity(rho)),
+                "entropy": float(von_neumann_entropy(rho)),
+                "coherence_l1": float(model.coherence(rho)),
+                "spohn_entropy_production": float(model.spohn_entropy_production(rho, steady)),
+            }
+        )
+    return rows
+
+
+def thermal_model_benchmark(omega: float = 1.0, beta: float = 1.0, gamma: float = 0.3) -> dict[str, Any]:
+    model = thermal_qubit_model(omega, beta, gamma)
+    steady = model.steady_state()
+    gibbs = gibbs_state(model.hamiltonian, beta)
+    rho0 = density_from_bloch((0.2, 0.0, -0.6))
+    rho_t = model.propagate(rho0, 2.0)
+    return {
+        "omega": float(omega),
+        "beta": float(beta),
+        "gamma": float(gamma),
+        "steady_fidelity_to_gibbs": float(fidelity(steady, gibbs)),
+        "trace_distance_steady_gibbs": float(trace_distance(steady, gibbs)),
+        "entropy_production_initial": float(model.spohn_entropy_production(rho0, steady)),
+        "entropy_production_final": float(model.spohn_entropy_production(rho_t, steady)),
+        "relative_entropy_initial": float(model.summary(rho0, steady)["relative_entropy"]),
+        "relative_entropy_final": float(model.summary(rho_t, steady)["relative_entropy"]),
+    }
+
+
+def channel_table() -> list[dict[str, Any]]:
+    channels: list[tuple[str, QuantumChannel]] = [
+        ("identity", identity_channel(2)),
+        ("depolarizing_0.1", depolarizing_channel(0.1)),
+        ("amplitude_damping_0.2", amplitude_damping(0.2)),
+        ("phase_damping_0.2", phase_damping(0.2)),
+        ("bit_flip_0.05", bit_flip(0.05)),
+        ("phase_flip_0.05", phase_flip(0.05)),
+        ("pauli_0.01_0.02_0.03", pauli_channel(0.01, 0.02, 0.03)),
+    ]
+    out = []
+    for name, ch in channels:
+        row = verify_channel(ch)
+        row["name"] = name
+        out.append(row)
+    return out
+
+
+def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "description": "StochForge local quantum toolkit benchmark suite",
+        "qiskit": qiskit_status(),
+        "channels": channel_table(),
+        "bell": [bell_state_benchmark(n, p) for n, p in [("depolarizing", 0.0), ("depolarizing", 0.05), ("amplitude_damping", 0.2), ("phase_damping", 0.2), ("bit_flip", 0.05)]],
+        "ghz": ghz_state_benchmark(3, 0.01),
+        "amplitude_damping_curve": amplitude_damping_curve(),
+        "thermal_model": thermal_model_benchmark(),
+        "qec_repetition3": [repetition_code_3_bitflip_benchmark(p) for p in (0.0, 0.01, 0.05, 0.1, 0.2)],
+        "five_qubit_code": five_qubit_code_summary(),
+    }
+    if write_path is not None:
+        path = Path(write_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return payload
