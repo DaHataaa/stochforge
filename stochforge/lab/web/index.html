@@ -81,6 +81,7 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div class="tab" data-tab="custom">Project B custom QVR</div>
     <div class="tab" data-tab="open">Open problem r=4</div>
     <div class="tab" data-tab="theorems">Theorems</div>
+    <div class="tab" data-tab="quantum">Quantum</div>
     <div class="tab" data-tab="updates">Updates</div>
   </div>
 
@@ -338,6 +339,19 @@ pre { background:#0b1016; border:1px solid var(--line); border-radius:8px; paddi
     <div id="theoremsList" class="grid cards"></div>
   </section>
 
+  <section id="quantum" class="section">
+    <div class="card" style="margin-bottom:14px">
+      <div class="k">Local quantum computing module</div>
+      <div class="s" style="margin-top:8px;color:var(--text)">
+        Local-first WP0-WP4 artifacts: projected-kernel CP scan, logical channel tomography,
+        exact distance-3 surface-code benchmark, Qiskit cross-validation, thermodynamic budgets
+        and CPTP-projected finite-shot tomography. No cloud backend or CDN is used.
+      </div>
+    </div>
+    <div id="quantumCards" class="grid cards"></div>
+    <pre id="quantumJson" style="max-height:420px;overflow:auto"></pre>
+  </section>
+
   <section id="custom" class="section">
     <div class="note" style="margin-bottom:8px">
       Paste a model JSON with arrays <code>Q</code>, <code>V</code>, <code>R</code>
@@ -499,6 +513,7 @@ async function init() {
   document.getElementById('bannerDismissBtn').onclick = dismissUpdateBanner;
   document.getElementById('bannerDownloadBtn').onclick = () => downloadUpdate(null, false);
   await loadTheorems();
+  await loadQuantum();
   await initPlatform();
   await initObservables();
   await initStudio();
@@ -1324,6 +1339,40 @@ async function loadTheorems() {
 function selectTab(name) {
   for (const t of document.querySelectorAll('.tab')) t.classList.toggle('active', t.dataset.tab === name);
   for (const s of document.querySelectorAll('.section')) s.classList.toggle('active', s.id === name);
+  if (name === 'quantum') loadQuantum();
+}
+async function loadQuantum() {
+  try {
+    const res = await fetch('/api/quantum/summary');
+    const data = await res.json();
+    const labels = {
+      quantum_benchmark: 'Core benchmark',
+      process_moment_scan: 'WP1 CP moment scan',
+      qec_benchmarks: 'WP2 QEC atlas',
+      qiskit_crosscheck: 'WP4 Qiskit cross-check',
+      thermo_benchmarks: 'WP3 thermodynamics',
+      tomography_robustness: 'WP4 tomography robustness',
+      nonmarkov_qec: 'WP2 non-Markovian QEC'
+    };
+    const cards = [];
+    cards.push(card('Package', data.package_version, `checks ${data.checks_passed}/${data.checks_total}`));
+    for (const [name, info] of Object.entries(data.artifacts)) {
+      if (!info.available) {
+        cards.push(card(labels[name] || name, '<span class="warn">missing</span>', info.path || ''));
+        continue;
+      }
+      const checkValues = Object.values(info.checks || {});
+      const ok = checkValues.length === 0 ? true : checkValues.every(Boolean);
+      const status = checkValues.length === 0 ? 'artifact loaded' : (ok ? '<span class="ok">checks passed</span>' : '<span class="warn">check needs review</span>');
+      const highlights = Object.entries(info.highlights || {}).map(([k, v]) => `${k}=${typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(6)) : v}`).join(' | ');
+      cards.push(card(labels[name] || name, status, highlights || info.path));
+    }
+    document.getElementById('quantumCards').innerHTML = cards.join('');
+    document.getElementById('quantumJson').textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    document.getElementById('quantumCards').innerHTML = '';
+    document.getElementById('quantumJson').textContent = String(e);
+  }
 }
 async function evaluate() {
   const status = document.getElementById('status');

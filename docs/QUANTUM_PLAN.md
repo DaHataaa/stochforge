@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.98.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.99.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -98,6 +98,9 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.benchmarks` | Reproducible Bell/GHZ/noise/thermal/QEC benchmark suite -> `results/quantum/quantum_benchmark.json`; WP2 logical channel atlas -> `results/quantum/qec_benchmarks.json` |
 | `stochforge.quantum.process` | WP1 projected quantum kernels, symmetrized active kernels, witness bank and projected-kernel scan -> `results/quantum/process_moment_scan.json` |
 | `stochforge.quantum.thermo` | WP3 observed/hidden entropy budgets with pinching, visibility `kappa`, coherence residual, population and GNS detailed-balance diagnostics -> `results/quantum/thermo_benchmarks.json` |
+| `stochforge.quantum.tomography` | WP4 CPTP projection (Smolin-Gambetta-Smith), PTM/Choi inversion, coherent information, finite-shot qubit process tomography -> `results/quantum/tomography_robustness.json` |
+| `stochforge.quantum.nonmarkov` | WP2 exact classical-telegraph dephasing channels, BLP backflow and coded logical revivals -> `results/quantum/nonmarkov_qec.json` |
+| `stochforge.lab.quantum` | WP6 local-lab summary/artifact reader and `/api/quantum/*` endpoints, Quantum tab in the local desktop UI |
 | `stochforge.quantum.validation` | Deterministic Qiskit/Qiskit-Aer cross-validation bank -> `results/quantum/qiskit_crosscheck.json` |
 | `stochforge.quantum.__main__` | `python -m stochforge.quantum info|bench|demo` |
 
@@ -244,10 +247,21 @@ states `kappa=1`, coherent states `0<kappa<1`), plus population and GNS
 detailed-balance diagnostics (population DB holds; GNS defect is nonzero for
 the coherent thermal generators and zero for pure dephasing).
 
+Completed in v1.99.0:
+- WP4 tomography-error robustness and CPTP projection: Smolin-Gambetta-Smith
+  projection, exact PTM/Choi inversion, coherent information, finite-shot
+  qubit process tomography atlas (`results/quantum/tomography_robustness.json`);
+- WP2 non-Markovian QEC noise: exact telegraph dephasing channels, BLP
+  backflow `0.731944` and five-qubit logical fidelity revival
+  `0.013922 (t=3) -> 0.383952 (t=6)` (`results/quantum/nonmarkov_qec.json`);
+- WP6 lab integration: `/api/quantum/summary`,
+  `/api/quantum/artifact/<name>` and the local Quantum UI tab.
+
 Next targets (not yet completed): WP1 optimized search / no-go theorem;
-WP2 circuit-level surface-code noise and non-Markovian QEC noise; WP3
-finite-time thermodynamic uncertainty relations and driven thermal machines;
-WP4 tomography-error robustness and CPTP projection.
+WP2 circuit-level (hook-error) surface-code noise and correlated multi-qubit
+non-Markovian noise; WP3 finite-time thermodynamic uncertainty relations and
+driven thermal machines; WP4 general-dimension tomography and SDP-based
+projection.
 
 ## 5. Risks and limitations
 

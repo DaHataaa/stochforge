@@ -402,6 +402,170 @@ def quantum_thermo_benchmark() -> dict[str, Any]:
     }
 
 
+def tomography_robustness_benchmark(
+    n_trials: int = 12,
+    shots: Sequence[int] = (50, 200, 1000, 10000),
+    seed: int = 2027,
+) -> dict[str, Any]:
+    """WP4 finite-shot qubit process tomography with CPTP projection."""
+    from .tomography import (
+        choi_diagnostics,
+        choi_process_fidelity,
+        coherent_information_profile,
+        normalized_choi_trace_distance,
+        pauli_transfer_matrix_from_channel,
+        channel_from_pauli_transfer_matrix,
+        qubit_process_tomography,
+    )
+
+    channels = [
+        ("identity", identity_channel(2)),
+        ("depolarizing_0.05", depolarizing_channel(0.05)),
+        ("amplitude_damping_0.2", amplitude_damping(0.2)),
+        ("phase_damping_0.1", phase_damping(0.1)),
+        ("bit_flip_0.05", bit_flip(0.05)),
+    ]
+    rng = np.random.default_rng(seed)
+    summary: dict[str, Any] = {}
+    exact_roundtrip_max_error = 0.0
+    for name, channel in channels:
+        transfer = pauli_transfer_matrix_from_channel(channel)
+        restored = channel_from_pauli_transfer_matrix(transfer)
+        probe = np.array([[0.3, 0.1 + 0.2j], [0.1 - 0.2j, 0.7]])
+        roundtrip_error = float(np.max(np.abs(channel.act(probe) - restored.act(probe))))
+        exact_roundtrip_max_error = max(exact_roundtrip_max_error, roundtrip_error)
+        reference_choi = channel.choi()
+        rows: list[dict[str, Any]] = []
+        for shot_count in shots:
+            process_fidelities: list[float] = []
+            trace_distances: list[float] = []
+            raw_min_eigenvalues: list[float] = []
+            raw_tp_errors: list[float] = []
+            projection_distances: list[float] = []
+            iterations: list[int] = []
+            raw_cp_count = 0
+            final_cp_tp_count = 0
+            for _ in range(int(n_trials)):
+                result = qubit_process_tomography(channel, int(shot_count), rng)
+                process_fidelities.append(result["process_fidelity"])
+                trace_distances.append(result["choi_trace_distance"])
+                raw_min_eigenvalues.append(result["raw_diagnostics"]["min_eigenvalue"])
+                raw_tp_errors.append(result["raw_diagnostics"]["tp_error"])
+                projection_distances.append(result["projection_info"]["projection_distance_frobenius"])
+                iterations.append(int(result["projection_info"]["iterations"]))
+                if result["raw_diagnostics"]["cp"]:
+                    raw_cp_count += 1
+                cptp = result["projected_cptp_diagnostics"]
+                if cptp["cp"] and cptp["tp"]:
+                    final_cp_tp_count += 1
+            rows.append({
+                "shots": int(shot_count),
+                "n_trials": int(n_trials),
+                "mean_process_fidelity": float(np.mean(process_fidelities)),
+                "std_process_fidelity": float(np.std(process_fidelities)),
+                "min_process_fidelity": float(np.min(process_fidelities)),
+                "mean_choi_trace_distance": float(np.mean(trace_distances)),
+                "mean_projection_distance_frobenius": float(np.mean(projection_distances)),
+                "mean_raw_min_eigenvalue": float(np.mean(raw_min_eigenvalues)),
+                "mean_raw_tp_error": float(np.mean(raw_tp_errors)),
+                "raw_cp_fraction": float(raw_cp_count / n_trials),
+                "projected_cptp_fraction": float(final_cp_tp_count / n_trials),
+                "mean_projection_iterations": float(np.mean(iterations)),
+            })
+        summary[name] = {
+            "exact_ptm_roundtrip_max_error": roundtrip_error,
+            "exact_choi_diagnostics": choi_diagnostics(reference_choi, 2),
+            "reference_entanglement_fidelity_identity": float(channel.entanglement_fidelity()),
+            "coherent_information_profile": coherent_information_profile(channel),
+            "shots": rows,
+        }
+
+    checks = {
+        "exact_ptm_roundtrip_ok": bool(exact_roundtrip_max_error < 1e-10),
+        "all_projected_matrices_cptp": bool(
+            all(row["projected_cptp_fraction"] == 1.0 for data in summary.values() for row in data["shots"])
+        ),
+        "high_shot_identity_fidelity_above_0.995": bool(
+            summary["identity"]["shots"][-1]["mean_process_fidelity"] > 0.995
+        ),
+        "fidelity_improves_with_shots_for_identity": bool(
+            summary["identity"]["shots"][-1]["mean_process_fidelity"]
+            > summary["identity"]["shots"][0]["mean_process_fidelity"]
+        ),
+    }
+    return {
+        "description": "WP4 finite-shot qubit process tomography, linear inversion and CPTP projection",
+        "n_trials": int(n_trials),
+        "shots": [int(s) for s in shots],
+        "seed": int(seed),
+        "channels": summary,
+        "checks": checks,
+    }
+
+
+def nonmarkovian_telegraph_qec_benchmark() -> dict[str, Any]:
+    """WP2: non-Markovian telegraph dephasing and logical-fidelity revivals."""
+    from .nonmarkov import telegraph_coherence, telegraph_dephasing_channel
+    from .qec import (
+        five_qubit_logical_channel_tomography,
+        repetition3_logical_channel_tomography,
+    )
+
+    switching_rate = 0.2
+    coupling = 1.0
+    key_times = [0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0]
+    path_times = [round(0.25 * i, 2) for i in range(0, 25)]  # 0 .. 6
+    channels = [telegraph_dephasing_channel(t, switching_rate, coupling) for t in path_times]
+    rho_plus = density_from_bloch((1.0, 0.0, 0.0))
+    rho_minus = density_from_bloch((-1.0, 0.0, 0.0))
+    blp = blp_trace_distance(channels, rho_plus, rho_minus, times=path_times)
+    positive_increments = [
+        index for index, increment in enumerate(blp["increments"]) if increment > 1e-9
+    ]
+
+    key_rows: list[dict[str, Any]] = []
+    for t in key_times:
+        channel = telegraph_dephasing_channel(t, switching_rate, coupling)
+        coherence = telegraph_coherence(t, switching_rate, coupling)
+        five = five_qubit_logical_channel_tomography(channel)
+        repetition = repetition3_logical_channel_tomography(channel)
+        markov_factor = float(np.exp(-(coupling**2) * t / (2.0 * switching_rate)))
+        key_rows.append({
+            "time": float(t),
+            "coherence_factor": coherence,
+            "five_qubit_logical_fidelity": five["logical_entanglement_fidelity"],
+            "repetition3_logical_fidelity": repetition["logical_entanglement_fidelity"],
+            "markov_reference_coherence": markov_factor,
+        })
+
+    by_time = {row["time"]: row for row in key_rows}
+    return {
+        "description": "WP2 classical-telegraph dephasing: BLP backflow and coded logical revivals",
+        "switching_rate": switching_rate,
+        "coupling": coupling,
+        "key_times": key_times,
+        "path_times": path_times,
+        "coherence_path": [telegraph_coherence(t, switching_rate, coupling) for t in path_times],
+        "cp_divisible": bool(is_cp_divisible(channels)),
+        "blp": blp,
+        "positive_increment_indices": positive_increments,
+        "key_points": key_rows,
+        "checks": {
+            "not_cp_divisible": bool(not is_cp_divisible(channels)),
+            "blp_backflow_positive": bool(blp["blp_measure"] > 0.1),
+            "five_qubit_logical_revival_t6_over_t3": bool(
+                by_time[6.0]["five_qubit_logical_fidelity"]
+                > by_time[3.0]["five_qubit_logical_fidelity"] + 0.1
+            ),
+            "repetition_logical_revival_t6_over_t3": bool(
+                by_time[6.0]["repetition3_logical_fidelity"]
+                > by_time[3.0]["repetition3_logical_fidelity"] + 0.01
+            ),
+            "coherence_at_t0_is_one": bool(abs(by_time[0.0]["coherence_factor"] - 1.0) < 1e-12),
+        },
+    }
+
+
 def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "description": "StochForge local quantum toolkit benchmark suite",

@@ -76,6 +76,14 @@ dedicated module.
   `results/quantum/thermo_benchmarks.json`): observed/hidden entropy budgets
   with pinching, visibility kappa, coherence residual, thermal-chain Gibbs
   sampler and population/GNS detailed-balance diagnostics;
+- Quantum WP4: CPTP projection, coherent information and finite-shot qubit
+  process tomography robustness (`stochforge/quantum/tomography.py`,
+  `results/quantum/tomography_robustness.json`);
+- Quantum WP2: exact telegraph dephasing channels, BLP backflow and coded
+  logical revivals (`stochforge/quantum/nonmarkov.py`,
+  `results/quantum/nonmarkov_qec.json`);
+- Quantum WP6: local Quantum tab and `/api/quantum/summary`,
+  `/api/quantum/artifact/<name>` endpoints in the desktop lab;
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:

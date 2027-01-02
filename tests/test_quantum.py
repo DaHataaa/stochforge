@@ -26,7 +26,13 @@ from stochforge.quantum import (
     blp_trace_distance,
     bloch_vector,
     channel_from_choi,
+    channel_from_pauli_transfer_matrix,
     channel_table,
+    choi_diagnostics,
+    choi_process_fidelity,
+    choi_tp_marginal,
+    choi_unital_marginal,
+    coherent_information,
     cp_screen,
     dephasing_model,
     depolarizing_channel,
@@ -57,8 +63,11 @@ from stochforge.quantum import (
     phase_damping,
     phase_flip,
     population_detailed_balance,
+    project_channel_to_cptp,
+    project_choi_to_cptp,
     purity,
     qiskit_status,
+    qubit_process_tomography,
     quantum_thermo_benchmark,
     relative_entropy_of_coherence,
     quantum_relative_entropy,
@@ -68,6 +77,8 @@ from stochforge.quantum import (
     spectral_moment_matrix,
     surface_code_d3_code_capacity,
     surface_code_d3_summary,
+    telegraph_coherence,
+    telegraph_dephasing_channel,
     thermal_chain_model,
     thermal_model_benchmark,
     thermal_qubit_model,
@@ -430,6 +441,136 @@ def test_wp3_population_and_gns_detailed_balance_diagnostics():
     assert chain["population_detailed_balance"]["detailed_balance"] is True
     assert chain["population_detailed_balance"]["detailed_balance_defect_abs"] < 1e-12
     assert chain["gns_detailed_balance"]["gns_defect_abs"] > 0.1
+
+
+def test_wp4_cptp_projection_coherent_information_and_tomography():
+    rng = np.random.default_rng(7)
+    probe = np.array([[0.3, 0.1 + 0.2j], [0.1 - 0.2j, 0.7]])
+    # Exact Pauli transfer matrix round trip.
+    for channel in (identity_channel(2), amplitude_damping(0.2), depolarizing_channel(0.05)):
+        transfer = channel.pauli_transfer_matrix()
+        restored = channel_from_pauli_transfer_matrix(transfer)
+        assert np.max(np.abs(channel.act(probe) - restored.act(probe))) < 1e-12
+
+    # Choi marginals: amplitude damping is TP (TP marginal I) but not unital.
+    ad_choi = amplitude_damping(0.2).choi()
+    assert np.linalg.norm(choi_tp_marginal(ad_choi, 2) - np.eye(2)) < 1e-12
+    assert np.linalg.norm(choi_unital_marginal(ad_choi, 2) - np.eye(2)) > 0.1
+
+    # Corrupted Choi matrix is projected back to the CPTP set.
+    corrupt = depolarizing_channel(0.1).choi() + 0.05 * (
+        rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4))
+    )
+    corrupt = 0.5 * (corrupt + corrupt.conj().T)
+    projected, info = project_choi_to_cptp(corrupt, 2)
+    assert info["converged"] is True
+    diag = choi_diagnostics(projected, 2)
+    assert diag["cp"] and diag["tp"]
+    assert diag["cp_error"] < 1e-9 and diag["tp_error"] < 1e-9
+    assert np.min(np.linalg.eigvalsh(projected)) > -1e-9
+
+    # Projecting a valid channel preserves it (up to numerical tolerance).
+    chan_proj, chan_info = project_channel_to_cptp(amplitude_damping(0.2))
+    assert chan_info["converged"] is True
+    assert choi_process_fidelity(chan_proj.choi(), amplitude_damping(0.2).choi(), 2) > 1.0 - 1e-9
+
+    # Coherent information: identity on I/2 is 1 bit; pure inputs have zero
+    # coherent information; depolarizing p=0.1 gives a positive value < 1.
+    half = np.eye(2, dtype=complex) / 2.0
+    assert abs(coherent_information(identity_channel(2), half) - 1.0) < 1e-9
+    assert abs(coherent_information(depolarizing_channel(0.0), half) - 1.0) < 1e-9
+    dep = coherent_information(depolarizing_channel(0.1), half)
+    assert 0.4 < dep < 0.6
+    pure = np.array([[1.0, 0.0], [0.0, 0.0]], dtype=complex)
+    assert abs(coherent_information(amplitude_damping(0.2), pure)) < 1e-9
+
+    # Finite-shot tomography: raw linear inversion is typically non-CP at low
+    # shots, while CPTP projection yields a valid channel and converges with shots.
+    channel = depolarizing_channel(0.05)
+    result = qubit_process_tomography(channel, 500, np.random.default_rng(11))
+    assert result["raw_diagnostics"]["cp"] is False
+    assert result["projected_cptp_diagnostics"]["cp"] is True
+    assert result["projected_cptp_diagnostics"]["tp"] is True
+    assert 0.8 < result["process_fidelity"] <= 1.0
+
+    path = ROOT / "results" / "quantum" / "tomography_robustness.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert all(data["checks"].values())
+    dep_rows = data["channels"]["depolarizing_0.05"]["shots"]
+    assert dep_rows[-1]["mean_process_fidelity"] > dep_rows[0]["mean_process_fidelity"]
+    assert dep_rows[0]["raw_cp_fraction"] < 0.5
+    assert all(row["projected_cptp_fraction"] == 1.0 for row in dep_rows)
+    for name, entry in data["channels"].items():
+        assert abs(entry["coherent_information_profile"]["I/2"]) >= 0.0
+
+
+def test_wp2_nonmarkovian_telegraph_dephasing_and_logical_revival():
+    lam, coupling = 0.2, 1.0
+    assert abs(telegraph_coherence(0.0, lam, coupling) - 1.0) < 1e-12
+    # Short-time expansion C(t) = 1 - g^2 t^2 / 2 + O(t^3).
+    t = 1e-3
+    assert abs(telegraph_coherence(t, lam, coupling) - (1.0 - 0.5 * coupling**2 * t**2)) < 1e-8
+    # The channel is CPTP at every sampled time (both positive and negative C).
+    for time in (0.0, 0.5, 2.0, 3.0, 6.0):
+        ch = telegraph_dephasing_channel(time, lam, coupling)
+        assert ch.is_cp() and ch.is_tp()
+        assert abs(ch.pauli_transfer_matrix()[1, 1] - telegraph_coherence(time, lam, coupling)) < 1e-8
+
+    path = ROOT / "results" / "quantum" / "nonmarkov_qec.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert all(data["checks"].values())
+    assert data["cp_divisible"] is False
+    assert data["blp"]["blp_measure"] > 0.5
+    assert len(data["positive_increment_indices"]) > 0
+    by_time = {row["time"]: row for row in data["key_points"]}
+    assert by_time[6.0]["five_qubit_logical_fidelity"] > by_time[3.0]["five_qubit_logical_fidelity"] + 0.1
+    assert by_time[3.0]["coherence_factor"] < 0.0 < by_time[6.0]["coherence_factor"]
+
+
+def test_quantum_lab_summary_and_http_endpoints():
+    import threading
+    import urllib.request
+
+    from stochforge.lab.quantum import quantum_artifact, quantum_summary
+    from stochforge.lab.server import create_server
+
+    summary = quantum_summary()
+    assert summary["available"] is True
+    assert summary["all_checks_true"] is True
+    assert summary["checks_total"] >= 15
+    assert all(info["available"] for info in summary["artifacts"].values())
+    assert summary["artifacts"]["process_moment_scan"]["highlights"]["negative_witnesses"] == 0
+    assert summary["artifacts"]["qec_benchmarks"]["highlights"]["surface_code_distance"] == 3
+    with pytest.raises(KeyError):
+        quantum_artifact("does_not_exist")
+    assert "records" in quantum_artifact("thermo_benchmarks") or "thermal_qubit" in quantum_artifact("thermo_benchmarks")
+
+    server = create_server("127.0.0.1", 0)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/quantum/summary", timeout=10) as fh:
+            remote = json.loads(fh.read().decode("utf-8"))
+        assert remote["all_checks_true"] is True
+        assert remote["artifacts"]["nonmarkov_qec"]["highlights"]["cp_divisible"] is False
+        with urllib.request.urlopen(
+            f"http://127.0.0.1:{port}/api/quantum/artifact/nonmarkov_qec", timeout=10
+        ) as fh:
+            artifact = json.loads(fh.read().decode("utf-8"))
+        assert artifact["name"] == "nonmarkov_qec"
+        assert artifact["artifact"]["blp"]["blp_measure"] > 0.5
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=10) as fh:
+            html = fh.read().decode("utf-8")
+        assert 'data-tab="quantum"' in html and "/api/quantum/summary" in html
+        try:
+            urllib.request.urlopen(f"http://127.0.0.1:{port}/api/quantum/artifact/nope", timeout=10)
+            raise AssertionError("expected HTTP 404")
+        except urllib.error.HTTPError as exc:
+            assert exc.code == 404
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def test_qiskit_crosscheck_artifact():

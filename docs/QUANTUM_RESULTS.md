@@ -1,6 +1,6 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.98.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.99.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
 roadmap.
@@ -220,14 +220,93 @@ formalized in Lean.
   (coherence residual is not monotone at the rate level). The proved
   finite-time statement is the budget inequality of Proposition Q1.
 
-## 7. What is open
+## 7. WP4 - CPTP projection, coherent information and finite-shot tomography (done, v1.99.0)
+
+Implementation: `stochforge/quantum/tomography.py`,
+`tomography_robustness_benchmark`, `examples/quantum_tomography_robustness.py`;
+artifact `results/quantum/tomography_robustness.json`.
+
+- `project_choi_to_cptp` implements Smolin-Gambetta-Smith alternating
+  projections onto the PSD cone and the trace-preserving affine subspace in
+  the package Choi convention (`J = sum |K>><<K|`, TP marginal
+  `sum_a J[i*d+a, j*d+a] = I`).  On random corrupted Choi matrices the
+  projection converges to a CPTP point with final CP error `< 1e-9` and TP
+  error `< 1e-12`.
+- `pauli_transfer_matrix_from_channel` / `channel_from_pauli_transfer_matrix`
+  and the raw `choi_from_pauli_transfer_matrix` are exact inverses: round-trip
+  action error `< 4.5e-16` for identity, amplitude damping, depolarizing,
+  phase damping and bit-flip channels.
+- `coherent_information(channel, rho)` computes
+  `S(E(rho)) - S((I x E)(|psi><psi|))` (bits); examples on `I/2`:
+  identity `1.0`, depolarizing `p=0.1` `0.496816`, amplitude damping
+  `gamma=0.2` `0.501955`, phase damping `gamma=0.1` `0.827872`,
+  bit-flip `p=0.05` `0.709854`; pure inputs give zero.
+- Finite-shot qubit process tomography: four input states
+  (`|0>, |1>, |+>, |+i>`), three Pauli measurement axes, linear inversion in
+  the Pauli basis, then CPTP projection.  12 trials per channel/shot count:
+  - identity: mean process fidelity `0.9538` (50 shots), `0.9901` (1000),
+    `0.9962` (10000); raw linear-inversion Choi is non-CP in all trials
+    (`raw_cp_fraction = 0`), mean raw minimum eigenvalue `-0.2058` at 50 shots
+    and `-0.0127` at 10000; projected matrices are CPTP in every trial;
+  - depolarizing `p=0.05`: `0.9546 -> 0.9672 -> 0.9819 -> 0.9980`
+    for `50 -> 200 -> 1000 -> 10000` shots; mean normalized Choi trace
+    distance `0.1026 -> 0.0600 -> 0.0337 -> 0.0109`;
+  - amplitude damping `0.2`: `0.9535 -> 0.9725 -> 0.9922 -> 0.9970`;
+  - phase damping `0.1`: `0.9580 -> 0.9759 -> 0.9880 -> 0.9965`;
+  - bit-flip `0.05`: `0.9533 -> 0.9718 -> 0.9834 -> 0.9971`.
+- All checks in the artifact are `True`: exact PTM roundtrip, all projected
+  channels CPTP, high-shot identity fidelity `> 0.995`, and fidelity growth
+  with shots.
+
+## 8. WP2 - non-Markovian telegraph dephasing and logical revivals (done, v1.99.0)
+
+Implementation: `stochforge/quantum/nonmarkov.py`,
+`nonmarkovian_telegraph_qec_benchmark`, `examples/quantum_nonmarkov_qec.py`;
+artifact `results/quantum/nonmarkov_qec.json`.
+
+A symmetric classical telegraph process `s(tau) in {+1,-1}` with switching
+rate `lambda` and coupling `g` produces an exact qubit dephasing channel with
+coherence factor
+`C(t) = [1,1] exp(t M) [1/2,1/2]^T`,
+`M = [[-lambda + i g, lambda], [lambda, -lambda - i g]]`.
+Every sampled channel is CPTP (`|C(t)| <= 1`), and the short-time expansion is
+`C(t) = 1 - g^2 t^2/2 + O(t^3)`.
+
+With `lambda = 0.2`, `g = 1.0`, sampling `t = 0, 0.25, ..., 6`:
+- the channel path is **not CP-divisible**; the BLP measure for `|+>, |->`
+  is `0.7319444515`, with positive trace-distance increments at 10 of 24
+  sampled steps; coherence revives from `C(3) = -0.515132` to
+  `C(6) = +0.252707`;
+- five-qubit code logical entanglement fidelity revives from
+  `0.013922` at `t=3` to `0.033800` at `t=4` and `0.383952` at `t=6`;
+  the 3-qubit repetition code revives from `0.431652` (t=3) to `0.508069`
+  (t=6);
+- a weak-coupling Markov reference `exp(-g^2 t/(2 lambda))` decays to
+  `3.06e-7` at `t=6`, while the telegraph coherence remains `0.2527`.
+- All five benchmark checks are `True`.
+
+## 9. WP6 - local desktop lab integration (done, v1.99.0)
+
+- New module `stochforge/lab/quantum.py`: reads committed artifacts under
+  `results/quantum/`, exposes `quantum_summary()` and `quantum_artifact(name)`;
+  missing artifacts are reported explicitly and no network is used.
+- Local HTTP API: `GET /api/quantum/summary` and
+  `GET /api/quantum/artifact/<name>`; unknown names return HTTP 404.
+- Desktop web UI (`stochforge/lab/web/index.html`) gains a **Quantum** tab
+  that loads the summary, renders artifact cards with check status and
+  highlights, and shows the raw summary JSON.
+- The summary currently exposes 7 artifacts and 19 check flags (all true by
+  default); the new endpoint and tab are covered by tests.
+
+## 10. What is open
 
 - WP1: no quantum non-CP moment counterexample found yet; need optimized
   search or a no-go theorem.
-- WP2: logical channel tomography under non-Markovian noise beyond the Pauli
-  stabilizer benchmark; circuit-level (hook-error) surface-code noise.
+- WP2: circuit-level (hook-error) surface-code noise; correlated multi-qubit
+  telegraph noise beyond independent single-qubit dephasing.
 - WP3: finite-time thermodynamic uncertainty relations and driven
   thermal-machine workloads beyond the passive Gibbs-sampler benchmarks.
-- WP4: tomography-error robustness study and CPTP projection.
+- WP4: general (non-qubit) process tomography and SDP-based CPTP projection
+  beyond the qubit linear-inversion benchmark.
 - B4z phase-type realization at r=2 remains a separate open realization step
   for the full phase-type converse at two ports.

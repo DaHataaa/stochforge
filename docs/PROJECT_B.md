@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.98.0): Project B preprint v1.52 is
+Status (2027-01-02, `stochforge` v1.99.0): Project B preprint v1.53 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.52 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.53 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -616,6 +616,23 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
   nonzero for the coherent thermal generators (`1.557917` for the qubit) and
   zero for pure dephasing;
 - all benchmark checks true; 278 tests.
+
+### Phase 25 - WP4 tomography robustness/CPTP projection, WP2 non-Markovian QEC revivals and WP6 quantum lab API (done, v1.99.0)
+
+- `stochforge/quantum/tomography.py`: Smolin-Gambetta-Smith CPTP projection,
+  exact PTM/Choi inversion, coherent information, finite-shot qubit process
+  tomography with linear inversion and CPTP projection;
+- artifact `results/quantum/tomography_robustness.json`:
+  depolarizing `p=0.05` process fidelity `0.9546 -> 0.9980` for
+  `50 -> 10000` shots; raw Choi non-CP at low shots and projected CPTP in all
+  trials; exact PTM roundtrip error `< 4.5e-16`;
+- `stochforge/quantum/nonmarkov.py` + artifact
+  `results/quantum/nonmarkov_qec.json`: exact telegraph dephasing channels,
+  non-CP-divisible path, BLP `0.731944`, five-qubit logical fidelity revival
+  `0.013922 (t=3) -> 0.383952 (t=6)`;
+- WP6: `stochforge/lab/quantum.py`, `/api/quantum/summary`,
+  `/api/quantum/artifact/<name>`, and a Quantum tab in `lab/web/index.html`;
+- docs updated; 281 tests.
 
 ## Risk register
 

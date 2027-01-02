@@ -27,6 +27,7 @@ from .artifacts import list_runs, save_run
 from .diagnostics import evaluate_model, scan_r4_threshold, sweep_physical_ring
 from .lean import lean_status
 from .models import get_model, list_models, model_from_dict
+from .quantum import quantum_artifact, quantum_summary
 from .observables import (
     evaluate_current_fluctuations,
     evaluate_dtmc,
@@ -122,6 +123,18 @@ class LabHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/theorems":
             self._json({"theorems": list_theorems()})
+            return
+        if path == "/api/quantum/summary":
+            self._json(quantum_summary())
+            return
+        if path.startswith("/api/quantum/artifact/"):
+            name = path.split("/", 4)[4]
+            try:
+                self._json({"name": name, "artifact": quantum_artifact(name)})
+            except KeyError as exc:
+                self._json({"error": str(exc)}, status=404)
+            except FileNotFoundError as exc:
+                self._json({"error": f"artifact not found: {exc}"}, status=404)
             return
         if path == "/api/lean_status":
             self._json(lean_status())

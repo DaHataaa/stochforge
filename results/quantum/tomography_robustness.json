@@ -1,0 +1,429 @@
+{
+  "description": "WP4 finite-shot qubit process tomography, linear inversion and CPTP projection",
+  "n_trials": 12,
+  "shots": [
+    50,
+    200,
+    1000,
+    10000
+  ],
+  "seed": 2027,
+  "channels": {
+    "identity": {
+      "exact_ptm_roundtrip_max_error": 0.0,
+      "exact_choi_diagnostics": {
+        "dim": 2,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": 0.0,
+        "cp_error": 0.0,
+        "tp_error": 0.0,
+        "unital_error": 0.0,
+        "hermiticity_error": 0.0
+      },
+      "reference_entanglement_fidelity_identity": 0.9999999999999996,
+      "coherent_information_profile": {
+        "I/2": 1.0000000000000002,
+        "X+": -6.406853007629834e-16,
+        "X-": -6.406853007629834e-16,
+        "Y+": -6.406853007629834e-16,
+        "Y-": -6.406853007629834e-16,
+        "Z+": 0.0,
+        "Z-": 0.0
+      },
+      "shots": [
+        {
+          "shots": 50,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9537749820851791,
+          "std_process_fidelity": 0.032475476360716835,
+          "min_process_fidelity": 0.8892629802182614,
+          "mean_choi_trace_distance": 0.08526555346512325,
+          "mean_projection_distance_frobenius": 0.2650010248474847,
+          "mean_raw_min_eigenvalue": -0.2057941470584149,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 36.333333333333336
+        },
+        {
+          "shots": 200,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9658648751617335,
+          "std_process_fidelity": 0.019067771468659414,
+          "min_process_fidelity": 0.9325382139073107,
+          "mean_choi_trace_distance": 0.06116236528972984,
+          "mean_projection_distance_frobenius": 0.13516520392484047,
+          "mean_raw_min_eigenvalue": -0.10928076821038397,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 35.333333333333336
+        },
+        {
+          "shots": 1000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.990142726458596,
+          "std_process_fidelity": 0.00791511004484108,
+          "min_process_fidelity": 0.973353752605708,
+          "mean_choi_trace_distance": 0.024362617253982612,
+          "mean_projection_distance_frobenius": 0.060590660191430994,
+          "mean_raw_min_eigenvalue": -0.04492682208539651,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 34.916666666666664
+        },
+        {
+          "shots": 10000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9961752540930933,
+          "std_process_fidelity": 0.0022247384424536384,
+          "min_process_fidelity": 0.992702360534518,
+          "mean_choi_trace_distance": 0.008419055867726932,
+          "mean_projection_distance_frobenius": 0.016123154431364212,
+          "mean_raw_min_eigenvalue": -0.012713678437788993,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 32.333333333333336
+        }
+      ]
+    },
+    "depolarizing_0.05": {
+      "exact_ptm_roundtrip_max_error": 4.440892330137278e-16,
+      "exact_choi_diagnostics": {
+        "dim": 2,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": 0.02499999999999964,
+        "cp_error": 0.0,
+        "tp_error": 0.0,
+        "unital_error": 0.0,
+        "hermiticity_error": 0.0
+      },
+      "reference_entanglement_fidelity_identity": 0.9624999999999997,
+      "coherent_information_profile": {
+        "I/2": 0.7098539505314817,
+        "X+": -3.608224830031759e-16,
+        "X-": -3.608224830031759e-16,
+        "Y+": -4.718447854656915e-16,
+        "Y-": -4.718447854656915e-16,
+        "Z+": 0.0,
+        "Z-": 0.0
+      },
+      "shots": [
+        {
+          "shots": 50,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9546008995043133,
+          "std_process_fidelity": 0.02106655672758942,
+          "min_process_fidelity": 0.8927739853436958,
+          "mean_choi_trace_distance": 0.10259671814747996,
+          "mean_projection_distance_frobenius": 0.17343739151639417,
+          "mean_raw_min_eigenvalue": -0.13178369390410147,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 31.583333333333332
+        },
+        {
+          "shots": 200,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9672380362644984,
+          "std_process_fidelity": 0.010042889328946814,
+          "min_process_fidelity": 0.9514903858262715,
+          "mean_choi_trace_distance": 0.05998876495551209,
+          "mean_projection_distance_frobenius": 0.0900719707115757,
+          "mean_raw_min_eigenvalue": -0.07190970083547346,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 27.916666666666668
+        },
+        {
+          "shots": 1000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9818883118823125,
+          "std_process_fidelity": 0.0035042460699180977,
+          "min_process_fidelity": 0.9719460881784773,
+          "mean_choi_trace_distance": 0.033691640282500386,
+          "mean_projection_distance_frobenius": 0.024215312829063015,
+          "mean_raw_min_eigenvalue": -0.02007495822724791,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 18.416666666666668
+        },
+        {
+          "shots": 10000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9980096130029379,
+          "std_process_fidelity": 0.0009719321604340876,
+          "min_process_fidelity": 0.9960818877524642,
+          "mean_choi_trace_distance": 0.010876977790449402,
+          "mean_projection_distance_frobenius": 1.6721565817896388e-15,
+          "mean_raw_min_eigenvalue": 0.011963547962765825,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 1.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 1.0
+        }
+      ]
+    },
+    "amplitude_damping_0.2": {
+      "exact_ptm_roundtrip_max_error": 1.1102230246251565e-16,
+      "exact_choi_diagnostics": {
+        "dim": 2,
+        "cp": true,
+        "tp": true,
+        "unital": false,
+        "min_eigenvalue": -5.551115123125783e-17,
+        "cp_error": 5.551115123125783e-17,
+        "tp_error": 1.1102230246251565e-16,
+        "unital_error": 0.28284271247461906,
+        "hermiticity_error": 0.0
+      },
+      "reference_entanglement_fidelity_identity": 0.8972135954999575,
+      "coherent_information_profile": {
+        "I/2": 0.5019550008653876,
+        "X+": -6.661338147750939e-16,
+        "X-": -6.661338147750939e-16,
+        "Y+": -1.1657341758564144e-15,
+        "Y-": -1.1657341758564144e-15,
+        "Z+": 0.0,
+        "Z-": 0.0
+      },
+      "shots": [
+        {
+          "shots": 50,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9535451917001332,
+          "std_process_fidelity": 0.01712977077812025,
+          "min_process_fidelity": 0.9341566863744882,
+          "mean_choi_trace_distance": 0.12500534386885706,
+          "mean_projection_distance_frobenius": 0.22529528191256645,
+          "mean_raw_min_eigenvalue": -0.16944906894761277,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 32.083333333333336
+        },
+        {
+          "shots": 200,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9725147347506063,
+          "std_process_fidelity": 0.011912735766823704,
+          "min_process_fidelity": 0.9519381080703367,
+          "mean_choi_trace_distance": 0.07434757091700743,
+          "mean_projection_distance_frobenius": 0.08940230610407156,
+          "mean_raw_min_eigenvalue": -0.06688257364223239,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 29.0
+        },
+        {
+          "shots": 1000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9921579659283052,
+          "std_process_fidelity": 0.005984298100076961,
+          "min_process_fidelity": 0.9780069553326874,
+          "mean_choi_trace_distance": 0.03685675387961342,
+          "mean_projection_distance_frobenius": 0.034286691676303306,
+          "mean_raw_min_eigenvalue": -0.02613921963967608,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 31.75
+        },
+        {
+          "shots": 10000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9970147715917964,
+          "std_process_fidelity": 0.001302772526893266,
+          "min_process_fidelity": 0.994644740695237,
+          "mean_choi_trace_distance": 0.011339187137706213,
+          "mean_projection_distance_frobenius": 0.007504403152810348,
+          "mean_raw_min_eigenvalue": -0.005584634413958285,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 26.166666666666668
+        }
+      ]
+    },
+    "phase_damping_0.1": {
+      "exact_ptm_roundtrip_max_error": 1.1102230246251565e-16,
+      "exact_choi_diagnostics": {
+        "dim": 2,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": 0.0,
+        "cp_error": 0.0,
+        "tp_error": 1.1102230246251565e-16,
+        "unital_error": 1.1102230246251565e-16,
+        "hermiticity_error": 0.0
+      },
+      "reference_entanglement_fidelity_identity": 0.9743416490252564,
+      "coherent_information_profile": {
+        "I/2": 0.8278721372161835,
+        "X+": -1.1657341758564144e-15,
+        "X-": -1.1657341758564144e-15,
+        "Y+": -7.771561172376096e-16,
+        "Y-": -7.771561172376096e-16,
+        "Z+": 0.0,
+        "Z-": 0.0
+      },
+      "shots": [
+        {
+          "shots": 50,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9580251255426231,
+          "std_process_fidelity": 0.015192692870880398,
+          "min_process_fidelity": 0.9284589027617355,
+          "mean_choi_trace_distance": 0.09311115877966775,
+          "mean_projection_distance_frobenius": 0.25248840862603017,
+          "mean_raw_min_eigenvalue": -0.1932339584593236,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 34.0
+        },
+        {
+          "shots": 200,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9759491332171689,
+          "std_process_fidelity": 0.006780452774368526,
+          "min_process_fidelity": 0.960846875359615,
+          "mean_choi_trace_distance": 0.058889869207578105,
+          "mean_projection_distance_frobenius": 0.10361197113698882,
+          "mean_raw_min_eigenvalue": -0.08404035384595064,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 26.416666666666668
+        },
+        {
+          "shots": 1000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9880041620113196,
+          "std_process_fidelity": 0.003791207809621803,
+          "min_process_fidelity": 0.9809254705235083,
+          "mean_choi_trace_distance": 0.030143252185405988,
+          "mean_projection_distance_frobenius": 0.04249052116457511,
+          "mean_raw_min_eigenvalue": -0.03578398145453186,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 21.333333333333332
+        },
+        {
+          "shots": 10000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9964883830481819,
+          "std_process_fidelity": 0.0014808945479046218,
+          "min_process_fidelity": 0.9941036528131781,
+          "mean_choi_trace_distance": 0.00995103795000629,
+          "mean_projection_distance_frobenius": 0.012075740722411417,
+          "mean_raw_min_eigenvalue": -0.010383860233448445,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 16.416666666666668
+        }
+      ]
+    },
+    "bit_flip_0.05": {
+      "exact_ptm_roundtrip_max_error": 5.551115123125783e-17,
+      "exact_choi_diagnostics": {
+        "dim": 2,
+        "cp": true,
+        "tp": true,
+        "unital": true,
+        "min_eigenvalue": 2.023035405494735e-17,
+        "cp_error": 0.0,
+        "tp_error": 1.5700924586837752e-16,
+        "unital_error": 1.5700924586837752e-16,
+        "hermiticity_error": 0.0
+      },
+      "reference_entanglement_fidelity_identity": 0.9499999999999994,
+      "coherent_information_profile": {
+        "I/2": 0.7136030428840441,
+        "X+": -8.008566259537292e-16,
+        "X-": -8.008566259537292e-16,
+        "Y+": 1.6653345369377348e-16,
+        "Y-": 1.6653345369377348e-16,
+        "Z+": 0.0,
+        "Z-": 0.0
+      },
+      "shots": [
+        {
+          "shots": 50,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9533067022141095,
+          "std_process_fidelity": 0.021720171037341574,
+          "min_process_fidelity": 0.903661391738417,
+          "mean_choi_trace_distance": 0.1021733525345024,
+          "mean_projection_distance_frobenius": 0.2573867508265533,
+          "mean_raw_min_eigenvalue": -0.1953731009673584,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 32.833333333333336
+        },
+        {
+          "shots": 200,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.971849307050111,
+          "std_process_fidelity": 0.016850193065111017,
+          "min_process_fidelity": 0.9351812100717466,
+          "mean_choi_trace_distance": 0.06583420387843557,
+          "mean_projection_distance_frobenius": 0.10150237977694754,
+          "mean_raw_min_eigenvalue": -0.082631967301522,
+          "mean_raw_tp_error": 4.452281656835761e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 25.5
+        },
+        {
+          "shots": 1000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9834143014673344,
+          "std_process_fidelity": 0.009895157425925918,
+          "min_process_fidelity": 0.9595285471879951,
+          "mean_choi_trace_distance": 0.03475562344185603,
+          "mean_projection_distance_frobenius": 0.03303496860292852,
+          "mean_raw_min_eigenvalue": -0.027821602627118844,
+          "mean_raw_tp_error": 4.440892098500626e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 18.916666666666668
+        },
+        {
+          "shots": 10000,
+          "n_trials": 12,
+          "mean_process_fidelity": 0.9971086811769424,
+          "std_process_fidelity": 0.002565669313096849,
+          "min_process_fidelity": 0.9900112614713543,
+          "mean_choi_trace_distance": 0.010281512201325484,
+          "mean_projection_distance_frobenius": 0.01065774380761141,
+          "mean_raw_min_eigenvalue": -0.008559279915476883,
+          "mean_raw_tp_error": 4.463671215170895e-16,
+          "raw_cp_fraction": 0.0,
+          "projected_cptp_fraction": 1.0,
+          "mean_projection_iterations": 21.0
+        }
+      ]
+    }
+  },
+  "checks": {
+    "exact_ptm_roundtrip_ok": true,
+    "all_projected_matrices_cptp": true,
+    "high_shot_identity_fidelity_above_0.995": true,
+    "fidelity_improves_with_shots_for_identity": true
+  }
+}
