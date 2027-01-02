@@ -1,6 +1,6 @@
 # Project B - symmetric-tilt Loewner obstructions for general semi-Markov laws
 
-Status (2027-01-02, `stochforge` v1.95.0): Project B preprint v1.49 is
+Status (2027-01-02, `stochforge` v1.96.0): Project B preprint v1.50 is
 arXiv-ready (`paper/arxiv_b/`, `paper/project_b_arxiv.zip`, 47 pages).
 Infrastructure for exact symmetric-tilt derivative/block-Hankel certificates
 is implemented in `stochforge/symmetric_tilt.py`; probe artifact is
@@ -256,7 +256,7 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - derivative-vs-block-Hankel hierarchy example at `(1,1,1,2,1/4)`.
 
 ### Phase 4 - paper B (done, v1.91.0)
-- preprint `paper/project_b.md` v1.49 built into `project_b.tex/.html/.docx/.pdf`
+- preprint `paper/project_b.md` v1.50 built into `project_b.tex/.html/.docx/.pdf`
   and arXiv bundle `paper/arxiv_b/` + `paper/project_b_arxiv.zip`;
 - **Lean 4 formalisation (`LeanL2/ProjectB.lean`, v1.91.0):** copositivity of
   the Horn form (`hornForm_nonneg`), nonnegativity of the Horn functional on
@@ -561,6 +561,23 @@ This confirms that the matrix test is strictly stronger than diagonal tests.
 - Project A preprint v1.8.4 refactored in parallel (staged contributions,
   3.1-3.7 theorem map, 5.1-5.3 numerical map, 4.3 canonical limit);
 - all formats and arXiv bundles rebuilt; `verify_all.py` 262 passed.
+
+### Phase 22 - Quantum WP1 pilot and non-Markovianity/QEC diagnostics (done, v1.96.0)
+
+- WP1 projected quantum-kernel scan (`examples/quantum_wp1_scan.py`,
+  `results/quantum/process_moment_scan.json`): 1000 random Lindblad models
+  (dimensions 2-4, two orthogonal ports), positive test times, 120 copositive
+  witnesses including B4z `C_shift`; 465 DN moment matrices, 0 negative
+  witnesses, best normalized witness `+0.0056715842`; H1a not found in this
+  finite pilot;
+- CP-divisibility and BLP trace-distance diagnostics implemented; benchmark
+  separates Markovian amplitude-damping path from non-Markovian
+  `I -> phase_damping(0.5) -> I` backflow;
+- five-qubit syndrome-extraction circuit and exact stabilizer logical Pauli
+  benchmark added; code syndrome deterministic and `p=0.01` depolarizing
+  logical error `5.5318e-4`;
+- results ledger `docs/QUANTUM_RESULTS.md`; README quantum section records
+  first completed steps and remaining plan.
 
 ## Risk register
 

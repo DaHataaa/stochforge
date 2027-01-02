@@ -266,5 +266,128 @@
     "logical_anticommutation": true,
     "logical_x_squares_to_identity": true,
     "logical_z_squares_to_identity": true
+  },
+  "five_qubit_logical": [
+    {
+      "p": 0.0,
+      "error_model": "depolarizing",
+      "logical_error_rate": 0.0,
+      "logical_success_probability": 1.0
+    },
+    {
+      "p": 0.01,
+      "error_model": "depolarizing",
+      "logical_error_rate": 0.0005531811374999829,
+      "logical_success_probability": 0.9994468188625
+    },
+    {
+      "p": 0.05,
+      "error_model": "depolarizing",
+      "logical_error_rate": 0.012925429687499752,
+      "logical_success_probability": 0.9870745703125002
+    },
+    {
+      "p": 0.1,
+      "error_model": "depolarizing",
+      "logical_error_rate": 0.04742625000000033,
+      "logical_success_probability": 0.9525737499999997
+    },
+    {
+      "p": 0.0,
+      "error_model": "bit_flip",
+      "logical_error_rate": 0.0,
+      "logical_success_probability": 1.0
+    },
+    {
+      "p": 0.01,
+      "error_model": "bit_flip",
+      "logical_error_rate": 0.0009801495999999987,
+      "logical_success_probability": 0.9990198504
+    },
+    {
+      "p": 0.05,
+      "error_model": "bit_flip",
+      "logical_error_rate": 0.02259250000000002,
+      "logical_success_probability": 0.9774075
+    },
+    {
+      "p": 0.1,
+      "error_model": "bit_flip",
+      "logical_error_rate": 0.08146,
+      "logical_success_probability": 0.91854
+    },
+    {
+      "p": 0.0,
+      "error_model": "phase_flip",
+      "logical_error_rate": 0.0,
+      "logical_success_probability": 1.0
+    },
+    {
+      "p": 0.01,
+      "error_model": "phase_flip",
+      "logical_error_rate": 0.0009801495999999987,
+      "logical_success_probability": 0.9990198504
+    },
+    {
+      "p": 0.05,
+      "error_model": "phase_flip",
+      "logical_error_rate": 0.02259250000000002,
+      "logical_success_probability": 0.9774075
+    },
+    {
+      "p": 0.1,
+      "error_model": "phase_flip",
+      "logical_error_rate": 0.08146,
+      "logical_success_probability": 0.91854
+    }
+  ],
+  "non_markovianity": {
+    "markovian_path": {
+      "description": "amplitude-damping semigroup path",
+      "cp_divisible": true,
+      "blp": {
+        "times": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "trace_distances": [
+          0.7071067811865476,
+          0.6564236762781225,
+          0.6101333458994069,
+          0.5290673421580803
+        ],
+        "increments": [
+          -0.05068310490842509,
+          -0.04629033037871555,
+          -0.08106600374132666
+        ],
+        "blp_measure": 0.0,
+        "non_markovian_backflow": false
+      }
+    },
+    "nonmarkovian_path": {
+      "description": "identity -> phase damping -> identity (information backflow)",
+      "cp_divisible": false,
+      "blp": {
+        "times": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "trace_distances": [
+          1.0,
+          0.7071067811865476,
+          1.0
+        ],
+        "increments": [
+          -0.2928932188134524,
+          0.2928932188134524
+        ],
+        "blp_measure": 0.2928932188134524,
+        "non_markovian_backflow": true
+      }
+    }
   }
 }

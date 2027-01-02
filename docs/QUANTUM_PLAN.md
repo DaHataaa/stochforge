@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.95.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.96.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 

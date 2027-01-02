@@ -63,6 +63,10 @@ dedicated module.
   utilities, Project-B moment diagnostics, optional Qiskit/Qiskit-Aer bridge,
   benchmark artifact `results/quantum/quantum_benchmark.json`, and research
   plan `docs/QUANTUM_PLAN.md`;
+- Quantum WP1 pilot started: projected-kernel CP moment scan over 1000
+  Lindblad models (465 DN, 0 negative witnesses, best +0.00567), CP-divisibility
+  and BLP backflow diagnostics, five-qubit syndrome extraction and logical
+  Pauli benchmark, results ledger `docs/QUANTUM_RESULTS.md`;
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:

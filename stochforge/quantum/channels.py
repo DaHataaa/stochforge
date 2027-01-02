@@ -59,6 +59,95 @@ def kraus_from_choi(choi: np.ndarray, tol: float = 1e-12) -> list[np.ndarray]:
     return out
 
 
+def superoperator_from_kraus(kraus_ops: Sequence[np.ndarray]) -> np.ndarray:
+    """Column-stacking superoperator: vec(E(rho)) = S vec(rho)."""
+    if not kraus_ops:
+        raise ValueError("at least one Kraus operator is required")
+    dim = np.asarray(kraus_ops[0]).shape[0]
+    out = np.zeros((dim * dim, dim * dim), dtype=complex)
+    for k in kraus_ops:
+        k = np.asarray(k, dtype=complex)
+        out += np.kron(k.conj(), k)
+    return out
+
+
+def choi_from_superoperator(superop: np.ndarray, dim: int) -> np.ndarray:
+    """Convert a column-stacking superoperator to its Choi matrix."""
+    superop = np.asarray(superop, dtype=complex)
+    if superop.shape != (dim * dim, dim * dim):
+        raise ValueError("superoperator shape does not match dim")
+    j = np.zeros((dim * dim, dim * dim), dtype=complex)
+    for i in range(dim):
+        for k in range(dim):
+            e = np.zeros((dim, dim), dtype=complex)
+            e[i, k] = 1.0
+            out = (superop @ matrix_to_vector(e)).reshape((dim, dim), order="F")
+            j[i * dim : (i + 1) * dim, k * dim : (k + 1) * dim] = out
+    return j
+
+
+def channel_from_superoperator(superop: np.ndarray, dim: int) -> "QuantumChannel":
+    return channel_from_choi(choi_from_superoperator(superop, dim))
+
+
+def intermediate_channel(channel_after: "QuantumChannel", channel_before: "QuantumChannel", tol: float = 1e-10) -> "QuantumChannel":
+    """Return Lambda such that channel_after = Lambda o channel_before."""
+    if channel_after.dim != channel_before.dim:
+        raise ValueError("channels must have the same dimension")
+    s_after = channel_after.superoperator()
+    s_before = channel_before.superoperator()
+    if abs(np.linalg.det(s_before)) < tol:
+        raise ValueError("channel_before is singular; intermediate map is not unique")
+    return channel_from_superoperator(s_after @ np.linalg.inv(s_before), channel_after.dim)
+
+
+def is_cp_divisible(channel_path: Sequence["QuantumChannel"], tol: float = 1e-8) -> bool:
+    """Check CP-divisibility of an ordered channel path via intermediate maps."""
+    if len(channel_path) < 2:
+        return True
+    dim = channel_path[0].dim
+    if any(ch.dim != dim for ch in channel_path):
+        raise ValueError("all channels in the path must have the same dimension")
+    for i in range(len(channel_path)):
+        for k in range(i + 1, len(channel_path)):
+            try:
+                inter = intermediate_channel(channel_path[k], channel_path[i])
+            except ValueError:
+                return False
+            if not (inter.is_cp(tol=tol) and inter.is_tp(tol=tol)):
+                return False
+    return True
+
+
+def blp_trace_distance(
+    channel_path: Sequence["QuantumChannel"],
+    rho_a: np.ndarray,
+    rho_b: np.ndarray,
+    times: Sequence[float] | None = None,
+    tol: float = 1e-10,
+) -> dict[str, object]:
+    """Discrete BLP trace-distance diagnostic for a channel path.
+
+    Positive increments of the trace distance between two evolved states
+    indicate information backflow (non-Markovianity).  The channels are
+    assumed to be ordered at equal time steps unless ``times`` is supplied.
+    """
+    from .linalg import trace_distance
+
+    if len(channel_path) == 0:
+        raise ValueError("channel_path must be nonempty")
+    distances = [float(trace_distance(ch(rho_a), ch(rho_b))) for ch in channel_path]
+    increments = [distances[i + 1] - distances[i] for i in range(len(distances) - 1)]
+    measure = float(sum(max(0.0, inc) for inc in increments))
+    return {
+        "times": [float(i) for i in range(len(channel_path))] if times is None else [float(t) for t in times],
+        "trace_distances": distances,
+        "increments": increments,
+        "blp_measure": measure,
+        "non_markovian_backflow": bool(measure > tol),
+    }
+
+
 def _apply_to_second(rho: np.ndarray, channel: "QuantumChannel", dim: int) -> np.ndarray:
     """Apply a channel to the second factor of a two-factor operator."""
     out = np.zeros_like(rho, dtype=complex)
@@ -115,6 +204,9 @@ class QuantumChannel:
 
     def __call__(self, rho: np.ndarray) -> np.ndarray:
         return self.act(rho)
+
+    def superoperator(self) -> np.ndarray:
+        return superoperator_from_kraus(self.kraus_ops)
 
     def compose(self, other: "QuantumChannel") -> "QuantumChannel":
         """Return self after other: rho -> self(other(rho))."""

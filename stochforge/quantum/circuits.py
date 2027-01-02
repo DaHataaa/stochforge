@@ -64,7 +64,14 @@ FIXED_GATES: dict[str, GateSpec] = {
     "cx": GateSpec("cx", 2, np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]], dtype=complex)),
     "cnot": GateSpec("cx", 2, np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]], dtype=complex)),
     "cz": GateSpec("cz", 2, np.diag([1.0, 1.0, 1.0, -1.0]).astype(complex)),
-    "cz": GateSpec("cz", 2, np.diag([1.0, 1.0, 1.0, -1.0]).astype(complex)),
+    "cy": GateSpec(
+        "cy",
+        2,
+        np.array(
+            [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, -1.0j], [0, 0, 1.0j, 0]],
+            dtype=complex,
+        ),
+    ),
     "swap": GateSpec(
         "swap",
         2,

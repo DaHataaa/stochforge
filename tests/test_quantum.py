@@ -23,6 +23,7 @@ from stochforge.quantum import (
     bell_circuit,
     bell_state_benchmark,
     bit_flip,
+    blp_trace_distance,
     bloch_vector,
     channel_from_choi,
     channel_table,
@@ -31,10 +32,15 @@ from stochforge.quantum import (
     depolarizing_channel,
     density_from_bloch,
     fidelity,
+    five_qubit_code_projector,
     five_qubit_code_summary,
+    five_qubit_logical_pauli_benchmark,
+    five_qubit_syndrome_circuit,
+    five_qubit_syndrome_probabilities,
     ghz_circuit,
     gibbs_state,
     identity_channel,
+    is_cp_divisible,
     kernel_diagnostic,
     liouvillian,
     lindblad_rhs,
@@ -199,6 +205,35 @@ def test_qec_repetition_and_five_qubit_code():
     assert summary["logical_x_commutes_with_code"] and summary["logical_z_commutes_with_code"]
     assert summary["logical_anticommutation"] is True
 
+    # Syndrome extraction: code states have zero syndrome; single-qubit X has
+    # a deterministic non-zero syndrome.
+    projector = five_qubit_code_projector()
+    vals, vecs = np.linalg.eigh(projector)
+    code_state = vecs[:, int(np.argmax(vals))]
+    syndrome = five_qubit_syndrome_probabilities(code_state)
+    assert syndrome.get("0000", 0.0) > 1.0 - 1e-9
+    noisy_state = pauli_operator(5, "XIIII") @ code_state
+    syndrome_x = five_qubit_syndrome_probabilities(noisy_state)
+    assert max(syndrome_x, key=syndrome_x.get) != "0000"
+    assert max(syndrome_x.values()) > 1.0 - 1e-9
+    assert five_qubit_syndrome_circuit().n_qubits == 9
+    # Five-qubit code corrects every single-qubit Pauli error and has a
+    # positive logical error rate for p > 0.
+    assert five_qubit_logical_pauli_benchmark(0.0, "depolarizing")["logical_error_rate"] == 0.0
+    row = five_qubit_logical_pauli_benchmark(0.01, "depolarizing")
+    assert 0.0 < row["logical_error_rate"] < 0.01
+
+
+def test_cp_divisibility_and_blp_trace_distance():
+    markovian = [amplitude_damping(1.0 - math.exp(-0.2 * t)) for t in (0.0, 0.5, 1.0, 2.0)]
+    assert is_cp_divisible(markovian) is True
+    blp_markov = blp_trace_distance(markovian, density_from_bloch((0, 0, 1)), density_from_bloch((1, 0, 0)))
+    assert blp_markov["blp_measure"] < 1e-10 and not blp_markov["non_markovian_backflow"]
+    nonmarkovian = [identity_channel(), phase_damping(0.5), identity_channel()]
+    assert is_cp_divisible(nonmarkovian) is False
+    blp_non = blp_trace_distance(nonmarkovian, density_from_bloch((1, 0, 0)), density_from_bloch((-1, 0, 0)))
+    assert blp_non["blp_measure"] > 0.1 and blp_non["non_markovian_backflow"] is True
+
 
 def test_project_b_cp_moment_bridge_and_b4z_artifact():
     rng = np.random.default_rng(3)
@@ -223,6 +258,17 @@ def test_project_b_cp_moment_bridge_and_b4z_artifact():
     assert screen["witness_value"] < 0.0
 
 
+def test_wp1_projected_kernel_scan_artifact():
+    path = ROOT / "results" / "quantum" / "process_moment_scan.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["n_trials"] >= 1000
+    assert data["hypothesis_H1a_found"] is False
+    assert data["stats"]["negative_witness"] == 0
+    assert data["stats"]["dn"] > 0
+    assert data["best"]["best_normalized_value"] > 0.0
+    assert data["n_witnesses"] >= 100
+
+
 def test_quantum_benchmark_artifact_and_qiskit_bridge():
     path = ROOT / "results" / "quantum" / "quantum_benchmark.json"
     assert path.exists()
@@ -232,6 +278,9 @@ def test_quantum_benchmark_artifact_and_qiskit_bridge():
     assert all(row["cp"] and row["tp"] for row in data["channels"])
     assert data["five_qubit_code"]["code_dimension"] == 2
     assert data["thermal_model"]["steady_fidelity_to_gibbs"] > 0.999999
+    assert data["non_markovianity"]["markovian_path"]["cp_divisible"] is True
+    assert data["non_markovianity"]["nonmarkovian_path"]["cp_divisible"] is False
+    assert len(data["five_qubit_logical"]) == 12
     payload = run_all()
     assert payload["qiskit"]["available"] == qiskit_status()["available"]
     if qiskit_status()["available"]:

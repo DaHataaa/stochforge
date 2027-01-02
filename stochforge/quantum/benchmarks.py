@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -20,6 +21,7 @@ from .channels import (
     verify_channel,
 )
 from .circuits import NoiseModel, bell_circuit, ghz_circuit
+from .channels import blp_trace_distance, is_cp_divisible
 from .linalg import (
     I2,
     X,
@@ -40,7 +42,12 @@ from .lindblad import (
     quantum_fidelity_of_evolution,
     thermal_qubit_model,
 )
-from .qec import five_qubit_code_summary, repetition_code_3_bitflip_benchmark
+from .qec import (
+    five_qubit_code_summary,
+    five_qubit_logical_pauli_benchmark,
+    five_qubit_syndrome_probabilities,
+    repetition_code_3_bitflip_benchmark,
+)
 
 
 def qiskit_status() -> dict[str, Any]:
@@ -165,6 +172,36 @@ def channel_table() -> list[dict[str, Any]]:
     return out
 
 
+def non_markovianity_benchmark() -> dict[str, Any]:
+    """CP-divisibility and BLP trace-distance diagnostics on two channel paths."""
+    rho_plus = density_from_bloch((1.0, 0.0, 0.0))
+    rho_minus = density_from_bloch((-1.0, 0.0, 0.0))
+    markovian = [amplitude_damping(1.0 - math.exp(-0.2 * t)) for t in (0.0, 0.5, 1.0, 2.0)]
+    markovian_blp = blp_trace_distance(markovian, density_from_bloch((0, 0, 1)), density_from_bloch((1, 0, 0)))
+    nonmarkovian = [identity_channel(), phase_damping(0.5), identity_channel()]
+    nonmarkovian_blp = blp_trace_distance(nonmarkovian, rho_plus, rho_minus)
+    return {
+        "markovian_path": {
+            "description": "amplitude-damping semigroup path",
+            "cp_divisible": is_cp_divisible(markovian),
+            "blp": markovian_blp,
+        },
+        "nonmarkovian_path": {
+            "description": "identity -> phase damping -> identity (information backflow)",
+            "cp_divisible": is_cp_divisible(nonmarkovian),
+            "blp": nonmarkovian_blp,
+        },
+    }
+
+
+def five_qubit_logical_table() -> list[dict[str, Any]]:
+    rows = []
+    for model in ("depolarizing", "bit_flip", "phase_flip"):
+        for p in (0.0, 0.01, 0.05, 0.1):
+            rows.append(five_qubit_logical_pauli_benchmark(p, model))
+    return rows
+
+
 def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "description": "StochForge local quantum toolkit benchmark suite",
@@ -176,6 +213,8 @@ def run_all(write_path: str | Path | None = None) -> dict[str, Any]:
         "thermal_model": thermal_model_benchmark(),
         "qec_repetition3": [repetition_code_3_bitflip_benchmark(p) for p in (0.0, 0.01, 0.05, 0.1, 0.2)],
         "five_qubit_code": five_qubit_code_summary(),
+        "five_qubit_logical": five_qubit_logical_table(),
+        "non_markovianity": non_markovianity_benchmark(),
     }
     if write_path is not None:
         path = Path(write_path)

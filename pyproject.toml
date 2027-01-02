@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stochforge"
-version = "1.95.0"
+version = "1.96.0"
 description = "Local stochastic-thermodynamics and quantum-computing research toolkit: TUR/MTUR, Mpemba, partial observation, phase-type obstructions, Lean L1/L2/L3 certificates, quantum circuits/channels/Lindblad/QEC"
 requires-python = ">=3.10"
 dependencies = [

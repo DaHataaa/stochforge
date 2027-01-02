@@ -145,6 +145,146 @@ def five_qubit_code_summary() -> dict[str, object]:
     }
 
 
+def _pauli_bits(label: str) -> tuple[int, int]:
+    xmask = zmask = 0
+    for i, ch in enumerate(label):
+        if ch in ("X", "Y"):
+            xmask |= 1 << i
+        if ch in ("Z", "Y"):
+            zmask |= 1 << i
+    return xmask, zmask
+
+
+def _bits_commute(a: tuple[int, int], b: tuple[int, int]) -> bool:
+    # Symplectic inner product over F_2: parity of X_a Z_b + Z_a X_b.
+    return ((a[0] & b[1]).bit_count() + (a[1] & b[0]).bit_count()) % 2 == 0
+
+
+def _bits_multiply(a: tuple[int, int], b: tuple[int, int]) -> tuple[int, int]:
+    return a[0] ^ b[0], a[1] ^ b[1]
+
+
+def _bits_label(bits: tuple[int, int], n: int = 5) -> str:
+    out = []
+    for i in range(n):
+        x = (bits[0] >> i) & 1
+        z = (bits[1] >> i) & 1
+        out.append("I" if not x and not z else "X" if x and not z else "Z" if z and not x else "Y")
+    return "".join(out)
+
+
+def five_qubit_syndrome_circuit():
+    """Standard four-ancilla syndrome-extraction circuit for the 5-qubit code.
+
+    Data qubits are ``0..4`` and ancilla qubits are ``5..8``.  Each ancilla
+    is prepared in ``|+>``, coupled to the data by controlled Pauli operators
+    matching one stabilizer generator, and rotated back by a Hadamard.  The
+    final ancilla bits (little-endian order) are the syndrome outcomes.
+    """
+    from .circuits import QuantumCircuit
+
+    circuit = QuantumCircuit(9, "five_qubit_syndrome")
+    for ancilla, generator in enumerate(five_qubit_code_generators()):
+        a = 5 + ancilla
+        circuit.h(a)
+        for q, ch in enumerate(generator):
+            if ch == "X":
+                circuit.cx(a, q)
+            elif ch == "Z":
+                circuit.cz(a, q)
+            elif ch == "Y":
+                circuit.cy(a, q)
+        circuit.h(a)
+    return circuit
+
+
+def five_qubit_syndrome_probabilities(data_state: np.ndarray | None = None) -> dict[str, float]:
+    """Probability distribution of the four syndrome bits for a 5-qubit state."""
+    projector = five_qubit_code_projector()
+    if data_state is None:
+        vals, vecs = np.linalg.eigh(0.5 * (projector + projector.conj().T))
+        index = int(np.argmax(vals))
+        data_state = vecs[:, index]
+    data_state = np.asarray(data_state, dtype=complex).reshape(-1)
+    if data_state.size != 32:
+        raise ValueError("data_state must have dimension 32")
+    data_state = data_state / np.linalg.norm(data_state)
+    full = np.zeros(512, dtype=complex)
+    for data_index in range(32):
+        full[data_index * 16] = data_state[data_index]
+    circuit = five_qubit_syndrome_circuit()
+    psi = circuit.statevector(initial_state=full)
+    probs = np.abs(psi) ** 2
+    syndrome_probs = probs.reshape(32, 16).sum(axis=0)
+    return {format(i, "04b"): float(syndrome_probs[i]) for i in range(16) if syndrome_probs[i] > 1e-12}
+
+
+def _five_qubit_pauli_group() -> tuple[set[tuple[int, int]], dict[tuple[int, int], tuple[int, int]]]:
+    generators = [ _pauli_bits(g) for g in five_qubit_code_generators()]
+    stabilizers = {(0, 0)}
+    for g in generators:
+        stabilizers |= {_bits_multiply(s, g) for s in list(stabilizers)}
+    # Syndrome lookup for all weight-1 Pauli errors.
+    table: dict[int, tuple[int, int]] = {}
+    for q in range(5):
+        for label in ("X", "Y", "Z"):
+            arr = ["I"] * 5
+            arr[q] = label
+            error = _pauli_bits("".join(arr))
+            syndrome = 0
+            for idx, g in enumerate(generators):
+                if not _bits_commute(error, g):
+                    syndrome |= 1 << idx
+            table[syndrome] = error
+    return stabilizers, table
+
+
+def five_qubit_logical_pauli_benchmark(p: float, error_model: str = "depolarizing") -> dict[str, float]:
+    """Logical error rate of the 5-qubit code under independent Pauli noise.
+
+    The benchmark uses ideal syndrome lookup and correction for all weight-1
+    Pauli errors.  A residual error is a logical error iff it is in the
+    normalizer of the stabilizer group but not in the stabilizer group.
+    """
+    if not (0.0 <= p <= 1.0):
+        raise ValueError("p must lie in [0, 1]")
+    if error_model == "depolarizing":
+        probs = {"I": 1.0 - 3.0 * p / 4.0, "X": p / 4.0, "Y": p / 4.0, "Z": p / 4.0}
+    elif error_model == "bit_flip":
+        probs = {"I": 1.0 - p, "X": p, "Y": 0.0, "Z": 0.0}
+    elif error_model == "phase_flip":
+        probs = {"I": 1.0 - p, "X": 0.0, "Y": 0.0, "Z": p}
+    else:
+        raise ValueError(f"unknown error_model: {error_model}")
+    stabilizers, table = _five_qubit_pauli_group()
+    gens = [_pauli_bits(g) for g in five_qubit_code_generators()]
+    total = 0.0
+    logical_error = 0.0
+    for labels in __import__("itertools").product("IXYZ", repeat=5):
+        prob = 1.0
+        for ch in labels:
+            prob *= probs[ch]
+        if prob == 0.0:
+            continue
+        error = _pauli_bits("".join(labels))
+        syndrome = 0
+        for idx, g in enumerate(gens):
+            if not _bits_commute(error, g):
+                syndrome |= 1 << idx
+        correction = table.get(syndrome, (0, 0))
+        residual = _bits_multiply(correction, error)
+        # A residual is harmless iff it lies in the stabilizer group.
+        if residual not in stabilizers:
+            logical_error += prob
+        total += prob
+    return {
+        "p": float(p),
+        "error_model": error_model,
+        "logical_error_rate": float(logical_error / total),
+        "logical_success_probability": float(1.0 - logical_error / total),
+    }
+
+
 def three_qubit_phase_flip_benchmark(p: float) -> dict[str, float]:
     """The X-basis analogue of the repetition benchmark (phase flips)."""
     if not (0.0 <= p <= 1.0):
