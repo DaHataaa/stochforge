@@ -271,6 +271,114 @@
       "low_weight_logical_count": 0,
       "no_weight_1_or_2_logical": true
     },
+    "failure_weight_enumerators": {
+      "bit_flip_or_phase_flip": [
+        0,
+        0,
+        18,
+        56,
+        57,
+        69,
+        28,
+        18,
+        9,
+        1
+      ],
+      "canonical_depolarizing": [
+        0,
+        0,
+        132,
+        1592,
+        7692,
+        23424,
+        46716,
+        58104,
+        43380,
+        15568
+      ]
+    },
+    "closed_form_vs_enumeration": [
+      {
+        "p": 0.001,
+        "model": "bit_flip",
+        "closed_form": 1.7930098993832242e-05,
+        "exact_enumeration": 1.7930098993979016e-05,
+        "difference": -1.4677386910022516e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.005,
+        "model": "bit_flip",
+        "closed_form": 0.0004413118536436938,
+        "exact_enumeration": 0.0004413118536439331,
+        "difference": -2.3928341946755083e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.01,
+        "model": "bit_flip",
+        "closed_form": 0.001730989234385632,
+        "exact_enumeration": 0.001730989234385194,
+        "difference": 4.380176776841438e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.02,
+        "model": "bit_flip",
+        "closed_form": 0.006655810351529984,
+        "exact_enumeration": 0.006655810351530511,
+        "difference": -5.273559366969494e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.05,
+        "model": "bit_flip",
+        "closed_form": 0.0368644319375,
+        "exact_enumeration": 0.036864431937500663,
+        "difference": -6.661338147750939e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.001,
+        "model": "phase_flip",
+        "closed_form": 1.7930098993832242e-05,
+        "exact_enumeration": 1.7930098993979016e-05,
+        "difference": -1.4677386910022516e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.005,
+        "model": "phase_flip",
+        "closed_form": 0.0004413118536436938,
+        "exact_enumeration": 0.0004413118536439331,
+        "difference": -2.3928341946755083e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.01,
+        "model": "phase_flip",
+        "closed_form": 0.001730989234385632,
+        "exact_enumeration": 0.001730989234385194,
+        "difference": 4.380176776841438e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.02,
+        "model": "phase_flip",
+        "closed_form": 0.006655810351529984,
+        "exact_enumeration": 0.006655810351530511,
+        "difference": -5.273559366969494e-16,
+        "consistent": true
+      },
+      {
+        "p": 0.05,
+        "model": "phase_flip",
+        "closed_form": 0.0368644319375,
+        "exact_enumeration": 0.03686443193750055,
+        "difference": -5.551115123125783e-16,
+        "consistent": true
+      }
+    ],
     "code_capacity": [
       {
         "p": 0.001,
@@ -423,7 +531,7 @@
         "exact_enumeration": true
       }
     ],
-    "description": "exact enumeration of all 4^9 Pauli errors with optimal syndrome-coset decoding; code-capacity noise only"
+    "description": "exact enumeration of all 4^9 Pauli errors with optimal syndrome-coset decoding; code-capacity noise only; closed-form bit/phase-flip polynomials verified against enumeration"
   },
   "all_pauli_rows_consistent": true,
   "all_repetition_rows_consistent": true

@@ -1,6 +1,6 @@
 # Quantum Computing Research Plan: Proven Foundation, Local Toolkit, and Roadmap
 
-Status: 2 January 2027, `stochforge` v1.105.0. This document is deliberately
+Status: 2 January 2027, `stochforge` v1.106.0. This document is deliberately
 separated into **what is already proved** and **what is planned**. The plan is
 a research agenda, not a claim of achieved quantum advantage.
 
@@ -104,6 +104,7 @@ Qiskit and Qiskit-Aer interoperability detected locally).
 | `stochforge.quantum.circuit_noise` | WP2 circuit-level Pauli-frame memory-Z simulator for the distance-3 surface code, optional per-layer idle noise, weighted single/pair lookup decoder -> `results/quantum/circuit_level_surface_code.json`, `results/quantum/circuit_level_idle.json` |
 | `stochforge.quantum.thermo` | WP3 also includes `two_bath_chain_model`/`heat_currents` coherent thermal-bridge benchmark -> `results/quantum/thermal_bridge.json` |
 | `stochforge.lab.quantum` | WP6 local-lab summary/artifact reader and `/api/quantum/*` endpoints, Quantum tab in the local desktop UI |
+| `docs/QUANTUM_THEOREMS.md` | Formal theorem/proposition ledger with proofs and exact finite certificates (Theorems 1-2, Propositions 3 & 5, Theorem 4) |
 | `stochforge.quantum.validation` | Deterministic Qiskit/Qiskit-Aer cross-validation bank -> `results/quantum/qiskit_crosscheck.json` |
 | `stochforge.quantum.__main__` | `python -m stochforge.quantum info|bench|demo` |
 
@@ -315,6 +316,22 @@ Completed in v1.105.0:
   idle noise worsens logical error (`0.0284 -> 0.2166` at `p=0.01`, 5000
   shots) (`results/quantum/circuit_level_idle.json`);
 - WP6 lab summary extended to 16 artifacts / 46 checks.
+
+Completed in v1.106.0 (formal statements and proofs collected in
+`docs/QUANTUM_THEOREMS.md`):
+- Theorem 1: exact closed-form code-capacity failure polynomials for the
+  distance-3 patch under bit/phase-flip noise (`18 p^2(1-p)^7 + ... + p^9`,
+  leading `18 p^2`) and canonical depolarizing decoder (`33/4 p^2` leading);
+- Theorem 2: exact quadratic circuit-level failure law
+  `P_fail(p) = c2 p^2 + O(p^3)` with rational `c2 = 43867/225` (base) and
+  `c2 = 529292/225` (idle noise), proved by finite fault expansion and
+  exhaustive integer pair summation;
+- Proposition 3: general `d >= 2` probe-state spanning and exact
+  linear-inversion tomography;
+- Theorem 4: CPTP proof for collective telegraph dephasing and exact
+  repetition-code logical fidelity `(1 + |C_t(g sum alpha_q)|^2)/2`;
+- Proposition 5: incoherent pinching entropy budget and visibility
+  `kappa in [0,1]`.
 
 Next targets (not yet completed): WP1 different non-random construction or
 no-go theorem; WP2 MWPM/ML decoding and larger-distance thresholds; WP3

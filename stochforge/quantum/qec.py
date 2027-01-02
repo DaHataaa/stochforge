@@ -638,6 +638,48 @@ def surface_code_d3_code_capacity(
     }
 
 
+# Exact weight enumerators of logical failure for the distance-3 patch,
+# counted over all 4^9 Pauli errors (canonical minimum-weight coset decoder).
+SURFACE_CODE_D3_BITFLIP_FAILURE_COUNTS = (0, 0, 18, 56, 57, 69, 28, 18, 9, 1)
+SURFACE_CODE_D3_CANONICAL_DEPOLARIZING_FAILURE_COUNTS = (
+    0, 0, 132, 1592, 7692, 23424, 46716, 58104, 43380, 15568,
+)
+
+
+def surface_code_d3_failure_counts() -> dict[str, list[int]]:
+    """Return exact failure weight enumerators for the distance-3 patch."""
+    return {
+        "bit_flip_or_phase_flip": list(SURFACE_CODE_D3_BITFLIP_FAILURE_COUNTS),
+        "canonical_depolarizing": list(SURFACE_CODE_D3_CANONICAL_DEPOLARIZING_FAILURE_COUNTS),
+    }
+
+
+def surface_code_d3_closed_form_failure_rate(p: float, error_model: str = "bit_flip") -> float:
+    """Closed-form logical failure polynomial for the distance-3 patch.
+
+    For ``bit_flip``/``phase_flip`` this equals the optimal coset-decoder rate
+    of :func:`surface_code_d3_code_capacity` for every ``p in [0, 1]``.  For
+    ``depolarizing`` it is the exact rate of the canonical minimum-weight
+    coset decoder; the optimal p-dependent decoder is slightly better and is
+    evaluated by exhaustive enumeration in ``surface_code_d3_code_capacity``.
+    """
+    if not (0.0 <= p <= 1.0):
+        raise ValueError("p must lie in [0, 1]")
+    p = float(p)
+    if error_model in ("bit_flip", "phase_flip"):
+        counts = SURFACE_CODE_D3_BITFLIP_FAILURE_COUNTS
+        return float(sum(counts[k] * (p**k) * ((1.0 - p) ** (9 - k)) for k in range(10)))
+    if error_model == "depolarizing":
+        counts = SURFACE_CODE_D3_CANONICAL_DEPOLARIZING_FAILURE_COUNTS
+        return float(
+            sum(
+                counts[k] * ((1.0 - 0.75 * p) ** (9 - k)) * ((0.25 * p) ** k)
+                for k in range(10)
+            )
+        )
+    raise ValueError(f"unknown error_model: {error_model}")
+
+
 def three_qubit_phase_flip_benchmark(p: float) -> dict[str, float]:
     """The X-basis analogue of the repetition benchmark (phase flips)."""
     if not (0.0 <= p <= 1.0):

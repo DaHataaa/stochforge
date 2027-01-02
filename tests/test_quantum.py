@@ -37,6 +37,7 @@ from stochforge.quantum import (
     choi_tp_marginal,
     choi_unital_marginal,
     coherent_information,
+    exact_leading_failure_coefficient,
     collective_telegraph_5q_logical_fidelity,
     collective_telegraph_factor_matrix,
     collective_telegraph_repetition3_logical_fidelity,
@@ -87,7 +88,9 @@ from stochforge.quantum import (
     repetition_code_3_bitflip_benchmark,
     run_all,
     spectral_moment_matrix,
+    surface_code_d3_closed_form_failure_rate,
     surface_code_d3_code_capacity,
+    surface_code_d3_failure_counts,
     surface_code_d3_summary,
     telegraph_coherence,
     telegraph_dephasing_channel,
@@ -782,6 +785,56 @@ def test_wp2_circuit_level_idle_noise_surface_code_benchmark():
     assert len(rows) == 5
     assert rows[-1]["idle_logical_error_rate"] > rows[-1]["no_idle_logical_error_rate"] + 0.1
     assert rows[0]["idle_logical_error_rate"] >= rows[0]["no_idle_logical_error_rate"]
+
+
+def test_formal_theorems_exact_closed_forms_and_leading_coefficients():
+    counts = surface_code_d3_failure_counts()
+    assert counts["bit_flip_or_phase_flip"] == [0, 0, 18, 56, 57, 69, 28, 18, 9, 1]
+    assert counts["canonical_depolarizing"] == [0, 0, 132, 1592, 7692, 23424, 46716, 58104, 43380, 15568]
+
+    # Theorem 1: closed-form bit/phase-flip polynomial vs exact enumeration.
+    for p in (0.0, 0.001, 0.01, 0.05, 0.2, 0.3, 0.5):
+        for model in ("bit_flip", "phase_flip"):
+            closed = surface_code_d3_closed_form_failure_rate(p, model)
+            exact = surface_code_d3_code_capacity(p, model)["logical_error_rate"]
+            assert abs(closed - exact) < 1e-12
+    # Complement symmetry of the optimal decoder above p=1/2.
+    for p in (0.6, 0.8, 0.9):
+        optimal = surface_code_d3_code_capacity(p, "bit_flip")["logical_error_rate"]
+        complement = surface_code_d3_closed_form_failure_rate(1.0 - p, "bit_flip")
+        assert abs(optimal - complement) < 1e-12
+    # Leading coefficients from the exact weight enumerators.
+    small = 1e-5
+    assert abs(surface_code_d3_closed_form_failure_rate(small, "bit_flip") / small**2 - 18.0) < 0.1
+    assert abs(surface_code_d3_closed_form_failure_rate(small, "depolarizing") / small**2 - 8.25) < 0.1
+    assert abs(33.0 / 4.0 - 8.25) < 1e-15
+
+    # Theorem 2: exact first- and second-order circuit-level coefficients.
+    base = exact_leading_failure_coefficient(MemoryFaultModel(3, idle_noise=False), scale=15)
+    idle = exact_leading_failure_coefficient(MemoryFaultModel(3, idle_noise=True), scale=15)
+    assert base["c1_numerator"] == 0 and idle["c1_numerator"] == 0
+    assert base["c2_exact"] == "43867/225"
+    assert idle["c2_exact"] == "529292/225"
+    assert base["elementary_faults"] == 1248
+    assert idle["elementary_faults"] == 1878
+    assert base["failing_distinct_slot_pairs"] == 42207
+    assert idle["failing_distinct_slot_pairs"] == 92916
+    base_art = json.loads((ROOT / "results" / "quantum" / "circuit_level_surface_code.json").read_text(encoding="utf-8"))
+    idle_art = json.loads((ROOT / "results" / "quantum" / "circuit_level_idle.json").read_text(encoding="utf-8"))
+    assert base_art["exact_leading_order"]["c2_exact"] == "43867/225"
+    assert idle_art["single_fault_stats"]["idle"]["exact_leading_order"]["c2_exact"] == "529292/225"
+    qec_art = json.loads((ROOT / "results" / "quantum" / "qec_benchmarks.json").read_text(encoding="utf-8"))
+    closed_rows = qec_art["surface_code_d3"]["closed_form_vs_enumeration"]
+    assert len(closed_rows) == 10 and all(row["consistent"] for row in closed_rows)
+    assert qec_art["surface_code_d3"]["failure_weight_enumerators"]["bit_flip_or_phase_flip"][2] == 18
+
+    # Theorem 4: repetition-code coherence factor is exactly C_t(g sum alpha).
+    lam, g = 0.2, 0.2
+    for t in (0.0, 2.0, 4.0, 6.0):
+        rep = collective_telegraph_repetition3_logical_fidelity(t, lam, g)
+        c_l = telegraph_coherence(t, lam, g * 3.0)
+        assert abs(rep["coherence_factor"] - c_l) < 1e-12
+        assert abs(rep["logical_entanglement_fidelity"] - (1.0 + c_l**2) / 2.0) < 1e-12
 
 
 def test_quantum_lab_summary_and_http_endpoints():

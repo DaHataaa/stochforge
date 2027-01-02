@@ -346,6 +346,67 @@ class MemoryFaultModel:
         }
 
 
+def exact_leading_failure_coefficient(model: MemoryFaultModel, scale: int = 15) -> dict[str, Any]:
+    """Exact ``P_fail(p) = c1 p + c2 p^2 + O(p^3)`` coefficients.
+
+    Every elementary fault has probability ``p * w / scale`` with integer
+    ``w`` (``1/3 = 5/15``, ``1/15 = 1/15``, ``1 = 15/15``).  Since all single
+    faults are corrected by the lookup decoder (``c1 = 0``), the quadratic
+    coefficient is obtained by summing ``w_i w_j / scale^2`` over all pairs of
+    elementary faults at distinct noise slots for which the residual logical
+    class is nonzero.
+    """
+    from math import gcd
+
+    faults = model.faults
+    signatures = model.fault_signatures
+    weights: list[int] = []
+    for fault in faults:
+        scaled = float(fault["coeff"]) * scale
+        rounded = int(round(scaled))
+        if abs(scaled - rounded) > 1e-9:
+            raise ValueError("fault coefficients are not integer multiples of 1/scale")
+        weights.append(rounded)
+    c1_num = 0
+    for weight, (syndrome, logical) in zip(weights, signatures):
+        if logical ^ model.decode(syndrome):
+            c1_num += weight
+    slots = [fault["slot"] for fault in faults]
+    n = len(faults)
+    c2_num = 0
+    failing_pairs = 0
+    total_pairs = 0
+    for i in range(n):
+        s_i, l_i = signatures[i]
+        w_i = weights[i]
+        slot_i = slots[i]
+        for j in range(i + 1, n):
+            if slots[j] == slot_i:
+                continue
+            total_pairs += 1
+            s_j, l_j = signatures[j]
+            if l_i ^ l_j ^ model.decode(s_i ^ s_j):
+                c2_num += w_i * weights[j]
+                failing_pairs += 1
+    denominator = scale * scale
+    divisor = gcd(c1_num, denominator)
+    c1_str = f"{c1_num // divisor}/{(denominator // divisor) if c1_num else 1}"
+    divisor2 = gcd(c2_num, denominator)
+    c2_str = f"{c2_num // divisor2}/{denominator // divisor2}"
+    return {
+        "c1_numerator": int(c1_num),
+        "c1_exact": c1_str,
+        "c2_numerator": int(c2_num),
+        "c2_denominator": int(denominator),
+        "c2_exact": c2_str,
+        "c2_float": float(c2_num / denominator),
+        "failing_distinct_slot_pairs": int(failing_pairs),
+        "total_distinct_slot_pairs": int(total_pairs),
+        "elementary_faults": int(n),
+        "scale": int(scale),
+    }
+
+
 def sample_memory_shots(
     model: MemoryFaultModel,
     p: float,

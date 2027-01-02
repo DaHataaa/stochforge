@@ -1,9 +1,15 @@
 # Quantum Computing Results Ledger
 
-Status: 2 January 2027, `stochforge` v1.105.0. This ledger records completed
+Status: 2 January 2027, `stochforge` v1.106.0. This ledger records completed
 toolkit items, exact certificates, and finite numerical evidence. It is not a
 claim of quantum advantage. See `docs/QUANTUM_PLAN.md` for the full research
-roadmap.
+roadmap. Formal statements with proofs are collected separately in
+[`docs/QUANTUM_THEOREMS.md`](QUANTUM_THEOREMS.md): Theorem 1 (exact
+code-capacity failure polynomials for the distance-3 patch), Theorem 2 (exact
+quadratic circuit-level failure law with rational coefficients), Proposition 3
+(general probe-state spanning and exact linear-inversion tomography),
+Theorem 4 (collective telegraph dephasing CPTP and repetition-code fidelity
+formula), Proposition 5 (incoherent pinching entropy budget).
 
 ## 1. Deterministic foundation (proved / exact)
 
@@ -367,6 +373,9 @@ artifact `results/quantum/qutrit_tomography.json`.
     projected channel is CPTP (`100%`).
 - All four checks in the artifact are `True`.
 
+The general spanning/inversion statement behind this construction is
+Proposition 3 in `docs/QUANTUM_THEOREMS.md`.
+
 ## 8. WP2 - non-Markovian telegraph dephasing and logical revivals (done, v1.99.0)
 
 Implementation: `stochforge/quantum/nonmarkov.py`,
@@ -414,7 +423,8 @@ positivity of the sampled channel.
 - 5-qubit code with ideal syndrome recovery: logical fidelity `1.0` at `t=0`,
   `0.989393` at `t=2`, `0.904652` at `t=4`, `0.760303` at `t=6`,
   `0.643245` at `t=8` (no revival inside the sampled window).
-- All four checks in the artifact are `True`.
+- All four checks in the artifact are `True`.  The CPTP proof and exact
+  repetition-code fidelity formula are Theorem 4 in `docs/QUANTUM_THEOREMS.md`.
 
 ## 9. WP6 - local desktop lab integration (done, v1.99.0)
 
@@ -481,6 +491,13 @@ not MWPM/ML and leaves syndromes outside its single/pair tables uncorrected;
 the noise model omits idle errors; results are Monte Carlo evidence, not an
 exact threshold theorem.
 
+**Exact quadratic law (Theorem 2 in `docs/QUANTUM_THEOREMS.md`).**  For the
+base circuit/decoder/noise model the failure probability has exact expansion
+`P_fail(p) = c2 p^2 + O(p^3)` with `c1 = 0` and
+`c2 = 43867/225` (`194.9644...`), obtained by integer summation over 42207
+failing pairs out of 770424 distinct-slot pairs; stored as
+`exact_leading_order` in `results/quantum/circuit_level_surface_code.json`.
+
 ### 10.1 Per-layer idle-noise extension (v1.105.0)
 
 Implementation: `build_layered_memory_circuit`,
@@ -517,6 +534,13 @@ all five checks in the artifact are `True`.  Limitations: the decoder is
 still the single/pair lookup (not MWPM/ML), and high-`p` undecoded fractions
 are large, so these are finite Monte Carlo comparisons, not a threshold
 theorem.
+
+**Exact quadratic law (Theorem 2).**  For the idle-noise model the exact
+expansion is `P_fail(p) = c2 p^2 + O(p^3)` with `c1 = 0` and
+`c2 = 529292/225` (`2352.4088...`), from 92916 failing pairs out of 1754169
+distinct-slot pairs; stored as `single_fault_stats.idle.exact_leading_order`
+in `results/quantum/circuit_level_idle.json`.  The no-idle entry reproduces
+`43867/225`.
 
 ## 11. What is open
 

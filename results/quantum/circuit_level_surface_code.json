@@ -139,6 +139,18 @@
     "misdecoded_single_faults": 0,
     "leading_order_p_failure_coefficient": 0.0
   },
+  "exact_leading_order": {
+    "c1_numerator": 0,
+    "c1_exact": "0/1",
+    "c2_numerator": 43867,
+    "c2_denominator": 225,
+    "c2_exact": "43867/225",
+    "c2_float": 194.96444444444444,
+    "failing_distinct_slot_pairs": 42207,
+    "total_distinct_slot_pairs": 770424,
+    "elementary_faults": 1248,
+    "scale": 15
+  },
   "noiseless_shots": {
     "p": 0.0,
     "shots": 20,

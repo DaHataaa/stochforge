@@ -216,7 +216,9 @@ def qec_noise_atlas() -> dict[str, Any]:
         five_qubit_logical_channel_tomography,
         repetition3_logical_channel_tomography,
         repetition_code_3_bitflip_benchmark,
+        surface_code_d3_closed_form_failure_rate,
         surface_code_d3_code_capacity,
+        surface_code_d3_failure_counts,
         surface_code_d3_summary,
     )
 
@@ -293,9 +295,21 @@ def qec_noise_atlas() -> dict[str, Any]:
         rep_rows.append(row)
 
     surface_capacity: list[dict[str, Any]] = []
+    surface_closed_form_checks: list[dict[str, Any]] = []
     for model in ("depolarizing", "bit_flip", "phase_flip"):
         for p in (0.001, 0.005, 0.01, 0.02, 0.05):
-            surface_capacity.append(surface_code_d3_code_capacity(p, model))
+            row = surface_code_d3_code_capacity(p, model)
+            surface_capacity.append(row)
+            if model in ("bit_flip", "phase_flip"):
+                closed = surface_code_d3_closed_form_failure_rate(p, model)
+                surface_closed_form_checks.append({
+                    "p": p,
+                    "model": model,
+                    "closed_form": closed,
+                    "exact_enumeration": row["logical_error_rate"],
+                    "difference": float(closed - row["logical_error_rate"]),
+                    "consistent": bool(abs(closed - row["logical_error_rate"]) < 1e-14),
+                })
 
     return {
         "description": "WP2 logical channel tomography atlas for small quantum codes",
@@ -303,10 +317,13 @@ def qec_noise_atlas() -> dict[str, Any]:
         "repetition3": rep_rows,
         "surface_code_d3": {
             "summary": surface_code_d3_summary(),
+            "failure_weight_enumerators": surface_code_d3_failure_counts(),
+            "closed_form_vs_enumeration": surface_closed_form_checks,
             "code_capacity": surface_capacity,
             "description": (
                 "exact enumeration of all 4^9 Pauli errors with optimal "
-                "syndrome-coset decoding; code-capacity noise only"
+                "syndrome-coset decoding; code-capacity noise only; closed-form "
+                "bit/phase-flip polynomials verified against enumeration"
             ),
         },
         "all_pauli_rows_consistent": bool(all(r.get("pauli_consistent", True) for r in five_rows)),
@@ -578,6 +595,7 @@ def circuit_level_surface_code_benchmark(
         MemoryFaultModel,
         N_DETECTORS,
         ROUNDS,
+        exact_leading_failure_coefficient,
         sample_memory_shots,
     )
 
@@ -629,6 +647,7 @@ def circuit_level_surface_code_benchmark(
             "misdecoded_single_faults": int(misdecoded_single),
             "leading_order_p_failure_coefficient": float(order_p_coefficient),
         },
+        "exact_leading_order": exact_leading_failure_coefficient(model, scale=15),
         "noiseless_shots": noiseless,
         "p_values": [float(p) for p in p_values],
         "shots_per_point": int(shots),
@@ -850,7 +869,7 @@ def circuit_level_idle_surface_code_benchmark(
     seed: int = 2027,
 ) -> dict[str, Any]:
     """WP2 circuit-level noise with per-layer idle depolarizing errors."""
-    from .circuit_noise import MemoryFaultModel, sample_memory_shots
+    from .circuit_noise import MemoryFaultModel, exact_leading_failure_coefficient, sample_memory_shots
 
     rng = np.random.default_rng(seed)
     models = {
@@ -879,6 +898,7 @@ def circuit_level_idle_surface_code_benchmark(
             "misdecoded_single_faults": int(misdecoded),
             "leading_order_p_failure_coefficient": float(order_p_coeff),
             "fault_counts": model.fault_counts(),
+            "exact_leading_order": exact_leading_failure_coefficient(model, scale=15),
         }
         noiseless[name] = sample_memory_shots(model, 0.0, 10, np.random.default_rng(seed + 1))
     rows: list[dict[str, Any]] = []

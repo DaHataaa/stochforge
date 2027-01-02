@@ -103,9 +103,14 @@ dedicated module.
   (`results/quantum/correlated_nonmarkov_qec.json`);
 - Quantum WP3 coherent two-bath thermal bridge with heat currents, entropy
   production and steady-state coherence (`results/quantum/thermal_bridge.json`);
+- Quantum formal theorems (`docs/QUANTUM_THEOREMS.md`): exact closed-form
+  code-capacity failure polynomials, exact quadratic circuit-level law
+  (`c2 = 43867/225` base, `529292/225` with idle noise), general probe-state
+  spanning/tomography proposition, collective telegraph CPTP/fidelity theorem
+  and incoherent pinching budget proposition;
 - Quantum WP6: local Quantum tab and `/api/quantum/summary`,
-  `/api/quantum/artifact/<name>` endpoints in the desktop lab (11 artifacts,
-  34 checks);
+  `/api/quantum/artifact/<name>` endpoints in the desktop lab (16 artifacts,
+  46 checks);
 - Desktop application shell (`python -m stochforge.lab desktop`): starts a
   loopback-only local server and opens a dedicated Chrome/Edge app window with
   a local profile; close the window to stop the server. Launchers:
